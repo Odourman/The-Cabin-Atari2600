@@ -1,0 +1,166 @@
+{
+  "files": [
+    {
+      "path": "IMPORT_PROVENANCE.md",
+      "bytes": 3555,
+      "sha256": "33d482d4e56cec68dcf30981a69bc3cc39af812727f5c7a7f521bfdbe02a7935",
+      "git_blob_sha1": "dabf6d2eb5744d2df76dab6b60ab7703ace38231"
+    },
+    {
+      "path": "baselines/step3a/assets/D00_CC_160x192.png",
+      "bytes": 684,
+      "sha256": "694c7ed702fe97374ee16e3a8131e4d19d50f13c5e7993ba3f5499fbfcf0d495",
+      "git_blob_sha1": "963b059291071314201aee8463be8fa3a5b765da"
+    },
+    {
+      "path": "baselines/step3a/assets/Girl_L_Idle.txt",
+      "bytes": 228,
+      "sha256": "d94fd4a4e55a6538222d295cf439c273193388a1f884a58e16644d57fd786c30",
+      "git_blob_sha1": "8eac4b2f3ef0fa28b5f12b7fb2dbdf00881e02f8"
+    },
+    {
+      "path": "baselines/step3a/assets/Girl_R_Idle.txt",
+      "bytes": 228,
+      "sha256": "1fc174736f13916bc4b9d4b6ec1dc91ea7c2e99da3fc5ac9998f1f348bc1ad48",
+      "git_blob_sha1": "fbc7bcf9b4e7b31ae6832269b1e37a21af5e0ab5"
+    },
+    {
+      "path": "baselines/step3a/build.sh",
+      "bytes": 207,
+      "sha256": "7a9b12fbdfd645d1cdf8edb9491431be45681491aeacb7ca427dfabc8ebe8a67",
+      "git_blob_sha1": "e831e75539bb3158c614b9ca606462e2ec477c89"
+    },
+    {
+      "path": "baselines/step3a/evidence/.gitkeep",
+      "bytes": 60,
+      "sha256": "42ed3a47ad0d0d3236609afa41982279ee74d2348438d98177c79f00c1878727",
+      "git_blob_sha1": "33dfe690a95acd3f584ef152268d2e11b0beed51"
+    },
+    {
+      "path": "baselines/step3a/reference/TheCabin_Steg3A_NTSC.bin",
+      "bytes": 4096,
+      "sha256": "2608be3528988069e416722df2aa64cd645aac2aa5091d16a8110ef027515443",
+      "git_blob_sha1": "b96fdb2880a14379543a411331f283ab9a37c9e8"
+    },
+    {
+      "path": "baselines/step3a/src/data.inc",
+      "bytes": 397,
+      "sha256": "90db1d279604467d75720f2119e376fb6221537c77dd3d1510362b7558f81714",
+      "git_blob_sha1": "1700a140f912186ca2359f45837a31c05122840c"
+    },
+    {
+      "path": "baselines/step3a/src/generate.py",
+      "bytes": 2138,
+      "sha256": "cce5e017d874baf079836adec4745d6ce7617d487e45e20f81c43444c2a7526c",
+      "git_blob_sha1": "ee169dd86af02fd37ff9c127bfd9e07b7b1c00bc"
+    },
+    {
+      "path": "baselines/step3a/src/main.asm",
+      "bytes": 2961,
+      "sha256": "982a575ae9cabfdc3edbbce6f39d70eae545acb7d0a2fe25b9203e737c1e06e1",
+      "git_blob_sha1": "40e2a19939f08d7cbd3bf1d9ece03b474506e8fa"
+    },
+    {
+      "path": "baselines/step3a/src/raster.inc",
+      "bytes": 14580,
+      "sha256": "61bd5b419ee1d6f4020cd536823474b608c1c28786d95657eecda3f341f958f1",
+      "git_blob_sha1": "a69c004b28159ee1a2c163c6afba0b61fb1c47c7"
+    },
+    {
+      "path": "baselines/step3a/src/raster.py",
+      "bytes": 2626,
+      "sha256": "fc94a9f1be743442f6c2b03f7394b5ee3c8058bdd45315e949963cfff36f11b8",
+      "git_blob_sha1": "e71d0d2f2cb544d8e0dcabab39fe4e2bbbc27d53"
+    },
+    {
+      "path": "baselines/step3b/assets/D00_CC_160x192.png",
+      "bytes": 684,
+      "sha256": "694c7ed702fe97374ee16e3a8131e4d19d50f13c5e7993ba3f5499fbfcf0d495",
+      "git_blob_sha1": "963b059291071314201aee8463be8fa3a5b765da"
+    },
+    {
+      "path": "baselines/step3b/assets/Girl_L_Idle.txt",
+      "bytes": 228,
+      "sha256": "d94fd4a4e55a6538222d295cf439c273193388a1f884a58e16644d57fd786c30",
+      "git_blob_sha1": "8eac4b2f3ef0fa28b5f12b7fb2dbdf00881e02f8"
+    },
+    {
+      "path": "baselines/step3b/assets/Girl_L_StepA.txt",
+      "bytes": 229,
+      "sha256": "6b4b3518eeedbbef804042bb3eeec8719fea040bb0773e873c039b3645005b41",
+      "git_blob_sha1": "3913a8c439539db23a95125e784ccc34f4ad6f48"
+    },
+    {
+      "path": "baselines/step3b/assets/Girl_L_StepB.txt",
+      "bytes": 229,
+      "sha256": "e778445343451990a9096562a455d55fd7a5475c1c5aa50757cc9a799b7c54fb",
+      "git_blob_sha1": "0d1e176ab0e0127112c067c79bb18345c0d1a595"
+    },
+    {
+      "path": "baselines/step3b/assets/Girl_R_Idle.txt",
+      "bytes": 228,
+      "sha256": "1fc174736f13916bc4b9d4b6ec1dc91ea7c2e99da3fc5ac9998f1f348bc1ad48",
+      "git_blob_sha1": "fbc7bcf9b4e7b31ae6832269b1e37a21af5e0ab5"
+    },
+    {
+      "path": "baselines/step3b/assets/Girl_R_StepA.txt",
+      "bytes": 229,
+      "sha256": "478ad289e8c2b632183cf844e8a51fda9e2609527ab3919eb764ed06627555d5",
+      "git_blob_sha1": "73947bf4e28e20dff09676be25a3f2ca7ac887e7"
+    },
+    {
+      "path": "baselines/step3b/assets/Girl_R_StepB.txt",
+      "bytes": 229,
+      "sha256": "1131f89f1ad628f3e8e11c03a29e40ad1860c36b2faf20cc0ea9f936b15642c3",
+      "git_blob_sha1": "56dfd61246c389aca9382ed26f969084fd089512"
+    },
+    {
+      "path": "baselines/step3b/build.sh",
+      "bytes": 231,
+      "sha256": "240b4f8117b137422bb62a734b2f160bc12590e2bad57b0070f687a1bde76ed6",
+      "git_blob_sha1": "0fd3034bffffcafe2f6bdc7944be8c557d9227dc"
+    },
+    {
+      "path": "baselines/step3b/reference/TheCabin_Steg3B_NTSC.bin",
+      "bytes": 4096,
+      "sha256": "e8acbbac448d9bd75409d9637989bb7fd86067c8cf73b02c5ded37a7db462502",
+      "git_blob_sha1": "e0816220ee499c68337263a88535cad7e9b95354"
+    },
+    {
+      "path": "baselines/step3b/src/data.inc",
+      "bytes": 593,
+      "sha256": "b3fc0df491ecfc1c69b6d9210ec7db8b1f712bb6c516fb147157f1b7671c49b5",
+      "git_blob_sha1": "b4c1476d4de5e920f544832ed7d222b5100301f9"
+    },
+    {
+      "path": "baselines/step3b/src/generate.py",
+      "bytes": 2266,
+      "sha256": "46b04c298e93c210a5b7799d61c63fc847d156f9e29ff14fb86d08c7411f9cab",
+      "git_blob_sha1": "fa42e37d3f874189fb7323d7f2452ce72ec8e076"
+    },
+    {
+      "path": "baselines/step3b/src/main.asm",
+      "bytes": 4167,
+      "sha256": "f4218f2ae7de06c51927e18f651d24ef4d6286abd1d814f4db3ea0cbd34eb7c4",
+      "git_blob_sha1": "025071df61e4ff0c940fe00314ba71957505d651"
+    },
+    {
+      "path": "baselines/step3b/src/raster.inc",
+      "bytes": 14484,
+      "sha256": "b20cc793c1fc2f75a6922dcd7e380095cf23dd85304fdec74500cccc7dc204c6",
+      "git_blob_sha1": "6c77b7d148c8c248c9d0945220ffff36caa05bca"
+    },
+    {
+      "path": "baselines/step3b/src/raster.py",
+      "bytes": 2631,
+      "sha256": "b73a2c8939c1cc716fcef1d6502bbcbbe0b4203385e13774bfde51c73358e975",
+      "git_blob_sha1": "b9d3891e58563c26a0b22636cf76f1afc6bd8228"
+    },
+    {
+      "path": "requirements-codex.txt",
+      "bytes": 15,
+      "sha256": "41b54a6fb2918667ca47a61d73b522629d84490f3d78f0f20b21135faba10d35",
+      "git_blob_sha1": "e7cc6c178b542946a555ad07fa55b5dde3fca566"
+    }
+  ]
+}
