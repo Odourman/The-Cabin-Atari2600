@@ -1,0 +1,13 @@
+# Local build and emulator output; source and scripts are version-controlled.
+/build/
+/dist/
+/tmp/
+*.bin
+*.rom
+*.lst
+*.sym
+*.log
+*.bak
+__pycache__/
+*.pyc
+.DS_Store
