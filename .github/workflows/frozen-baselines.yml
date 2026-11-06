@@ -1,0 +1,95 @@
+name: The Cabin - Frozen 3A/3B reproducible build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/frozen-baselines.yml'
+      - 'baselines/**'
+      - 'source_sha256_manifest.json'
+      - 'requirements-codex.txt'
+
+permissions:
+  contents: read
+
+jobs:
+  frozen-baselines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout version-controlled sources
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Select Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements-codex.txt
+
+      - name: Install pinned build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq dasm
+          python -m pip install -r requirements-codex.txt
+          mkdir -p ci-evidence
+          dpkg-query -W dasm | tee ci-evidence/dasm-package-version.txt
+          python --version 2>&1 | tee ci-evidence/python-version.txt
+          python -m pip show Pillow | tee ci-evidence/pillow-package.txt
+          (dasm 2>&1 || true) | head -8 | tee ci-evidence/dasm-banner.txt
+          grep -q '2.20.14.1' ci-evidence/dasm-banner.txt
+
+      - name: Verify all frozen source files against SHA-256 manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-evidence
+          python - <<'PY' | tee ci-evidence/input-validation.log
+          import hashlib, json, pathlib, subprocess
+          manifest=json.loads(pathlib.Path('source_sha256_manifest.json').read_text())
+          for item in manifest['files']:
+              p=pathlib.Path(item['path'])
+              b=p.read_bytes()
+              assert len(b)==item['bytes'], f'size mismatch: {p}'
+              assert hashlib.sha256(b).hexdigest()==item['sha256'], f'SHA-256 mismatch: {p}'
+              blob=subprocess.check_output(['git','hash-object',str(p)], text=True).strip()
+              assert blob==item['git_blob_sha1'], f'Git blob mismatch: {p}'
+          print(f"PASS: {len(manifest['files'])}/{len(manifest['files'])} frozen files, SHA-256 and Git object identity")
+          PY
+
+      - name: Build and compare original ROMs (read-only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-evidence baselines/step3a/build baselines/step3a/evidence baselines/step3b/build baselines/step3b/evidence
+          echo "Commit: $(git rev-parse HEAD)" | tee ci-evidence/git-revision.txt
+          (cd baselines/step3a && sh build.sh) >ci-evidence/step3a-build.log 2>&1
+          (cd baselines/step3b && sh build.sh) >ci-evidence/step3b-build.log 2>&1
+          cat ci-evidence/step3a-build.log ci-evidence/step3b-build.log
+          sha256sum baselines/step3a/build/TheCabin_Steg3A_NTSC.bin baselines/step3a/reference/TheCabin_Steg3A_NTSC.bin baselines/step3b/build/TheCabin_Steg3B_NTSC.bin baselines/step3b/reference/TheCabin_Steg3B_NTSC.bin | tee ci-evidence/binary-sha256.txt
+          cmp baselines/step3a/build/TheCabin_Steg3A_NTSC.bin baselines/step3a/reference/TheCabin_Steg3A_NTSC.bin
+          cmp baselines/step3b/build/TheCabin_Steg3B_NTSC.bin baselines/step3b/reference/TheCabin_Steg3B_NTSC.bin
+          test "$(stat -c %s baselines/step3a/build/TheCabin_Steg3A_NTSC.bin)" = 4096
+          test "$(stat -c %s baselines/step3b/build/TheCabin_Steg3B_NTSC.bin)" = 4096
+          echo '2608be3528988069e416722df2aa64cd645aac2aa5091d16a8110ef027515443  baselines/step3a/build/TheCabin_Steg3A_NTSC.bin' | sha256sum -c
+          echo 'e8acbbac448d9bd75409d9637989bb7fd86067c8cf73b02c5ded37a7db462502  baselines/step3b/build/TheCabin_Steg3B_NTSC.bin' | sha256sum -c
+          git diff --exit-code
+          cp baselines/step3a/build/TheCabin_Steg3A_NTSC.bin ci-evidence/
+          cp baselines/step3b/build/TheCabin_Steg3B_NTSC.bin ci-evidence/
+          cp baselines/step3a/build/*.lst baselines/step3a/build/*.sym ci-evidence/
+          cp baselines/step3b/build/*.lst baselines/step3b/build/*.sym ci-evidence/
+          echo 'CI BUILD PASS for frozen 3A and 3B; not independent gameplay verification' | tee ci-evidence/VERDICT.txt
+
+      - name: Upload reproducibility evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cabin-frozen-3a-3b-buildcheck
+          path: ci-evidence/
+          if-no-files-found: warn
+          retention-days: 30
