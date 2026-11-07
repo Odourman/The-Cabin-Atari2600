@@ -1,0 +1,130 @@
+--- Symbol List (sorted by symbol)
+ApplyMotion              f13c                  
+Blank                    f189              (R )
+Center                   f0b4              (R )
+CheckWrap                f17f              (R )
+Coarse                   f12c              (R )
+CodeEnd                  fb74                  
+Direction                0086              (R )
+DoorKeep                 f7b7              (R )
+DoorState                008f              (R )
+DoorTable0               fb50              (R )
+DoorTable1               fb54              (R )
+DoorTable2               fb58              (R )
+DoorTable3               fb5c              (R )
+DoorTable4               fb60              (R )
+DoorTable5               fb64              (R )
+DoorTable6               fb68              (R )
+DoorTable7               fb6c              (R )
+DoorTable8               fb70              (R )
+DoorTick                 008e              (R )
+DXHigh                   fb10              (R )
+DXLow                    fb00              (R )
+DYHigh                   fb30              (R )
+DYLow                    fb20              (R )
+FaceTable                fb40              (R )
+Facing                   0085              (R )
+Frame                    f087              (R )
+FrameComplete            f7a5                  
+GirlIdle                 f800              (R )
+GirlPtr                  0087              (R )
+GirlStepA                f900              (R )
+GirlStepB                fa00              (R )
+InputLine                f099                  
+Overscan                 f7a0              (R )
+PadByte                  0080                  
+Pixels0                  f192                  
+Pixels1                  f1c0                  
+Pixels10                 f35a                  
+Pixels11                 f387                  
+Pixels12                 f3b4                  
+Pixels13                 f3e1                  
+Pixels14                 f40e                  
+Pixels15                 f43b                  
+Pixels16                 f468                  
+Pixels17                 f494                  
+Pixels18                 f4c0                  
+Pixels19                 f4ec                  
+Pixels2                  f1ed                  
+Pixels20                 f519                  
+Pixels21                 f546                  
+Pixels22                 f573                  
+Pixels23                 f5a0                  
+Pixels24                 f5cd                  
+Pixels25                 f5fa                  
+Pixels26                 f627                  
+Pixels27                 f654                  
+Pixels28                 f681                  
+Pixels29                 f6ae                  
+Pixels3                  f21a                  
+Pixels30                 f6db                  
+Pixels31                 f70d                  
+Pixels32                 f73a                  
+Pixels33                 f767                  
+Pixels4                  f247                  
+Pixels5                  f279                  
+Pixels6                  f2a6                  
+Pixels7                  f2d3                  
+Pixels8                  f300                  
+Pixels9                  f32d                  
+PlayerX                  0082              (R )
+PlayerY                  0084              (R )
+PoseReady                f185              (R )
+PositionP0               f12b                  
+PrevX                    008b              (R )
+PrevXFrac                008a              (R )
+PrevY                    008d              (R )
+PrevYFrac                008c              (R )
+Reset                    f000              (R )
+Row0                     f190              (R )
+Row1                     f1be              (R )
+Row10                    f358              (R )
+Row11                    f385              (R )
+Row12                    f3b2              (R )
+Row13                    f3df              (R )
+Row14                    f40c              (R )
+Row15                    f439              (R )
+Row16                    f466              (R )
+Row17                    f492              (R )
+Row18                    f4be              (R )
+Row19                    f4ea              (R )
+Row2                     f1eb              (R )
+Row20                    f517              (R )
+Row21                    f544              (R )
+Row22                    f571              (R )
+Row23                    f59e              (R )
+Row24                    f5cb              (R )
+Row25                    f5f8              (R )
+Row26                    f625              (R )
+Row27                    f652              (R )
+Row28                    f67f              (R )
+Row29                    f6ac              (R )
+Row3                     f218              (R )
+Row30                    f6d9              (R )
+Row31                    f70b              (R )
+Row32                    f738              (R )
+Row33                    f765              (R )
+Row4                     f245              (R )
+Row5                     f277              (R )
+Row6                     f2a4              (R )
+Row7                     f2d1              (R )
+Row8                     f2fe              (R )
+Row9                     f32b              (R )
+SaveTick                 f173              (R )
+SelectPose               f14a                  
+SyncOff                  f095                  
+SyncOn                   f08b                  
+UpdateXLine              f0cc              (R )
+UpdateY                  f103                  
+Walking                  f16a              (R )
+WalkPoseFrames           0008              (R )
+WalkTick                 0089              (R )
+XClamp                   f0fb              (R )
+XFrac                    0081              (R )
+XMin                     f0f9              (R )
+XStore                   f0ff              (R )
+YClamp                   f11e              (R )
+YFrac                    0083              (R )
+YMin                     f11c              (R )
+YStore                   f122              (R )
+--- End of Symbol List.

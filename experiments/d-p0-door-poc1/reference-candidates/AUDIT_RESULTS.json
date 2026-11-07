@@ -1,0 +1,153 @@
+{
+  "cases": [
+    {
+      "composited_states": {
+        "D00_CC": {
+          "changed_from_actual_D00_frame": 0,
+          "png_sha256": "d83a30514526c6fb11d84ab90a195fe7aab7560b581a2b3857593088da09d743"
+        },
+        "D01_OC": {
+          "changed_from_actual_D00_frame": 208,
+          "png_sha256": "53e1cb87160532b6d0a7ef73b32a6f37920570ef3669247e2ddcb4c71c57c20f"
+        },
+        "D02_CO": {
+          "changed_from_actual_D00_frame": 208,
+          "png_sha256": "0ef3174e1e94662348e7747663bf9e415a71d94c943ee02e967e31637890fd3e"
+        },
+        "D03_OO": {
+          "changed_from_actual_D00_frame": 416,
+          "png_sha256": "b9a5b502d92b17840865195042bb661e7d5307898a0738fa525eb1a705abc95c"
+        }
+      },
+      "east_mask_P0_overlap": 0,
+      "id": "center_000",
+      "original_screenshot_file": "B/B_dbg_b12260aa.png",
+      "original_screenshot_sha256": "bed503e044bce4604b0f5e48482b07fd76e58cdc749c795da18652429165f386",
+      "pose": "Idle",
+      "visible_P0_pixels": 45,
+      "west_mask_P0_overlap": 0,
+      "x": 76,
+      "y": 90
+    },
+    {
+      "composited_states": {
+        "D00_CC": {
+          "changed_from_actual_D00_frame": 0,
+          "png_sha256": "cfd47b158deccb58763cc59d1a3b6f3d92e4f48543a3aee03b5f867cd234e900"
+        },
+        "D01_OC": {
+          "changed_from_actual_D00_frame": 204,
+          "png_sha256": "2d600942d4ea67e99be9614930fdd868313f39d69317da2d4e6dca800dd499f1"
+        },
+        "D02_CO": {
+          "changed_from_actual_D00_frame": 208,
+          "png_sha256": "32bfc23a134e5848338de1b9db4f812f1fa0c2b5ed56a890658a8339bdd14a58"
+        },
+        "D03_OO": {
+          "changed_from_actual_D00_frame": 412,
+          "png_sha256": "cfc9ba148cb2d528b86da5695116771a272db5a283341d4cda20b6028ee905bd"
+        }
+      },
+      "east_mask_P0_overlap": 0,
+      "id": "west_slide_000",
+      "original_screenshot_file": "B/B_dbg_b122a897.png",
+      "original_screenshot_sha256": "488f23bd7f8e47fd85fd5256d647aba6fcb9527f7a3dce7462688c090c52b4e9",
+      "pose": "Idle",
+      "visible_P0_pixels": 45,
+      "west_mask_P0_overlap": 4,
+      "x": 28,
+      "y": 90
+    },
+    {
+      "composited_states": {
+        "D00_CC": {
+          "changed_from_actual_D00_frame": 0,
+          "png_sha256": "ae3e26f55d10d872f382010460409afdd487b2dfbe52934cb00015e38139809d"
+        },
+        "D01_OC": {
+          "changed_from_actual_D00_frame": 208,
+          "png_sha256": "e27920356a3373af19ebb38ce5a99648efd0f30f3aa1c7e1d3265fc6aa6a52fd"
+        },
+        "D02_CO": {
+          "changed_from_actual_D00_frame": 205,
+          "png_sha256": "d6b88b8f2e82925bddf4adf810345766bc8daccc72b8a2e263591bd41981e786"
+        },
+        "D03_OO": {
+          "changed_from_actual_D00_frame": 413,
+          "png_sha256": "42ee2c90dddcb97a02accc5c468975d971d9e3ece27ba5bbe4c045503f1e87bd"
+        }
+      },
+      "east_mask_P0_overlap": 3,
+      "id": "wall_slide_000",
+      "original_screenshot_file": "B/B_dbg_b122a31f.png",
+      "original_screenshot_sha256": "9170998c133c8ccbf79857412bc75b0c2c57d23feda29c1332a838b68bbd5787",
+      "pose": "Idle",
+      "visible_P0_pixels": 45,
+      "west_mask_P0_overlap": 0,
+      "x": 124,
+      "y": 90
+    },
+    {
+      "composited_states": {
+        "D00_CC": {
+          "changed_from_actual_D00_frame": 0,
+          "png_sha256": "777297182000c27decc2b8cdf6aaf66c1b4e1d2a9569505219e58cc29ec27cc3"
+        },
+        "D01_OC": {
+          "changed_from_actual_D00_frame": 208,
+          "png_sha256": "f10a9a2e35fdd8812c8b6da374bfce8e190c5e85ec8e8ad9efcf9912c184bdbc"
+        },
+        "D02_CO": {
+          "changed_from_actual_D00_frame": 208,
+          "png_sha256": "c66eb7a6bc783f2bbc4110639f358d88d44cb639d2f6b2e98dd89dfd0bb45c66"
+        },
+        "D03_OO": {
+          "changed_from_actual_D00_frame": 416,
+          "png_sha256": "c2935d158611d8c153236eb033003c1695ff20f5b22d21e20a8f7bf25044a269"
+        }
+      },
+      "east_mask_P0_overlap": 0,
+      "id": "west_slide_001",
+      "original_screenshot_file": "B/B_dbg_b122a94e.png",
+      "original_screenshot_sha256": "926c5ba3bdff74ee90138462b47160dc71e7e012c5f3eeed74511769fd609628",
+      "pose": "StepB",
+      "visible_P0_pixels": 42,
+      "west_mask_P0_overlap": 0,
+      "x": 28,
+      "y": 81
+    },
+    {
+      "composited_states": {
+        "D00_CC": {
+          "changed_from_actual_D00_frame": 0,
+          "png_sha256": "80383b7e18e004059f2f019a17f45b7bf3c9e905057335132e0c8e18fac691b0"
+        },
+        "D01_OC": {
+          "changed_from_actual_D00_frame": 208,
+          "png_sha256": "397a35d4c8635524d1ebc286753471d645d23b5d88fac73c8c8a1ea6d5417c4f"
+        },
+        "D02_CO": {
+          "changed_from_actual_D00_frame": 208,
+          "png_sha256": "95d518909fc0cc17f3e8b2bf380acaa90334e9bd53ce837586592181cb65758e"
+        },
+        "D03_OO": {
+          "changed_from_actual_D00_frame": 416,
+          "png_sha256": "fd846f7cda0e39fcd289004fb456fa58fc9bd3b13e091c914485730813dfcfdd"
+        }
+      },
+      "east_mask_P0_overlap": 0,
+      "id": "wall_slide_001",
+      "original_screenshot_file": "B/B_dbg_b122a3d6.png",
+      "original_screenshot_sha256": "fea629336afb77842dc1903177e7ea98279a6a070d9ffafbd57509e76a1bfbc8",
+      "pose": "StepB",
+      "visible_P0_pixels": 42,
+      "west_mask_P0_overlap": 0,
+      "x": 124,
+      "y": 98
+    }
+  ],
+  "graphics_sha": "afd206f14f90a24996dbc873e8260063df38dc729e3b94e63a837db1960cd6f4",
+  "limitations": "This program composites observed Step 3B yellow P0 pixels over 4 source door candidate backgrounds. The four composite images for a case are predictions, NOT actual ROM captures; no register/timing, door state transitions, or Atari hardware proven. Sprite precedence is a test expectation derived only from observed closed-door screenshots.",
+  "type": "STATIC CANDIDATE ORACLES / NOT STELLA RUNTIME",
+  "verification_original_rom_sha": "e8acbbac448d9bd75409d9637989bb7fd86067c8cf73b02c5ded37a7db462502"
+}
