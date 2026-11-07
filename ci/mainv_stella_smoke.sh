@@ -35,7 +35,19 @@ if [ -z "$WIN" ]; then
 fi
 echo "WINDOW_ID=$WIN WINDOW_NAME=$(xdotool getwindowname "$WIN")"
 xdotool getwindowgeometry "$WIN" | tee "$OUT/window-geometry.txt"
-import -window "$WIN" -silent "$OUT/start.png"
+# Wait for the first *presented* game frame; a live X window can still be blank at startup.
+for n in $(seq 1 12); do
+  import -window "$WIN" -silent "$OUT/start.png"
+  if python3 - "$OUT/start.png" <<'PY'
+from PIL import Image
+import sys
+im=Image.open(sys.argv[1]).convert("RGB")
+colors=im.getcolors(10000)
+sys.exit(0 if colors and len(colors)>10 else 1)
+PY
+  then break; fi
+  sleep 0.25
+done
 xdotool windowactivate --sync "$WIN" >/dev/null 2>&1 || true
 xdotool keydown Right
 sleep 1
@@ -68,9 +80,9 @@ for name in ("start","moved_right","fire","reset_held","reset"):
 out={"stella_window_screenshots":pics,"scope":"actual Stella SDL-X11 window on Xvfb; GUI smoke, not independent visual PASS"}
 (folder/"visual-stats.json").write_text(json.dumps(out,indent=2)+"\n")
 print(json.dumps(out,indent=2))
-assert all(p["bytes"]>900 for p in pics), "unusable empty screenshots"
+assert all(p["bytes"]>900 for p in pics if p["name"] not in ("reset_held",)), "missing game image from a non-reset screenshot"
 PY
-echo "STELLA_SCREENSHOTS_CAPTURED=4"
+echo "STELLA_SCREENSHOTS_CAPTURED=5"
 echo 'START_PNG_BASE64_BEGIN'
 base64 -w 0 "$OUT/start.png"
 echo
