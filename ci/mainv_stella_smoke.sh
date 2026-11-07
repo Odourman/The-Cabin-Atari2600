@@ -65,13 +65,16 @@ import -window "$WIN" -silent "$OUT/reset_held.png"
 xdotool keyup F2
 sleep 0.4
 import -window "$WIN" -silent "$OUT/reset.png"
+echo "Waiting 15 seconds of real Stella emulation after reset"
+sleep 15
+import -window "$WIN" -silent "$OUT/after_15_seconds.png"
 python3 - <<'PY'
 from pathlib import Path
 from PIL import Image, ImageChops
 import json
 folder=Path("ci/stella")
 pics=[]
-for name in ("start","moved_right","fire","reset_held","reset"):
+for name in ("start","moved_right","fire","reset_held","reset","after_15_seconds"):
     path=folder/f"{name}.png"
     im=Image.open(path).convert("RGB")
     colors=im.getcolors(maxcolors=1_000_000)
@@ -82,7 +85,7 @@ out={"stella_window_screenshots":pics,"scope":"actual Stella SDL-X11 window on X
 print(json.dumps(out,indent=2))
 assert all(p["bytes"]>900 for p in pics if p["name"] not in ("reset_held",)), "missing game image from a non-reset screenshot"
 PY
-echo "STELLA_SCREENSHOTS_CAPTURED=5"
+echo "STELLA_SCREENSHOTS_CAPTURED=6"
 echo 'START_PNG_BASE64_BEGIN'
 base64 -w 0 "$OUT/start.png"
 echo
