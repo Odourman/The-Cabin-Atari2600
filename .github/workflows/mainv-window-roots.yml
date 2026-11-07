@@ -1,8 +1,8 @@
-name: "The Cabin - MAIN V experimental F6 black-window vine roots (NOT PROMOTED)"
+name: "The Cabin - MAIN V experimental F6 monster/vine direction & roots (NOT PROMOTED)"
 on:
   push:
     branches:
-      - "experiment/mainv-window-root-20261108"
+      - "experiment/mainv-monster-vine-direction-20261108"
   workflow_dispatch:
 permissions:
   contents: read
@@ -40,7 +40,7 @@ jobs:
           cp build/TheCabin_NTSC_F6.bin "$RUNNER_TEMP/original_locked_rom.bin"
           sh build.sh 2>&1 | tee ../../ci/mask-build.log
           sha256sum build/TheCabin_NTSC_F6.bin | tee ../../ci/mask-sha256.txt
-          test "$(sha256sum build/TheCabin_NTSC_F6.bin | cut -d' ' -f1)" = "c0ac0b2d5cc39d7cae07cd21c93897cbf209c812671b727951e3a74e5ceee975"
+          test "$(sha256sum build/TheCabin_NTSC_F6.bin | cut -d' ' -f1)" = "612a906704776487336aba25d6659449930bd87c431c55ce8971dc5f62bc64ab"
           test "$(sha256sum "$RUNNER_TEMP/original_locked_rom.bin" | cut -d' ' -f1)" = "861c84220d1c398045fc839e00f48f2e613e95172711266f8505ec6984a6f94c"
           echo "Candidate built; original archived F6 ROM preserved"
       - name: Run existing developer tests on candidate
@@ -49,6 +49,7 @@ jobs:
           set -euo pipefail
           cd experiments/alpha1-two-monsters
           python evidence/test_combat.py > ../../ci/mask-combat.log 2>&1
+          python evidence/test_monster_vine_direction_regression.py > ../../ci/monster-direction-regression.log 2>&1
           python evidence/frame_timing.py > ../../ci/mask-short-timing.log 2>&1
           echo "Existing combat and short synthetic frame checks: PASS"
       - name: Prove actual growth and budget in synthetic 6502 model
