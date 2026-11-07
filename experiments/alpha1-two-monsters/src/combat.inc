@@ -182,6 +182,12 @@ ChaseVertical
         bcs ChaseSet
         lda #3
 ChaseSet
+        ; Mask was computed in VBlank for the prior direction.
+        ; Save it and delay new-direction movement by one frame.
+        tay
+        lda ChaseDir,x
+        sta Temp
+        tya
         sta ChaseDir,x
 ChaseReady
         ; Brief stun after a hit; otherwise advance by the monster's own speed (x/256 px per frame).
@@ -202,7 +208,16 @@ NotStunned
         adc Speed,x
         sta SpeedAcc,x
         bcc MonsterMoved
+        ; On direction-refresh frames use the mask-tested previous direction;
+        ; next VBlank recomputes MonsterBlock for the new ChaseDir.
+        lda Tick
+        and #15
+        bne MoveCurrentChase
+        ldy Temp
+        jmp MoveWithChase
+MoveCurrentChase
         ldy ChaseDir,x
+MoveWithChase
         jsr MoveMonster
         bcc MonsterMoved
         ; Blocked by a vine or wall: go along the other axis towards the girl until the next decision.
