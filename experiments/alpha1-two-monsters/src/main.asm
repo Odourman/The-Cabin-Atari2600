@@ -38,6 +38,16 @@ ClearTia
         lda #90
         sta PlayerY
         jsr InitCombat
+        ; M1 static x near 80: green roots start inside both black windows.
+        ; The missile is enabled only in the two window-to-vine bands.
+        lda #$20
+        sta $05                 ; NUSIZ1: width 4 missile; P1 copies unchanged
+        sta $02                 ; WSYNC, position M1 under VBLANK
+        ldx #9
+RootM1Delay
+        dex
+        bne RootM1Delay
+        sta $13                 ; RESM1 remains fixed while game objects move
 Frame
         lda #2
         sta $02
@@ -234,6 +244,23 @@ AfterVines
         sec
         sbc PlayerY
         tay
+        ; Vine logic has finished using V3; save the active P1 object color.
+        lda RenderPhase
+        cmp #4
+        beq SaveAxeInk
+        cmp #2
+        bcs SaveTipInk
+        lda #$66
+        bne SaveP1Ink
+SaveTipInk
+        lda #$CE
+        bne SaveP1Ink
+SaveAxeInk
+        lda #$0C
+SaveP1Ink
+        sta V3
+        lda #$C6
+        sta $07                 ; green root through the top black window
 WaitVBlank
         lda $0285
         bpl WaitVBlank
