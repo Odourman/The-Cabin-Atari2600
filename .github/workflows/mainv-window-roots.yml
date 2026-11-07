@@ -63,6 +63,12 @@ jobs:
           set -euo pipefail
           chmod +x ci/mainv_stella_window_root.sh
           timeout 60s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_stella_window_root.sh | tee ci/mask-stella.log
+      - name: Sample actual Stella scanline overlay during growth
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x ci/mainv_stella_timing_overlay.sh
+          timeout 75s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_stella_timing_overlay.sh | tee ci/window-root-timing-overlay.log
       - name: Upload candidate ROM, evidence and developer reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -76,4 +82,5 @@ jobs:
             ci/mask-*.txt
             ci/mainv_window_root_probe_results.json
             ci/stella-window-root/
+            ci/stella-window-root-timing/
           if-no-files-found: warn
