@@ -1,3 +1,13 @@
+# The Cabin – experimental full-game build (16 KB F6)
+
+> **Status 2026-11-07:** `build/TheCabin_NTSC_F6.bin` (16 KB, F6) adds an MM:SS clock (blinks after death),
+> collapse animation, a real axe sprite, monster toughness 1–5 / speed / knockback / stun with slow escalation,
+> left difficulty switch A/B for door times, and sound effects. **Vines:** kernel drawing, collision masks,
+> cutting, capture and three-press escape are implemented, but **growth is effectively disabled**: one growth
+> step (`TryGrow` clearance check) can overrun the vblank timer (a 276-line frame was observed), so it stays gated
+> until it is made faster. Vine logic has no automated tests yet. Not run in Stella or on hardware.
+> The text below describes the earlier doors-only stage.
+
 # The Cabin ALFA-1 – doors sandbox
 
 **Developer sandbox, user-requested 2026-11-07. Not B51 scope, not independently verified. No merge or promotion.**

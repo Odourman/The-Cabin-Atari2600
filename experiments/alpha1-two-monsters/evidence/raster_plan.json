@@ -1364,7 +1364,7 @@
   ],
   [
    46,
-   9,
+   8,
    [
     [
      "PF0",
@@ -1374,52 +1374,128 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      192,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00CE"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
+     0,
+     "$00CF"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00D0"
+    ],
+    [
+     "PF2",
+     28,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
+     null
+    ]
+   ]
+  ],
+  [
+   54,
+   1,
+   [
+    [
+     "PF0",
+     128,
+     8,
      0,
      null
     ],
     [
      "PF1",
-     0,
-     41,
+     192,
+     13,
      0,
      null
     ],
     [
+     "GRP0",
+     0,
+     21,
+     0,
+     "(GirlPtr),y"
+    ],
+    [
+     "PF2",
+     0,
+     28,
+     0,
+     "$00D1"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
+     null
+    ],
+    [
+     "PF0",
+     0,
+     42,
+     0,
+     "$00D2"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00D3"
+    ],
+    [
      "PF2",
      28,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
@@ -1436,59 +1512,66 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      0,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00D1"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
      0,
-     null
+     "$00D2"
     ],
     [
      "PF1",
      0,
-     41,
+     49,
      0,
-     null
+     "$00D3"
     ],
     [
      "PF2",
      0,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
   ],
   [
    56,
-   9,
+   6,
    [
     [
      "PF0",
@@ -1498,52 +1581,128 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      224,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00D1"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
+     0,
+     "$00D2"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00D3"
+    ],
+    [
+     "PF2",
+     30,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
+     null
+    ]
+   ]
+  ],
+  [
+   62,
+   3,
+   [
+    [
+     "PF0",
+     128,
+     8,
      0,
      null
     ],
     [
      "PF1",
-     0,
-     41,
+     224,
+     13,
      0,
      null
     ],
     [
+     "GRP0",
+     0,
+     21,
+     0,
+     "(GirlPtr),y"
+    ],
+    [
+     "PF2",
+     0,
+     28,
+     0,
+     "$00D4"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
+     null
+    ],
+    [
+     "PF0",
+     0,
+     42,
+     0,
+     "$00D5"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00D6"
+    ],
+    [
      "PF2",
      30,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
@@ -1560,59 +1719,66 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      0,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00D4"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
      0,
-     null
+     "$00D5"
     ],
     [
      "PF1",
      0,
-     41,
+     49,
      0,
-     null
+     "$00D6"
     ],
     [
      "PF2",
      0,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
   ],
   [
    66,
-   9,
+   4,
    [
     [
      "PF0",
@@ -1622,52 +1788,128 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      192,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00D4"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
+     0,
+     "$00D5"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00D6"
+    ],
+    [
+     "PF2",
+     28,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
+     null
+    ]
+   ]
+  ],
+  [
+   70,
+   5,
+   [
+    [
+     "PF0",
+     128,
+     8,
      0,
      null
     ],
     [
      "PF1",
-     0,
-     41,
+     192,
+     13,
      0,
      null
     ],
     [
+     "GRP0",
+     0,
+     21,
+     0,
+     "(GirlPtr),y"
+    ],
+    [
+     "PF2",
+     0,
+     28,
+     0,
+     "$00D7"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
+     null
+    ],
+    [
+     "PF0",
+     0,
+     42,
+     0,
+     "$00D8"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00D9"
+    ],
+    [
      "PF2",
      28,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
@@ -1684,59 +1926,66 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      0,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00D7"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
      0,
-     null
+     "$00D8"
     ],
     [
      "PF1",
      0,
-     41,
+     49,
      0,
-     null
+     "$00D9"
     ],
     [
      "PF2",
      0,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
   ],
   [
    76,
-   9,
+   2,
    [
     [
      "PF0",
@@ -1746,52 +1995,128 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      224,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00D7"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
+     0,
+     "$00D8"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00D9"
+    ],
+    [
+     "PF2",
+     30,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
+     null
+    ]
+   ]
+  ],
+  [
+   78,
+   7,
+   [
+    [
+     "PF0",
+     128,
+     8,
      0,
      null
     ],
     [
      "PF1",
-     0,
-     41,
+     224,
+     13,
      0,
      null
     ],
     [
+     "GRP0",
+     0,
+     21,
+     0,
+     "(GirlPtr),y"
+    ],
+    [
+     "PF2",
+     0,
+     28,
+     0,
+     "$00DA"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
+     null
+    ],
+    [
+     "PF0",
+     0,
+     42,
+     0,
+     "$00DB"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00DC"
+    ],
+    [
      "PF2",
      30,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
@@ -1808,52 +2133,59 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      0,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00DA"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
      0,
-     null
+     "$00DB"
     ],
     [
      "PF1",
      0,
-     41,
+     49,
      0,
-     null
+     "$00DC"
     ],
     [
      "PF2",
      0,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
@@ -2149,7 +2481,7 @@
   ],
   [
    106,
-   9,
+   8,
    [
     [
      "PF0",
@@ -2159,52 +2491,128 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      192,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00DD"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
+     0,
+     "$00DE"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00DF"
+    ],
+    [
+     "PF2",
+     28,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
+     null
+    ]
+   ]
+  ],
+  [
+   114,
+   1,
+   [
+    [
+     "PF0",
+     128,
+     8,
      0,
      null
     ],
     [
      "PF1",
-     0,
-     41,
+     192,
+     13,
      0,
      null
     ],
     [
+     "GRP0",
+     0,
+     21,
+     0,
+     "(GirlPtr),y"
+    ],
+    [
+     "PF2",
+     0,
+     28,
+     0,
+     "$00E0"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
+     null
+    ],
+    [
+     "PF0",
+     0,
+     42,
+     0,
+     "$00E1"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00E2"
+    ],
+    [
      "PF2",
      28,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
@@ -2221,59 +2629,66 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      0,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00E0"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
      0,
-     null
+     "$00E1"
     ],
     [
      "PF1",
      0,
-     41,
+     49,
      0,
-     null
+     "$00E2"
     ],
     [
      "PF2",
      0,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
   ],
   [
    116,
-   9,
+   6,
    [
     [
      "PF0",
@@ -2283,52 +2698,128 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      224,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00E0"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
+     0,
+     "$00E1"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00E2"
+    ],
+    [
+     "PF2",
+     30,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
+     null
+    ]
+   ]
+  ],
+  [
+   122,
+   3,
+   [
+    [
+     "PF0",
+     128,
+     8,
      0,
      null
     ],
     [
      "PF1",
-     0,
-     41,
+     224,
+     13,
      0,
      null
     ],
     [
+     "GRP0",
+     0,
+     21,
+     0,
+     "(GirlPtr),y"
+    ],
+    [
+     "PF2",
+     0,
+     28,
+     0,
+     "$00E3"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
+     null
+    ],
+    [
+     "PF0",
+     0,
+     42,
+     0,
+     "$00E4"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00E5"
+    ],
+    [
      "PF2",
      30,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
@@ -2345,59 +2836,66 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      0,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00E3"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
      0,
-     null
+     "$00E4"
     ],
     [
      "PF1",
      0,
-     41,
+     49,
      0,
-     null
+     "$00E5"
     ],
     [
      "PF2",
      0,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
   ],
   [
    126,
-   9,
+   4,
    [
     [
      "PF0",
@@ -2407,52 +2905,128 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      192,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00E3"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
+     0,
+     "$00E4"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00E5"
+    ],
+    [
+     "PF2",
+     28,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
+     null
+    ]
+   ]
+  ],
+  [
+   130,
+   5,
+   [
+    [
+     "PF0",
+     128,
+     8,
      0,
      null
     ],
     [
      "PF1",
-     0,
-     41,
+     192,
+     13,
      0,
      null
     ],
     [
+     "GRP0",
+     0,
+     21,
+     0,
+     "(GirlPtr),y"
+    ],
+    [
+     "PF2",
+     0,
+     28,
+     0,
+     "$00E6"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
+     null
+    ],
+    [
+     "PF0",
+     0,
+     42,
+     0,
+     "$00E7"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00E8"
+    ],
+    [
      "PF2",
      28,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
@@ -2469,59 +3043,66 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      0,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00E6"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
      0,
-     null
+     "$00E7"
     ],
     [
      "PF1",
      0,
-     41,
+     49,
      0,
-     null
+     "$00E8"
     ],
     [
      "PF2",
      0,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
   ],
   [
    136,
-   9,
+   2,
    [
     [
      "PF0",
@@ -2531,52 +3112,128 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      224,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00E6"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
+     0,
+     "$00E7"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00E8"
+    ],
+    [
+     "PF2",
+     30,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
+     null
+    ]
+   ]
+  ],
+  [
+   138,
+   7,
+   [
+    [
+     "PF0",
+     128,
+     8,
      0,
      null
     ],
     [
      "PF1",
-     0,
-     41,
+     224,
+     13,
      0,
      null
     ],
     [
+     "GRP0",
+     0,
+     21,
+     0,
+     "(GirlPtr),y"
+    ],
+    [
+     "PF2",
+     0,
+     28,
+     0,
+     "$00E9"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
+     null
+    ],
+    [
+     "PF0",
+     0,
+     42,
+     0,
+     "$00EA"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00EB"
+    ],
+    [
      "PF2",
      30,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
@@ -2593,52 +3250,59 @@
      null
     ],
     [
-     "COLUPF",
-     34,
-     13,
-     0,
-     null
-    ],
-    [
      "PF1",
      0,
-     18,
+     13,
      0,
      null
     ],
     [
      "GRP0",
      0,
-     26,
+     21,
      0,
      "(GirlPtr),y"
     ],
     [
      "PF2",
      0,
-     31,
+     28,
      0,
+     "$00E9"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
      null
     ],
     [
      "PF0",
      0,
-     36,
+     42,
      0,
-     null
+     "$00EA"
     ],
     [
      "PF1",
      0,
-     41,
+     49,
      0,
-     null
+     "$00EB"
     ],
     [
      "PF2",
      0,
-     51,
-     5,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
      null
     ]
    ]
@@ -5972,24 +6636,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6009,9 +6673,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6038,24 +6710,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6075,9 +6747,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6104,24 +6784,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6141,9 +6821,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6170,24 +6858,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6207,9 +6895,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6236,24 +6932,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6273,9 +6969,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6302,24 +7006,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6339,9 +7043,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6368,24 +7080,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6405,9 +7117,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6434,24 +7154,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00CF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6471,9 +7191,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6500,24 +7228,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6537,9 +7265,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6566,24 +7302,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6603,9 +7339,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 21,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6632,24 +7376,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6669,9 +7413,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6698,24 +7450,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6735,9 +7487,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6764,24 +7524,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6801,9 +7561,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6830,24 +7598,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6867,9 +7635,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6896,24 +7672,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6933,9 +7709,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -6962,24 +7746,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -6999,9 +7783,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7028,24 +7820,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7065,9 +7857,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7094,24 +7894,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7131,9 +7931,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7160,24 +7968,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7197,9 +8005,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7226,24 +8042,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7263,9 +8079,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 21,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7292,24 +8116,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7329,9 +8153,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7358,24 +8190,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7395,9 +8227,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7424,24 +8264,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7461,9 +8301,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7490,24 +8338,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7527,9 +8375,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7556,24 +8412,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7593,9 +8449,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7622,24 +8486,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7659,9 +8523,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7688,24 +8560,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7725,9 +8597,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7754,24 +8634,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7791,9 +8671,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7820,24 +8708,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7857,9 +8745,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7886,24 +8782,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7923,9 +8819,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 21,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -7952,24 +8856,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -7989,9 +8893,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -8018,24 +8930,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00D9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -8055,9 +8967,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -8084,24 +9004,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DC",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -8121,9 +9041,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -8150,24 +9078,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DC",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -8187,9 +9115,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -8216,24 +9152,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DC",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -8253,9 +9189,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -8282,24 +9226,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DC",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -8319,9 +9263,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -8348,24 +9300,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DC",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -8385,9 +9337,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -8414,24 +9374,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DC",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -8451,9 +9411,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -8480,24 +9448,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DC",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -8517,9 +9485,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -8546,24 +9522,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DC",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -8583,9 +9559,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 21,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -9788,24 +10772,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DD",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -9825,9 +10809,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -9854,24 +10846,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DD",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -9891,9 +10883,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -9920,24 +10920,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DD",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -9957,9 +10957,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -9986,24 +10994,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DD",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10023,9 +11031,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10052,24 +11068,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DD",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10089,9 +11105,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10118,24 +11142,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DD",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10155,9 +11179,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10184,24 +11216,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DD",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10221,9 +11253,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10250,24 +11290,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DD",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DE",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00DF",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10287,9 +11327,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10316,24 +11364,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10353,9 +11401,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10382,24 +11438,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10419,9 +11475,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 21,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10448,24 +11512,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10485,9 +11549,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10514,24 +11586,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10551,9 +11623,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10580,24 +11660,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10617,9 +11697,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10646,24 +11734,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10683,9 +11771,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10712,24 +11808,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10749,9 +11845,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10778,24 +11882,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E0",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E1",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E2",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10815,9 +11919,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10844,24 +11956,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10881,9 +11993,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10910,24 +12030,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -10947,9 +12067,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -10976,24 +12104,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11013,9 +12141,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11042,24 +12178,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11079,9 +12215,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 21,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11108,24 +12252,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11145,9 +12289,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11174,24 +12326,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11211,9 +12363,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11240,24 +12400,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11277,9 +12437,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11306,24 +12474,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E3",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E4",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E5",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11343,9 +12511,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11372,24 +12548,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11409,9 +12585,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11438,24 +12622,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11475,9 +12659,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11504,24 +12696,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11541,9 +12733,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11570,24 +12770,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11607,9 +12807,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11636,24 +12844,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11673,9 +12881,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11702,24 +12918,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11739,9 +12955,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 21,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11768,24 +12992,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11805,9 +13029,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11834,24 +13066,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E6",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E7",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E8",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11871,9 +13103,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11900,24 +13140,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -11937,9 +13177,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -11966,24 +13214,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -12003,9 +13251,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -12032,24 +13288,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -12069,9 +13325,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -12098,24 +13362,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -12135,9 +13399,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -12164,24 +13436,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -12201,9 +13473,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -12230,24 +13510,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -12267,9 +13547,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -12296,24 +13584,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -12333,9 +13621,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 25,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -12362,24 +13658,24 @@
     "value": 0,
     "earliest_end": 5,
     "latest_end": 37,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00E9",
+    "load_store_cycles": 7
    },
    {
     "register": "PF0",
     "value": 0,
     "earliest_end": 30,
     "latest_end": 48,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EA",
+    "load_store_cycles": 7
    },
    {
     "register": "PF1",
     "value": 0,
     "earliest_end": 41,
     "latest_end": 53,
-    "RAM_source": null,
-    "load_store_cycles": 5
+    "RAM_source": "$00EB",
+    "load_store_cycles": 7
    },
    {
     "register": "PF2",
@@ -12399,9 +13695,17 @@
    },
    {
     "register": "COLUPF",
+    "value": 198,
+    "earliest_end": 34,
+    "latest_end": 38,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "COLUPF2",
     "value": 34,
-    "earliest_end": 5,
-    "latest_end": 21,
+    "earliest_end": 58,
+    "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
    }

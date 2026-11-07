@@ -41,7 +41,25 @@ InitDoors
         dex
         bpl InitDoors
         jsr PrepareDoors
-        lda #>Pair1
+        ; Vines start empty and begin growing from their windows within 1-2 s.
+        lda #$FF
+        sta TipRow
+        sta TipRow+1
+        sta CutCell
+        sta CutCell+1
+        lda #2
+        sta VineDir
+        lda #3
+        sta VineDir+1
+        ldx #1
+InitVines
+        jsr NextRand
+        and #63
+        adc #60
+        sta GrowTimer,x
+        dex
+        bpl InitVines
+        lda #>MonsterPair
         sta ObjectPtr+1
         lda #MonsterColour
         sta $07
@@ -60,6 +78,8 @@ Combat
         beq CombatLive
         jmp CombatDead
 CombatLive
+        lda #0
+        sta Temp2
         jsr ClockTick
         inc Tick
         ldx Direction
@@ -79,9 +99,13 @@ SwingDone
         and #$80
         bne FireReleased
         lda PreviousFire
-        beq StartSwing
+        beq PressEdge
         lda Cooldown
         bne FireDone
+        beq StartSwing
+PressEdge
+        ; Temp2 marks a fresh press (counts towards a vine escape), not an auto-repeat.
+        inc Temp2
 StartSwing
         lda #16
         sta Cooldown
@@ -164,6 +188,13 @@ ChaseReady
         lda Stun,x
         beq NotStunned
         dec Stun,x
+        lda Stun,x
+        cmp #5
+        bcc StunHold
+        ; Knockback: one pixel per frame for the first three stun frames.
+        ldy KnockM,x
+        jsr MoveMonster
+StunHold
         jmp MonsterMoved
 NotStunned
         lda SpeedAcc,x
@@ -173,6 +204,25 @@ NotStunned
         bcc MonsterMoved
         ldy ChaseDir,x
         jsr MoveMonster
+        bcc MonsterMoved
+        ; Blocked by a vine or wall: go along the other axis towards the girl until the next decision.
+        lda ChaseDir,x
+        cmp #2
+        bcs SideStepHorizontal
+        lda PlayerY
+        cmp MonsterY,x
+        lda #2
+        bcs SideStepSet
+        lda #3
+        bne SideStepSet
+SideStepHorizontal
+        lda PlayerX
+        cmp MonsterX,x
+        lda #0
+        bcs SideStepSet
+        lda #1
+SideStepSet
+        sta ChaseDir,x
 MonsterMoved
         lda MonsterX,x
         sec
@@ -242,10 +292,7 @@ ContactDone
         sta Stun,x
         ldy AttackDir
         lda KnockDir,y
-        tay
-        jsr MoveMonster
-        jsr MoveMonster
-        jsr MoveMonster
+        sta KnockM,x
         lda #SfxHit
         jsr PlaySfx
         jmp HitDone
@@ -256,6 +303,35 @@ Killed
 HitDone
         jmp MonsterNext
 DoorTouch
+        ; Vine capture: three separate presses that did not go to a monster free the girl.
+        lda Captured
+        beq NoEscape
+        lda Temp2
+        beq NoEscape
+        lda SwingHit
+        bne NoEscape
+        lda #1
+        sta SwingHit
+        inc EscapeCount
+        lda EscapeCount
+        cmp #3
+        bcc NoEscape
+        ldx Captured
+        dex
+        lda TipRow,x
+        asl
+        asl
+        asl
+        asl
+        ora TipCol,x
+        sta CutCell,x
+        lda #0
+        sta Captured
+        lda #45
+        sta Grace
+        lda #SfxVineCut
+        jsr PlaySfx
+NoEscape
         ; Touching an open door closes it; a running timer gets extra wait.
         ldx #MonsterCount-1
 DoorTouchLoop
@@ -394,7 +470,10 @@ ExpertLong
         sta DoorTimer,x
         rts
 MoveMonster
-        ; One pixel in direction Y if the room allows it; X = monster.
+        ; One pixel in direction Y if room and vines allow it; X = monster. Carry set if blocked.
+        ; MonsterBlock was computed in vblank for this monster's current move direction.
+        lda MonsterBlock,x
+        bne MoveBlocked
         lda MonsterX,x
         clc
         adc MonsterDX,y
@@ -413,7 +492,10 @@ MoveMonster
         sta MonsterY,x
         lda Temp3
         sta MonsterX,x
+        clc
+        rts
 MoveBlocked
+        sec
         rts
 PlaySfx
         ; A = effect. Preserves X.
@@ -549,11 +631,15 @@ PhaseInRange
         bne PhaseChosen
         dey
         bne NextPhase
-        ; Nothing to show: park P1 off its sprite.
-        jsr UseMonsterKernel
+        ; Nothing to show: use the single-sprite axe pair, offset so no row reaches it.
+        ; (Never happens after death: the monster that touched the girl is still drawn.)
+        lda #<ToB3Mid
+        sta KernelVec
+        lda #>ToB3Mid
+        sta KernelVec+1
         lda #0
         sta $0C
-        lda #>Pair1
+        lda #>AxePair2
         sta ObjectPtr+1
         lda #16
         sta ObjectOfs
@@ -569,7 +655,7 @@ PhaseChosen
         sta $0C
         lda #MonsterColour
         sta $07
-        lda #>Pair1
+        lda #>MonsterPair
         sta ObjectPtr+1
         lda MonsterX,x
         sta ObjectX
@@ -580,7 +666,25 @@ PhaseChosen
         sta $02
         rts
 ShowTip
-        ; Vine tips are drawn in step 4; until then they are never visible.
+        ; Light-green bud centred on the vine tip cell.
+        jsr UseMonsterKernel
+        lda #TipColour
+        sta $07
+        lda #0
+        sta $0C
+        lda #>MonsterPair
+        sta ObjectPtr+1
+        lda TipCol-2,x
+        asl
+        asl
+        clc
+        adc #46
+        sta ObjectX
+        ldy TipRow-2,x
+        lda #128
+        sec
+        sbc RowTop,y
+        sta ObjectOfs
         sta $02
         rts
 ShowAxe
@@ -623,6 +727,9 @@ PhaseNotMonster
         lda Swing
         rts
 PhaseTip
+        lda TipRow-2,x
+        eor #$FF
+        rts
 PhaseHidden
         lda #0
         rts
@@ -639,7 +746,7 @@ AxeDY
 AxeReflect
         byte 8,0,0,0
 AxePage
-        byte >Pair1,>Pair1,>Pair1,>Pair2
+        byte >AxePair1,>AxePair1,>AxePair1,>AxePair2
 AxeBase
         byte 0,0,128,0
 KnockDir

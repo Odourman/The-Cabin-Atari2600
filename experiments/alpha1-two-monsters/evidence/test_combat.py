@@ -149,8 +149,10 @@ assert sum(late_speeds)>sum(speeds)
 checks.append({'hp_counts_at_start':hp_counts[1:],'hp_counts_at_20min':late_hp[1:],'speed_range_start':[min(speeds),max(speeds)],'speed_range_20min':[min(late_speeds),max(late_speeds)]})
 # A non-lethal hit pushes the monster 3 px away and stuns it; one target per swing.
 c,call,_=game();c.memory[ALIVE]=3;c.memory[ATTACK]=1;c.memory[MX]=84;c.memory[MY]=90;c.memory[FIRE]=0
-call('Combat');assert c.memory[ALIVE]==2 and c.memory[MX]==87 and c.memory[STUN]==8,(c.memory[ALIVE],c.memory[MX],c.memory[STUN])
-call('Combat');assert c.memory[ALIVE]==2,'second hit from the same swing'
+call('Combat');assert c.memory[ALIVE]==2 and c.memory[MX]==84 and c.memory[STUN]==8,(c.memory[ALIVE],c.memory[MX],c.memory[STUN])
+xs=[]
+for _ in range(6):call('Combat');xs.append(c.memory[MX])
+assert xs[:3]==[85,86,87] and xs[3:]==[87,87,87] and c.memory[ALIVE]==2,(xs,'push 1 px/frame for 3 frames, no second hit')
 checks.append({'knockback_px':3,'stun_frames':8,'one_hit_per_swing':True})
 # Two monsters in the axe area: only one is hit.
 c,call,_=game();c.memory[ALIVE]=c.memory[ALIVE+1]=1;c.memory[ATTACK]=1

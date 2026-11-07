@@ -13,9 +13,10 @@ from pathlib import Path
 import re
 def syms(n):return {m[1]:m[2] for m in re.finditer(r'^(\w+)\s+([0-9a-f]+)',Path(f'../build/{n}.sym').read_text(),re.M)}
 b1,b3=syms('bank1'),syms('bank3')
-names=('GirlPages','Pair1','Pair2','MidKernel')
-assert all(b1[n]==b3[n] for n in names),'bank1/bank3 layouts differ'
-Path('renderlabels.inc').write_text(''.join(f'{n} = ${b1[n]}\n' for n in names))
+assert all(b1[n]==b3[n] for n in ('GirlPages','MidKernel')),'bank1/bank3 layouts differ'
+labels={'GirlPages':b1['GirlPages'],'MidKernel':b1['MidKernel'],'MonsterPair':b1['MonsterPair'],
+        'AxePair1':b3['AxePair1'],'AxePair2':b3['AxePair2']}
+Path('renderlabels.inc').write_text(''.join(f'{n} = ${a}\n' for n,a in labels.items()))
 PY
 "$DASM" edge.asm -f3 -o../build/bank2.bin -l../build/bank2.lst -s../build/bank2.sym
 "$DASM" main.asm -f3 -o../build/bank0.bin -l../build/bank0.lst -s../build/bank0.sym

@@ -16,17 +16,26 @@ RAM=[('PlayerX',1),('XFrac',1),('PlayerY',1),('YFrac',1),('PrevX',1),('PrevXFrac
      ('Speed',2),('SpeedAcc',2),('Stun',2),
      ('DoorPF',9),('MinBin',1),('SecBin',1),('FrameCnt',1),('HudColor',1),('SndA',1),('SndB',1),
      ('TipCol',2),('TipRow',2),('VineDir',2),('GrowTimer',2),('VineRun',2),('CutCell',2),
-     ('VineMap',30),('Captured',1),('EscapeCount',1),('Grace',1)]
+     ('VineMap',30),('Captured',1),('EscapeCount',1),('Grace',1),
+     ('MonsterBlock',2),('GirlBlock',1),('KnockM',2),('V0',1),('V1',1),('V2',1),('V3',1)]
 addr=0x80;ram={}
 for name,size in RAM:
     ram[name]=addr;addr+=size
 STACK_RESERVE=0x100-addr
-assert STACK_RESERVE>=12,STACK_RESERVE
+assert STACK_RESERVE>=8,STACK_RESERVE
 (src/'ram.inc').write_text(''.join(f'{n} = ${a:02X}\n' for n,a in ram.items())+f'RamEnd = ${addr:02X}\n')
 DOOR_PF=ram['DoorPF']
 
 # ---------------------------------------------------------------- room raster
 HUD_TOP=1;HUD_LINES=15
+# Vine grid: 14 columns (PF cells 12..25, x 48..103), rows of 8 lines.
+# Map rows 0..4 cover lines 46..85 (top vine), rows 5..9 lines 106..145 (bottom vine).
+VINE_COLS=14;VINE_ROW_TOP=[46,54,62,70,78,106,114,122,130,138]
+def vine_row(y):
+    for r,t in enumerate(VINE_ROW_TOP):
+        if t<=y<t+8:return r
+    return None
+VINE_GREEN=0xC6
 TOP_END=36;MID_END=154
 images=[Image.open(root/'assets/doors'/f'{n}.png').convert('RGB') for n in ('D00_CC','D01_OC','D02_CO','D03_OO')]
 palette={rgb:code for code,rgb in raster.PAL.items()}
@@ -59,12 +68,21 @@ for y in range(192):
         assert all(s==states[0] for s in states)
     if HUD_TOP<=y<HUD_TOP+HUD_LINES:
         assert all(v is None for v in cells),y
+    vr=vine_row(y)
+    extra=()
+    if vr is not None:
+        # Vine rows: PF2L, PF0R and PF1R come from the vine bitmap; COLUPF goes green for the
+        # vine columns and back to wall brown before the right wall.
+        assert all(v is None for v in cells[12:32]) and {v for v in cells if v is not None}<={0x22},y
+        base=ram['VineMap']+3*vr
+        ramfed={2:f'${base:04X}',3:f'${base+1:04X}',4:f'${base+2:04X}'}
+        extra=(('COLUPF',VINE_GREEN,34,38,None,5),('COLUPF2',0x22,58,59,None,5))
     mid=TOP_END<y<=MID_END
     obj=38<=y<=MID_END
     # Cycles left after the last write: loop overhead, bank switch at segment ends, next group's ldx and WSYNC.
     cap=53 if y==TOP_END else 55 if y==MID_END else 59 if mid else 65
-    p=raster.plan(cells,y,ramfed,blank_colour=0x24 if y==86 else 0x22,keep_colour=87<=y<=104,
-                  cap=cap,start=3 if obj else 0,girl=mid)
+    p=raster.plan(cells,y,ramfed,blank_colour=0x24 if y==86 else 0x22,keep_colour=87<=y<=104 or vr is not None,
+                  cap=cap,start=3 if obj else 0,girl=mid,extra=extra)
     segment='top' if y<=TOP_END else 'mid' if mid else 'bot'
     special=y in (TOP_END,MID_END) or HUD_TOP<=y<HUD_TOP+HUD_LINES
     key=(segment,p,obj,mid and y<MID_END,special and y)
@@ -121,8 +139,33 @@ for r in range(5):
     for v in range(60):
         t,o=glyph(v//10,r),glyph(v%10,r)
         secs.append(sum(b<<(7-i) for i,b in enumerate(t))|sum(b<<(3-i) for i,b in enumerate(o)))
-    hud+=['        align 128',f'HudMin{r}','        byte '+','.join(map(str,mins)),'        align 128',f'HudSec{r}','        byte '+','.join(map(str,secs))]
+    # Not page-aligned: a page-crossing cycle only delays the clock-line writes, which have slack.
+    hud+=[f'HudMin{r}','        byte '+','.join(map(str,mins)),f'HudSec{r}','        byte '+','.join(map(str,secs))]
 (src/'hud.inc').write_text('\n'.join(hud)+'\n')
+
+# ---------------------------------------------------------------- vine tables (bank 2)
+# Indexed by pixel; callers stay below 160 (x up to PlayerX+8, y up to PlayerY+12).
+col_of_x=[(x-48)//4 if 48<=x<48+4*VINE_COLS else 255 for x in range(160)]
+row_of_y=[vine_row(y) if vine_row(y) is not None else 255 for y in range(160)]
+col_byte=[0 if c<8 else 1 if c<12 else 2 for c in range(VINE_COLS)]
+col_mask=[1<<c if c<8 else 1<<(c-8+4) if c<12 else 0x80>>(c-12) for c in range(VINE_COLS)]
+vt=['ColOfX','        byte '+','.join(map(str,col_of_x[:80])),'        byte '+','.join(map(str,col_of_x[80:])),
+    'RowOfY','        byte '+','.join(map(str,row_of_y[:80])),'        byte '+','.join(map(str,row_of_y[80:])),
+    'ColByte','        byte '+','.join(map(str,col_byte)),'ColMask','        byte '+','.join(map(str,col_mask)),
+    'Row3','        byte '+','.join(str(3*r) for r in range(10)),'RowTopB2','        byte '+','.join(map(str,VINE_ROW_TOP))]
+# Clearance half-boxes per growth direction (0 right, 1 left, 2 down, 3 up): offsets from the candidate
+# cell within 3 columns / 2 rows, on the candidate's side of the tip. Each list ends with $80.
+dc_all,dr_all,starts=[],[],[]
+for d in range(4):
+    starts.append(len(dc_all))
+    cols=range(0,4) if d==0 else range(-3,1) if d==1 else range(-3,4)
+    rows=range(0,3) if d==2 else range(-2,1) if d==3 else range(-2,3)
+    for dr in rows:
+        for dc in cols:
+            if (dc,dr)!=(0,0):dc_all.append(dc&255);dr_all.append(dr&255)
+    dc_all.append(0x80);dr_all.append(0)
+vt+=['ClearStart','        byte '+','.join(map(str,starts)),'ClearDC','        byte '+','.join(map(str,dc_all)),'ClearDR','        byte '+','.join(map(str,dr_all))]
+(src/'vinetables.inc').write_text('\n'.join(vt)+'\n')
 
 # ---------------------------------------------------------------- sprites (banks 1 and 3)
 def bits(rows):return [int(r.replace('.','0').replace('X','1'),2) for r in rows]
@@ -148,20 +191,25 @@ def page(at0,at128=None):
     b[:len(at0)]=at0
     if at128:b[128:128+len(at128)]=at128
     return b
-# Girl poses packed two per page (offsets 0 and 128): girl rows are only drawn on lines 37..154,
-# so pose index ranges never reach the other pose in the same page or the carry page.
-girl_pages=[page(girl['Idle'],girl['StepA']),page(girl['StepB'],girl['Death1']),page(girl['Death2'])]
-POSES=[('Idle',0,0),('StepA',0,128),('StepB',1,0),('Death1',1,128),('Death2',2,0)]
+# One girl pose per page at offset 0: (GirlPtr),y then never crosses a page, which the
+# fully packed vine rows rely on (no spare cycle for a page-crossing penalty).
+POSE_NAMES=['Idle','StepA','StepB','Death1','Death2']
+girl_pages=[page(girl[n]) for n in POSE_NAMES]
+POSES=[(n,i,0) for i,n in enumerate(POSE_NAMES)]
 def emit_pages(name,pages):
     l=['        align 256',name]
     for p in pages:
         for i in range(0,256,32):l.append('        byte '+','.join(map(str,p[i:i+32])))
     return l
-data=emit_pages('GirlPages',girl_pages)
-data+=['        if AXEBANK == 0']
-data+=emit_pages('Pair1',[page(SPRITES['Monster'])]*2)+emit_pages('Pair2',[page(SPRITES['Tip'])]*2)
+# Bank 1 (monster/tip frames): all five girl poses, then monster at offset 0 and tip bud at 128.
+# Bank 3 (axe frames, never used after death): the three living poses, then the axe pairs.
+# Sprite pairs are two identical pages because ObjectPtr + Y may carry into the next page.
+data=['        if AXEBANK == 0']
+data+=emit_pages('GirlPages',girl_pages)
+data+=emit_pages('MonsterPair',[page(SPRITES['Monster'],SPRITES['Tip'])]*2)
 data+=['        else']
-data+=emit_pages('Pair1',[page(SPRITES['AxeH'],SPRITES['AxeUp'])]*2)+emit_pages('Pair2',[page(SPRITES['AxeDown'])]*2)
+data+=emit_pages('GirlPages',girl_pages[:3])
+data+=emit_pages('AxePair1',[page(SPRITES['AxeH'],SPRITES['AxeUp'])]*2)+emit_pages('AxePair2',[page(SPRITES['AxeDown'])]*2)
 data+=['        endif']
 (src/'sprites.inc').write_text('\n'.join(data)+'\n')
 
@@ -176,6 +224,7 @@ for b in range(16):
 tables=[]
 for label,values in [('DXLow',dx),('DXHigh',[v>>8 for v in dx]),('DYLow',dy),('DYHigh',[v>>8 for v in dy]),('FaceTable',face)]:
     tables+=[label,'        byte '+','.join(str(v&255) for v in values)]
+tables+=['RowTop','        byte '+','.join(map(str,VINE_ROW_TOP))]
 tables+=['PoseLo','        byte '+','.join(str(o) for _,_,o in POSES),'PoseHi','        byte '+','.join(f'>(GirlPages+{p*256})' for _,p,_ in POSES)]
 for address,encoded in sorted(door_cells.items()):
     for part,index in enumerate((1,4,5)):

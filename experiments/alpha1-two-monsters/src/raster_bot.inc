@@ -1,5 +1,5 @@
         ldx #1
-Row47
+Row55
         sta $02
         lda #$00
         sta $0D ; c5
@@ -24,9 +24,9 @@ Row47
         sta $0F ; c51
         iny
         dex
-        bne Row47
+        bne Row55
         ldx #9
-Row48
+Row56
         sta $02
         lda #$80
         sta $0D ; c5
@@ -53,9 +53,9 @@ Row48
         sta $09 ; c56
         iny
         dex
-        bne Row48
+        bne Row56
         ldx #1
-Row49
+Row57
         sta $02
         lda #$00
         sta $0D ; c5
@@ -80,9 +80,9 @@ Row49
         sta $0F ; c51
         iny
         dex
-        bne Row49
+        bne Row57
         ldx #9
-Row50
+Row58
         sta $02
         lda #$00
         sta $0D ; c5
@@ -107,9 +107,9 @@ Row50
         sta $0F ; c51
         iny
         dex
-        bne Row50
+        bne Row58
         ldx #17
-Row51
+Row59
         sta $02
         lda #$00
         sta $0D ; c5
@@ -134,5 +134,5 @@ Row51
         sta $0F ; c51
         iny
         dex
-        bne Row51
+        bne Row59
         jmp ToB0Overscan

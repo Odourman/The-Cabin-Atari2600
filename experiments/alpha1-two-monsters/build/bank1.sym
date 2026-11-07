@@ -8,7 +8,7 @@ AxeY                     009e
 BottomKernel             0000 ????         (R )
 Captured                 00ec                  
 ChaseDir                 00a7                  
-CodeEnd                  fc00                  
+CodeEnd                  fe00                  
 Cooldown                 0090                  
 CutCell                  00cc                  
 Dead                     008d                  
@@ -19,22 +19,24 @@ DoorTimer                00a9
 EscapeCount              00ed                  
 Facing                   0088                  
 FrameCnt                 00be                  
-GirlPages                f500                  
+GirlBlock                00f1                  
+GirlPages                f700                  
 GirlPtr                  008a              (R )
 Grace                    00ee                  
 GrowTimer                00c8                  
 HP                       00a5                  
 HudColor                 00bf                  
 KernelVec                0099                  
+KnockM                   00f2                  
 MidKernel                f000              (R )
 MinBin                   00bc                  
+MonsterBlock             00ef                  
+MonsterPair              fc00                  
 MonsterX                 00a1                  
 MonsterY                 00a3                  
 ObjectOfs                0097                  
 ObjectPtr                0094              (R )
 ObjectX                  0096                  
-Pair1                    f800                  
-Pair2                    fa00                  
 PlayerX                  0080                  
 PlayerY                  0082                  
 PreviousFire             0092                  
@@ -42,7 +44,7 @@ PrevX                    0084
 PrevXFrac                0085                  
 PrevY                    0086                  
 PrevYFrac                0087                  
-RamEnd                   00ef                  
+RamEnd                   00f8                  
 Rand                     009f                  
 RenderPhase              0098                  
 Reset                    0000 ????         (R )
@@ -50,28 +52,36 @@ Row21                    f002              (R )
 Row22                    f031              (R )
 Row23                    f060              (R )
 Row24                    f08f              (R )
-Row25                    f0be              (R )
-Row26                    f0ed              (R )
-Row27                    f11c              (R )
-Row28                    f14b              (R )
-Row29                    f17a              (R )
-Row30                    f1a9              (R )
-Row31                    f1d8              (R )
-Row32                    f207              (R )
-Row33                    f236              (R )
-Row34                    f263              (R )
-Row35                    f290              (R )
-Row36                    f2bd              (R )
-Row37                    f2ec              (R )
-Row38                    f31b              (R )
-Row39                    f34a              (R )
-Row40                    f379              (R )
-Row41                    f3a8              (R )
-Row42                    f3d7              (R )
-Row43                    f406              (R )
-Row44                    f435              (R )
-Row45                    f464              (R )
-Row46                    f493              (R )
+Row25                    f0c3              (R )
+Row26                    f0f7              (R )
+Row27                    f12b              (R )
+Row28                    f15f              (R )
+Row29                    f193              (R )
+Row30                    f1c7              (R )
+Row31                    f1fb              (R )
+Row32                    f22f              (R )
+Row33                    f263              (R )
+Row34                    f297              (R )
+Row35                    f2cb              (R )
+Row36                    f2ff              (R )
+Row37                    f32e              (R )
+Row38                    f35b              (R )
+Row39                    f388              (R )
+Row40                    f3b5              (R )
+Row41                    f3e4              (R )
+Row42                    f418              (R )
+Row43                    f44c              (R )
+Row44                    f480              (R )
+Row45                    f4b4              (R )
+Row46                    f4e8              (R )
+Row47                    f51c              (R )
+Row48                    f550              (R )
+Row49                    f584              (R )
+Row50                    f5b8              (R )
+Row51                    f5ec              (R )
+Row52                    f620              (R )
+Row53                    f654              (R )
+Row54                    f683              (R )
 SecBin                   00bd                  
 SndA                     00c0                  
 SndB                     00c1                  
@@ -95,6 +105,10 @@ ToB2Top                  ff90
 ToB2Vines                ffb0                  
 ToB3Mid                  ffa8                  
 TopKernel                0000 ????         (R )
+V0                       00f4                  
+V1                       00f5                  
+V2                       00f6                  
+V3                       00f7                  
 VineDir                  00c6                  
 VineLogic                0000 ????         (R )
 VineMap                  00ce                  

@@ -72,6 +72,10 @@ JoyAlive
         sta Facing
         jmp UpdateXLine
 UpdateXLine
+        ; Movement ignores directions blocked by vines (aim still uses the raw joystick).
+        txa
+        ora GirlBlock
+        tax
         sta $02
         lda XFrac
         sta PrevXFrac
@@ -219,13 +223,17 @@ PoseReady
         sta GirlPtr
         lda PoseHi,x
         sta GirlPtr+1
-        ldx #VBlankLines
-Blank
+        ; Rest of vblank: vine logic in bank 2 under a fixed timer.
         sta $02
-        dex
-        bne Blank
+        lda #VBlankTimer
+        sta $0296
+        jmp ToB2Vines
+AfterVines
+        lda $0285
+        bpl AfterVines
+        sta $02
         jmp ToB2Top
-VBlankLines = 28
+VBlankTimer = 31
         org $F800
 AfterRender
         sta $02

@@ -83,7 +83,9 @@ if __name__=='__main__':
  }
  results={}
  for name,setup in cases.items():
-  lines=run(setup);results[name]=lines
+  try:lines=run(setup)
+  except AssertionError as e:raise AssertionError((name,str(e)))
+  results[name]=lines
   assert all(l==262 for l in lines),(name,lines)
  def swing_input(m,n):
   m.fire=0 if n%6<3 else 0x80;m.swcha=0x7F if n%9<5 else 0xBF
