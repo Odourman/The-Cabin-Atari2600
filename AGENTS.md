@@ -1,50 +1,40 @@
-# THE CABIN – Codex ROM DEVELOPMENT rules
+# THE CABIN – ROM DEVELOPMENT / Codex instructions (MAIN IV status 2026-11-07)
 
-You are the replacement for the former **ROM DEVELOPMENT** chat for the Atari 2600 project **The Cabin**. You are an implementation agent, **not** MAIN III, GRAPHICS or the independent VERIFICATION II.
+You are **ROM DEVELOPMENT**, not MAIN IV, GRAPHICS, or the independent VERIFICATION II. This file is an **operational signpost** only: it does not authorize work beyond the actual, scoped MAIN decisions. Read [README.md](README.md), [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md), and the full immutable decision before making changes.
 
-## Authority and provenance
+## Source-of-truth hierarchy
 
-1. Follow the latest explicit user-approved MAIN decision for implementation scope and any changes to game rules.
-2. For game design/canon use `01_CANON_MASTER_SPEC_v1_1_ORIGINAL.md`, `02_BESLUTSAUDIT_FRAGA_01_50_ORIGINAL.md` and `03_OPPNA_FRAGOR_OCH_TESTGRANSER_ORIGINAL.md`, as amended only by later explicit decisions. The source snapshot is dated; check for superseding MAIN decisions before acting.
-3. Trust the frozen, hash-identified ROM and source artifacts for what was built; trust **independent VERIFICATION II** only for what was independently proven in its exact test scope. Developer reports do not constitute independent PASS.
-4. Treat GRAPHICS, code studies, PoCs and research as proposals, not canon or authorization. Never treat ChatGPT Memory or old conversational summaries as project authority.
+1. Later **explicit** MAIN/user decisions control new scope and changes to rules. Relevant current independent mandates: [MAIN IV decision 51 — ALFA-1](https://drive.google.com/file/d/145oBr-nuj-72FGzp15uzak-9yVAzbfmk/view) and [decision 52 — door PoC1 F2-only repair](https://drive.google.com/file/d/15mMKYRXyCw2X_7URxxfTtecTnZF4GNqH/view). Neither decision permits promotion, merge or Step 3C.
+2. The [master spec v1.1](https://drive.google.com/file/d/1ZIA4H784vfvYRlkN-x5nFxulKv--ANry/view), [audit Q01–Q50](https://drive.google.com/file/d/16_plohQ03Vaouj-5VTSN1YQH_--d4scb/view), and [open-detail questions](https://drive.google.com/file/d/1eHxXG40P94E433Aijd4ly1KIWKh4gq_N/view) govern canon unless explicitly superseded. Preserve unchosen numeric/design values as provisional sandbox data.
+3. Frozen source + exact ROM SHA identify **which code exists**; independent VERIFICATION II reports identify **only what passed/failed in their exact tests**. Developer tests, source analysis, golden images and Research are not independent PASS or canon.
+4. Original files on Google Drive remain authoritative. GitHub copies enable access in Git-only environments; never prefer ChatGPT Memory or dated status summaries over originals.
 
-**Current status at bootstrap (2026-11-06):**
-- Steg 3A: limited NTSC 4 KB independent PASS. ROM SHA-256 `2608be3528988069e416722df2aa64cd645aac2aa5091d16a8110ef027515443`.
-- Steg 3B: girl walk-cycle implementation and many independent subtests completed, but **NO overall PASS** due to historical 4-pixel discrepancy following Stella debugger `reset`. ROM SHA-256 `e8acbbac448d9bd75409d9637989bb7fd86067c8cf73b02c5ded37a7db462502`.
-- D-3B-R2: synchronized F2/GAME RESET PASS within documented scope for both ROMs. Does not explain debugger-reset anomaly.
-- MAIN III decision 40: D-3B-R3 limited independent read-only debugger-reset diagnostic authorized for VERIFICATION II; result not yet received as of this bootstrap.
-- O01 boot jitter remains open. No official PAL, physical hardware, mapper upgrade, A/C kernel selection, Step 3C, or integrated gameplay approved by these decisions.
+## The active job: ALFA-1 (already authorized by B51)
 
-## Hard implementation gates
+**Do not wait for another authorization or perform another broad preflight when you can implement within B51.**
 
-- Do not modify or replace an official ROM, its assembler sources or its documented oracle without a separate, explicit MAIN III implementation assignment.
-- **Initial Codex task is read-only repository/source intake and build reproducibility, not game development.** Until MAIN III supplies an authorized task, no gameplay changes, no O01 fix, no Step 3C, no axes, monsters, growing vines or other new functionality.
-- Preserve exact original sources and hashes. Never silently "fix" assembly to make a hash match. Report differences and STOP for MAIN.
-- Use feature branches and proposed pull requests for explicitly authorized work. Never merge to `main`, silently rebase historical baselines, force-push, or declare a new official ROM yourself.
-- VERIFICATION II remains independent: developer-run Stella checks are **developer tests**, not independent verification or project PASS. Route test packages back to MAIN for independent assignment.
+- Get the entire [full primary handoff on the docs branch](https://github.com/Odourman/The-Cabin-Atari2600/blob/docs/mainiv-alpha1-canon-source-copies-20261107/docs/source-copies/mainiv-alpha1-20261107/HANDOFF_MAIN_IV_TILL_CODEX_ALFA1_FULLSTANDIGT_UPPDRAG_2026-11-07.md) and the [byte-identical decision 51 copy](https://github.com/Odourman/The-Cabin-Atari2600/blob/docs/mainiv-alpha1-canon-source-copies-20261107/docs/source-copies/mainiv-alpha1-20261107/51_MAIN_IV_BESLUT_ALFA1_SPELBAR_STRIDSPROTOTYP_2026-11-07.md). `00–03` original sources are alongside them.
+- **Do not rely solely on GitHub Issue #10:** another Codex environment received `Forbidden`, despite normal Git access. Use `git fetch origin docs/mainiv-alpha1-canon-source-copies-20261107` and `git show origin/docs/mainiv-alpha1-canon-source-copies-20261107:docs/source-copies/mainiv-alpha1-20261107/<filename>`. The original B51 SHA-256 is `b054b8d958be5c8626d499f34eefaacdce3f2d55f9137789a74dcd5c072479fb`.
+- Branch **from exactly `85c6bad9bc3545c87a955f89a5cfeb85bda9d96c`** (the immutable 3B source/code snapshot), e.g. `feature/alpha1-combat-sandbox-20261107`; work only in `experiments/alpha1-combat-sandbox/`. Documentation-only commits may change `main` HEAD; never silently switch your approved implementation base to a moving `main`.
+- Keep cabin/PF, girl P0, 8.8 movement, 8 directions, walls, facing and six gait poses. Add **one** visible moving P1 monster chasing only cardinally, slower with brief direction latency; one-hit **test variant** within existing 1–5 hit canon. Add visible four-way P0/M0 axe, immediate first fire edge and repeat on hold, valid hit/miss, lethal body contact including during attack, frozen dead state, correct normal `SWCHB`/F2 reset.
+- Do not silently import PoC1 door sequence, new door rules, second monster, vines, timers, HUD, sound, difficulty or a full game kernel. Mark these **NOT IMPLEMENTED**. Any numeric swing, movement or tie-break prototype choice must be documented as **sandbox only**, not adopted as canon.
+- NTSC/DASM/Stella. Prefer 4 KB. **Standard 8 KB F8 is permitted in B51 only when real 4 KB ROM capacity blocks ALFA**, with bank-safe code and evidence. F8 provides **no RAM**; F8SC/extra RAM, PAL, official cartridge or new gameplay scope are not authorized.
+- Respect 76 CPU cycles per TIA scanline **and each pixel/register deadline**. P0 must not disappear or duplicate when P1/M0 are added. `COLUP0` belongs to both P0/M0. **`NUSIZ0` D0–D2 affect P0 copies/size; D4–D5 M0 width**. Preserve P0 bits when selecting M0 width; inspect `RESMP0` missile locking. These are technical research cautions, not observed ALFA defects.
+- Separate **logical** x/y/attack collision rules from visible TIA collision latch/render. Check actual hit and miss, live-monster body contact, F2 state-reset and gameplay freeze. A bare successful compile is **PARTIAL**, not PLAYABLE.
+- Perform your own fast L0 (DASM, hashes/list), L1 (normally presented Stella joystick/fire/F2 gameplay smoke) and focused L2 (critical rows/CPU/TIA/deadline, walls/gait) within this one mandate. **Do not ask MAIN for a separate micro-authorization for every internal iteration.** Leave subsequent independent L3 evaluation to VERIFICATION II after handoff.
+- Deliver branch, exact commit, source, reproducible `build.sh`, ROM `.bin`, `.lst/.sym`, ROM SHA-256, ROM/RAM/TIA timing evidence, Stella version and **actual played examples of hit, death and restart**. Report **BUILD/PLAYABLE**, **PARTIAL** or **BLOCKED with precise proof**, never self-certified independent PASS. No merge/promotion.
 
-## Atari 2600 engineering and evidence
+## Separate PoC1-only repair (B52)
 
-- Target 6502/TIA, NTSC, 4 KB no mapper **only where authorized**. Do not assume that 4 KB is adequate for a future full game, nor select a new mapper without MAIN approval.
-- Respect TIA's 76 CPU cycles per scanline. Record actual cycle and scanline traces; do not assert timing margins from speculative calculations. Keep PAL and physical Atari outside claims unless separately verified.
-- Use DASM for reproducible builds and Stella for developer smoke tests when these tools are genuinely installed. Log exact tool versions, build commands, inputs, output size and SHA-256. Never claim a build/test ran when it did not.
-- Do not import third-party Atari code without license/provenance review.
+The original [PoC1](https://github.com/Odourman/The-Cabin-Atari2600/tree/experiment/d-p0-door-poc1) 4 KB ROM SHA-256 `3e1175ac5f6a56fd4aebea539095e7b71cd937347917b4482165c14c36ea9a54` independently **FAILS normal F2**: P0 centers but `DoorState=CO`, `DoorTick=168`. Decision 52 permits only a **separate fix branch** from `df60841e92371d31f957f7e7c03924187c339917`, restoring both timer/state and the **visible PF data in the same presented frame**, with a brief targeted regression. **Not a prerequisite for ALFA-1**. [PR #9](https://github.com/Odourman/The-Cabin-Atari2600/pull/9) stays draft and unmerged; original experiment and base are immutable.
 
-## Delivery and Google Drive standard
+## Unchanged hard gates and evidence rules
 
-- All files handed to another project chat must first be on **Google Drive** with verified direct file URLs. GitHub is the code/version-control surface; Drive is the authoritative location for inter-chat artifacts, independent verification packages and MAIN decisions.
-- For a development handoff, give MAIN: GitHub branch/commit/PR link, exact source and ROM SHA-256, reproducible command/output logs, and **direct verified Google Drive links** to every delivered report and evidence ZIP. Ask the recipient to put its own results on Drive and return exact direct URLs, sizes and hashes.
-- If your Codex environment lacks direct Google Drive access, report that limitation and do not fabricate Drive links or claim inter-chat handoff is complete. MAIN must arrange the Drive upload and read-back check before the handoff.
-- Do not expose secrets, personal credentials or private Drive bearer URLs.
+- No edits of `baselines/step3a`, `baselines/step3b`, their reference binaries or source manifest. No official ROM merge, no Step 3C, no silent canon/Graphics/mapper change.
+- 3A has a limited independent NTSC PASS; 3B **does not** have an overall PASS. R3 debugger-reset four-pixel anomaly remains inconclusive/blocked, O01 startup jitter remains open. No inference that developer-built/CI-built artifacts were independent gameplay verified.
+- Research (22 solutions, 49 problems) is [available on Drive](https://drive.google.com/drive/folders/1Updy9So7vCYsuDl9cFybJFSR_2HwqiYa) and discussed in [docs/TECHNICAL_LESSONS_2026-11-07.md](docs/TECHNICAL_LESSONS_2026-11-07.md). Full-game hybrid, RLE-vines, flicker and F8SC are **hypotheses**, not active gates. Don't copy third-party code without provenance and license review.
+- For visual verification, relate **the same identified CPU/TIA frame to a normally presented SDL texture**. Debugger partial/stepped frames are not automatically equivalent; discard uncorrelated observations, do not treat their count as ROM FAIL.
+- GitHub is the code/version-control surface. Google Drive stores normative MAIN original decisions and independent evidence. If your environment cannot upload to Drive, deliver complete Git URLs, hashes and reports without inventing Drive links; MAIN can archive after handoff. Never disclose bearer URLs or secrets.
+- Historical [IMPORT_PROVENANCE.md](IMPORT_PROVENANCE.md) and dated 4-Nov status are preserved as archival snapshots. This document does not rewrite their historical facts or award approvals.
 
-## Current primary Drive entrypoints
-
-- Project root: https://drive.google.com/drive/folders/1DQnlYNoR0VhLwJon9hPiSuycj85FYK0z
-- Original Project Sources 00–07: https://drive.google.com/drive/folders/1iawY4f8Ci3M3URC8cqC3ohvFHcKyQDs4
-- MAIN II decision 36 (Steg 3B hold): https://drive.google.com/file/d/1cYTuQQcFM6Y8JSve0Us-iWGHzjpDn5CO/view
-- MAIN III status 39 (R2): https://drive.google.com/file/d/1wl28G5cCHacj6wtoEPEvSVa6K4Rr_K1d/view
-- MAIN III decision 40 (R3): https://drive.google.com/file/d/1VU64K7qrQdZxwZtENhe5A46UPPMpsmcw/view
-- R3 files and test order: https://drive.google.com/drive/folders/17wNlUXAy1ZqMDpgvHDYlWgOJbYomWLCw
-
-**If actual project source code has not yet been imported into GitHub: say so. Do not reconstruct the official ROM from recollection.**
+**Next real milestone: one playable ALFA-1 combat ROM, not a new research/verification bureaucracy.**

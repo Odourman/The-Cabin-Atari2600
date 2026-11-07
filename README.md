@@ -1,44 +1,56 @@
 # The Cabin – Atari 2600
 
-Private Atari 2600 source repository prepared for **Codex Cloud as ROM DEVELOPMENT**, with MAIN III controlling scope and VERIFICATION II performing independent tests.
+**Projektets aktuella ingång, 2026-11-07.** Detta README är ett **navigations- och statusdokument**, inte spelcanon, ett nytt implementationstillstånd eller ett oberoende verifieringsbeslut. MAIN IV samordnar besluten; ROM DEVELOPMENT/Codex implementerar bara inom uttryckligt scope; VERIFICATION II är oberoende.
 
-## Frozen source baselines (imported, NOT promoted)
+## Vad händer nu?
 
-| Snapshot | Directory | Provenance | Reference ROM SHA-256 |
-| --- | --- | --- | --- |
-| Step 3A – girl movement and collision | [`baselines/step3a/`](baselines/step3a/) | Exact source and assets from [original developer ZIP on Drive](https://drive.google.com/file/d/1KPUPpBf_ztWWmo7NE7ZlSxt9UMFjOX50/view) | `2608be3528988069e416722df2aa64cd645aac2aa5091d16a8110ef027515443` |
-| Step 3B – girl walking animation | [`baselines/step3b/`](baselines/step3b/) | Buildable sources retained in [VERIFICATION II's Step 3B ZIP](https://drive.google.com/file/d/1AWb7TMuG5_H2wgnKxr0pC_Exgg4Q0jGC/view). These were NOT directly sourced from the original developer ZIP for this transfer | `e8acbbac448d9bd75409d9637989bb7fd86067c8cf73b02c5ded37a7db462502` |
+**Högsta prioritet: gör en spelbar ALFA-1.** [MAIN IV beslut 51](https://drive.google.com/file/d/145oBr-nuj-72FGzp15uzak-9yVAzbfmk/view) har **redan auktoriserat ett sammanhängande, isolerat utvecklingsuppdrag** från den frysta Steg 3B-koden: flickan med sina sex gångposer och befintlig rörelse, **ett jagande P1-monster**, synlig riktad **M0/P0-yxattack**, träff/miss, död vid kroppskontakt och **normal GAME RESET/F2**. Ett fungerande byggskript utan provspelbar strid är **PARTIAL**, inte PLAYABLE. Utvecklaren får iterera och göra egna tester inom B51 utan fler mikrobeslut.
 
-Read [IMPORT_PROVENANCE.md](IMPORT_PROVENANCE.md) and [source_sha256_manifest.json](source_sha256_manifest.json) before treating these files as source baselines. The manifest records SHA-256 and Git blob SHA-1 for every transferred file. Both archived generator outputs (`src/data.inc` and `src/raster.inc`) were locally reproduced byte-identically using Python and Pillow. MAIN III did **not** have DASM in its initial local environment, but Codex subsequently **reported** successful exact-byte 3A/3B builds. More importantly, a separate GitHub Actions CI runner has now rebuilt both frozen 4,096-byte ROMs and produced byte-identical results with a verified Drive evidence ZIP. This is build identity evidence, not independent gameplay approval.
+**Separat lägre prioritet:** [beslut 52](https://drive.google.com/file/d/15mMKYRXyCw2X_7URxxfTtecTnZF4GNqH/view) medger bara en riktad fix av PoC1:s GAME RESET/F2-fel. PoC1 får **inte** blockera ALFA-1; använd separat branch och inga baslinjeändringar.
 
-## Re-running the frozen baseline build (no development authorization)
+**Aktuell lägesbild:** [Operativ status](docs/CURRENT_STATUS.md) (byteidentisk [Drive-kopia](https://drive.google.com/file/d/11WTQAFh28xa88yeBN2rsdyo0mYR_e4Eh/view)), [tekniska lärdomar och nästa steg](docs/TECHNICAL_LESSONS_2026-11-07.md) ([Drive](https://drive.google.com/file/d/11mQViLABZcJQE4t_XGRgnnHxyuX4SRiz/view)), [käll- och överlämningsindex](docs/SOURCE_INDEX.md).
 
-With DASM 2.20.14.1, Python 3 and `Pillow==12.3.0` installed:
+### Codex / Git-only ALFA-1-överlämning
+
+GitHub Issue #10 kan ge `Forbidden` i utvecklarens miljö. **Använd INTE Issue #10 som enda uppdragskälla.** Hela uppdraget och hela beslut 51 finns som vanliga Git-filer på grenen `docs/mainiv-alpha1-canon-source-copies-20261107`:
+
+- **Primär fullständig handoff:** [HANDOFF_MAIN_IV_TILL_CODEX_ALFA1_FULLSTANDIGT_UPPDRAG_2026-11-07.md](https://github.com/Odourman/The-Cabin-Atari2600/blob/docs/mainiv-alpha1-canon-source-copies-20261107/docs/source-copies/mainiv-alpha1-20261107/HANDOFF_MAIN_IV_TILL_CODEX_ALFA1_FULLSTANDIGT_UPPDRAG_2026-11-07.md)
+- **Fullständigt byteidentiskt beslut 51:** [51_MAIN_IV_BESLUT_ALFA1_SPELBAR_STRIDSPROTOTYP_2026-11-07.md](https://github.com/Odourman/The-Cabin-Atari2600/blob/docs/mainiv-alpha1-canon-source-copies-20261107/docs/source-copies/mainiv-alpha1-20261107/51_MAIN_IV_BESLUT_ALFA1_SPELBAR_STRIDSPROTOTYP_2026-11-07.md); 7 115 byte, SHA-256 `b054b8d958be5c8626d499f34eefaacdce3f2d55f9137789a74dcd5c072479fb`.
+- De fyra ursprungliga source-filerna `00–03` ligger i samma katalog. **Handoff är operativ vägledning; Drive-originalet är normativt.**
 
 ```sh
-cd baselines/step3a
-sh build.sh
-sha256sum build/TheCabin_Steg3A_NTSC.bin reference/TheCabin_Steg3A_NTSC.bin
-cmp build/TheCabin_Steg3A_NTSC.bin reference/TheCabin_Steg3A_NTSC.bin
-cd ../step3b
-sh build.sh
-sha256sum build/TheCabin_Steg3B_NTSC.bin reference/TheCabin_Steg3B_NTSC.bin
-cmp build/TheCabin_Steg3B_NTSC.bin reference/TheCabin_Steg3B_NTSC.bin
+git fetch origin docs/mainiv-alpha1-canon-source-copies-20261107
+git show origin/docs/mainiv-alpha1-canon-source-copies-20261107:docs/source-copies/mainiv-alpha1-20261107/HANDOFF_MAIN_IV_TILL_CODEX_ALFA1_FULLSTANDIGT_UPPDRAG_2026-11-07.md
+git show origin/docs/mainiv-alpha1-canon-source-copies-20261107:docs/source-copies/mainiv-alpha1-20261107/51_MAIN_IV_BESLUT_ALFA1_SPELBAR_STRIDSPROTOTYP_2026-11-07.md
+# Skapa sedan ALFA-featuregren från det EXAKTA, frysta kodankaret:
+git switch -c feature/alpha1-combat-sandbox-20261107 85c6bad9bc3545c87a955f89a5cfeb85bda9d96c
 ```
 
-Only report what actually executed and whether both builds match their frozen references. If any command fails, record precise output and stop. This is a **reproducibility check, not authorization to implement or promote anything**. The already-successful [GitHub Actions run 42273861988](https://github.com/Odourman/The-Cabin-Atari2600/actions/runs/42273861988) used DASM 2.20.14.1, Python 3.12.16 and Pillow 12.3.0. Its 16-file [evidence ZIP is archived and checksum-verified on Google Drive](https://drive.google.com/file/d/105Ljxyy3qHB5kD5-F-NpQ9AxwI-sIySm/view). Source manifest: 27/27. Both original `.bin` references match exactly. [MAIN III status 44](https://drive.google.com/file/d/1XsyHuHMdz0VCYPXg8EPjaM6uB3PFi4g5/view).
+**OBS:** Dokumentationsuppdateringar får flytta `main`-HEAD, men **det oföränderliga kodankaret för B51 är alltid `85c6bad9bc3545c87a955f89a5cfeb85bda9d96c`**, inte flytande `main`. Ingen ny spelfunktion får införas i `baselines/` eller via dokumentationscommit.
 
-## Current approval gates
+## Frysta referenser – ändras inte
 
-- Step 3A has independent PASS within limited 4 KB NTSC scope under MAIN II decision 33.
-- Step 3B is implemented, but **overall approval remains withheld** under MAIN II decision 36 / MAIN III status 39.
-- D-3B-R2 synchronized F2/GAME RESET is independently PASS. The historical four-pixel debugger-reset discrepancy is still unresolved. D-3B-R3 was **BLOCKED** because Stella 6.7.1 debugger-stepped frames could not be bound to the same normally presented SDL frame. [MAIN III decision 43](https://drive.google.com/file/d/1SbHAUUzTMRtKF_S8vrc8_W3rlLqXwrKX/view) retains this as an open risk; no automatic promotion or code-change authorization follows from it.
-- O01 startup jitter, PAL, physical hardware, A/C kernel selection, Step 3C, and later gameplay are open/out of scope.
+| Del | Katalog och kodankare | Referens-ROM SHA-256 | Godkännandestatus |
+|---|---|---|---|
+| Steg 3A | [`baselines/step3a/`](baselines/step3a/) från `85c6bad9bc3545c87a955f89a5cfeb85bda9d96c` | `2608be3528988069e416722df2aa64cd645aac2aa5091d16a8110ef027515443` | Oberoende begränsat PASS, 4 KB NTSC |
+| Steg 3B | [`baselines/step3b/`](baselines/step3b/) från `85c6bad9bc3545c87a955f89a5cfeb85bda9d96c` | `e8acbbac448d9bd75409d9637989bb7fd86067c8cf73b02c5ded37a7db462502` | **Inte övergripande PASS**, R3/O01 öppna |
+| Dörr-PoC1 | [`experiment/d-p0-door-poc1`](https://github.com/Odourman/The-Cabin-Atari2600/tree/experiment/d-p0-door-poc1) | `3e1175ac5f6a56fd4aebea539095e7b71cd937347917b4482165c14c36ea9a54` | Oberoende **FAIL totalt** vid normal F2; flera bild-/timingdelprov PASS |
 
-## Rules and source of truth
+PoC1 är fortfarande en [draft PR #9](https://github.com/Odourman/The-Cabin-Atari2600/pull/9), inte mergad. [Oberoende PoC1-verifiering](https://drive.google.com/file/d/1TvM_1QHD3e7oW_4Wthy3RptXGVMa6f_T/view) visar bl.a. 1 242 matchande periodkopplade pixelbilder, men F2 lämnar dörrläget i CO och `DoorTick` löper vidare. Denna skillnad mellan **delprov PASS** och **helhet FAIL** ska bevaras.
 
-Read [AGENTS.md](AGENTS.md). Project decisions and proof live on [The Cabin Google Drive](https://drive.google.com/drive/folders/1DQnlYNoR0VhLwJon9hPiSuycj85FYK0z), not in chat memory. [Full source transfer and SHA-256-checked ZIP](https://drive.google.com/file/d/1A_Mll4jRxx0YHdK1IYWwiVrKtpsnBJW1/view) is preserved on Drive.
+### Byggidentitet för frysta baslinjer
 
-The next staged Codex assignment is **read-only ROM/TIA/RAM feasibility analysis**, not code work. See [MAIN III decision 45](https://drive.google.com/file/d/1QWalu-xbs46eMpVOC-0dJIrx1v1Bh9hR/view) and [GitHub issue #3](https://github.com/Odourman/The-Cabin-Atari2600/issues/3). No Step 3C or new ROM implementation is authorized.
+Både Steg 3A och 3B är byteidentiskt ombyggda i tidigare [GitHub Actions CI](https://github.com/Odourman/The-Cabin-Atari2600/actions/runs/42273861988), med [Drive-bevis](https://drive.google.com/file/d/105Ljxyy3qHB5kD5-F-NpQ9AxwI-sIySm/view). DASM 2.20.14.1, Python 3 och Pillow 12.3.0. För att själv reproducera:
 
-Codex does not write new gameplay or alter the baselines without explicit MAIN III authorization. Work destined for other chats must be saved on Google Drive and returned with **verified direct Drive URLs and SHA-256**. If a cloud task lacks Drive access, return the complete text report inline, not only an isolated `/workspace` path.
+```sh
+(cd baselines/step3a && sh build.sh && cmp build/TheCabin_Steg3A_NTSC.bin reference/TheCabin_Steg3A_NTSC.bin)
+(cd baselines/step3b && sh build.sh && cmp build/TheCabin_Steg3B_NTSC.bin reference/TheCabin_Steg3B_NTSC.bin)
+```
+
+Detta styrker **byggidentitet**, inte slutlig gameplay-verifiering. Äldre importuppgifter är bevarade i [IMPORT_PROVENANCE.md](IMPORT_PROVENANCE.md) och [source_sha256_manifest.json](source_sha256_manifest.json); originalhistoriken ska inte skrivas om.
+
+## Research och kunskapsgränser
+
+[Researchleveransen på Drive](https://drive.google.com/drive/folders/1Updy9So7vCYsuDl9cFybJFSR_2HwqiYa) innehåller 22 lösningskort, 49 problem-ID, 16 öppna designfrågor, testkandidater och licensregister. **Det är rådgivning, inte en ny order.** Prioriterad teknik för ALFA: behåll 3B-kerneln i möjligaste mån, rita P1-monster och M0-yxa, separera spelhitbox från TIA-grafik, bevara P0-inställningar när `NUSIZ0` används för M0, och återställ hela spel-/renderstate vid normal F2. Fullspelshybridkernel, två monster, två rankor, F8SC, PAL och fysisk konsolverifiering **är inte godkända av denna forskning**.
+
+**För mer:** läs [AGENTS.md](AGENTS.md), [SOURCE_INDEX](docs/SOURCE_INDEX.md), [MAIN IV operativ status](https://drive.google.com/file/d/11WTQAFh28xa88yeBN2rsdyo0mYR_e4Eh/view) samt [frysta källors ursprung](IMPORT_PROVENANCE.md). Vid källkonflikt gäller dokumenterad auktoritetsordning, inte automatiskt nyaste sammanfattningen.

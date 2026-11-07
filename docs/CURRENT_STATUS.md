@@ -1,0 +1,53 @@
+# THE CABIN – MAIN IV | OPERATIV PROJEKTSTATUS
+
+**Avstämningsdatum:** 2026-11-07. **Typ:** läsbaserad MAIN IV-status och navigationsindex, **inte** nytt speldesignbeslut, implementationsmandat, independent Verification-PASS eller promotion. Baserad på verkliga GitHub-/Drive-läsningar den 7 november samt redan levererade oberoende rapporter. Kontrollera alltid senare originalbeslut och HEAD innan arbete.
+
+## Samlad lägesbild
+
+**Framdriftens första prioritet:** en faktiskt spelbar **ALFA-1-stridsprototyp**, inte ännu en allmän kernel-förstudie. Den är **redan auktoriserad** i [MAIN IV beslut 51](https://drive.google.com/file/d/145oBr-nuj-72FGzp15uzak-9yVAzbfmk/view). ROM DEVELOPMENT får iterera inom detta enda sammanhängande uppdrag utan nya mikrobeslut. Nästa verkliga leverans är en ROM som visar flicka, ett jagande monster, synliga fyrvägshugg, träff/miss, kontakt-död och F2-reset.
+
+**Sekundärt, separat spår:** [beslut 52](https://drive.google.com/file/d/15mMKYRXyCw2X_7URxxfTtecTnZF4GNqH/view) auktoriserar enbart den avgränsade PoC1-resetkorrigeringen. Den får inte hållas som blockerare för ALFA-1.
+
+**Inte auktoriserat genom denna status:** Steg 3C, merge/promotion av ALFA eller PoC1, ändrade spelregler, F8SC/extra RAM, PAL-implementation, ljud, två monster, rankor eller fullspelarkitektur.
+
+## Identifierade GitHub-tillstånd vid läsning
+
+- Repo: [Odourman/The-Cabin-Atari2600](https://github.com/Odourman/The-Cabin-Atari2600), privat.
+- **Fryst import- och utvecklingsankare:** commit [`85c6bad9bc3545c87a955f89a5cfeb85bda9d96c`](https://github.com/Odourman/The-Cabin-Atari2600/commit/85c6bad9bc3545c87a955f89a5cfeb85bda9d96c). Nyare rena dokumentationscommits kan förekomma; **bygg ALFA-1 mot detta exakta ankare**, inte mot ett okontrollerat rörligt `main`.
+- Vid statustillfället var `main` samma ankare. **Ingen publicerad ALFA-1-kodgren syntes** i den hämtade 10-grenslistan. Det säger ingenting säkert om lokalt/oöverfört utvecklingsarbete.
+- `experiment/d-p0-door-poc1` vid `df60841e92371d31f957f7e7c03924187c339917`; [draft PR #9](https://github.com/Odourman/The-Cabin-Atari2600/pull/9) öppen, **inte** mergad. Ingen ny fixerad ROM publicerad vid avstämningen.
+- [Issue #10](https://github.com/Odourman/The-Cabin-Atari2600/issues/10) är ALFA-1-uppdragets ärenderegister, men Codex rapporterade `Forbidden` för Issue-API. **Använd Git-filer, inte Issue-åtkomst, för uppdraget.**
+- **Primärt ALFA-1-uppdrag för Git-only Codex:** `docs/source-copies/mainiv-alpha1-20261107/HANDOFF_MAIN_IV_TILL_CODEX_ALFA1_FULLSTANDIGT_UPPDRAG_2026-11-07.md` på grenen [`docs/mainiv-alpha1-canon-source-copies-20261107`](https://github.com/Odourman/The-Cabin-Atari2600/tree/docs/mainiv-alpha1-canon-source-copies-20261107/docs/source-copies/mainiv-alpha1-20261107).
+- **Normativ text på samma gren:** `51_MAIN_IV_BESLUT_ALFA1_SPELBAR_STRIDSPROTOTYP_2026-11-07.md`, byteidentisk med Drive-originalet 7 115 byte, SHA-256 `b054b8d958be5c8626d499f34eefaacdce3f2d55f9137789a74dcd5c072479fb`. Kopian ersätter inte Drive som MAIN-beslutets original.
+
+## ROM och bevis – separerade scope
+
+| Leverans | Byteidentitet / provutfall | Ej styrkt eller fortfarande öppet |
+|---|---|---|
+| Steg 1 och Steg 2 | Oberoende godkända **inom statiska NTSC-grafikdelmål** | Dynamisk spelmotor eller full kernel |
+| Fryst 3A, 4 KB | SHA-256 `2608be3528988069e416722df2aa64cd645aac2aa5091d16a8110ef027515443`, oberoende begränsat PASS | Slutligt spel |
+| Fryst 3B, 4 KB | SHA-256 `e8acbbac448d9bd75409d9637989bb7fd86067c8cf73b02c5ded37a7db462502`, byggidentitet och flera delprov | **Inget övergripande PASS**. R3 debugger-reset/4-pixel INCONCLUSIVE/BLOCKED; O01 startup-jitter öppet |
+| D-P0-DOOR-POC1, 4 KB | SHA-256 `3e1175ac5f6a56fd4aebea539095e7b71cd937347917b4482165c14c36ea9a54`. 12/12 position/dörrkombinationer, 1 242 periodkopplade pixelbilder utan diff, 64 perioder per läge, NTSC inom provomfång | **OBEROENDE FAIL totalt**: normal F2 centrerar P0 men återställer inte CC, `DoorState` och `DoorTick`. Beslut 52 medger riktad fix, ingen fix-PASS |
+| ALFA-1 | **AUKTORISERAD enligt beslut 51**, ännu ingen granskad offentlig featuregren/ROM vid statustillfället | Inget `BUILD`, `PLAYABLE` eller oberoende PASS får påstås |
+
+PoC1-verifiering: [fullständig originalrapport](https://drive.google.com/file/d/1TvM_1QHD3e7oW_4Wthy3RptXGVMa6f_T/view) och [råbevis](https://drive.google.com/file/d/1UW4KWPJ4DuuZipPjQ7YNxyqvr_pBQH8s/view). Den tidigare miljöbevisfilens felaktiga **självhash** är en separat känd arkivavvikelse och upphäver inte övriga 19 verifierade poster.
+
+## Research slutförd, inte ny auktoritet
+
+Forskningsleverans 2026-11-07: [14 filer på Drive](https://drive.google.com/drive/folders/1Updy9So7vCYsuDl9cFybJFSR_2HwqiYa), [huvudrapport](https://drive.google.com/file/d/1rdvIdyILYyIEXTmFAcbceE3j-BAZ7gvG/view), [MAIN-beslutsöversikt](https://drive.google.com/file/d/1Ii_DyiA5A1FTAGFS0GW0iGOBeU07-b1m/view) och [49 problem-ID](https://drive.google.com/file/d/1Rqo0Bo_ORc7pREAoKIBK0VDY9I7nbhtv/view). De 13 enskilda leveransfilerna har jämförts byte för byte mot 13 medlemmar i ZIP: integritets-PASS, men **inga nya ROM-byggen, Stella-/PAL-/hårdvarutester** har utförts av research.
+
+Research rekommenderar **minimal utökning av Steg 3B** med P1-monster och M0-yxa, software-hitboxes skilda från visuell TIA-rendering, normal SWCHB/F2-reset och korta riktade utvecklartester. Varken tvåmonster-/rankkernel, hybridkernel, F8SC eller CANON C01–C16 har beslutats. Se separat [forskningsrekommendation](https://drive.google.com/file/d/1ytklvnxZuXXb-wrUpaPX0DEkoKp7C22S/view).
+
+## Nästa praktiska handling, utan nytt beslut
+
+**ROM DEVELOPMENT/Codex:** hämta Git-only B51 + den primära fullständiga ALFA-handoff-filen, kontrollera ankare/source hashes, skapa separerad `feature/alpha1-combat-sandbox-20261107` från exakta `85c6bad...`, bygg och kör en verklig spelbar ROM, gör egna DASM/Stella-utvecklartester L0–L2, leverera commit + ROM + SHA + källor/list/sym + verkligt spelprov för **träff, död, F2**. `BUILD/PLAYABLE`, `PARTIAL` eller `BLOCKED` med konkret bevis; inget självutdelat oberoende PASS. Ingen extra MAIN-order behövs inom beslut 51.
+
+**MAIN IV:** ta emot **en samlad utvecklarleverans**; om spelbar, därefter separat scoped oberoende VERIFICATION; undvik ny kontroll-/research-loop innan konkret blockerare. PoC1 enligt B52 får gå separat när utvecklarresurs finns.
+
+## Auktoritetsordning och historik
+
+1. Senare **uttryckligt** MAIN-/användarbeslut inom sitt scope; beslut 51/52 är gällande separata mandat.
+2. För canon: [Master Spec v1.1](https://drive.google.com/file/d/1ZIA4H784vfvYRlkN-x5nFxulKv--ANry/view), [frågeaudit 1–50](https://drive.google.com/file/d/16_plohQ03Vaouj-5VTSN1YQH_--d4scb/view), [öppna frågor](https://drive.google.com/file/d/1eHxXG40P94E433Aijd4ly1KIWKh4gq_N/view) där senare beslut inte ersatt dem.
+3. Fryst hash/commit anger **kodidentitet**, självständig VERIFICATION anger endast **testat utfall**.
+4. GRAPHICS, Research och kodförstudier är rådgivande. Äldre `04_AKTUELL_STATUS_BESLUT_OCH_GATES.md` (2026-11-04), historiska `README.md`/`AGENTS.md` och `IMPORT_PROVENANCE.md` utgör inte veto mot senare beslut; originalhistoriken ska inte skrivas om.
+5. Denna statusfil återger situationen, den **ändrar inte canon, tidigare PASS/FAIL, eller godkända implementation gates**.
