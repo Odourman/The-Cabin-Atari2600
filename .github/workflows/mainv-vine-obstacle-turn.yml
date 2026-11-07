@@ -71,6 +71,12 @@ jobs:
           python evidence/test_vine_obstacle_turn.py --binary "$RUNNER_TEMP/old-bank/bank2.bin" --symbols "$RUNNER_TEMP/old-bank/bank2.sym" --expected baseline > ../../ci/turn-baseline.log
           python evidence/test_vine_obstacle_turn.py --expected fixed > ../../ci/turn-regression.log
           echo "Blocked tips: older CPU instructions reproduce lock; patched instructions turn"
+      - name: Bounded vine growth, cut and retraction property regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          python evidence/test_vine_retract_paths.py | tee ../../ci/turn-retract.log
       - name: Long timing stress with both vine tips blocked
         shell: bash
         run: |
