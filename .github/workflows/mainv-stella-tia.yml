@@ -1,0 +1,116 @@
+name: The Cabin - MAIN V Stella native per-frame scanline logger experiment
+on:
+  push:
+    branches:
+      - ci/mainv-stella-tia-20261108
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stella-debug-script-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Confirm protected sources unmodified
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code 3e09ec36f0c69a250ee6d31d9460a45f5a264b50 HEAD -- experiments/ baselines/ docs/ GAME_DESIGN.md
+      - name: Install actual Stella and build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y dasm stella xvfb xauth xdotool imagemagick
+          stella -help > ci/mainv-stella-tia-help.log 2>&1 || true
+          grep -E -i -C 1 'dbg\.|debug|script|logexec|logtoconsole' ci/mainv-stella-tia-help.log | head -80 || true
+      - name: Rebuild exact locked experiment source
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          sha256sum --check SHA256SUMS
+          sh build.sh
+          sha256sum build/TheCabin_NTSC_F6.bin | tee ../../ci/mainv-stella-tia-romsha.log
+          test "$(sha256sum build/TheCabin_NTSC_F6.bin | awk '{print $1}')" = "9a6413b401babe3c05f00e4be7782b6ae31b9a9f87aaca3c15f3d3c791c14c71"
+      - name: Generate native Stella debugger script (one frame + scanline each)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci/mainv-tia
+          python - <<'PY'
+          from pathlib import Path
+          folder=Path('ci/mainv-tia')
+          script=['base #10', 'print _fCount', 'print _scanEnd']
+          for i in range(160):
+              script += ['frame #1', 'print _scanEnd']
+          script += ['saveSes', 'exitRom']
+          (folder/'frame-by-frame.script').write_text('\n'.join(script)+'\n')
+          print('Script generated:',len(script),'commands')
+          PY
+          cp ci/mainv-tia/frame-by-frame.script experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.script
+      - name: Run Stella 6.7.1 debugger script and collect native results
+        shell: bash
+        run: |
+          set -uo pipefail
+          export SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy
+          mkdir -p ci/mainv-tia/user
+          ROM="$PWD/experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin"
+          SCRIPT="$PWD/ci/mainv-tia/frame-by-frame.script"
+          echo "Testing Stella debug script"
+          timeout 95s xvfb-run -a -s "-screen 0 1280x900x24" \
+            stella -fullscreen 0 -vsync 0 -video software -audio.enabled 0 \
+              -debug -dbg.logexec 1 -dbg.script "$SCRIPT" \
+              -userdir "$PWD/ci/mainv-tia/user" "$ROM" \
+            > ci/mainv-tia/stella-debug-stdout.log 2>&1
+          result=$?
+          echo "Stella process status=$result"
+          find ci/mainv-tia experiments/alpha1-two-monsters/build -type f \
+            \( -name '*.output.txt' -o -name '*ses*' -o -name '*.script' \) \
+            -printf '%p (%s bytes)\n' | head -50
+          find ci/mainv-tia/user -maxdepth 4 -type f -printf '%p (%s bytes)\n' | head -50
+          tail -120 ci/mainv-tia/stella-debug-stdout.log | cut -c 1-250
+          echo "$result" > ci/mainv-tia/process-status.txt
+      - name: Analyze native frame values without substituting synthetic model
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,re
+          files=list(Path('ci/mainv-tia').rglob('*'))
+          files += list(Path('experiments/alpha1-two-monsters/build').glob('*.output.txt'))
+          files=[f for f in files if f.is_file() and f.stat().st_size<5_000_000]
+          scans=[]
+          samples=[]
+          for f in files:
+              if f.suffix not in ('.txt','.log') and 'output' not in f.name: continue
+              t=f.read_text(errors='replace')
+              samples.append((str(f),len(t),t[-800:]))
+              # Keep raw files; do not assert the format before observing.
+              scans.extend(re.findall(r'(?:^|[\n ])#(2\d\d|3\d\d)(?:\r?\n|$)',t))
+          report={'status':'DEBUG_SCRIPT_CAPABILITY_PROBE','files':[(a,b) for a,b,_ in samples],
+                  'possible_scan_values':scans[:180],
+                  'num_possible':len(scans),
+                  'note':'Do not call this a per-frame PASS unless output is actually frame-indexed.'}
+          Path('ci/mainv-tia/capability.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2)[:6000])
+          for a,b,t in samples:print('FILE',a,'SIZE',b,'TAIL',repr(t[-400:]))
+          PY
+      - name: Preserve complete native emulator logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mainv-stella-tia-native-scanline-probe
+          path: |
+            ci/mainv-tia/
+            ci/mainv-stella-tia-help.log
+            ci/mainv-stella-tia-romsha.log
+            experiments/alpha1-two-monsters/build/*.output.txt
+          if-no-files-found: warn
