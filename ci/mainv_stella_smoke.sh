@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# MAIN V: Actual Stella/SDL/Xvfb visual smoke, using unchanged pinned F6 ROM.
+set -euo pipefail
+ROM="$PWD/experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin"
+OUT="$PWD/ci/stella"
+mkdir -p "$OUT"
+sha256sum "$ROM" > "$OUT/rom-sha256.txt"
+test "$(sha256sum "$ROM" | awk '{print $1}')" = "861c84220d1c398045fc839e00f48f2e613e95172711266f8505ec6984a6f94c"
+echo "ROM_SHA256=$(cat "$OUT/rom-sha256.txt")"
+stella -rominfo "$ROM" > "$OUT/rominfo.log" 2>&1 || true
+echo "Stella ROM info:"
+head -35 "$OUT/rominfo.log"
+export SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy
+stella -fullscreen 0 -vsync 0 -video soft -bs F6 -audio.enabled 0 "$ROM" > "$OUT/stella-runtime.log" 2>&1 &
+SPID=$!
+trap 'kill "$SPID" 2>/dev/null || true; wait "$SPID" 2>/dev/null || true' EXIT
+sleep 3
+if ! kill -0 "$SPID" 2>/dev/null; then
+  echo "STELLA_EXITED_EARLY"
+  cat "$OUT/stella-runtime.log"
+  exit 2
+fi
+WIN="$(xdotool search --onlyvisible --name '[Ss]tella' 2>/dev/null | tail -1 || true)"
+if [ -z "$WIN" ]; then
+  echo "STELLA_WINDOW_NOT_FOUND"
+  xwininfo -root -tree | head -70 || true
+  cat "$OUT/stella-runtime.log"
+  exit 3
+fi
+echo "WINDOW_ID=$WIN WINDOW_NAME=$(xdotool getwindowname "$WIN")"
+xdotool getwindowgeometry "$WIN" | tee "$OUT/window-geometry.txt"
+import -window "$WIN" -silent "$OUT/start.png"
+xdotool windowactivate --sync "$WIN" >/dev/null 2>&1 || true
+xdotool keydown Right
+sleep 1
+xdotool keyup Right
+sleep 1
+import -window "$WIN" -silent "$OUT/moved_right.png"
+xdotool keydown space
+sleep 0.4
+import -window "$WIN" -silent "$OUT/fire.png"
+xdotool keyup space
+xdotool key F2
+sleep 1
+import -window "$WIN" -silent "$OUT/reset.png"
+python3 - <<'PY'
+from pathlib import Path
+from PIL import Image, ImageChops
+import json
+folder=Path("ci/stella")
+pics=[]
+for name in ("start","moved_right","fire","reset"):
+    path=folder/f"{name}.png"
+    im=Image.open(path).convert("RGB")
+    colors=im.getcolors(maxcolors=1_000_000)
+    pics.append({"name":name,"size":list(im.size),"distinct_rgb_colors":len(colors) if colors else "over_1m",
+                 "bytes":path.stat().st_size})
+out={"stella_window_screenshots":pics,"scope":"actual Stella SDL-X11 window on Xvfb; GUI smoke, not independent visual PASS"}
+(folder/"visual-stats.json").write_text(json.dumps(out,indent=2)+"\n")
+print(json.dumps(out,indent=2))
+assert all(p["bytes"]>900 for p in pics), "unusable empty screenshots"
+PY
+echo "STELLA_SCREENSHOTS_CAPTURED=4"
+echo 'START_PNG_BASE64_BEGIN'
+base64 -w 0 "$OUT/start.png"
+echo
+echo 'START_PNG_BASE64_END'
