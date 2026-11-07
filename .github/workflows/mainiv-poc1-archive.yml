@@ -1,0 +1,61 @@
+name: "The Cabin - archive exact PoC1 experiment bytes"
+on:
+  push:
+    branches:
+      - archive/mainiv-poc1-transfer-20261107
+    paths:
+      - .github/workflows/mainiv-poc1-archive.yml
+
+permissions:
+  contents: read
+
+jobs:
+  package-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout immutable evidence commit and archive branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Create exact-source archive and verify all manifest files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p transfer
+          SOURCE_COMMIT=df60841e92371d31f957f7e7c03924187c339917
+          git cat-file -e "${SOURCE_COMMIT}^{commit}"
+          git archive --format=zip --output=transfer/TheCabin_D_P0_DOOR_POC1_GitHub_df60841e_OriginalEvidence.zip "$SOURCE_COMMIT" experiments/d-p0-door-poc1/
+          unzip -tq transfer/TheCabin_D_P0_DOOR_POC1_GitHub_df60841e_OriginalEvidence.zip
+          python3 - <<'PY'
+          import hashlib, zipfile, pathlib
+          p=pathlib.Path('transfer/TheCabin_D_P0_DOOR_POC1_GitHub_df60841e_OriginalEvidence.zip')
+          root='experiments/d-p0-door-poc1/'
+          with zipfile.ZipFile(p) as z:
+              data=z.read(root+'SHA256SUMS').decode('utf-8')
+              expected=[]
+              for line in data.splitlines():
+                  h, path=line.split(None, 1)
+                  path=path.lstrip(' *')
+                  b=z.read(root+path)
+                  assert hashlib.sha256(b).hexdigest()==h, f'SHA mismatch: {path}'
+                  expected.append(root+path)
+              actual=[x for x in z.namelist() if x.startswith(root) and not x.endswith('/') and x!=root+'SHA256SUMS']
+              assert sorted(expected)==sorted(actual), 'Missing or extra file in archive'
+              rom=z.read(root+'build/TheCabin_D_P0_DOOR_POC1_NTSC.bin')
+              assert len(rom)==4096
+              assert hashlib.sha256(rom).hexdigest()=='3e1175ac5f6a56fd4aebea539095e7b71cd937347917b4482165c14c36ea9a54'
+              print(f'PASS: {len(expected)} file checks and 1 manifest; ROM 4096 bytes')
+          print('Full evidence ZIP bytes', p.stat().st_size)
+          print('Full evidence ZIP SHA256', hashlib.sha256(p.read_bytes()).hexdigest())
+          PY
+          (cd transfer && sha256sum TheCabin_D_P0_DOOR_POC1_GitHub_df60841e_OriginalEvidence.zip > ARCHIVE_SHA256SUMS.txt)
+          printf "Original git commit: %s\nProject: The Cabin\nScope: D-P0-DOOR-POC1, partial BLOCKED; archive only, not a PASS\n" "$SOURCE_COMMIT" > transfer/PROVENANCE.txt
+      - name: Publish archive as downloadable Actions artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TheCabin_D_P0_DOOR_POC1_original_evidence_2026-11-07
+          path: transfer/
+          if-no-files-found: error
+          retention-days: 30
