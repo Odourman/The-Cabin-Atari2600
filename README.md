@@ -1,5 +1,7 @@
 # The Cabin – Atari 2600
 
+> **COMPLETE GAME DESIGN FOR CONTRIBUTORS:** [Read the entire intended game: controls, cabin, doors, timers, monsters, vines, axe, difficulty, MM:SS, death, sounds, graphics, and open details](GAME_DESIGN.md) (**English**). Also see [all original Swedish canon documents and later binding visual decisions](docs/canon/README.md). **This is the final-game design, not a claim that ALFA-1 implements everything.**
+
 **Projektets aktuella ingång, 2026-11-07.** Detta README är ett **navigations- och statusdokument**, inte spelcanon, ett nytt implementationstillstånd eller ett oberoende verifieringsbeslut. MAIN IV samordnar besluten; ROM DEVELOPMENT/Codex implementerar bara inom uttryckligt scope; VERIFICATION II är oberoende.
 
 ## Vad händer nu?

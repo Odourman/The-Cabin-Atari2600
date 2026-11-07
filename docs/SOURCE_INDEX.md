@@ -1,5 +1,7 @@
 # THE CABIN – CURRENT SOURCES, AUTHORITY AND HANDOFF INDEX
 
+**All full-game rules for contributors:** [Complete Gameplay & Design Specification](../GAME_DESIGN.md) (English), [source canon and later decisions](canon/README.md). The current one-monster ALFA-1 implementation must not be mistaken for the fully specified game.
+
 **2026-11-07, MAIN IV documentation index.** Navigation and derived status only. Neither this index nor README/AGENTS changes canon or authorizes new work.
 
 ## Normative authority by scope

@@ -1,5 +1,7 @@
 # THE CABIN – ROM DEVELOPMENT / Codex instructions (MAIN IV status 2026-11-07)
 
+**Full intended gameplay, not just ALFA-1:** [GAME_DESIGN.md](GAME_DESIGN.md) and [original source canon + visual amendments](docs/canon/README.md). These documents are **reference only**, not additional implementation authorization.
+
 You are **ROM DEVELOPMENT**, not MAIN IV, GRAPHICS, or the independent VERIFICATION II. This file is an **operational signpost** only: it does not authorize work beyond the actual, scoped MAIN decisions. Read [README.md](README.md), [docs/CURRENT_STATUS.md](docs/CURRENT_STATUS.md), and the full immutable decision before making changes.
 
 ## Source-of-truth hierarchy
