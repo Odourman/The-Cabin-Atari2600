@@ -245,6 +245,11 @@ TryGrow
         sta VineDir,x
         jmp GrowPlace
 GrowFromTip
+        ; Bit 7 of VineRun flags a delayed perpendicular retry.
+        ; Only one direction candidate is checked per VBlank, so a blocked
+        ; tip cannot cause multiple expensive clearance passes in one frame.
+        lda VineRun,x
+        bmi GrowRetryDirection
         jsr VineRand
         ldy VineRun,x
         cpy #2
@@ -265,6 +270,20 @@ TurnHorizontal
         jmp GrowDirReady
 GrowStraight
         lda VineDir,x
+        jmp GrowDirReady
+GrowRetryDirection
+        ; $80: first 90-degree alternative; $81: the other.
+        ; VineDir holds the last successful direction until a new cell grows.
+        lda VineDir,x
+        cmp #2
+        bcc RetryFromHorizontal
+        lda VineRun,x
+        and #1                     ; vertical -> horizontal 0/1
+        jmp GrowDirReady
+RetryFromHorizontal
+        lda VineRun,x
+        and #1
+        ora #2                     ; horizontal -> vertical 2/3
 GrowDirReady
         sta Temp
         tay
@@ -291,6 +310,12 @@ GrowDirReady
 GrowPlace
         jsr CellHitsMonster
         bne GrowFail
+        ; Clear retry state only after all cell/monster checks succeeded.
+        lda VineRun,x
+        bpl GrowPlaceNormal
+        lda #0
+        sta VineRun,x
+GrowPlaceNormal
         lda V0
         ldy V1
         jsr SetCell
@@ -313,6 +338,23 @@ GrowSameDir
         sta GrowTimer,x
         rts
 GrowFail
+        ; On an obstacle, attempt each perpendicular direction on successive
+        ; growth events. If both fail, back off and reconsider without
+        ; forcing an immediate 180-degree turn or corrupting the path.
+        lda VineRun,x
+        cmp #$80
+        beq GrowFailAlternate
+        cmp #$81
+        beq GrowFailExhausted
+        lda #$80
+        bne GrowFailStage
+GrowFailAlternate
+        lda #$81
+        bne GrowFailStage
+GrowFailExhausted
+        lda #2
+GrowFailStage
+        sta VineRun,x
         lda #6
         sta GrowTimer,x
         rts
