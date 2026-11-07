@@ -43,7 +43,9 @@ ClearTia
         lda #$20
         sta $05                 ; NUSIZ1: width 4 missile; P1 copies unchanged
         sta $02                 ; WSYNC, position M1 under VBLANK
-        ldx #9
+        ldx #8
+        nop                    ; place M1 3 color clocks left, centered on VineRoot col 8
+        nop
 RootM1Delay
         dex
         bne RootM1Delay
