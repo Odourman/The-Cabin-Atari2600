@@ -1,0 +1,52 @@
+name: "The Cabin - MAIN V actual Stella visual smoke"
+
+on:
+  push:
+    branches:
+      - "ci/mainv-f6-diagnostics-20261107"
+    paths:
+      - "ci/mainv_stella_smoke.sh"
+      - ".github/workflows/mainv-stella-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stella-visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify pinned F6 source/assets/ROM unchanged
+        run: |
+          set -euo pipefail
+          git diff --exit-code bd702a3df828bff3ac3b16b5be7082e71a3ac0c2 HEAD -- experiments/alpha1-two-monsters
+          cd experiments/alpha1-two-monsters
+          sha256sum --check SHA256SUMS
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Stella, virtual display and screenshot tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y stella xvfb xauth xdotool imagemagick
+          python -m pip install --disable-pip-version-check --no-input "Pillow==12.3.0"
+          command -v stella
+          command -v xvfb-run
+      - name: Run unchanged F6 in actual Stella SDL/Xvfb and capture images
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x ci/mainv_stella_smoke.sh
+          timeout 45s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_stella_smoke.sh
+      - name: Upload actual Stella screenshot evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mainv-f6-stella-smoke
+          path: ci/stella/
+          if-no-files-found: warn
