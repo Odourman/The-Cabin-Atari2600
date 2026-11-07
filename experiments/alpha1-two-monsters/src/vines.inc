@@ -84,7 +84,7 @@ VineGrowth
         bne VineNext
         lda $0284
         ; TODO: TryGrow can exceed the remaining vblank time; growth stays gated until it is faster.
-        cmp #22
+        cmp #19
         bcs VineGrowNow
         inc GrowTimer,x
         bne VineNext
@@ -317,34 +317,53 @@ GrowFail
         sta GrowTimer,x
         rts
 Clearance
-        ; Cells ahead of the tip within 3 columns / 2 rows of the candidate must be free,
-        ; keeping room to walk between a vine and its own older segments.
+        ; Precomputed three-byte PF masks. V0,V1,Temp and X preserved.
         ldy Temp
-        lda ClearStart,y
-        sta Temp2
-ClearLoop
-        ldy Temp2
-        lda ClearDC,y
-        cmp #$80
-        beq ClearFree
-        clc
-        adc V0
-        sta V2
-        lda ClearDR,y
+        lda ClearStartRow,y
         clc
         adc V1
-        tay
-        lda V2
-        jsr TestCell
+        sta Temp2
+        lda ClearEndRow,y
+        clc
+        adc V1
+        sta V2
+        lda ClearMaskBase,y
+        clc
+        adc V0
+        sta V3
+ClearMaskRow
+        ldy Temp2
+        cpy #10
+        bcs ClearMaskNext
+        lda Row3,y
+        sta Temp3
+        ldy V3
+        lda ClearMask0,y
+        ldy Temp3
+        and VineMap,y
         bne ClearBlocked
+        ldy V3
+        lda ClearMask1,y
+        ldy Temp3
+        and VineMap+1,y
+        bne ClearBlocked
+        ldy V3
+        lda ClearMask2,y
+        ldy Temp3
+        and VineMap+2,y
+        bne ClearBlocked
+ClearMaskNext
         inc Temp2
-        bne ClearLoop
+        lda Temp2
+        cmp V2
+        bne ClearMaskRow
 ClearFree
         lda #0
         rts
 ClearBlocked
         lda #1
         rts
+
 CellHitsMonster
         ; Candidate cell V0,V1 against both live monster boxes. A != 0 if blocked.
         lda V0
