@@ -229,8 +229,14 @@ PoseReady
         sta $0296
         jmp ToB2Vines
 AfterVines
+        ; Vine logic clobbers Y; the kernel needs Y = -PlayerY at row 0.
+        lda #0
+        sec
+        sbc PlayerY
+        tay
+WaitVBlank
         lda $0285
-        bpl AfterVines
+        bpl WaitVBlank
         sta $02
         jmp ToB2Top
 VBlankTimer = 31

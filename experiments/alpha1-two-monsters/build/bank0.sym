@@ -224,6 +224,7 @@ VineDir                  00c6              (R )
 VineLogic                0000 ????         (R )
 VineMap                  00ce                  
 VineRun                  00ca                  
+WaitVBlank               f16d              (R )
 Walking                  f136              (R )
 WalkPoseFrames           0008              (R )
 WalkTick                 008c              (R )

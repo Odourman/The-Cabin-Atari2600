@@ -303,30 +303,36 @@
     229  f161		       8d 96 02 	      sta	$0296
     230  f164		       4c b0 ff 	      jmp	ToB2Vines
     231  f167				   AfterVines
-    232  f167		       ad 85 02 	      lda	$0285
-    233  f16a		       10 fb		      bpl	AfterVines
-    234  f16c		       85 02		      sta	$02
-    235  f16e		       4c 90 ff 	      jmp	ToB2Top
-    236  f16e		       00 1f	   VBlankTimer =	31
-    237  f800					      org	$F800
-    238  f800				   AfterRender
-    239  f800		       85 02		      sta	$02
-    240  f802		       a9 22		      lda	#34
-    241  f804		       8d 96 02 	      sta	$0296
-    242  f807		       a9 02		      lda	#2
-    243  f809		       85 01		      sta	$01
-    244  f80b		       a9 00		      lda	#0
-    245  f80d		       85 0d		      sta	$0D
-    246  f80f		       85 0e		      sta	$0E
-    247  f811		       85 0f		      sta	$0F
-    248  f813		       85 1b		      sta	$1B
-    249  f815		       85 1c		      sta	$1C
-    250  f817		       20 87 f8 	      jsr	Combat
-    251  f81a				   Overscan
-    252  f81a		       ad 85 02 	      lda	$0285
-    253  f81d		       10 fb		      bpl	Overscan
-    254  f81f		       85 02		      sta	$02
-    255  f821		       4c 35 f0 	      jmp	Frame
+    232  f167							; Vine logic clobbers Y; the kernel needs Y = -PlayerY at row 0.
+    233  f167		       a9 00		      lda	#0
+    234  f169		       38		      sec
+    235  f16a		       e5 82		      sbc	PlayerY
+    236  f16c		       a8		      tay
+    237  f16d				   WaitVBlank
+    238  f16d		       ad 85 02 	      lda	$0285
+    239  f170		       10 fb		      bpl	WaitVBlank
+    240  f172		       85 02		      sta	$02
+    241  f174		       4c 90 ff 	      jmp	ToB2Top
+    242  f174		       00 1f	   VBlankTimer =	31
+    243  f800					      org	$F800
+    244  f800				   AfterRender
+    245  f800		       85 02		      sta	$02
+    246  f802		       a9 22		      lda	#34
+    247  f804		       8d 96 02 	      sta	$0296
+    248  f807		       a9 02		      lda	#2
+    249  f809		       85 01		      sta	$01
+    250  f80b		       a9 00		      lda	#0
+    251  f80d		       85 0d		      sta	$0D
+    252  f80f		       85 0e		      sta	$0E
+    253  f811		       85 0f		      sta	$0F
+    254  f813		       85 1b		      sta	$1B
+    255  f815		       85 1c		      sta	$1C
+    256  f817		       20 87 f8 	      jsr	Combat
+    257  f81a				   Overscan
+    258  f81a		       ad 85 02 	      lda	$0285
+    259  f81d		       10 fb		      bpl	Overscan
+    260  f81f		       85 02		      sta	$02
+    261  f821		       4c 35 f0 	      jmp	Frame
 ------- FILE combat.inc LEVEL 2 PASS 2
       0  f824					      include	"combat.inc"
       1  f824							; Combat, doors, clock and per-frame render selection (bank 0, overscan).
@@ -1098,11 +1104,11 @@
     767  fd69				   AimTable
     768  fd69		       01 01 01 01*	      byte.b	1,1,1,1,1,1,1,1,0,0,0,0,2,3,2,255
 ------- FILE main.asm
-    257  fd79				   ClearTiaList
-    258  fd79		       04 05 07 08*	      byte.b	$04,$05,$07,$08,$0A,$0B,$0C,$0D,$0E,$0F,$15,$16,$17,$18,$19,$1A,$1B,$1C,$1D,$1E,$1F
-    259  fd8e		       20 21 22 23*	      byte.b	$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$2B
-    260  fd99				   ClearTiaEnd
-    261  fe00		       00 00 00 00*	      align	256
+    263  fd79				   ClearTiaList
+    264  fd79		       04 05 07 08*	      byte.b	$04,$05,$07,$08,$0A,$0B,$0C,$0D,$0E,$0F,$15,$16,$17,$18,$19,$1A,$1B,$1C,$1D,$1E,$1F
+    265  fd8e		       20 21 22 23*	      byte.b	$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$2B
+    266  fd99				   ClearTiaEnd
+    267  fe00		       00 00 00 00*	      align	256
 ------- FILE tables.inc LEVEL 2 PASS 2
       0  fe00					      include	"tables.inc"
       1  fe00				   DXLow
@@ -1140,10 +1146,10 @@
      33  fe84				   DoorTable8
      34  fe84		       1e 1e 12 12	      byte.b	30,30,18,18
 ------- FILE main.asm
-    263  fe88				   CodeEnd
-    264  fe88				  -	      if	* > $FF80
-    265  fe88				  -	      err
-    266  fe88					      endif
+    269  fe88				   CodeEnd
+    270  fe88				  -	      if	* > $FF80
+    271  fe88				  -	      err
+    272  fe88					      endif
 ------- FILE stubs.inc LEVEL 2 PASS 2
       0  fe88					      include	"stubs.inc"
       1  fe88							; F6 bank-switch stubs, identical addresses in all four banks.
