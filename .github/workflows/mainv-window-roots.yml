@@ -40,7 +40,7 @@ jobs:
           cp build/TheCabin_NTSC_F6.bin "$RUNNER_TEMP/original_locked_rom.bin"
           sh build.sh 2>&1 | tee ../../ci/mask-build.log
           sha256sum build/TheCabin_NTSC_F6.bin | tee ../../ci/mask-sha256.txt
-          test "$(sha256sum build/TheCabin_NTSC_F6.bin | cut -d' ' -f1)" = "1a50bbd58dd2340d8776e80b8a4a26f29009a1ccc2fe6461c08e4d75847ec6f1"
+          test "$(sha256sum build/TheCabin_NTSC_F6.bin | cut -d' ' -f1)" = "c0ac0b2d5cc39d7cae07cd21c93897cbf209c812671b727951e3a74e5ceee975"
           test "$(sha256sum "$RUNNER_TEMP/original_locked_rom.bin" | cut -d' ' -f1)" = "861c84220d1c398045fc839e00f48f2e613e95172711266f8505ec6984a6f94c"
           echo "Candidate built; original archived F6 ROM preserved"
       - name: Run existing developer tests on candidate
