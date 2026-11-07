@@ -23,7 +23,7 @@ sys.path.insert(0, str(EVIDENCE))
 import frame_timing as ft  # noqa: E402
 from py65.devices.mpu6502 import MPU  # noqa: E402
 
-EXPECTED_SHA256 = "c0ac0b2d5cc39d7cae07cd21c93897cbf209c812671b727951e3a74e5ceee975"
+EXPECTED_SHA256 = "612a906704776487336aba25d6659449930bd87c431c55ce8971dc5f62bc64ab"
 ROM = ROOT / "experiments" / "alpha1-two-monsters" / "build" / "TheCabin_NTSC_F6.bin"
 BANK2_SYM = ROOT / "experiments" / "alpha1-two-monsters" / "build" / "bank2.sym"
 OUTPUT = ROOT / "ci" / "mainv_window_root_probe_results.json"
