@@ -77,14 +77,21 @@ for y in range(192):
         base=ram['VineMap']+3*vr
         ramfed={2:f'${base:04X}',3:f'${base+1:04X}',4:f'${base+2:04X}'}
         extra=(('COLUPF',VINE_GREEN,34,38,None,5),('COLUPF2',0x22,58,59,None,5))
+    # Missile M1 bridges the black-window opening to the first VineMap row.
+    # Root column is 8 (x80..83), centered within black pixels x72..87.
+    if y == 25: extra=(('ENAM1',2,55,66,None,5),)
+    if y == 45: extra=(('COLUP1',0,52,65,'V3',6),)
+    if y == 144: extra=(('COLUP1',0xC6,63,69,None,5),)
+    if y == 145: extra=(('ENAM1',2,56,72,None,5),)
+    if y == 165: extra=(('ENAM1',0,55,66,None,5),)
     mid=TOP_END<y<=MID_END
     obj=38<=y<=MID_END
     # Cycles left after the last write: loop overhead, bank switch at segment ends, next group's ldx and WSYNC.
-    cap=53 if y==TOP_END else 55 if y==MID_END else 59 if mid else 65
+    cap=53 if y==TOP_END else 55 if y==MID_END else 72 if y==45 else 69 if y==144 else 59 if mid else 65
     p=raster.plan(cells,y,ramfed,blank_colour=0x24 if y==86 else 0x22,keep_colour=87<=y<=104 or vr is not None,
                   cap=cap,start=3 if obj else 0,girl=mid,extra=extra)
     segment='top' if y<=TOP_END else 'mid' if mid else 'bot'
-    special=y in (TOP_END,MID_END) or HUD_TOP<=y<HUD_TOP+HUD_LINES
+    special=y in (TOP_END,MID_END,46,144) or HUD_TOP<=y<HUD_TOP+HUD_LINES
     key=(segment,p,obj,mid and y<MID_END,special and y)
     rows.append((y,key,p))
 
@@ -116,12 +123,22 @@ for number,(y,key,count,p) in enumerate(groups):
     for reg,val,end,delay,source in p:
         lines.extend(raster.pad(delay))
         if source=='(GirlPtr),y':lines.append('        lda (GirlPtr),y')
+        elif source=='REG_A':pass
+        elif source=='V3':lines.append('        lda V3')
+        elif source and y==46 and source in ('$00CE','$00CF','$00D0'):
+            lines.append(f'        lda {source}')  # save three zero-page load cycles for M1 off
         elif source:lines.append(f'        lda.w {source}')
         else:lines.append(f'        lda #${val:02X}')
         lines.append(f'        sta ${raster.REG[reg]:02X} ; c{end}')
+        if y == 46 and reg == 'PF0' and end<=15:
+            # A is the PF0 value with D1 clear; switch off the top missile before vine body.
+            lines.append('        sta $1E ; M1 off, A & 2 = 0')
     lines.append('        iny')
     if prefetch:lines.append('        lda (ObjectPtr),y')
-    lines.extend(['        dex',f'        bne Row{number}'])
+    if y in (45,46,144):
+        pass  # one-line split; next group reloads X, save critical raster cycles
+    else:
+        lines.extend(['        dex',f'        bne Row{number}'])
     if y==TOP_END:lines.append('        jmp (KernelVec)')
     if y==MID_END:lines.append('        jmp ToB2Bottom')
 out['bot'].append('        jmp ToB0Overscan')
