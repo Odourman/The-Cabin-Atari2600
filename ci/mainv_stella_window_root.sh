@@ -5,7 +5,7 @@ ROM="$PWD/experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin"
 OUT="$PWD/ci/stella-window-root"
 mkdir -p "$OUT"
 sha256sum "$ROM" > "$OUT/rom-sha256.txt"
-test "$(sha256sum "$ROM" | awk '{print $1}')" = "1a50bbd58dd2340d8776e80b8a4a26f29009a1ccc2fe6461c08e4d75847ec6f1"
+test "$(sha256sum "$ROM" | awk '{print $1}')" = "c0ac0b2d5cc39d7cae07cd21c93897cbf209c812671b727951e3a74e5ceee975"
 echo "ROM_SHA256=$(cat "$OUT/rom-sha256.txt")"
 stella -rominfo "$ROM" > "$OUT/rominfo.log" 2>&1 || true
 echo "Stella ROM info:"
