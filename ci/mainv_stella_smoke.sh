@@ -14,15 +14,19 @@ export SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy
 stella -fullscreen 0 -vsync 0 -video software -autopause 0 -bs F6 -audio.enabled 0 "$ROM" > "$OUT/stella-runtime.log" 2>&1 &
 SPID=$!
 trap 'kill "$SPID" 2>/dev/null || true; wait "$SPID" 2>/dev/null || true' EXIT
-sleep 3
-if ! kill -0 "$SPID" 2>/dev/null; then
-  echo "STELLA_EXITED_EARLY"
-  cat "$OUT/stella-runtime.log"
-  exit 2
-fi
-WIN="$(xdotool search --onlyvisible --pid "$SPID" 2>/dev/null | tail -1 || true)"
-if [ -z "$WIN" ]; then WIN="$(xdotool search --onlyvisible --name '[Ss]tella' 2>/dev/null | tail -1 || true)"; fi
-if [ -z "$WIN" ]; then WIN="$(xdotool search --onlyvisible --name '.' 2>/dev/null | tail -1 || true)"; fi
+# Xvfb/SDL startup time varies on GitHub runners; poll rather than assuming 3 seconds.
+WIN=""
+for attempt in $(seq 1 30); do
+  if ! kill -0 "$SPID" 2>/dev/null; then
+    echo "STELLA_EXITED_EARLY"
+    cat "$OUT/stella-runtime.log"
+    exit 2
+  fi
+  WIN="$(xdotool search --onlyvisible --pid "$SPID" 2>/dev/null | tail -1 || true)"
+  if [ -z "$WIN" ]; then WIN="$(xdotool search --onlyvisible --name '[Ss]tella' 2>/dev/null | tail -1 || true)"; fi
+  if [ -n "$WIN" ]; then break; fi
+  sleep 0.5
+done
 if [ -z "$WIN" ]; then
   echo "STELLA_WINDOW_NOT_FOUND"
   xdotool search --name '.' 2>&1 | head -30 || true
