@@ -247,7 +247,7 @@ Overscan
         jmp Frame
         include "combat.inc"
 ClearTiaList
-        byte $04,$05,$07,$08,$0A,$0B,$0C,$0D,$0E,$0F,$1B,$1C,$1D,$1E,$1F
+        byte $04,$05,$07,$08,$0A,$0B,$0C,$0D,$0E,$0F,$15,$16,$17,$18,$19,$1A,$1B,$1C,$1D,$1E,$1F
         byte $20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$2B
 ClearTiaEnd
         align 256

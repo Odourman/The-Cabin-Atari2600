@@ -1,6 +1,14 @@
 ; Combat, doors, clock and per-frame render selection (bank 0, overscan).
 ; Monster 0 belongs to the left door, monster 1 to the right door.
 HudInk = $00
+SfxSwing = 0
+SfxHit = 1
+SfxKill = 2
+SfxDoorBreak = 3
+SfxDoorClose = 4
+SfxDeath = 5
+SfxVineCut = 6
+SfxCapture = 7
 AxeColour = $0C
 MonsterColour = $66
 TipColour = $CE
@@ -47,6 +55,7 @@ InitDoors
 Combat
         sta $02
         jsr NextRand
+        jsr UpdateSound
         lda Dead
         beq CombatLive
         jmp CombatDead
@@ -82,7 +91,9 @@ StartSwing
         sta PreviousFire
         lda #0
         sta SwingHit
-        beq FireDone
+        lda #SfxSwing
+        jsr PlaySfx
+        jmp FireDone
 FireReleased
         lda #0
         sta PreviousFire
@@ -149,26 +160,19 @@ ChaseVertical
 ChaseSet
         sta ChaseDir,x
 ChaseReady
-        lda Tick
-        and #3
-        bne MonsterMoved
+        ; Brief stun after a hit; otherwise advance by the monster's own speed (x/256 px per frame).
+        lda Stun,x
+        beq NotStunned
+        dec Stun,x
+        jmp MonsterMoved
+NotStunned
+        lda SpeedAcc,x
+        clc
+        adc Speed,x
+        sta SpeedAcc,x
+        bcc MonsterMoved
         ldy ChaseDir,x
-        lda MonsterX,x
-        clc
-        adc MonsterDX,y
-        cmp #28
-        bcc MonsterMoved
-        cmp #125
-        bcs MonsterMoved
-        sta MonsterX,x
-        lda MonsterY,x
-        clc
-        adc MonsterDY,y
-        cmp #46
-        bcc MonsterMoved
-        cmp #135
-        bcs MonsterMoved
-        sta MonsterY,x
+        jsr MoveMonster
 MonsterMoved
         lda MonsterX,x
         sec
@@ -194,6 +198,8 @@ BodyY
         sta Dead
         lda #0
         sta Swing
+        lda #SfxDeath
+        jsr PlaySfx
 ContactDone
         lda Swing
         beq HitDone
@@ -230,8 +236,23 @@ ContactDone
         lda #1
         sta SwingHit
         dec HP,x
-        bne HitDone
+        beq Killed
+        ; Survived: small push away from the girl and a brief stun.
+        lda #8
+        sta Stun,x
+        ldy AttackDir
+        lda KnockDir,y
+        tay
+        jsr MoveMonster
+        jsr MoveMonster
+        jsr MoveMonster
+        lda #SfxHit
+        jsr PlaySfx
+        jmp HitDone
+Killed
         jsr SetDoorWait
+        lda #SfxKill
+        jsr PlaySfx
 HitDone
         jmp MonsterNext
 DoorTouch
@@ -256,6 +277,8 @@ DoorDistance
         bcs NoTouch
         lda #0
         sta DoorOpen,x
+        lda #SfxDoorClose
+        jsr PlaySfx
         lda HP,x
         bne NoTouch
         lda DoorTimer,x
@@ -270,8 +293,52 @@ NoTouch
         bpl DoorTouchLoop
         jmp RenderStart
 EnterMonster
-        lda #1
+        ; Toughness 1-5 (4-5 rare early) and speed are drawn independently;
+        ; both drift up very slowly with survival minutes.
+        jsr NextRand
+        and #63
+        tay
+        lda HpTable,y
         sta HP,x
+        lda MinBin
+        cmp #10
+        bcc HpBias
+        lda #10
+HpBias
+        asl
+        asl
+        asl
+        asl
+        sta Temp
+        jsr NextRand
+        cmp Temp
+        bcs HpDone
+        lda HP,x
+        cmp #5
+        bcs HpDone
+        inc HP,x
+HpDone
+        lda MinBin
+        cmp #12
+        bcc SpeedBias
+        lda #12
+SpeedBias
+        asl
+        asl
+        asl
+        sta Temp
+        jsr NextRand
+        and #63
+        clc
+        adc #64
+        adc Temp
+        sta Speed,x
+        lda #0
+        sta Stun,x
+        sta SpeedAcc,x
+        lda #SfxDoorBreak
+        jsr PlaySfx
+        lda #1
         sta DoorOpen,x
         lda #90
         sta MonsterY,x
@@ -281,8 +348,11 @@ EnterMonster
         sta ChaseDir,x
         rts
 SetDoorWait
-        ; Open door: OpenWait+0..15 units. Closed: ClosedWait+0..46 units.
+        ; Normal (left difficulty B): open OpenWait+0..15, closed ClosedWait+0..46 units.
+        ; Expert (A): open 15+0..10, closed 52+0..31 units.
         jsr NextRand
+        bit $0282
+        bvs ExpertWait
         lda DoorOpen,x
         beq LongWait
         lda Rand
@@ -302,6 +372,91 @@ LongWait
         adc Temp
         adc #ClosedWait
         sta DoorTimer,x
+        rts
+ExpertWait
+        lda DoorOpen,x
+        beq ExpertLong
+        lda Rand
+        and #7
+        sta Temp
+        jsr NextRand
+        and #3
+        clc
+        adc Temp
+        adc #15
+        sta DoorTimer,x
+        rts
+ExpertLong
+        lda Rand
+        and #31
+        clc
+        adc #52
+        sta DoorTimer,x
+        rts
+MoveMonster
+        ; One pixel in direction Y if the room allows it; X = monster.
+        lda MonsterX,x
+        clc
+        adc MonsterDX,y
+        cmp #28
+        bcc MoveBlocked
+        cmp #125
+        bcs MoveBlocked
+        sta Temp3
+        lda MonsterY,x
+        clc
+        adc MonsterDY,y
+        cmp #46
+        bcc MoveBlocked
+        cmp #135
+        bcs MoveBlocked
+        sta MonsterY,x
+        lda Temp3
+        sta MonsterX,x
+MoveBlocked
+        rts
+PlaySfx
+        ; A = effect. Preserves X.
+        tay
+        lda SfxChan,y
+        bne SfxChannel1
+        lda SfxCtrl,y
+        sta $15
+        lda SfxFreq,y
+        sta $17
+        lda SfxLen,y
+        sta SndA
+        rts
+SfxChannel1
+        lda SfxCtrl,y
+        sta $16
+        lda SfxFreq,y
+        sta $18
+        lda SfxLen,y
+        sta SndB
+        rts
+UpdateSound
+        ldy #0
+        lda SndA
+        beq SetVolume0
+        dec SndA
+        ldy #6
+SetVolume0
+        sty $19
+        ldy #0
+        lda SndB
+        beq SetVolume1
+        dec SndB
+        ldy #6
+        lda Dead
+        beq SetVolume1
+        ; Death sound falls in pitch.
+        lsr
+        clc
+        adc #4
+        sta $18
+SetVolume1
+        sty $1A
         rts
 NextRand
         lda Rand
@@ -487,5 +642,20 @@ AxePage
         byte >Pair1,>Pair1,>Pair1,>Pair2
 AxeBase
         byte 0,0,128,0
+KnockDir
+        byte 1,0,3,2
+HpTable
+        byte 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+        byte 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+        byte 3,3,3,3,3,3,3,3,3,3,3,3
+        byte 4,4,5
+SfxChan
+        byte 0,0,0,1,1,1,0,1
+SfxCtrl
+        byte 8,4,12,3,2,12,8,4
+SfxFreq
+        byte 2,12,18,28,6,4,10,20
+SfxLen
+        byte 4,6,12,18,4,48,6,10
 AimTable
         byte 1,1,1,1,1,1,1,1,0,0,0,0,2,3,2,255

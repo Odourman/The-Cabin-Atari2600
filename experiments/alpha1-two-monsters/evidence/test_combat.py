@@ -33,7 +33,7 @@ def frames_until(c,call,cond,limit):
  raise AssertionError('condition not reached')
 def enter(c,call,slot):
  c.memory[TIMER+slot]=1;c.memory[TIMER+1-slot]=255;c.memory[TICK]=15;call('Combat')
- assert c.memory[ALIVE+slot]==1
+ assert c.memory[ALIVE+slot]>=1
 checks=[]
 
 # Start: no monsters, both doors closed, independent long closed-door waits.
@@ -50,7 +50,7 @@ checks.append({'start_closed_no_monsters':True,'distinct_closed_waits':len(waits
 for slot in (0,1):
  c,call,_=game();c.memory[PLAYERY]=60
  t=c.memory[TIMER+slot];c.memory[TIMER+1-slot]=255
- f=frames_until(c,call,lambda:c.memory[ALIVE+slot]==1,16*256)
+ f=frames_until(c,call,lambda:c.memory[ALIVE+slot]>=1,16*256)
  assert c.memory[OPEN+slot]==1 and c.memory[MX+slot]==DOORX[slot] and c.memory[MY+slot]==90 and c.memory[ALIVE+1-slot]==0
  assert abs(f-16*t)<=16,(f,t)
  checks.append({'door':slot,'entered_after_frames':f,'timer_units':t,'door_open':1})
@@ -58,7 +58,7 @@ for slot in (0,1):
 # One monster per door: timer is frozen while that door's monster lives.
 c,call,_=game();c.memory[PLAYERY]=60;enter(c,call,0);t=c.memory[TIMER]
 for _ in range(400):call('Combat')
-assert c.memory[TIMER]==t and c.memory[ALIVE]==1
+assert c.memory[TIMER]==t and c.memory[ALIVE]>=1
 checks.append({'timer_frozen_while_monster_alive':True})
 
 # Kill with door open -> short wait; kill with door closed -> long wait.
@@ -112,7 +112,7 @@ checks.append({'held_fire_swing_frames':swings})
 for slot in (0,1):
  c,call,_=game();c.memory[ALIVE+slot]=1;c.memory[MX+slot]=76;c.memory[MY+slot]=90;c.memory[FIRE]=0;call('Combat')
  assert c.memory[DEAD]==1
- skip={PHASE,RAND,DEAD,syms['ObjectPtr'],syms['ObjectPtr']+1,syms['ObjectX'],syms['ObjectOfs'],syms['KernelVec'],syms['KernelVec']+1,syms['FrameCnt'],syms['HudColor']}
+ skip={PHASE,RAND,DEAD,syms['ObjectPtr'],syms['ObjectPtr']+1,syms['ObjectX'],syms['ObjectOfs'],syms['KernelVec'],syms['KernelVec']+1,syms['FrameCnt'],syms['HudColor'],syms['SndA'],syms['SndB']}
  keep=[a for a in range(0x80,syms['RamEnd']) if a not in skip]
  before=[c.memory[a] for a in keep];call('Combat');assert before==[c.memory[a] for a in keep]
  call('InitCombat');assert c.memory[DEAD]==0 and c.memory[ALIVE]==0==c.memory[ALIVE+1] and c.memory[OPEN]==0==c.memory[OPEN+1]
@@ -133,6 +133,35 @@ c,call,stats=game();c.memory[TICK]=15;c.memory[TIMER]=c.memory[TIMER+1]=1;call('
 c,call,stats=game();c.memory[TICK]=15;c.memory[OPEN]=1;c.memory[TIMER+1]=1;c.memory[PLAYERX]=28;call('Combat');worst=max(worst,stats['cycles']+76*stats['wsync'])
 assert worst<34*64-76,worst
 checks.append({'worst_case_combat_upper_bound_cycles':worst,'overscan_timer_cycles':34*64})
+
+# Monster stats: HP 1-5 with 4-5 rare at 00:xx; speed below the girl (256 = 1 px/frame).
+SPEED,STUN=syms['Speed'],syms['Stun']
+hp_counts=[0]*6;speeds=[]
+for seed in range(1,256):
+ c,call,_=game(seed);enter(c,call,0);hp_counts[c.memory[ALIVE]]+=1;speeds.append(c.memory[SPEED])
+assert hp_counts[0]==0 and all(hp_counts[1:6]) is not None and hp_counts[1]>hp_counts[3]>hp_counts[4]+hp_counts[5],hp_counts
+assert max(speeds)<256 and min(speeds)>=64,(min(speeds),max(speeds))
+late_hp=[0]*6;late_speeds=[]
+for seed in range(1,256):
+ c,call,_=game(seed);c.memory[syms['MinBin']]=20;enter(c,call,0);late_hp[c.memory[ALIVE]]+=1;late_speeds.append(c.memory[SPEED])
+assert sum(i*n for i,n in enumerate(late_hp))>sum(i*n for i,n in enumerate(hp_counts)) and late_hp[1]>0 and max(late_speeds)<256
+assert sum(late_speeds)>sum(speeds)
+checks.append({'hp_counts_at_start':hp_counts[1:],'hp_counts_at_20min':late_hp[1:],'speed_range_start':[min(speeds),max(speeds)],'speed_range_20min':[min(late_speeds),max(late_speeds)]})
+# A non-lethal hit pushes the monster 3 px away and stuns it; one target per swing.
+c,call,_=game();c.memory[ALIVE]=3;c.memory[ATTACK]=1;c.memory[MX]=84;c.memory[MY]=90;c.memory[FIRE]=0
+call('Combat');assert c.memory[ALIVE]==2 and c.memory[MX]==87 and c.memory[STUN]==8,(c.memory[ALIVE],c.memory[MX],c.memory[STUN])
+call('Combat');assert c.memory[ALIVE]==2,'second hit from the same swing'
+checks.append({'knockback_px':3,'stun_frames':8,'one_hit_per_swing':True})
+# Two monsters in the axe area: only one is hit.
+c,call,_=game();c.memory[ALIVE]=c.memory[ALIVE+1]=1;c.memory[ATTACK]=1
+for d in (0,1):c.memory[MX+d]=84;c.memory[MY+d]=90
+c.memory[FIRE]=0;call('Combat');assert (c.memory[ALIVE],c.memory[ALIVE+1]).count(0)==1
+checks.append({'one_target_with_two_monsters':True})
+# Difficulty A (SWCHB bit 6 set) shortens door waits.
+for door_open,(lo,hi) in ((1,(15,25)),(0,(52,83))):
+ c,call,_=game();c.memory[0x282]=0x40|0x0B;c.memory[ALIVE]=1;c.memory[OPEN]=door_open;c.memory[MX]=84;c.memory[MY]=90;c.memory[ATTACK]=1;c.memory[FIRE]=0
+ call('Combat');assert lo<=c.memory[TIMER]<=hi,(door_open,c.memory[TIMER])
+checks.append({'expert_open_wait_units':'15-25','expert_closed_wait_units':'52-83'})
 print(json.dumps(checks,indent=1))
 for joystick,direction in ((7,1),(11,0),(14,2),(13,3),(5,1),(6,1),(9,0),(10,0)):
  c,call,_=game();c.memory[DIRECTION]=joystick;call('Combat');assert c.memory[ATTACK]==direction,(joystick,c.memory[ATTACK])

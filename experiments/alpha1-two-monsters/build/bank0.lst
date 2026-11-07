@@ -84,9 +84,9 @@
      18  f007		       85 01		      sta	$01
      19  f009		       a9 00		      lda	#0
      20  f00b		       85 00		      sta	$00
-     21  f00d		       a2 19		      ldx	#ClearTiaEnd-ClearTiaList-1
+     21  f00d		       a2 1f		      ldx	#ClearTiaEnd-ClearTiaList-1
      22  f00f				   ClearTia
-     23  f00f		       bc 65 fb 	      ldy	ClearTiaList,x
+     23  f00f		       bc c9 fc 	      ldy	ClearTiaList,x
      24  f012		       99 00 00 	      sta	$00,y
      25  f015		       ca		      dex
      26  f016		       10 f7		      bpl	ClearTia
@@ -133,7 +133,7 @@
      67  f05d		       4a		      lsr
      68  f05e		       aa		      tax
      69  f05f		       86 89		      stx	Direction
-     70  f061		       bd 40 fc 	      lda	FaceTable,x
+     70  f061		       bd 40 fd 	      lda	FaceTable,x
      71  f064		       30 05		      bmi	UpdateXLine
      72  f066		       85 88		      sta	Facing
      73  f068		       4c 6b f0 	      jmp	UpdateXLine
@@ -150,10 +150,10 @@
      84  f07d		       85 02		      sta	$02
      85  f07f		       18		      clc
      86  f080		       a5 81		      lda	XFrac
-     87  f082		       7d 00 fc 	      adc	DXLow,x
+     87  f082		       7d 00 fd 	      adc	DXLow,x
      88  f085		       85 81		      sta	XFrac
      89  f087		       a5 80		      lda	PlayerX
-     90  f089		       7d 10 fc 	      adc	DXHigh,x
+     90  f089		       7d 10 fd 	      adc	DXHigh,x
      91  f08c		       c9 1c		      cmp	#28
      92  f08e		       90 08		      bcc	XMin
      93  f090		       c9 7c		      cmp	#124
@@ -171,10 +171,10 @@
     105  f0a2				   UpdateY
     106  f0a2		       18		      clc
     107  f0a3		       a5 83		      lda	YFrac
-    108  f0a5		       7d 20 fc 	      adc	DYLow,x
+    108  f0a5		       7d 20 fd 	      adc	DYLow,x
     109  f0a8		       85 83		      sta	YFrac
     110  f0aa		       a5 82		      lda	PlayerY
-    111  f0ac		       7d 30 fc 	      adc	DYHigh,x
+    111  f0ac		       7d 30 fd 	      adc	DYHigh,x
     112  f0af		       c9 2e		      cmp	#46
     113  f0b1		       90 08		      bcc	YMin
     114  f0b3		       c9 86		      cmp	#134
@@ -281,9 +281,9 @@
     215  f14d				   WrapStepB
     216  f14d		       a2 02		      ldx	#2
     217  f14f				   PoseReady
-    218  f14f		       bd 50 fc 	      lda	PoseLo,x
+    218  f14f		       bd 50 fd 	      lda	PoseLo,x
     219  f152		       85 8a		      sta	GirlPtr
-    220  f154		       bd 55 fc 	      lda	PoseHi,x
+    220  f154		       bd 55 fd 	      lda	PoseHi,x
     221  f157		       85 8b		      sta	GirlPtr+1
     222  f159		       a2 1c		      ldx	#VBlankLines
     223  f15b				   Blank
@@ -316,543 +316,713 @@
       1  f824							; Combat, doors, clock and per-frame render selection (bank 0, overscan).
       2  f824							; Monster 0 belongs to the left door, monster 1 to the right door.
       3  f824		       00 00	   HudInk     =	$00
-      4  f824		       00 0c	   AxeColour  =	$0C
-      5  f824		       00 66	   MonsterColour =	$66
-      6  f824		       00 ce	   TipColour  =	$CE
-      7  f824				   InitCombat
-      8  f824							; Clear all game state after the girl's position block, keep Rand.
-      9  f824		       a9 00		      lda	#0
-     10  f826		       a2 11		      ldx	#Rand-Dead-1
-     11  f828				   InitState
-     12  f828		       95 8d		      sta	Dead,x
-     13  f82a		       ca		      dex
-     14  f82b		       10 fb		      bpl	InitState
-     15  f82d		       a2 4e		      ldx	#RamEnd-Temp3-1
-     16  f82f				   InitState2
-     17  f82f		       95 a0		      sta	Temp3,x
-     18  f831		       ca		      dex
-     19  f832		       10 fb		      bpl	InitState2
-     20  f834		       a9 10		      lda	#16
-     21  f836		       85 97		      sta	ObjectOfs
-     22  f838		       20 19 fb 	      jsr	UseMonsterKernel
-     23  f83b		       a9 01		      lda	#1
-     24  f83d		       85 8f		      sta	AttackDir
-     25  f83f		       a5 9f		      lda	Rand
-     26  f841		       d0 04		      bne	SeedReady
-     27  f843		       a9 01		      lda	#1
-     28  f845		       85 9f		      sta	Rand
-     29  f847				   SeedReady
-     30  f847		       a2 01		      ldx	#MonsterCount-1
-     31  f849				   InitDoors
-     32  f849		       20 fa f9 	      jsr	SetDoorWait
-     33  f84c		       ca		      dex
-     34  f84d		       10 fa		      bpl	InitDoors
-     35  f84f		       20 4c fa 	      jsr	PrepareDoors
-     36  f852		       a9 f8		      lda	#>Pair1
-     37  f854		       85 95		      sta	ObjectPtr+1
-     38  f856		       a9 66		      lda	#MonsterColour
-     39  f858		       85 07		      sta	$07
-     40  f85a		       a9 00		      lda	#HudInk
-     41  f85c		       85 bf		      sta	HudColor
-     42  f85e		       a9 00		      lda	#0
-     43  f860		       85 04		      sta	$04
-     44  f862		       85 05		      sta	$05
-     45  f864		       85 0c		      sta	$0C
-     46  f866		       60		      rts
-     47  f867				   Combat
-     48  f867		       85 02		      sta	$02
-     49  f869		       20 20 fa 	      jsr	NextRand
-     50  f86c		       a5 8d		      lda	Dead
-     51  f86e		       f0 03		      beq	CombatLive
-     52  f870		       4c 80 fa 	      jmp	CombatDead
-     53  f873				   CombatLive
-     54  f873		       20 2a fa 	      jsr	ClockTick
-     55  f876		       e6 8e		      inc	Tick
-     56  f878		       a6 89		      ldx	Direction
-     57  f87a		       bd 55 fb 	      lda	AimTable,x
-     58  f87d		       30 02		      bmi	AimDone
-     59  f87f		       85 8f		      sta	AttackDir
-     60  f881				   AimDone
-     61  f881		       a5 90		      lda	Cooldown
-     62  f883		       f0 02		      beq	CoolReady
-     63  f885		       c6 90		      dec	Cooldown
-     64  f887				   CoolReady
-     65  f887		       a5 91		      lda	Swing
-     66  f889		       f0 02		      beq	SwingDone
-     67  f88b		       c6 91		      dec	Swing
-     68  f88d				   SwingDone
-     69  f88d		       a5 0c		      lda	$0C
-     70  f88f		       29 80		      and	#$80
-     71  f891		       d0 1a		      bne	FireReleased
-     72  f893		       a5 92		      lda	PreviousFire
-     73  f895		       f0 04		      beq	StartSwing
-     74  f897		       a5 90		      lda	Cooldown
-     75  f899		       d0 16		      bne	FireDone
-     76  f89b				   StartSwing
-     77  f89b		       a9 10		      lda	#16
-     78  f89d		       85 90		      sta	Cooldown
-     79  f89f		       a9 06		      lda	#6
-     80  f8a1		       85 91		      sta	Swing
-     81  f8a3		       a9 01		      lda	#1
-     82  f8a5		       85 92		      sta	PreviousFire
-     83  f8a7		       a9 00		      lda	#0
-     84  f8a9		       85 93		      sta	SwingHit
-     85  f8ab		       f0 04		      beq	FireDone
-     86  f8ad				   FireReleased
-     87  f8ad		       a9 00		      lda	#0
-     88  f8af		       85 92		      sta	PreviousFire
-     89  f8b1				   FireDone
-     90  f8b1		       a6 8f		      ldx	AttackDir
-     91  f8b3		       a5 80		      lda	PlayerX
-     92  f8b5		       18		      clc
-     93  f8b6		       7d 41 fb 	      adc	AxeDX,x
-     94  f8b9		       85 9d		      sta	AxeX
-     95  f8bb		       a5 82		      lda	PlayerY
-     96  f8bd		       18		      clc
-     97  f8be		       7d 45 fb 	      adc	AxeDY,x
-     98  f8c1		       85 9e		      sta	AxeY
-     99  f8c3		       a2 01		      ldx	#MonsterCount-1
-    100  f8c5				   MonsterLoop
-    101  f8c5		       b5 a5		      lda	HP,x
-    102  f8c7		       d0 13		      bne	MonsterLive
-    103  f8c9							; Door timer runs only while this door's monster is gone.
-    104  f8c9		       a5 8e		      lda	Tick
-    105  f8cb		       29 0f		      and	#15
-    106  f8cd		       d0 07		      bne	MonsterNext
-    107  f8cf		       d6 a9		      dec	DoorTimer,x
-    108  f8d1		       d0 03		      bne	MonsterNext
-    109  f8d3		       20 e7 f9 	      jsr	EnterMonster
-    110  f8d6				   MonsterNext
-    111  f8d6		       ca		      dex
-    112  f8d7		       10 ec		      bpl	MonsterLoop
-    113  f8d9		       4c ae f9 	      jmp	DoorTouch
-    114  f8dc				   MonsterLive
-    115  f8dc		       a5 8e		      lda	Tick
-    116  f8de		       29 0f		      and	#15
-    117  f8e0		       d0 36		      bne	ChaseReady
-    118  f8e2		       a5 80		      lda	PlayerX
-    119  f8e4		       38		      sec
-    120  f8e5		       f5 a1		      sbc	MonsterX,x
-    121  f8e7		       b0 05		      bcs	ChasePositive
-    122  f8e9		       49 ff		      eor	#$FF
-    123  f8eb		       18		      clc
-    124  f8ec		       69 01		      adc	#1
-    125  f8ee				   ChasePositive
-    126  f8ee		       85 9b		      sta	Temp
-    127  f8f0		       a5 82		      lda	PlayerY
-    128  f8f2		       38		      sec
-    129  f8f3		       f5 a3		      sbc	MonsterY,x
-    130  f8f5		       b0 05		      bcs	ChaseYPositive
-    131  f8f7		       49 ff		      eor	#$FF
-    132  f8f9		       18		      clc
-    133  f8fa		       69 01		      adc	#1
-    134  f8fc				   ChaseYPositive
-    135  f8fc		       c5 9b		      cmp	Temp
-    136  f8fe		       b0 0c		      bcs	ChaseVertical
-    137  f900		       a5 80		      lda	PlayerX
-    138  f902		       d5 a1		      cmp	MonsterX,x
-    139  f904		       a9 00		      lda	#0
-    140  f906		       b0 0e		      bcs	ChaseSet
-    141  f908		       a9 01		      lda	#1
-    142  f90a		       d0 0a		      bne	ChaseSet
-    143  f90c				   ChaseVertical
-    144  f90c		       a5 82		      lda	PlayerY
-    145  f90e		       d5 a3		      cmp	MonsterY,x
-    146  f910		       a9 02		      lda	#2
-    147  f912		       b0 02		      bcs	ChaseSet
-    148  f914		       a9 03		      lda	#3
-    149  f916				   ChaseSet
-    150  f916		       95 a7		      sta	ChaseDir,x
-    151  f918				   ChaseReady
-    152  f918		       a5 8e		      lda	Tick
-    153  f91a		       29 03		      and	#3
-    154  f91c		       d0 22		      bne	MonsterMoved
-    155  f91e		       b4 a7		      ldy	ChaseDir,x
-    156  f920		       b5 a1		      lda	MonsterX,x
-    157  f922		       18		      clc
-    158  f923		       79 39 fb 	      adc	MonsterDX,y
-    159  f926		       c9 1c		      cmp	#28
-    160  f928		       90 16		      bcc	MonsterMoved
-    161  f92a		       c9 7d		      cmp	#125
-    162  f92c		       b0 12		      bcs	MonsterMoved
-    163  f92e		       95 a1		      sta	MonsterX,x
-    164  f930		       b5 a3		      lda	MonsterY,x
-    165  f932		       18		      clc
-    166  f933		       79 3d fb 	      adc	MonsterDY,y
-    167  f936		       c9 2e		      cmp	#46
-    168  f938		       90 06		      bcc	MonsterMoved
-    169  f93a		       c9 87		      cmp	#135
-    170  f93c		       b0 02		      bcs	MonsterMoved
-    171  f93e		       95 a3		      sta	MonsterY,x
-    172  f940				   MonsterMoved
-    173  f940		       b5 a1		      lda	MonsterX,x
-    174  f942		       38		      sec
-    175  f943		       e5 80		      sbc	PlayerX
-    176  f945		       b0 05		      bcs	BodyX
-    177  f947		       49 ff		      eor	#$FF
-    178  f949		       18		      clc
-    179  f94a		       69 01		      adc	#1
-    180  f94c				   BodyX
-    181  f94c		       c9 08		      cmp	#8
-    182  f94e		       b0 18		      bcs	ContactDone
-    183  f950		       b5 a3		      lda	MonsterY,x
-    184  f952		       38		      sec
-    185  f953		       e5 82		      sbc	PlayerY
-    186  f955		       b0 05		      bcs	BodyY
-    187  f957		       49 ff		      eor	#$FF
-    188  f959		       18		      clc
-    189  f95a		       69 01		      adc	#1
-    190  f95c				   BodyY
-    191  f95c		       c9 0c		      cmp	#12
-    192  f95e		       b0 08		      bcs	ContactDone
-    193  f960		       a9 01		      lda	#1
-    194  f962		       85 8d		      sta	Dead
-    195  f964		       a9 00		      lda	#0
-    196  f966		       85 91		      sta	Swing
-    197  f968				   ContactDone
-    198  f968		       a5 91		      lda	Swing
-    199  f96a		       f0 3f		      beq	HitDone
-    200  f96c		       a5 93		      lda	SwingHit
-    201  f96e		       d0 3b		      bne	HitDone
-    202  f970		       a5 8d		      lda	Dead
-    203  f972		       d0 37		      bne	HitDone
-    204  f974							; Half-open AABB: axe 8x8 at [x,x+8),[y,y+8), monster 8x12.
-    205  f974		       a5 9d		      lda	AxeX
-    206  f976		       18		      clc
-    207  f977		       69 08		      adc	#8
-    208  f979		       d5 a1		      cmp	MonsterX,x
-    209  f97b		       90 2e		      bcc	HitDone
-    210  f97d		       f0 2c		      beq	HitDone
-    211  f97f		       b5 a1		      lda	MonsterX,x
-    212  f981		       18		      clc
-    213  f982		       69 08		      adc	#8
-    214  f984		       c5 9d		      cmp	AxeX
-    215  f986		       90 23		      bcc	HitDone
-    216  f988		       f0 21		      beq	HitDone
-    217  f98a		       a5 9e		      lda	AxeY
-    218  f98c		       18		      clc
-    219  f98d		       69 08		      adc	#8
-    220  f98f		       d5 a3		      cmp	MonsterY,x
-    221  f991		       90 18		      bcc	HitDone
-    222  f993		       f0 16		      beq	HitDone
-    223  f995		       b5 a3		      lda	MonsterY,x
-    224  f997		       18		      clc
-    225  f998		       69 0c		      adc	#12
-    226  f99a		       c5 9e		      cmp	AxeY
-    227  f99c		       90 0d		      bcc	HitDone
-    228  f99e		       f0 0b		      beq	HitDone
-    229  f9a0							; One target per swing.
-    230  f9a0		       a9 01		      lda	#1
-    231  f9a2		       85 93		      sta	SwingHit
-    232  f9a4		       d6 a5		      dec	HP,x
-    233  f9a6		       d0 03		      bne	HitDone
-    234  f9a8		       20 fa f9 	      jsr	SetDoorWait
-    235  f9ab				   HitDone
-    236  f9ab		       4c d6 f8 	      jmp	MonsterNext
-    237  f9ae				   DoorTouch
-    238  f9ae							; Touching an open door closes it; a running timer gets extra wait.
-    239  f9ae		       a2 01		      ldx	#MonsterCount-1
-    240  f9b0				   DoorTouchLoop
-    241  f9b0		       b5 ab		      lda	DoorOpen,x
-    242  f9b2		       f0 2d		      beq	NoTouch
-    243  f9b4		       a5 82		      lda	PlayerY
-    244  f9b6		       c9 4c		      cmp	#76
-    245  f9b8		       90 27		      bcc	NoTouch
-    246  f9ba		       c9 69		      cmp	#105
-    247  f9bc		       b0 23		      bcs	NoTouch
-    248  f9be		       a5 80		      lda	PlayerX
-    249  f9c0		       38		      sec
-    250  f9c1		       fd 37 fb 	      sbc	DoorX,x
-    251  f9c4		       b0 04		      bcs	DoorDistance
-    252  f9c6		       49 ff		      eor	#$FF
-    253  f9c8		       69 01		      adc	#1
-    254  f9ca				   DoorDistance
-    255  f9ca		       c9 02		      cmp	#2
-    256  f9cc		       b0 13		      bcs	NoTouch
-    257  f9ce		       a9 00		      lda	#0
-    258  f9d0		       95 ab		      sta	DoorOpen,x
-    259  f9d2		       b5 a5		      lda	HP,x
-    260  f9d4		       d0 0b		      bne	NoTouch
-    261  f9d6		       b5 a9		      lda	DoorTimer,x
-    262  f9d8		       18		      clc
-    263  f9d9		       69 2d		      adc	#CloseBonus
-    264  f9db		       90 02		      bcc	BonusStore
-    265  f9dd		       a9 ff		      lda	#255
-    266  f9df				   BonusStore
-    267  f9df		       95 a9		      sta	DoorTimer,x
-    268  f9e1				   NoTouch
-    269  f9e1		       ca		      dex
-    270  f9e2		       10 cc		      bpl	DoorTouchLoop
-    271  f9e4		       4c a0 fa 	      jmp	RenderStart
-    272  f9e7				   EnterMonster
-    273  f9e7		       a9 01		      lda	#1
-    274  f9e9		       95 a5		      sta	HP,x
-    275  f9eb		       95 ab		      sta	DoorOpen,x
-    276  f9ed		       a9 5a		      lda	#90
-    277  f9ef		       95 a3		      sta	MonsterY,x
-    278  f9f1		       bd 37 fb 	      lda	DoorX,x
-    279  f9f4		       95 a1		      sta	MonsterX,x
-    280  f9f6		       8a		      txa
-    281  f9f7		       95 a7		      sta	ChaseDir,x
-    282  f9f9		       60		      rts
-    283  f9fa				   SetDoorWait
-    284  f9fa							; Open door: OpenWait+0..15 units. Closed: ClosedWait+0..46 units.
-    285  f9fa		       20 20 fa 	      jsr	NextRand
-    286  f9fd		       b5 ab		      lda	DoorOpen,x
-    287  f9ff		       f0 0a		      beq	LongWait
-    288  fa01		       a5 9f		      lda	Rand
-    289  fa03		       29 0f		      and	#15
-    290  fa05		       18		      clc
-    291  fa06		       69 16		      adc	#OpenWait
-    292  fa08		       95 a9		      sta	DoorTimer,x
-    293  fa0a		       60		      rts
-    294  fa0b				   LongWait
-    295  fa0b		       a5 9f		      lda	Rand
-    296  fa0d		       29 1f		      and	#31
-    297  fa0f		       85 9b		      sta	Temp
-    298  fa11		       20 20 fa 	      jsr	NextRand
-    299  fa14		       a5 9f		      lda	Rand
-    300  fa16		       29 0f		      and	#15
-    301  fa18		       18		      clc
-    302  fa19		       65 9b		      adc	Temp
-    303  fa1b		       69 43		      adc	#ClosedWait
-    304  fa1d		       95 a9		      sta	DoorTimer,x
-    305  fa1f		       60		      rts
-    306  fa20				   NextRand
-    307  fa20		       a5 9f		      lda	Rand
-    308  fa22		       4a		      lsr
-    309  fa23		       90 02		      bcc	RandStore
-    310  fa25		       49 b4		      eor	#$B4
-    311  fa27				   RandStore
-    312  fa27		       85 9f		      sta	Rand
-    313  fa29		       60		      rts
-    314  fa2a				   ClockTick
-    315  fa2a							; Survival time MM:SS, frozen at 99:59.
-    316  fa2a		       e6 be		      inc	FrameCnt
-    317  fa2c		       a5 be		      lda	FrameCnt
-    318  fa2e		       c9 3c		      cmp	#60
-    319  fa30		       90 19		      bcc	ClockDone
-    320  fa32		       a9 00		      lda	#0
-    321  fa34		       85 be		      sta	FrameCnt
-    322  fa36		       a5 bd		      lda	SecBin
-    323  fa38		       c9 3b		      cmp	#59
-    324  fa3a		       90 0d		      bcc	NextSecond
-    325  fa3c		       a5 bc		      lda	MinBin
-    326  fa3e		       c9 63		      cmp	#99
-    327  fa40		       b0 09		      bcs	ClockDone
-    328  fa42		       e6 bc		      inc	MinBin
-    329  fa44		       a9 00		      lda	#0
-    330  fa46		       85 bd		      sta	SecBin
-    331  fa48		       60		      rts
-    332  fa49				   NextSecond
-    333  fa49		       e6 bd		      inc	SecBin
-    334  fa4b				   ClockDone
-    335  fa4b		       60		      rts
-    336  fa4c				   PrepareDoors
-    337  fa4c							; Door state 0..3 = left open + 2 * right open, matching D00_CC..D03_OO.
-    338  fa4c		       a5 ac		      lda	DoorOpen+1
-    339  fa4e		       0a		      asl
-    340  fa4f		       05 ab		      ora	DoorOpen
-    341  fa51		       a8		      tay
-    342  fa52		       b9 5a fc 	      lda	DoorTable0,y
-    343  fa55		       85 b3		      sta	DoorPF
-    344  fa57		       b9 5e fc 	      lda	DoorTable1,y
-    345  fa5a		       85 b4		      sta	DoorPF+1
-    346  fa5c		       b9 62 fc 	      lda	DoorTable2,y
-    347  fa5f		       85 b5		      sta	DoorPF+2
-    348  fa61		       b9 66 fc 	      lda	DoorTable3,y
-    349  fa64		       85 b6		      sta	DoorPF+3
-    350  fa66		       b9 6a fc 	      lda	DoorTable4,y
-    351  fa69		       85 b7		      sta	DoorPF+4
-    352  fa6b		       b9 6e fc 	      lda	DoorTable5,y
-    353  fa6e		       85 b8		      sta	DoorPF+5
-    354  fa70		       b9 72 fc 	      lda	DoorTable6,y
-    355  fa73		       85 b9		      sta	DoorPF+6
-    356  fa75		       b9 76 fc 	      lda	DoorTable7,y
-    357  fa78		       85 ba		      sta	DoorPF+7
-    358  fa7a		       b9 7a fc 	      lda	DoorTable8,y
-    359  fa7d		       85 bb		      sta	DoorPF+8
-    360  fa7f		       60		      rts
-    361  fa80				   CombatDead
-    362  fa80							; Frozen world: collapse pose, then the final time blinks.
-    363  fa80		       a5 8d		      lda	Dead
-    364  fa82		       c9 ff		      cmp	#255
-    365  fa84		       f0 02		      beq	DeadCounted
-    366  fa86		       e6 8d		      inc	Dead
-    367  fa88				   DeadCounted
-    368  fa88		       e6 be		      inc	FrameCnt
-    369  fa8a		       a2 00		      ldx	#HudInk
-    370  fa8c		       a5 8d		      lda	Dead
-    371  fa8e		       c9 18		      cmp	#24
-    372  fa90		       90 08		      bcc	DeadInk
-    373  fa92		       a5 be		      lda	FrameCnt
-    374  fa94		       29 10		      and	#16
-    375  fa96		       f0 02		      beq	DeadInk
-    376  fa98		       a2 2a		      ldx	#$2A
-    377  fa9a				   DeadInk
-    378  fa9a		       86 bf		      stx	HudColor
-    379  fa9c		       a9 00		      lda	#0
-    380  fa9e		       85 91		      sta	Swing
-    381  faa0				   RenderStart
-    382  faa0		       20 4c fa 	      jsr	PrepareDoors
-    383  faa3							; Rotate P1 between visible objects: 0/1 monsters, 2/3 vine tips, 4 axe.
-    384  faa3		       a0 05		      ldy	#5
-    385  faa5				   NextPhase
-    386  faa5		       a6 98		      ldx	RenderPhase
-    387  faa7		       e8		      inx
-    388  faa8		       e0 05		      cpx	#5
-    389  faaa		       90 02		      bcc	PhaseInRange
-    390  faac		       a2 00		      ldx	#0
-    391  faae				   PhaseInRange
-    392  faae		       86 98		      stx	RenderPhase
-    393  fab0		       20 22 fb 	      jsr	PhaseVisible
-    394  fab3		       d0 15		      bne	PhaseChosen
-    395  fab5		       88		      dey
-    396  fab6		       d0 ed		      bne	NextPhase
-    397  fab8							; Nothing to show: park P1 off its sprite.
-    398  fab8		       20 19 fb 	      jsr	UseMonsterKernel
-    399  fabb		       a9 00		      lda	#0
-    400  fabd		       85 0c		      sta	$0C
-    401  fabf		       a9 f8		      lda	#>Pair1
-    402  fac1		       85 95		      sta	ObjectPtr+1
-    403  fac3		       a9 10		      lda	#16
-    404  fac5		       85 97		      sta	ObjectOfs
-    405  fac7		       85 02		      sta	$02
-    406  fac9		       60		      rts
-    407  faca				   PhaseChosen
-    408  faca		       e0 04		      cpx	#4
-    409  facc		       f0 24		      beq	ShowAxe
-    410  face		       e0 02		      cpx	#2
-    411  fad0		       b0 1d		      bcs	ShowTip
-    412  fad2		       20 19 fb 	      jsr	UseMonsterKernel
-    413  fad5		       a9 00		      lda	#0
-    414  fad7		       85 0c		      sta	$0C
-    415  fad9		       a9 66		      lda	#MonsterColour
-    416  fadb		       85 07		      sta	$07
-    417  fadd		       a9 f8		      lda	#>Pair1
-    418  fadf		       85 95		      sta	ObjectPtr+1
-    419  fae1		       b5 a1		      lda	MonsterX,x
-    420  fae3		       85 96		      sta	ObjectX
-    421  fae5		       a9 00		      lda	#0
-    422  fae7		       38		      sec
-    423  fae8		       f5 a3		      sbc	MonsterY,x
-    424  faea		       85 97		      sta	ObjectOfs
-    425  faec		       85 02		      sta	$02
-    426  faee		       60		      rts
-    427  faef				   ShowTip
-    428  faef							; Vine tips are drawn in step 4; until then they are never visible.
-    429  faef		       85 02		      sta	$02
-    430  faf1		       60		      rts
-    431  faf2				   ShowAxe
-    432  faf2		       a9 a8		      lda	#<ToB3Mid
-    433  faf4		       85 99		      sta	KernelVec
-    434  faf6		       a9 ff		      lda	#>ToB3Mid
-    435  faf8		       85 9a		      sta	KernelVec+1
-    436  fafa		       a9 0c		      lda	#AxeColour
-    437  fafc		       85 07		      sta	$07
-    438  fafe		       a6 8f		      ldx	AttackDir
-    439  fb00		       bd 49 fb 	      lda	AxeReflect,x
-    440  fb03		       85 0c		      sta	$0C
-    441  fb05		       bd 4d fb 	      lda	AxePage,x
-    442  fb08		       85 95		      sta	ObjectPtr+1
-    443  fb0a		       bd 51 fb 	      lda	AxeBase,x
-    444  fb0d		       38		      sec
-    445  fb0e		       e5 9e		      sbc	AxeY
-    446  fb10		       85 97		      sta	ObjectOfs
-    447  fb12		       a5 9d		      lda	AxeX
-    448  fb14		       85 96		      sta	ObjectX
-    449  fb16		       85 02		      sta	$02
-    450  fb18		       60		      rts
-    451  fb19				   UseMonsterKernel
-    452  fb19		       a9 a0		      lda	#<ToB1Mid
-    453  fb1b		       85 99		      sta	KernelVec
-    454  fb1d		       a9 ff		      lda	#>ToB1Mid
-    455  fb1f		       85 9a		      sta	KernelVec+1
-    456  fb21		       60		      rts
-    457  fb22				   PhaseVisible
-    458  fb22							; X = phase. Returns Z clear when that object should be drawn.
-    459  fb22		       e0 02		      cpx	#2
-    460  fb24		       b0 03		      bcs	PhaseNotMonster
-    461  fb26		       b5 a5		      lda	HP,x
-    462  fb28		       60		      rts
-    463  fb29				   PhaseNotMonster
-    464  fb29		       e0 04		      cpx	#4
-    465  fb2b		       90 07		      bcc	PhaseTip
-    466  fb2d		       a5 8d		      lda	Dead
-    467  fb2f		       d0 03		      bne	PhaseHidden
-    468  fb31		       a5 91		      lda	Swing
-    469  fb33		       60		      rts
-    470  fb34				   PhaseTip
-    471  fb34				   PhaseHidden
-    472  fb34		       a9 00		      lda	#0
-    473  fb36		       60		      rts
-    474  fb37				   DoorX
-    475  fb37		       1c 7c		      byte.b	28,124
-    476  fb39				   MonsterDX
-    477  fb39		       01 ff 00 00	      byte.b	1,255,0,0
-    478  fb3d				   MonsterDY
-    479  fb3d		       00 00 01 ff	      byte.b	0,0,1,255
-    480  fb41				   AxeDX
-    481  fb41		       f8 08 02 02	      byte.b	248,8,2,2
-    482  fb45				   AxeDY
-    483  fb45		       04 04 f8 0c	      byte.b	4,4,248,12
-    484  fb49				   AxeReflect
-    485  fb49		       08 00 00 00	      byte.b	8,0,0,0
-    486  fb4d				   AxePage
-    487  fb4d		       f8 f8 f8 fa	      byte.b	>Pair1,>Pair1,>Pair1,>Pair2
-    488  fb51				   AxeBase
-    489  fb51		       00 00 80 00	      byte.b	0,0,128,0
-    490  fb55				   AimTable
-    491  fb55		       01 01 01 01*	      byte.b	1,1,1,1,1,1,1,1,0,0,0,0,2,3,2,255
+      4  f824		       00 00	   SfxSwing   =	0
+      5  f824		       00 01	   SfxHit     =	1
+      6  f824		       00 02	   SfxKill    =	2
+      7  f824		       00 03	   SfxDoorBreak =	3
+      8  f824		       00 04	   SfxDoorClose =	4
+      9  f824		       00 05	   SfxDeath   =	5
+     10  f824		       00 06	   SfxVineCut =	6
+     11  f824		       00 07	   SfxCapture =	7
+     12  f824		       00 0c	   AxeColour  =	$0C
+     13  f824		       00 66	   MonsterColour =	$66
+     14  f824		       00 ce	   TipColour  =	$CE
+     15  f824				   InitCombat
+     16  f824							; Clear all game state after the girl's position block, keep Rand.
+     17  f824		       a9 00		      lda	#0
+     18  f826		       a2 11		      ldx	#Rand-Dead-1
+     19  f828				   InitState
+     20  f828		       95 8d		      sta	Dead,x
+     21  f82a		       ca		      dex
+     22  f82b		       10 fb		      bpl	InitState
+     23  f82d		       a2 4e		      ldx	#RamEnd-Temp3-1
+     24  f82f				   InitState2
+     25  f82f		       95 a0		      sta	Temp3,x
+     26  f831		       ca		      dex
+     27  f832		       10 fb		      bpl	InitState2
+     28  f834		       a9 10		      lda	#16
+     29  f836		       85 97		      sta	ObjectOfs
+     30  f838		       20 19 fc 	      jsr	UseMonsterKernel
+     31  f83b		       a9 01		      lda	#1
+     32  f83d		       85 8f		      sta	AttackDir
+     33  f83f		       a5 9f		      lda	Rand
+     34  f841		       d0 04		      bne	SeedReady
+     35  f843		       a9 01		      lda	#1
+     36  f845		       85 9f		      sta	Rand
+     37  f847				   SeedReady
+     38  f847		       a2 01		      ldx	#MonsterCount-1
+     39  f849				   InitDoors
+     40  f849		       20 66 fa 	      jsr	SetDoorWait
+     41  f84c		       ca		      dex
+     42  f84d		       10 fa		      bpl	InitDoors
+     43  f84f		       20 4c fb 	      jsr	PrepareDoors
+     44  f852		       a9 f8		      lda	#>Pair1
+     45  f854		       85 95		      sta	ObjectPtr+1
+     46  f856		       a9 66		      lda	#MonsterColour
+     47  f858		       85 07		      sta	$07
+     48  f85a		       a9 00		      lda	#HudInk
+     49  f85c		       85 bf		      sta	HudColor
+     50  f85e		       a9 00		      lda	#0
+     51  f860		       85 04		      sta	$04
+     52  f862		       85 05		      sta	$05
+     53  f864		       85 0c		      sta	$0C
+     54  f866		       60		      rts
+     55  f867				   Combat
+     56  f867		       85 02		      sta	$02
+     57  f869		       20 20 fb 	      jsr	NextRand
+     58  f86c		       20 fd fa 	      jsr	UpdateSound
+     59  f86f		       a5 8d		      lda	Dead
+     60  f871		       f0 03		      beq	CombatLive
+     61  f873		       4c 80 fb 	      jmp	CombatDead
+     62  f876				   CombatLive
+     63  f876		       20 2a fb 	      jsr	ClockTick
+     64  f879		       e6 8e		      inc	Tick
+     65  f87b		       a6 89		      ldx	Direction
+     66  f87d		       bd b9 fc 	      lda	AimTable,x
+     67  f880		       30 02		      bmi	AimDone
+     68  f882		       85 8f		      sta	AttackDir
+     69  f884				   AimDone
+     70  f884		       a5 90		      lda	Cooldown
+     71  f886		       f0 02		      beq	CoolReady
+     72  f888		       c6 90		      dec	Cooldown
+     73  f88a				   CoolReady
+     74  f88a		       a5 91		      lda	Swing
+     75  f88c		       f0 02		      beq	SwingDone
+     76  f88e		       c6 91		      dec	Swing
+     77  f890				   SwingDone
+     78  f890		       a5 0c		      lda	$0C
+     79  f892		       29 80		      and	#$80
+     80  f894		       d0 20		      bne	FireReleased
+     81  f896		       a5 92		      lda	PreviousFire
+     82  f898		       f0 04		      beq	StartSwing
+     83  f89a		       a5 90		      lda	Cooldown
+     84  f89c		       d0 1c		      bne	FireDone
+     85  f89e				   StartSwing
+     86  f89e		       a9 10		      lda	#16
+     87  f8a0		       85 90		      sta	Cooldown
+     88  f8a2		       a9 06		      lda	#6
+     89  f8a4		       85 91		      sta	Swing
+     90  f8a6		       a9 01		      lda	#1
+     91  f8a8		       85 92		      sta	PreviousFire
+     92  f8aa		       a9 00		      lda	#0
+     93  f8ac		       85 93		      sta	SwingHit
+     94  f8ae		       a9 00		      lda	#SfxSwing
+     95  f8b0		       20 d7 fa 	      jsr	PlaySfx
+     96  f8b3		       4c ba f8 	      jmp	FireDone
+     97  f8b6				   FireReleased
+     98  f8b6		       a9 00		      lda	#0
+     99  f8b8		       85 92		      sta	PreviousFire
+    100  f8ba				   FireDone
+    101  f8ba		       a6 8f		      ldx	AttackDir
+    102  f8bc		       a5 80		      lda	PlayerX
+    103  f8be		       18		      clc
+    104  f8bf		       7d 41 fc 	      adc	AxeDX,x
+    105  f8c2		       85 9d		      sta	AxeX
+    106  f8c4		       a5 82		      lda	PlayerY
+    107  f8c6		       18		      clc
+    108  f8c7		       7d 45 fc 	      adc	AxeDY,x
+    109  f8ca		       85 9e		      sta	AxeY
+    110  f8cc		       a2 01		      ldx	#MonsterCount-1
+    111  f8ce				   MonsterLoop
+    112  f8ce		       b5 a5		      lda	HP,x
+    113  f8d0		       d0 13		      bne	MonsterLive
+    114  f8d2							; Door timer runs only while this door's monster is gone.
+    115  f8d2		       a5 8e		      lda	Tick
+    116  f8d4		       29 0f		      and	#15
+    117  f8d6		       d0 07		      bne	MonsterNext
+    118  f8d8		       d6 a9		      dec	DoorTimer,x
+    119  f8da		       d0 03		      bne	MonsterNext
+    120  f8dc		       20 09 fa 	      jsr	EnterMonster
+    121  f8df				   MonsterNext
+    122  f8df		       ca		      dex
+    123  f8e0		       10 ec		      bpl	MonsterLoop
+    124  f8e2		       4c cb f9 	      jmp	DoorTouch
+    125  f8e5				   MonsterLive
+    126  f8e5		       a5 8e		      lda	Tick
+    127  f8e7		       29 0f		      and	#15
+    128  f8e9		       d0 36		      bne	ChaseReady
+    129  f8eb		       a5 80		      lda	PlayerX
+    130  f8ed		       38		      sec
+    131  f8ee		       f5 a1		      sbc	MonsterX,x
+    132  f8f0		       b0 05		      bcs	ChasePositive
+    133  f8f2		       49 ff		      eor	#$FF
+    134  f8f4		       18		      clc
+    135  f8f5		       69 01		      adc	#1
+    136  f8f7				   ChasePositive
+    137  f8f7		       85 9b		      sta	Temp
+    138  f8f9		       a5 82		      lda	PlayerY
+    139  f8fb		       38		      sec
+    140  f8fc		       f5 a3		      sbc	MonsterY,x
+    141  f8fe		       b0 05		      bcs	ChaseYPositive
+    142  f900		       49 ff		      eor	#$FF
+    143  f902		       18		      clc
+    144  f903		       69 01		      adc	#1
+    145  f905				   ChaseYPositive
+    146  f905		       c5 9b		      cmp	Temp
+    147  f907		       b0 0c		      bcs	ChaseVertical
+    148  f909		       a5 80		      lda	PlayerX
+    149  f90b		       d5 a1		      cmp	MonsterX,x
+    150  f90d		       a9 00		      lda	#0
+    151  f90f		       b0 0e		      bcs	ChaseSet
+    152  f911		       a9 01		      lda	#1
+    153  f913		       d0 0a		      bne	ChaseSet
+    154  f915				   ChaseVertical
+    155  f915		       a5 82		      lda	PlayerY
+    156  f917		       d5 a3		      cmp	MonsterY,x
+    157  f919		       a9 02		      lda	#2
+    158  f91b		       b0 02		      bcs	ChaseSet
+    159  f91d		       a9 03		      lda	#3
+    160  f91f				   ChaseSet
+    161  f91f		       95 a7		      sta	ChaseDir,x
+    162  f921				   ChaseReady
+    163  f921							; Brief stun after a hit; otherwise advance by the monster's own speed (x/256 px per frame).
+    164  f921		       b5 b1		      lda	Stun,x
+    165  f923		       f0 05		      beq	NotStunned
+    166  f925		       d6 b1		      dec	Stun,x
+    167  f927		       4c 38 f9 	      jmp	MonsterMoved
+    168  f92a				   NotStunned
+    169  f92a		       b5 af		      lda	SpeedAcc,x
+    170  f92c		       18		      clc
+    171  f92d		       75 ad		      adc	Speed,x
+    172  f92f		       95 af		      sta	SpeedAcc,x
+    173  f931		       90 05		      bcc	MonsterMoved
+    174  f933		       b4 a7		      ldy	ChaseDir,x
+    175  f935		       20 b2 fa 	      jsr	MoveMonster
+    176  f938				   MonsterMoved
+    177  f938		       b5 a1		      lda	MonsterX,x
+    178  f93a		       38		      sec
+    179  f93b		       e5 80		      sbc	PlayerX
+    180  f93d		       b0 05		      bcs	BodyX
+    181  f93f		       49 ff		      eor	#$FF
+    182  f941		       18		      clc
+    183  f942		       69 01		      adc	#1
+    184  f944				   BodyX
+    185  f944		       c9 08		      cmp	#8
+    186  f946		       b0 1d		      bcs	ContactDone
+    187  f948		       b5 a3		      lda	MonsterY,x
+    188  f94a		       38		      sec
+    189  f94b		       e5 82		      sbc	PlayerY
+    190  f94d		       b0 05		      bcs	BodyY
+    191  f94f		       49 ff		      eor	#$FF
+    192  f951		       18		      clc
+    193  f952		       69 01		      adc	#1
+    194  f954				   BodyY
+    195  f954		       c9 0c		      cmp	#12
+    196  f956		       b0 0d		      bcs	ContactDone
+    197  f958		       a9 01		      lda	#1
+    198  f95a		       85 8d		      sta	Dead
+    199  f95c		       a9 00		      lda	#0
+    200  f95e		       85 91		      sta	Swing
+    201  f960		       a9 05		      lda	#SfxDeath
+    202  f962		       20 d7 fa 	      jsr	PlaySfx
+    203  f965				   ContactDone
+    204  f965		       a5 91		      lda	Swing
+    205  f967		       f0 5f		      beq	HitDone
+    206  f969		       a5 93		      lda	SwingHit
+    207  f96b		       d0 5b		      bne	HitDone
+    208  f96d		       a5 8d		      lda	Dead
+    209  f96f		       d0 57		      bne	HitDone
+    210  f971							; Half-open AABB: axe 8x8 at [x,x+8),[y,y+8), monster 8x12.
+    211  f971		       a5 9d		      lda	AxeX
+    212  f973		       18		      clc
+    213  f974		       69 08		      adc	#8
+    214  f976		       d5 a1		      cmp	MonsterX,x
+    215  f978		       90 4e		      bcc	HitDone
+    216  f97a		       f0 4c		      beq	HitDone
+    217  f97c		       b5 a1		      lda	MonsterX,x
+    218  f97e		       18		      clc
+    219  f97f		       69 08		      adc	#8
+    220  f981		       c5 9d		      cmp	AxeX
+    221  f983		       90 43		      bcc	HitDone
+    222  f985		       f0 41		      beq	HitDone
+    223  f987		       a5 9e		      lda	AxeY
+    224  f989		       18		      clc
+    225  f98a		       69 08		      adc	#8
+    226  f98c		       d5 a3		      cmp	MonsterY,x
+    227  f98e		       90 38		      bcc	HitDone
+    228  f990		       f0 36		      beq	HitDone
+    229  f992		       b5 a3		      lda	MonsterY,x
+    230  f994		       18		      clc
+    231  f995		       69 0c		      adc	#12
+    232  f997		       c5 9e		      cmp	AxeY
+    233  f999		       90 2d		      bcc	HitDone
+    234  f99b		       f0 2b		      beq	HitDone
+    235  f99d							; One target per swing.
+    236  f99d		       a9 01		      lda	#1
+    237  f99f		       85 93		      sta	SwingHit
+    238  f9a1		       d6 a5		      dec	HP,x
+    239  f9a3		       f0 1b		      beq	Killed
+    240  f9a5							; Survived: small push away from the girl and a brief stun.
+    241  f9a5		       a9 08		      lda	#8
+    242  f9a7		       95 b1		      sta	Stun,x
+    243  f9a9		       a4 8f		      ldy	AttackDir
+    244  f9ab		       b9 55 fc 	      lda	KnockDir,y
+    245  f9ae		       a8		      tay
+    246  f9af		       20 b2 fa 	      jsr	MoveMonster
+    247  f9b2		       20 b2 fa 	      jsr	MoveMonster
+    248  f9b5		       20 b2 fa 	      jsr	MoveMonster
+    249  f9b8		       a9 01		      lda	#SfxHit
+    250  f9ba		       20 d7 fa 	      jsr	PlaySfx
+    251  f9bd		       4c c8 f9 	      jmp	HitDone
+    252  f9c0				   Killed
+    253  f9c0		       20 66 fa 	      jsr	SetDoorWait
+    254  f9c3		       a9 02		      lda	#SfxKill
+    255  f9c5		       20 d7 fa 	      jsr	PlaySfx
+    256  f9c8				   HitDone
+    257  f9c8		       4c df f8 	      jmp	MonsterNext
+    258  f9cb				   DoorTouch
+    259  f9cb							; Touching an open door closes it; a running timer gets extra wait.
+    260  f9cb		       a2 01		      ldx	#MonsterCount-1
+    261  f9cd				   DoorTouchLoop
+    262  f9cd		       b5 ab		      lda	DoorOpen,x
+    263  f9cf		       f0 32		      beq	NoTouch
+    264  f9d1		       a5 82		      lda	PlayerY
+    265  f9d3		       c9 4c		      cmp	#76
+    266  f9d5		       90 2c		      bcc	NoTouch
+    267  f9d7		       c9 69		      cmp	#105
+    268  f9d9		       b0 28		      bcs	NoTouch
+    269  f9db		       a5 80		      lda	PlayerX
+    270  f9dd		       38		      sec
+    271  f9de		       fd 37 fc 	      sbc	DoorX,x
+    272  f9e1		       b0 04		      bcs	DoorDistance
+    273  f9e3		       49 ff		      eor	#$FF
+    274  f9e5		       69 01		      adc	#1
+    275  f9e7				   DoorDistance
+    276  f9e7		       c9 02		      cmp	#2
+    277  f9e9		       b0 18		      bcs	NoTouch
+    278  f9eb		       a9 00		      lda	#0
+    279  f9ed		       95 ab		      sta	DoorOpen,x
+    280  f9ef		       a9 04		      lda	#SfxDoorClose
+    281  f9f1		       20 d7 fa 	      jsr	PlaySfx
+    282  f9f4		       b5 a5		      lda	HP,x
+    283  f9f6		       d0 0b		      bne	NoTouch
+    284  f9f8		       b5 a9		      lda	DoorTimer,x
+    285  f9fa		       18		      clc
+    286  f9fb		       69 2d		      adc	#CloseBonus
+    287  f9fd		       90 02		      bcc	BonusStore
+    288  f9ff		       a9 ff		      lda	#255
+    289  fa01				   BonusStore
+    290  fa01		       95 a9		      sta	DoorTimer,x
+    291  fa03				   NoTouch
+    292  fa03		       ca		      dex
+    293  fa04		       10 c7		      bpl	DoorTouchLoop
+    294  fa06		       4c a0 fb 	      jmp	RenderStart
+    295  fa09				   EnterMonster
+    296  fa09							; Toughness 1-5 (4-5 rare early) and speed are drawn independently;
+    297  fa09							; both drift up very slowly with survival minutes.
+    298  fa09		       20 20 fb 	      jsr	NextRand
+    299  fa0c		       29 3f		      and	#63
+    300  fa0e		       a8		      tay
+    301  fa0f		       b9 59 fc 	      lda	HpTable,y
+    302  fa12		       95 a5		      sta	HP,x
+    303  fa14		       a5 bc		      lda	MinBin
+    304  fa16		       c9 0a		      cmp	#10
+    305  fa18		       90 02		      bcc	HpBias
+    306  fa1a		       a9 0a		      lda	#10
+    307  fa1c				   HpBias
+    308  fa1c		       0a		      asl
+    309  fa1d		       0a		      asl
+    310  fa1e		       0a		      asl
+    311  fa1f		       0a		      asl
+    312  fa20		       85 9b		      sta	Temp
+    313  fa22		       20 20 fb 	      jsr	NextRand
+    314  fa25		       c5 9b		      cmp	Temp
+    315  fa27		       b0 08		      bcs	HpDone
+    316  fa29		       b5 a5		      lda	HP,x
+    317  fa2b		       c9 05		      cmp	#5
+    318  fa2d		       b0 02		      bcs	HpDone
+    319  fa2f		       f6 a5		      inc	HP,x
+    320  fa31				   HpDone
+    321  fa31		       a5 bc		      lda	MinBin
+    322  fa33		       c9 0c		      cmp	#12
+    323  fa35		       90 02		      bcc	SpeedBias
+    324  fa37		       a9 0c		      lda	#12
+    325  fa39				   SpeedBias
+    326  fa39		       0a		      asl
+    327  fa3a		       0a		      asl
+    328  fa3b		       0a		      asl
+    329  fa3c		       85 9b		      sta	Temp
+    330  fa3e		       20 20 fb 	      jsr	NextRand
+    331  fa41		       29 3f		      and	#63
+    332  fa43		       18		      clc
+    333  fa44		       69 40		      adc	#64
+    334  fa46		       65 9b		      adc	Temp
+    335  fa48		       95 ad		      sta	Speed,x
+    336  fa4a		       a9 00		      lda	#0
+    337  fa4c		       95 b1		      sta	Stun,x
+    338  fa4e		       95 af		      sta	SpeedAcc,x
+    339  fa50		       a9 03		      lda	#SfxDoorBreak
+    340  fa52		       20 d7 fa 	      jsr	PlaySfx
+    341  fa55		       a9 01		      lda	#1
+    342  fa57		       95 ab		      sta	DoorOpen,x
+    343  fa59		       a9 5a		      lda	#90
+    344  fa5b		       95 a3		      sta	MonsterY,x
+    345  fa5d		       bd 37 fc 	      lda	DoorX,x
+    346  fa60		       95 a1		      sta	MonsterX,x
+    347  fa62		       8a		      txa
+    348  fa63		       95 a7		      sta	ChaseDir,x
+    349  fa65		       60		      rts
+    350  fa66				   SetDoorWait
+    351  fa66							; Normal (left difficulty B): open OpenWait+0..15, closed ClosedWait+0..46 units.
+    352  fa66							; Expert (A): open 15+0..10, closed 52+0..31 units.
+    353  fa66		       20 20 fb 	      jsr	NextRand
+    354  fa69		       2c 82 02 	      bit	$0282
+    355  fa6c		       70 23		      bvs	ExpertWait
+    356  fa6e		       b5 ab		      lda	DoorOpen,x
+    357  fa70		       f0 0a		      beq	LongWait
+    358  fa72		       a5 9f		      lda	Rand
+    359  fa74		       29 0f		      and	#15
+    360  fa76		       18		      clc
+    361  fa77		       69 16		      adc	#OpenWait
+    362  fa79		       95 a9		      sta	DoorTimer,x
+    363  fa7b		       60		      rts
+    364  fa7c				   LongWait
+    365  fa7c		       a5 9f		      lda	Rand
+    366  fa7e		       29 1f		      and	#31
+    367  fa80		       85 9b		      sta	Temp
+    368  fa82		       20 20 fb 	      jsr	NextRand
+    369  fa85		       a5 9f		      lda	Rand
+    370  fa87		       29 0f		      and	#15
+    371  fa89		       18		      clc
+    372  fa8a		       65 9b		      adc	Temp
+    373  fa8c		       69 43		      adc	#ClosedWait
+    374  fa8e		       95 a9		      sta	DoorTimer,x
+    375  fa90		       60		      rts
+    376  fa91				   ExpertWait
+    377  fa91		       b5 ab		      lda	DoorOpen,x
+    378  fa93		       f0 13		      beq	ExpertLong
+    379  fa95		       a5 9f		      lda	Rand
+    380  fa97		       29 07		      and	#7
+    381  fa99		       85 9b		      sta	Temp
+    382  fa9b		       20 20 fb 	      jsr	NextRand
+    383  fa9e		       29 03		      and	#3
+    384  faa0		       18		      clc
+    385  faa1		       65 9b		      adc	Temp
+    386  faa3		       69 0f		      adc	#15
+    387  faa5		       95 a9		      sta	DoorTimer,x
+    388  faa7		       60		      rts
+    389  faa8				   ExpertLong
+    390  faa8		       a5 9f		      lda	Rand
+    391  faaa		       29 1f		      and	#31
+    392  faac		       18		      clc
+    393  faad		       69 34		      adc	#52
+    394  faaf		       95 a9		      sta	DoorTimer,x
+    395  fab1		       60		      rts
+    396  fab2				   MoveMonster
+    397  fab2							; One pixel in direction Y if the room allows it; X = monster.
+    398  fab2		       b5 a1		      lda	MonsterX,x
+    399  fab4		       18		      clc
+    400  fab5		       79 39 fc 	      adc	MonsterDX,y
+    401  fab8		       c9 1c		      cmp	#28
+    402  faba		       90 1a		      bcc	MoveBlocked
+    403  fabc		       c9 7d		      cmp	#125
+    404  fabe		       b0 16		      bcs	MoveBlocked
+    405  fac0		       85 a0		      sta	Temp3
+    406  fac2		       b5 a3		      lda	MonsterY,x
+    407  fac4		       18		      clc
+    408  fac5		       79 3d fc 	      adc	MonsterDY,y
+    409  fac8		       c9 2e		      cmp	#46
+    410  faca		       90 0a		      bcc	MoveBlocked
+    411  facc		       c9 87		      cmp	#135
+    412  face		       b0 06		      bcs	MoveBlocked
+    413  fad0		       95 a3		      sta	MonsterY,x
+    414  fad2		       a5 a0		      lda	Temp3
+    415  fad4		       95 a1		      sta	MonsterX,x
+    416  fad6				   MoveBlocked
+    417  fad6		       60		      rts
+    418  fad7				   PlaySfx
+    419  fad7							; A = effect. Preserves X.
+    420  fad7		       a8		      tay
+    421  fad8		       b9 99 fc 	      lda	SfxChan,y
+    422  fadb		       d0 10		      bne	SfxChannel1
+    423  fadd		       b9 a1 fc 	      lda	SfxCtrl,y
+    424  fae0		       85 15		      sta	$15
+    425  fae2		       b9 a9 fc 	      lda	SfxFreq,y
+    426  fae5		       85 17		      sta	$17
+    427  fae7		       b9 b1 fc 	      lda	SfxLen,y
+    428  faea		       85 c0		      sta	SndA
+    429  faec		       60		      rts
+    430  faed				   SfxChannel1
+    431  faed		       b9 a1 fc 	      lda	SfxCtrl,y
+    432  faf0		       85 16		      sta	$16
+    433  faf2		       b9 a9 fc 	      lda	SfxFreq,y
+    434  faf5		       85 18		      sta	$18
+    435  faf7		       b9 b1 fc 	      lda	SfxLen,y
+    436  fafa		       85 c1		      sta	SndB
+    437  fafc		       60		      rts
+    438  fafd				   UpdateSound
+    439  fafd		       a0 00		      ldy	#0
+    440  faff		       a5 c0		      lda	SndA
+    441  fb01		       f0 04		      beq	SetVolume0
+    442  fb03		       c6 c0		      dec	SndA
+    443  fb05		       a0 06		      ldy	#6
+    444  fb07				   SetVolume0
+    445  fb07		       84 19		      sty	$19
+    446  fb09		       a0 00		      ldy	#0
+    447  fb0b		       a5 c1		      lda	SndB
+    448  fb0d		       f0 0e		      beq	SetVolume1
+    449  fb0f		       c6 c1		      dec	SndB
+    450  fb11		       a0 06		      ldy	#6
+    451  fb13		       a5 8d		      lda	Dead
+    452  fb15		       f0 06		      beq	SetVolume1
+    453  fb17							; Death sound falls in pitch.
+    454  fb17		       4a		      lsr
+    455  fb18		       18		      clc
+    456  fb19		       69 04		      adc	#4
+    457  fb1b		       85 18		      sta	$18
+    458  fb1d				   SetVolume1
+    459  fb1d		       84 1a		      sty	$1A
+    460  fb1f		       60		      rts
+    461  fb20				   NextRand
+    462  fb20		       a5 9f		      lda	Rand
+    463  fb22		       4a		      lsr
+    464  fb23		       90 02		      bcc	RandStore
+    465  fb25		       49 b4		      eor	#$B4
+    466  fb27				   RandStore
+    467  fb27		       85 9f		      sta	Rand
+    468  fb29		       60		      rts
+    469  fb2a				   ClockTick
+    470  fb2a							; Survival time MM:SS, frozen at 99:59.
+    471  fb2a		       e6 be		      inc	FrameCnt
+    472  fb2c		       a5 be		      lda	FrameCnt
+    473  fb2e		       c9 3c		      cmp	#60
+    474  fb30		       90 19		      bcc	ClockDone
+    475  fb32		       a9 00		      lda	#0
+    476  fb34		       85 be		      sta	FrameCnt
+    477  fb36		       a5 bd		      lda	SecBin
+    478  fb38		       c9 3b		      cmp	#59
+    479  fb3a		       90 0d		      bcc	NextSecond
+    480  fb3c		       a5 bc		      lda	MinBin
+    481  fb3e		       c9 63		      cmp	#99
+    482  fb40		       b0 09		      bcs	ClockDone
+    483  fb42		       e6 bc		      inc	MinBin
+    484  fb44		       a9 00		      lda	#0
+    485  fb46		       85 bd		      sta	SecBin
+    486  fb48		       60		      rts
+    487  fb49				   NextSecond
+    488  fb49		       e6 bd		      inc	SecBin
+    489  fb4b				   ClockDone
+    490  fb4b		       60		      rts
+    491  fb4c				   PrepareDoors
+    492  fb4c							; Door state 0..3 = left open + 2 * right open, matching D00_CC..D03_OO.
+    493  fb4c		       a5 ac		      lda	DoorOpen+1
+    494  fb4e		       0a		      asl
+    495  fb4f		       05 ab		      ora	DoorOpen
+    496  fb51		       a8		      tay
+    497  fb52		       b9 5a fd 	      lda	DoorTable0,y
+    498  fb55		       85 b3		      sta	DoorPF
+    499  fb57		       b9 5e fd 	      lda	DoorTable1,y
+    500  fb5a		       85 b4		      sta	DoorPF+1
+    501  fb5c		       b9 62 fd 	      lda	DoorTable2,y
+    502  fb5f		       85 b5		      sta	DoorPF+2
+    503  fb61		       b9 66 fd 	      lda	DoorTable3,y
+    504  fb64		       85 b6		      sta	DoorPF+3
+    505  fb66		       b9 6a fd 	      lda	DoorTable4,y
+    506  fb69		       85 b7		      sta	DoorPF+4
+    507  fb6b		       b9 6e fd 	      lda	DoorTable5,y
+    508  fb6e		       85 b8		      sta	DoorPF+5
+    509  fb70		       b9 72 fd 	      lda	DoorTable6,y
+    510  fb73		       85 b9		      sta	DoorPF+6
+    511  fb75		       b9 76 fd 	      lda	DoorTable7,y
+    512  fb78		       85 ba		      sta	DoorPF+7
+    513  fb7a		       b9 7a fd 	      lda	DoorTable8,y
+    514  fb7d		       85 bb		      sta	DoorPF+8
+    515  fb7f		       60		      rts
+    516  fb80				   CombatDead
+    517  fb80							; Frozen world: collapse pose, then the final time blinks.
+    518  fb80		       a5 8d		      lda	Dead
+    519  fb82		       c9 ff		      cmp	#255
+    520  fb84		       f0 02		      beq	DeadCounted
+    521  fb86		       e6 8d		      inc	Dead
+    522  fb88				   DeadCounted
+    523  fb88		       e6 be		      inc	FrameCnt
+    524  fb8a		       a2 00		      ldx	#HudInk
+    525  fb8c		       a5 8d		      lda	Dead
+    526  fb8e		       c9 18		      cmp	#24
+    527  fb90		       90 08		      bcc	DeadInk
+    528  fb92		       a5 be		      lda	FrameCnt
+    529  fb94		       29 10		      and	#16
+    530  fb96		       f0 02		      beq	DeadInk
+    531  fb98		       a2 2a		      ldx	#$2A
+    532  fb9a				   DeadInk
+    533  fb9a		       86 bf		      stx	HudColor
+    534  fb9c		       a9 00		      lda	#0
+    535  fb9e		       85 91		      sta	Swing
+    536  fba0				   RenderStart
+    537  fba0		       20 4c fb 	      jsr	PrepareDoors
+    538  fba3							; Rotate P1 between visible objects: 0/1 monsters, 2/3 vine tips, 4 axe.
+    539  fba3		       a0 05		      ldy	#5
+    540  fba5				   NextPhase
+    541  fba5		       a6 98		      ldx	RenderPhase
+    542  fba7		       e8		      inx
+    543  fba8		       e0 05		      cpx	#5
+    544  fbaa		       90 02		      bcc	PhaseInRange
+    545  fbac		       a2 00		      ldx	#0
+    546  fbae				   PhaseInRange
+    547  fbae		       86 98		      stx	RenderPhase
+    548  fbb0		       20 22 fc 	      jsr	PhaseVisible
+    549  fbb3		       d0 15		      bne	PhaseChosen
+    550  fbb5		       88		      dey
+    551  fbb6		       d0 ed		      bne	NextPhase
+    552  fbb8							; Nothing to show: park P1 off its sprite.
+    553  fbb8		       20 19 fc 	      jsr	UseMonsterKernel
+    554  fbbb		       a9 00		      lda	#0
+    555  fbbd		       85 0c		      sta	$0C
+    556  fbbf		       a9 f8		      lda	#>Pair1
+    557  fbc1		       85 95		      sta	ObjectPtr+1
+    558  fbc3		       a9 10		      lda	#16
+    559  fbc5		       85 97		      sta	ObjectOfs
+    560  fbc7		       85 02		      sta	$02
+    561  fbc9		       60		      rts
+    562  fbca				   PhaseChosen
+    563  fbca		       e0 04		      cpx	#4
+    564  fbcc		       f0 24		      beq	ShowAxe
+    565  fbce		       e0 02		      cpx	#2
+    566  fbd0		       b0 1d		      bcs	ShowTip
+    567  fbd2		       20 19 fc 	      jsr	UseMonsterKernel
+    568  fbd5		       a9 00		      lda	#0
+    569  fbd7		       85 0c		      sta	$0C
+    570  fbd9		       a9 66		      lda	#MonsterColour
+    571  fbdb		       85 07		      sta	$07
+    572  fbdd		       a9 f8		      lda	#>Pair1
+    573  fbdf		       85 95		      sta	ObjectPtr+1
+    574  fbe1		       b5 a1		      lda	MonsterX,x
+    575  fbe3		       85 96		      sta	ObjectX
+    576  fbe5		       a9 00		      lda	#0
+    577  fbe7		       38		      sec
+    578  fbe8		       f5 a3		      sbc	MonsterY,x
+    579  fbea		       85 97		      sta	ObjectOfs
+    580  fbec		       85 02		      sta	$02
+    581  fbee		       60		      rts
+    582  fbef				   ShowTip
+    583  fbef							; Vine tips are drawn in step 4; until then they are never visible.
+    584  fbef		       85 02		      sta	$02
+    585  fbf1		       60		      rts
+    586  fbf2				   ShowAxe
+    587  fbf2		       a9 a8		      lda	#<ToB3Mid
+    588  fbf4		       85 99		      sta	KernelVec
+    589  fbf6		       a9 ff		      lda	#>ToB3Mid
+    590  fbf8		       85 9a		      sta	KernelVec+1
+    591  fbfa		       a9 0c		      lda	#AxeColour
+    592  fbfc		       85 07		      sta	$07
+    593  fbfe		       a6 8f		      ldx	AttackDir
+    594  fc00		       bd 49 fc 	      lda	AxeReflect,x
+    595  fc03		       85 0c		      sta	$0C
+    596  fc05		       bd 4d fc 	      lda	AxePage,x
+    597  fc08		       85 95		      sta	ObjectPtr+1
+    598  fc0a		       bd 51 fc 	      lda	AxeBase,x
+    599  fc0d		       38		      sec
+    600  fc0e		       e5 9e		      sbc	AxeY
+    601  fc10		       85 97		      sta	ObjectOfs
+    602  fc12		       a5 9d		      lda	AxeX
+    603  fc14		       85 96		      sta	ObjectX
+    604  fc16		       85 02		      sta	$02
+    605  fc18		       60		      rts
+    606  fc19				   UseMonsterKernel
+    607  fc19		       a9 a0		      lda	#<ToB1Mid
+    608  fc1b		       85 99		      sta	KernelVec
+    609  fc1d		       a9 ff		      lda	#>ToB1Mid
+    610  fc1f		       85 9a		      sta	KernelVec+1
+    611  fc21		       60		      rts
+    612  fc22				   PhaseVisible
+    613  fc22							; X = phase. Returns Z clear when that object should be drawn.
+    614  fc22		       e0 02		      cpx	#2
+    615  fc24		       b0 03		      bcs	PhaseNotMonster
+    616  fc26		       b5 a5		      lda	HP,x
+    617  fc28		       60		      rts
+    618  fc29				   PhaseNotMonster
+    619  fc29		       e0 04		      cpx	#4
+    620  fc2b		       90 07		      bcc	PhaseTip
+    621  fc2d		       a5 8d		      lda	Dead
+    622  fc2f		       d0 03		      bne	PhaseHidden
+    623  fc31		       a5 91		      lda	Swing
+    624  fc33		       60		      rts
+    625  fc34				   PhaseTip
+    626  fc34				   PhaseHidden
+    627  fc34		       a9 00		      lda	#0
+    628  fc36		       60		      rts
+    629  fc37				   DoorX
+    630  fc37		       1c 7c		      byte.b	28,124
+    631  fc39				   MonsterDX
+    632  fc39		       01 ff 00 00	      byte.b	1,255,0,0
+    633  fc3d				   MonsterDY
+    634  fc3d		       00 00 01 ff	      byte.b	0,0,1,255
+    635  fc41				   AxeDX
+    636  fc41		       f8 08 02 02	      byte.b	248,8,2,2
+    637  fc45				   AxeDY
+    638  fc45		       04 04 f8 0c	      byte.b	4,4,248,12
+    639  fc49				   AxeReflect
+    640  fc49		       08 00 00 00	      byte.b	8,0,0,0
+    641  fc4d				   AxePage
+    642  fc4d		       f8 f8 f8 fa	      byte.b	>Pair1,>Pair1,>Pair1,>Pair2
+    643  fc51				   AxeBase
+    644  fc51		       00 00 80 00	      byte.b	0,0,128,0
+    645  fc55				   KnockDir
+    646  fc55		       01 00 03 02	      byte.b	1,0,3,2
+    647  fc59				   HpTable
+    648  fc59		       01 01 01 01*	      byte.b	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+    649  fc75		       02 02 02 02*	      byte.b	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+    650  fc8a		       03 03 03 03*	      byte.b	3,3,3,3,3,3,3,3,3,3,3,3
+    651  fc96		       04 04 05 	      byte.b	4,4,5
+    652  fc99				   SfxChan
+    653  fc99		       00 00 00 01*	      byte.b	0,0,0,1,1,1,0,1
+    654  fca1				   SfxCtrl
+    655  fca1		       08 04 0c 03*	      byte.b	8,4,12,3,2,12,8,4
+    656  fca9				   SfxFreq
+    657  fca9		       02 0c 12 1c*	      byte.b	2,12,18,28,6,4,10,20
+    658  fcb1				   SfxLen
+    659  fcb1		       04 06 0c 12*	      byte.b	4,6,12,18,4,48,6,10
+    660  fcb9				   AimTable
+    661  fcb9		       01 01 01 01*	      byte.b	1,1,1,1,1,1,1,1,0,0,0,0,2,3,2,255
 ------- FILE main.asm
-    249  fb65				   ClearTiaList
-    250  fb65		       04 05 07 08*	      byte.b	$04,$05,$07,$08,$0A,$0B,$0C,$0D,$0E,$0F,$1B,$1C,$1D,$1E,$1F
-    251  fb74		       20 21 22 23*	      byte.b	$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$2B
-    252  fb7f				   ClearTiaEnd
-    253  fc00		       00 00 00 00*	      align	256
+    249  fcc9				   ClearTiaList
+    250  fcc9		       04 05 07 08*	      byte.b	$04,$05,$07,$08,$0A,$0B,$0C,$0D,$0E,$0F,$15,$16,$17,$18,$19,$1A,$1B,$1C,$1D,$1E,$1F
+    251  fcde		       20 21 22 23*	      byte.b	$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$2B
+    252  fce9				   ClearTiaEnd
+    253  fd00		       00 00 00 00*	      align	256
 ------- FILE tables.inc LEVEL 2 PASS 2
-      0  fc00					      include	"tables.inc"
-      1  fc00				   DXLow
-      2  fc00		       00 00 00 00*	      byte.b	0,0,0,0,0,181,181,0,0,75,75,0,0,0,0,0
-      3  fc10				   DXHigh
-      4  fc10		       00 00 00 00*	      byte.b	0,0,0,0,1,0,0,1,255,255,255,255,0,0,0,0
-      5  fc20				   DYLow
-      6  fc20		       00 00 00 00*	      byte.b	0,0,0,0,0,181,75,0,0,181,75,0,0,0,0,0
-      7  fc30				   DYHigh
-      8  fc30		       00 01 ff 00*	      byte.b	0,1,255,0,0,0,255,0,0,0,255,0,0,1,255,0
-      9  fc40				   FaceTable
-     10  fc40		       ff ff ff ff*	      byte.b	255,255,255,255,0,0,0,0,8,8,8,8,255,255,255,255
-     11  fc50				   PoseLo
-     12  fc50		       00 80 00 80*	      byte.b	0,128,0,128,0
-     13  fc55				   PoseHi
-     14  fc55		       f5 f5 f6 f6*	      byte.b	>(GirlPages+0),>(GirlPages+0),>(GirlPages+256),>(GirlPages+256),>(GirlPages+512)
-     15  fc5a				   DoorTable0
-     16  fc5a		       e0 20 e0 20	      byte.b	224,32,224,32
-     17  fc5e				   DoorTable1
-     18  fc5e		       00 00 07 07	      byte.b	0,0,7,7
-     19  fc62				   DoorTable2
-     20  fc62		       1e 1e 13 13	      byte.b	30,30,19,19
-     21  fc66				   DoorTable3
-     22  fc66		       e0 20 e0 20	      byte.b	224,32,224,32
-     23  fc6a				   DoorTable4
-     24  fc6a		       00 00 00 00	      byte.b	0,0,0,0
-     25  fc6e				   DoorTable5
-     26  fc6e		       1e 1e 12 12	      byte.b	30,30,18,18
-     27  fc72				   DoorTable6
-     28  fc72		       e0 3e e0 3e	      byte.b	224,62,224,62
-     29  fc76				   DoorTable7
-     30  fc76		       00 00 00 00	      byte.b	0,0,0,0
-     31  fc7a				   DoorTable8
-     32  fc7a		       1e 1e 12 12	      byte.b	30,30,18,18
+      0  fd00					      include	"tables.inc"
+      1  fd00				   DXLow
+      2  fd00		       00 00 00 00*	      byte.b	0,0,0,0,0,181,181,0,0,75,75,0,0,0,0,0
+      3  fd10				   DXHigh
+      4  fd10		       00 00 00 00*	      byte.b	0,0,0,0,1,0,0,1,255,255,255,255,0,0,0,0
+      5  fd20				   DYLow
+      6  fd20		       00 00 00 00*	      byte.b	0,0,0,0,0,181,75,0,0,181,75,0,0,0,0,0
+      7  fd30				   DYHigh
+      8  fd30		       00 01 ff 00*	      byte.b	0,1,255,0,0,0,255,0,0,0,255,0,0,1,255,0
+      9  fd40				   FaceTable
+     10  fd40		       ff ff ff ff*	      byte.b	255,255,255,255,0,0,0,0,8,8,8,8,255,255,255,255
+     11  fd50				   PoseLo
+     12  fd50		       00 80 00 80*	      byte.b	0,128,0,128,0
+     13  fd55				   PoseHi
+     14  fd55		       f5 f5 f6 f6*	      byte.b	>(GirlPages+0),>(GirlPages+0),>(GirlPages+256),>(GirlPages+256),>(GirlPages+512)
+     15  fd5a				   DoorTable0
+     16  fd5a		       e0 20 e0 20	      byte.b	224,32,224,32
+     17  fd5e				   DoorTable1
+     18  fd5e		       00 00 07 07	      byte.b	0,0,7,7
+     19  fd62				   DoorTable2
+     20  fd62		       1e 1e 13 13	      byte.b	30,30,19,19
+     21  fd66				   DoorTable3
+     22  fd66		       e0 20 e0 20	      byte.b	224,32,224,32
+     23  fd6a				   DoorTable4
+     24  fd6a		       00 00 00 00	      byte.b	0,0,0,0
+     25  fd6e				   DoorTable5
+     26  fd6e		       1e 1e 12 12	      byte.b	30,30,18,18
+     27  fd72				   DoorTable6
+     28  fd72		       e0 3e e0 3e	      byte.b	224,62,224,62
+     29  fd76				   DoorTable7
+     30  fd76		       00 00 00 00	      byte.b	0,0,0,0
+     31  fd7a				   DoorTable8
+     32  fd7a		       1e 1e 12 12	      byte.b	30,30,18,18
 ------- FILE main.asm
-    255  fc7e				   CodeEnd
-    256  fc7e				  -	      if	* > $FF80
-    257  fc7e				  -	      err
-    258  fc7e					      endif
+    255  fd7e				   CodeEnd
+    256  fd7e				  -	      if	* > $FF80
+    257  fd7e				  -	      err
+    258  fd7e					      endif
 ------- FILE stubs.inc LEVEL 2 PASS 2
-      0  fc7e					      include	"stubs.inc"
-      1  fc7e							; F6 bank-switch stubs, identical addresses in all four banks.
-      2  fc7e							; The hotspot read switches bank; the jmp is fetched from the new bank.
+      0  fd7e					      include	"stubs.inc"
+      1  fd7e							; F6 bank-switch stubs, identical addresses in all four banks.
+      2  fd7e							; The hotspot read switches bank; the jmp is fetched from the new bank.
       3  ff80					      org	$FF80
       4  ff80				   ToB0Reset
       5  ff80		       ad f6 ff 	      lda	$FFF6
