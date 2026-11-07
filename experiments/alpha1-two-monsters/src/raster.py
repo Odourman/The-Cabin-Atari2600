@@ -4,7 +4,7 @@ A schedule orders the writes and pads between them so every write lands inside i
 import functools,math
 PAL={0:(0,0,0),0x22:(134,61,11),0x24:(153,87,24),0x2a:(205,155,62),0xc6:(61,151,60),0xce:(134,253,133)}
 DEADLINE_ROWS={}
-REG={'GRP0':27,'PF0':13,'PF1':14,'PF2':15,'COLUPF':8,'COLUBK':9,'VBLANK':1,'COLUPF2':8}
+REG={'GRP0':27,'PF0':13,'PF1':14,'PF2':15,'COLUPF':8,'COLUBK':9,'VBLANK':1,'COLUPF2':8,'ENAM1':0x1e,'COLUP1':0x07}
 WINDOWS=[(5,21),(5,26),(5,37),(30,48),(41,53),(51,64)]
 NAMES=['PF0','PF1','PF2']*2
 def pad(n):
@@ -23,7 +23,7 @@ def plan(c,y,ram=None,blank_colour=0x22,keep_colour=False,cap=65,start=0,girl=Fa
  vals=encode(c)
  tasks=[]
  def add(reg,v,lo,hi,addr=None):
-  tasks.append((reg,v,lo,hi,addr,7 if addr else 5))
+  tasks.append((reg,v,lo,hi,addr,(3 if addr=='REG_A' else 6 if addr=='V3' else 7) if addr else 5))
  for i,(v,(lo,hi)) in enumerate(zip(vals,WINDOWS)):
   add(NAMES[i],v,lo,hi,ram.get(i))
  if girl:tasks.append(('GRP0',0,7,29,'(GirlPtr),y',8))
