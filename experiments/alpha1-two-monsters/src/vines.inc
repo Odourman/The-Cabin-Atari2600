@@ -1,7 +1,7 @@
 ; Vine logic and vine collision masks (bank 2, runs in vblank under TIM64T).
 ; Vine 0 grows from the top window (map rows 0..4), vine 1 from the bottom window (rows 5..9).
 ; Directions: 0 right, 1 left, 2 down, 3 up. Cells are packed as row*16+col; $FF = none.
-VineRoot = 5
+VineRoot = 8
 GrowDelay = 180
 VineLogic
         lda Dead
