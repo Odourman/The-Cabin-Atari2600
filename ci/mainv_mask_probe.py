@@ -8,6 +8,7 @@ Does NOT render TIA, prove Stella behavior, or modify game ROM/source.
 from __future__ import annotations
 
 import argparse
+import os
 import hashlib
 import json
 import re
@@ -146,7 +147,8 @@ def main() -> int:
         ("forced_growth_due", 130, "forced_growth"),
         ("both_doors_due", 110, "two_monsters"),
     ]
-    report = {"pinned_commit": "bd702a3df828bff3ac3b16b5be7082e71a3ac0c2",
+    report = {"baseline_commit": "bd702a3df828bff3ac3b16b5be7082e71a3ac0c2",
+              "candidate_source_commit": os.environ.get("GITHUB_SHA", "local_test_copy"),
               "pinned_rom_sha256": sha, "cases": [], "status": "PARTIAL"}
     for label, frames, setup in case_config:
         print(f"Running {label}: {frames} frames", flush=True)
