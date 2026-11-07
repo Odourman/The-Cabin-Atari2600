@@ -1,0 +1,133 @@
+name: "The Cabin - MAIN V F6 read-only diagnostics"
+
+on:
+  push:
+    branches:
+      - "ci/mainv-f6-diagnostics-20261107"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  f6-diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout isolated diagnostics branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Confirm the original F6 code and assets are untouched
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code bd702a3df828bff3ac3b16b5be7082e71a3ac0c2 HEAD -- experiments/alpha1-two-monsters
+          echo "Original F6 experiment tree is unchanged from pinned source commit."
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install Python test dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --no-input "py65==1.2.0" "Pillow==12.3.0"
+          python -c "import py65,PIL;print('py65/Pillow imports OK')"
+      - name: Install DASM
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v dasm >/dev/null 2>&1; then
+            if sudo apt-get update -qq && sudo apt-get install -y dasm; then
+              echo "Installed DASM from Ubuntu packages"
+            else
+              echo "Ubuntu DASM not available; using pinned upstream binary 2.20.14.1"
+              curl --fail --location --retry 3 -o "$RUNNER_TEMP/dasm.tar.gz" \
+                "https://github.com/dasm-assembler/dasm/releases/download/2.20.14.1/dasm-2.20.14.1-linux-x64.tar.gz"
+              mkdir -p "$RUNNER_TEMP/dasm-extract"
+              tar -xzf "$RUNNER_TEMP/dasm.tar.gz" -C "$RUNNER_TEMP/dasm-extract"
+              DASM_PATH="$(find "$RUNNER_TEMP/dasm-extract" -type f -name dasm | head -1)"
+              test -n "$DASM_PATH"
+              sudo install -m 0755 "$DASM_PATH" /usr/local/bin/dasm
+            fi
+          fi
+          command -v dasm
+      - name: Check pinned binary identity, rebuild from source, preserve original ROM
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          sha256sum --check SHA256SUMS
+          cp build/TheCabin_NTSC_F6.bin "$RUNNER_TEMP/pinned_F6.bin"
+          sh build.sh 2>&1 | tee ../../ci/mainv_f6_build.log
+          sha256sum build/TheCabin_NTSC_F6.bin | tee ../../ci/mainv_f6_rebuilt_sha256.txt
+          if cmp -s "$RUNNER_TEMP/pinned_F6.bin" build/TheCabin_NTSC_F6.bin; then
+            echo "BYTE_IDENTICAL_REBUILD=PASS" | tee ../../ci/mainv_f6_rebuild_status.txt
+          else
+            echo "BYTE_IDENTICAL_REBUILD=FAIL (toolchain drift or source mismatch)" | tee ../../ci/mainv_f6_rebuild_status.txt
+          fi
+          cp "$RUNNER_TEMP/pinned_F6.bin" build/TheCabin_NTSC_F6.bin
+          sha256sum --check SHA256SUMS
+      - name: Existing combat tests (developer tests)
+        shell: bash
+        run: |
+          set -uo pipefail
+          cd experiments/alpha1-two-monsters
+          if python evidence/test_combat.py > ../../ci/mainv_f6_combat.log 2>&1; then
+            echo "COMBAT=PASS (existing py65 tests)" | tee ../../ci/mainv_f6_combat_status.txt
+          else
+            echo "COMBAT=FAIL (see log)" | tee ../../ci/mainv_f6_combat_status.txt
+          fi
+          cat ../../ci/mainv_f6_combat_status.txt
+      - name: Existing frame tests (synthetic developer checks)
+        shell: bash
+        run: |
+          set -uo pipefail
+          cd experiments/alpha1-two-monsters
+          if timeout 180 python evidence/frame_timing.py > ../../ci/mainv_f6_timing.log 2>&1; then
+            echo "TIMING_SHORT=PASS (py65 model only)" | tee ../../ci/mainv_f6_timing_status.txt
+          else
+            echo "TIMING_SHORT=FAIL_OR_TIMEOUT (see log)" | tee ../../ci/mainv_f6_timing_status.txt
+          fi
+          cat ../../ci/mainv_f6_timing_status.txt
+      - name: Long CPU/RIOT growth and stack probe (not Stella)
+        shell: bash
+        run: |
+          set -uo pipefail
+          if timeout 360 python ci/mainv_f6_probe.py --frames 650 > ci/mainv_f6_probe.log 2>&1; then
+            echo "GROWTH_PROBE=COMPLETED (model only, not a gameplay PASS)" | tee ci/mainv_f6_probe_status.txt
+          else
+            echo "GROWTH_PROBE=FAILED_OR_TIMEOUT (see log)" | tee ci/mainv_f6_probe_status.txt
+          fi
+          tail -45 ci/mainv_f6_probe.log
+      - name: Publish concise test report
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## F6 developer diagnostic (pinned 2026-11-07 ROM)"
+            echo "Original code and ROM were not committed or changed."
+            echo ""
+            for path in ci/mainv_f6_*status.txt; do
+              if [ -f "$path" ]; then
+                echo "- $(cat "$path")"
+              fi
+            done
+            if [ -f ci/mainv_f6_probe_results.json ]; then
+              echo ""
+              echo "See uploaded JSON/log artifact for actual growth, frame and stack statistics."
+            fi
+            echo ""
+            echo "**Limit:** synthetic py65/RIOT tests do not substitute for actual Stella/TIA visual verification."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve diagnostic logs and results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mainv-f6-diagnostics
+          path: |
+            ci/mainv_f6_*.log
+            ci/mainv_f6_*.txt
+            ci/mainv_f6_probe_results.json
+          if-no-files-found: warn
