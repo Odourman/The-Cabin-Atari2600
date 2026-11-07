@@ -153,18 +153,24 @@ vt=['ColOfX','        byte '+','.join(map(str,col_of_x[:80])),'        byte '+',
     'RowOfY','        byte '+','.join(map(str,row_of_y[:80])),'        byte '+','.join(map(str,row_of_y[80:])),
     'ColByte','        byte '+','.join(map(str,col_byte)),'ColMask','        byte '+','.join(map(str,col_mask)),
     'Row3','        byte '+','.join(str(3*r) for r in range(10)),'RowTopB2','        byte '+','.join(map(str,VINE_ROW_TOP))]
-# Clearance half-boxes per growth direction (0 right, 1 left, 2 down, 3 up): offsets from the candidate
-# cell within 3 columns / 2 rows, on the candidate's side of the tip. Each list ends with $80.
-dc_all,dr_all,starts=[],[],[]
-for d in range(4):
-    starts.append(len(dc_all))
-    cols=range(0,4) if d==0 else range(-3,1) if d==1 else range(-3,4)
-    rows=range(0,3) if d==2 else range(-2,1) if d==3 else range(-2,3)
-    for dr in rows:
+# Constant raw PF masks for each candidate column and growth direction.
+# These replace repeated 19-20 TestCell subroutine calls per candidate.
+mask_rows=[[],[],[]]
+for direction in range(4):
+    cols=range(0,4) if direction==0 else range(-3,1) if direction==1 else range(-3,4)
+    for candidate in range(VINE_COLS):
+        masks=[0,0,0]
         for dc in cols:
-            if (dc,dr)!=(0,0):dc_all.append(dc&255);dr_all.append(dr&255)
-    dc_all.append(0x80);dr_all.append(0)
-vt+=['ClearStart','        byte '+','.join(map(str,starts)),'ClearDC','        byte '+','.join(map(str,dc_all)),'ClearDR','        byte '+','.join(map(str,dr_all))]
+            c=candidate+dc
+            if 0<=c<VINE_COLS:
+                masks[col_byte[c]]|=col_mask[c]
+        for i in range(3):mask_rows[i].append(masks[i])
+vt+=['ClearStartRow','        byte 254,254,0,254',
+     'ClearEndRow','        byte 3,3,3,1',
+     'ClearMaskBase','        byte 0,14,28,42']
+for i,values in enumerate(mask_rows):
+    assert len(values)==56
+    vt +=[f'ClearMask{i}','        byte '+','.join(str(x) for x in values)]
 (src/'vinetables.inc').write_text('\n'.join(vt)+'\n')
 
 # ---------------------------------------------------------------- sprites (banks 1 and 3)
