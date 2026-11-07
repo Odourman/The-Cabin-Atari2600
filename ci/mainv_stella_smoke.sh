@@ -39,11 +39,15 @@ xdotool keyup Right
 sleep 1
 import -window "$WIN" -silent "$OUT/moved_right.png"
 xdotool keydown space
-sleep 0.4
+sleep 0.07
 import -window "$WIN" -silent "$OUT/fire.png"
+sleep 0.3
 xdotool keyup space
-xdotool key F2
-sleep 1
+xdotool keydown F2
+sleep 0.3
+import -window "$WIN" -silent "$OUT/reset_held.png"
+xdotool keyup F2
+sleep 0.4
 import -window "$WIN" -silent "$OUT/reset.png"
 python3 - <<'PY'
 from pathlib import Path
@@ -51,7 +55,7 @@ from PIL import Image, ImageChops
 import json
 folder=Path("ci/stella")
 pics=[]
-for name in ("start","moved_right","fire","reset"):
+for name in ("start","moved_right","fire","reset_held","reset"):
     path=folder/f"{name}.png"
     im=Image.open(path).convert("RGB")
     colors=im.getcolors(maxcolors=1_000_000)
