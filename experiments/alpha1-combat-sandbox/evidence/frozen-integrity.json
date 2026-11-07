@@ -1,0 +1,110 @@
+[
+  {
+    "path": "IMPORT_PROVENANCE.md",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/assets/D00_CC_160x192.png",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/assets/Girl_L_Idle.txt",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/assets/Girl_R_Idle.txt",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/build.sh",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/evidence/.gitkeep",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/reference/TheCabin_Steg3A_NTSC.bin",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/src/data.inc",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/src/generate.py",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/src/main.asm",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/src/raster.inc",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/src/raster.py",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/assets/D00_CC_160x192.png",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/assets/Girl_L_Idle.txt",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/assets/Girl_L_StepA.txt",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/assets/Girl_L_StepB.txt",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/assets/Girl_R_Idle.txt",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/assets/Girl_R_StepA.txt",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/assets/Girl_R_StepB.txt",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/build.sh",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/reference/TheCabin_Steg3B_NTSC.bin",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/src/data.inc",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/src/generate.py",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/src/main.asm",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/src/raster.inc",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/src/raster.py",
+    "match": true
+  },
+  {
+    "path": "requirements-codex.txt",
+    "match": true
+  }
+]
