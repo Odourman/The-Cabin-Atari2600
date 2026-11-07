@@ -1,0 +1,137 @@
+[
+  {
+    "path": "IMPORT_PROVENANCE.md",
+    "sha256": "33d482d4e56cec68dcf30981a69bc3cc39af812727f5c7a7f521bfdbe02a7935",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/assets/D00_CC_160x192.png",
+    "sha256": "694c7ed702fe97374ee16e3a8131e4d19d50f13c5e7993ba3f5499fbfcf0d495",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/assets/Girl_L_Idle.txt",
+    "sha256": "d94fd4a4e55a6538222d295cf439c273193388a1f884a58e16644d57fd786c30",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/assets/Girl_R_Idle.txt",
+    "sha256": "1fc174736f13916bc4b9d4b6ec1dc91ea7c2e99da3fc5ac9998f1f348bc1ad48",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/build.sh",
+    "sha256": "7a9b12fbdfd645d1cdf8edb9491431be45681491aeacb7ca427dfabc8ebe8a67",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/evidence/.gitkeep",
+    "sha256": "42ed3a47ad0d0d3236609afa41982279ee74d2348438d98177c79f00c1878727",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/reference/TheCabin_Steg3A_NTSC.bin",
+    "sha256": "2608be3528988069e416722df2aa64cd645aac2aa5091d16a8110ef027515443",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/src/data.inc",
+    "sha256": "90db1d279604467d75720f2119e376fb6221537c77dd3d1510362b7558f81714",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/src/generate.py",
+    "sha256": "cce5e017d874baf079836adec4745d6ce7617d487e45e20f81c43444c2a7526c",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/src/main.asm",
+    "sha256": "982a575ae9cabfdc3edbbce6f39d70eae545acb7d0a2fe25b9203e737c1e06e1",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/src/raster.inc",
+    "sha256": "61bd5b419ee1d6f4020cd536823474b608c1c28786d95657eecda3f341f958f1",
+    "match": true
+  },
+  {
+    "path": "baselines/step3a/src/raster.py",
+    "sha256": "fc94a9f1be743442f6c2b03f7394b5ee3c8058bdd45315e949963cfff36f11b8",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/assets/D00_CC_160x192.png",
+    "sha256": "694c7ed702fe97374ee16e3a8131e4d19d50f13c5e7993ba3f5499fbfcf0d495",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/assets/Girl_L_Idle.txt",
+    "sha256": "d94fd4a4e55a6538222d295cf439c273193388a1f884a58e16644d57fd786c30",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/assets/Girl_L_StepA.txt",
+    "sha256": "6b4b3518eeedbbef804042bb3eeec8719fea040bb0773e873c039b3645005b41",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/assets/Girl_L_StepB.txt",
+    "sha256": "e778445343451990a9096562a455d55fd7a5475c1c5aa50757cc9a799b7c54fb",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/assets/Girl_R_Idle.txt",
+    "sha256": "1fc174736f13916bc4b9d4b6ec1dc91ea7c2e99da3fc5ac9998f1f348bc1ad48",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/assets/Girl_R_StepA.txt",
+    "sha256": "478ad289e8c2b632183cf844e8a51fda9e2609527ab3919eb764ed06627555d5",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/assets/Girl_R_StepB.txt",
+    "sha256": "1131f89f1ad628f3e8e11c03a29e40ad1860c36b2faf20cc0ea9f936b15642c3",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/build.sh",
+    "sha256": "240b4f8117b137422bb62a734b2f160bc12590e2bad57b0070f687a1bde76ed6",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/reference/TheCabin_Steg3B_NTSC.bin",
+    "sha256": "e8acbbac448d9bd75409d9637989bb7fd86067c8cf73b02c5ded37a7db462502",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/src/data.inc",
+    "sha256": "b3fc0df491ecfc1c69b6d9210ec7db8b1f712bb6c516fb147157f1b7671c49b5",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/src/generate.py",
+    "sha256": "46b04c298e93c210a5b7799d61c63fc847d156f9e29ff14fb86d08c7411f9cab",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/src/main.asm",
+    "sha256": "f4218f2ae7de06c51927e18f651d24ef4d6286abd1d814f4db3ea0cbd34eb7c4",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/src/raster.inc",
+    "sha256": "b20cc793c1fc2f75a6922dcd7e380095cf23dd85304fdec74500cccc7dc204c6",
+    "match": true
+  },
+  {
+    "path": "baselines/step3b/src/raster.py",
+    "sha256": "b73a2c8939c1cc716fcef1d6502bbcbbe0b4203385e13774bfde51c73358e975",
+    "match": true
+  },
+  {
+    "path": "requirements-codex.txt",
+    "sha256": "41b54a6fb2918667ca47a61d73b522629d84490f3d78f0f20b21135faba10d35",
+    "match": true
+  }
+]

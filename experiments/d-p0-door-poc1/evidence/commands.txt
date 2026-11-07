@@ -1,0 +1,11 @@
+Base commit: 85c6bad9bc3545c87a955f89a5cfeb85bda9d96c
+Branch: experiment/d-p0-door-poc1
+Authority commit: ac2066682c8e38cee40c701c954869cf93e2fa0a
+Build from repository root:
+PATH=/workspace/toolchain/cabin-build-venv/bin:/workspace/toolchain/bin:$PATH sh experiments/d-p0-door-poc1/build.sh
+Stella normal-loop smoke (not visible presentation proof; timeout 10 seconds):
+SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy timeout 10 /workspace/toolchain/bin/stella -basedir /tmp/cabin-stella-poc -video software -audio.enabled 0 -loglevel 2 -logtoconsole 1 experiments/d-p0-door-poc1/build/TheCabin_D_P0_DOOR_POC1_NTSC.bin
+Debugger run (autoexec.script provided; timeout 15 seconds):
+SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy timeout 15 /workspace/toolchain/bin/stella -basedir /tmp/cabin-stella-poc -snapsavedir /tmp/cabin-stella-poc -video software -audio.enabled 0 -debug experiments/d-p0-door-poc1/build/TheCabin_D_P0_DOOR_POC1_NTSC.bin
+Raw debugger snapshot crop: horizontal nearest-neighbor reduction 320 to160, then y14:206. Compared RGB bytewise to candidate_oracles/center_000__D00_CC.png: 0 differing pixels.
+Timeout exits are controlled termination, not completed regression suites. Parent startup probes without basedir were abandoned; no results inferred from them.

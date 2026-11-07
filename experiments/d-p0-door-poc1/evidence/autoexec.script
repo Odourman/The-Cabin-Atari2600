@@ -1,0 +1,7 @@
+base dec
+frame 3
+logTrace
+frame 2
+logTrace
+saveSnap
+saveSes /tmp/cabin-stella-session.txt
