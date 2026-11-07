@@ -1,21 +1,25 @@
-"""Focused 6502 logic tests for the door sandbox; py65 1.2.0. Not a TIA/hardware emulator."""
+"""Focused 6502 logic tests for The Cabin (bank 0); py65 1.2.0. Not a TIA/hardware emulator."""
 from pathlib import Path
 import re,json
 from py65.devices.mpu6502 import MPU
 root=Path(__file__).resolve().parents[1]
 syms={m[1]:int(m[2],16) for l in (root/'build/bank0.sym').read_text().splitlines() if (m:=re.match(r'^(\w+)\s+([0-9a-f]{4})\s',l))}
-MX,MY,ALIVE,TIMER,PHASE,OPEN,RAND,DOORPF=(syms[n] for n in ('MonsterX','MonsterY','Alive','DoorTimer','RenderPhase','DoorOpen','Rand','DoorPF'))
+MX,MY,ALIVE,TIMER,PHASE,OPEN,RAND,DOORPF=(syms[n] for n in ('MonsterX','MonsterY','HP','DoorTimer','RenderPhase','DoorOpen','Rand','DoorPF'))
 OPEN_WAIT,CLOSED_WAIT,BONUS=syms['OpenWait'],syms['ClosedWait'],syms['CloseBonus']
-DEAD,TICK,ATTACK,SWING,PLAYERX,PLAYERY,DIRECTION,FIRE=0x91,0x92,0x94,0x96,0x82,0x84,0x86,12
+DEAD,TICK,ATTACK,SWING,PLAYERX,PLAYERY,DIRECTION=(syms[n] for n in ('Dead','Tick','AttackDir','Swing','PlayerX','PlayerY','Direction'));FIRE=12
+COOLDOWN=syms['Cooldown']
 DOORX=(28,124)
 def game(seed=0x5A):
  c=MPU(); c.memory[0xf000:0x10000]=(root/'build/bank0.bin').read_bytes()
  stats={}
  def call(name):
   c.sp=0xff;c.stPushWord(0x1ff);c.pc=syms[name];start=c.processorCycles;wsync=0
+  fire=c.memory[FIRE]
   for _ in range(20000):
    if c.memory[c.pc]==0x85 and c.memory[c.pc+1]==0x02:wsync+=1
    c.step()
+   # $0C reads INPT4 but writes REFP1 on real hardware; keep the input level stable.
+   c.memory[FIRE]=fire
    if c.pc==0x200:
     stats['cycles']=c.processorCycles-start;stats['wsync']=wsync;return
   raise AssertionError('Subroutine did not return')
@@ -108,7 +112,8 @@ checks.append({'held_fire_swing_frames':swings})
 for slot in (0,1):
  c,call,_=game();c.memory[ALIVE+slot]=1;c.memory[MX+slot]=76;c.memory[MY+slot]=90;c.memory[FIRE]=0;call('Combat')
  assert c.memory[DEAD]==1
- keep=[a for a in range(0x80,0xb9) if a not in (PHASE,RAND,0x98,0x99,0x9a,0x9b,0xa1)]
+ skip={PHASE,RAND,DEAD,syms['ObjectPtr'],syms['ObjectPtr']+1,syms['ObjectX'],syms['ObjectOfs'],syms['KernelVec'],syms['KernelVec']+1,syms['FrameCnt'],syms['HudColor']}
+ keep=[a for a in range(0x80,syms['RamEnd']) if a not in skip]
  before=[c.memory[a] for a in keep];call('Combat');assert before==[c.memory[a] for a in keep]
  call('InitCombat');assert c.memory[DEAD]==0 and c.memory[ALIVE]==0==c.memory[ALIVE+1] and c.memory[OPEN]==0==c.memory[OPEN+1]
 checks.append({'contact_kills_freezes_and_reset':True})
@@ -117,7 +122,7 @@ c,call,_=game();c.memory[ALIVE]=c.memory[ALIVE+1]=1;c.memory[MX]=40;c.memory[MX+
 for f in range(4):call('Combat');phases.append(c.memory[PHASE])
 c.memory[FIRE]=0
 for f in range(6):call('Combat');phases.append(c.memory[PHASE])
-assert phases[:4] in ([1,0,1,0],[0,1,0,1]) and 2 in phases[4:],phases
+assert phases[:4] in ([1,0,1,0],[0,1,0,1]) and 4 in phases[4:],phases
 checks.append({'render_phases':phases})
 # Worst-case overscan: both monsters decide/move/full hit test, versus both doors entering + close.
 worst=0

@@ -1,5 +1,4 @@
-GirlIdle = $f800
-GirlStepA = $f900
-GirlStepB = $fa00
-MonsterData = $fb00
-AxeData = $fd00
+GirlPages = $f500
+Pair1 = $f800
+Pair2 = $fa00
+MidKernel = $f000

@@ -8,7 +8,7 @@ from PIL import Image,ImageDraw
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import frame_timing as ft
 
-RGB={0x00:(0,0,0),0x22:(134,61,11),0x24:(153,87,24),0x2A:(205,155,62),0x1E:(252,252,104),
+RGB={0x00:(0,0,0),0x0C:(170,170,170),0x22:(134,61,11),0x24:(153,87,24),0x2A:(205,155,62),0x1E:(252,252,104),
      0x66:(184,70,162),0x46:(200,72,72),0xC6:(61,151,60),0xCE:(134,253,133)}
 def rgb(c):return RGB.get(c&0xFE,(128,128,128))
 
@@ -89,11 +89,15 @@ if __name__=='__main__':
  def hold(mask):
   def f(m,n):m.swcha=mask
   return f
+ T=A['Tick'];PX=A['PlayerX'];PY=A['PlayerY']
+ def fire_right(m,n):m.swcha=0x7F;m.fire=0
  scenes=[
-  ('Start: both doors closed',many(),8,None),
-  ('Left timer expires: door opens, monster enters',many(ram(A['DoorTimer'],1),ram(0x92,15)),8,None),
-  ('Both doors open, two monsters chase',many(ram(A['DoorTimer'],1),ram(A['DoorTimer']+1,1),ram(0x92,15)),90,None),
-  ('Girl walks into open right door: it closes',many(ram(A['DoorOpen']+1,1),ram(0x82,112),ram(0x84,90)),40,hold(0x7F)),
+  ('Start: doors closed, clock running',many(ram(A['MinBin'],2),ram(A['SecBin'],34)),8,None),
+  ('Left timer expires: door opens, monster enters',many(ram(A['DoorTimer'],1),ram(T,15)),8,None),
+  ('Both doors open, two monsters chase',many(ram(A['DoorTimer'],1),ram(A['DoorTimer']+1,1),ram(T,15)),90,None),
+  ('Girl swings the axe to the right',many(),4,fire_right),
+  ('Girl walks into open right door: it closes',many(ram(A['DoorOpen']+1,1),ram(PX,112),ram(PY,90)),40,lambda m,n:setattr(m,'swcha',0x7F)),
+  ('Monster contact: collapse, time frozen',many(ram(A['HP'],1),ram(A['MonsterX'],84),ram(A['MonsterY'],90),ram(A['SecBin'],17)),30,None),
  ]
  out=Path(__file__).resolve().parent
  tiles=[]
@@ -103,6 +107,6 @@ if __name__=='__main__':
   tile=Image.new('RGB',(480,412),(24,24,24));tile.paste(img,(0,28))
   ImageDraw.Draw(tile).text((8,8),title,fill=(255,255,255))
   tiles.append(tile)
- sheet=Image.new('RGB',(960,824),(24,24,24))
+ sheet=Image.new('RGB',(960,412*((len(tiles)+1)//2)),(24,24,24))
  for k,t in enumerate(tiles):sheet.paste(t,((k%2)*480,(k//2)*412))
  sheet.save(out/'door-scenes.png');print('wrote',out/'door-scenes.png')

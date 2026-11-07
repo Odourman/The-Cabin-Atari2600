@@ -1,49 +1,14 @@
         processor 6502
-        org $F000
-PadByte = $80
-XFrac = $81
-PlayerX = $82
-YFrac = $83
-PlayerY = $84
-Facing = $85
-Direction = $86
-GirlPtr = $87
-WalkTick = $89
-PrevXFrac = $8A
-PrevX = $8B
-PrevYFrac = $8C
-PrevY = $8D
-Dead = $91
-Tick = $92
-AttackDir = $94
-Cooldown = $95
-Swing = $96
-PreviousFire = $97
-ObjectPtr = $98
-ObjectX = $9A
-ObjectY = $9B
-Temp = $9C
-Temp2 = $9D
-AxeX = $9E
-AxeY = $9F
-BankTick = $A0
+; Bank 0: frame structure, input, movement, positioning and game logic.
+        include "ram.inc"
+        include "renderlabels.inc"
 WalkPoseFrames = 8
-RenderMode = $A1
-MonsterX = $A2
-MonsterY = $A4
-Alive = $A6
-ChaseDir = $A8
-DoorTimer = $AA
-RenderPhase = $AC
-DoorOpen = $AD
-Rand = $AF
-DoorPF = $B0
 MonsterCount = 2
 ; Door waits in 16-frame units (sandbox values from spec section 7, Normal).
 OpenWait = 22
 ClosedWait = 67
 CloseBonus = 45
-        include "renderlabels.inc"
+        org $F000
 Reset
         sei
         cld
@@ -53,33 +18,12 @@ Reset
         sta $01
         lda #0
         sta $00
-        sta $04
-        sta $05
-        sta $07
-        sta $08
-        sta $0A
-        sta $0B
-        sta $0C
-        sta $0D
-        sta $0E
-        sta $0F
-        sta $1B
-        sta $1C
-        sta $1D
-        sta $1E
-        sta $1F
-        sta $20
-        sta $21
-        sta $22
-        sta $23
-        sta $24
-        sta $25
-        sta $26
-        sta $27
-        sta $28
-        sta $29
-        sta $2B
-        sta $80
+        ldx #ClearTiaEnd-ClearTiaList-1
+ClearTia
+        ldy ClearTiaList,x
+        sta $00,y
+        dex
+        bpl ClearTia
         lda #$2A
         sta $09
         lda #$1E
@@ -89,7 +33,6 @@ Reset
         sta YFrac
         sta Facing
         sta WalkTick
-        sta GirlPtr
         lda #76
         sta PlayerX
         lda #90
@@ -210,21 +153,6 @@ OtherCoarse
         asl
         sta $21
         sta $11
-        lda ObjectX
-        clc
-        adc #3
-        sta $02
-        sec
-MissileCoarse
-        sbc #15
-        bcs MissileCoarse
-        eor #7
-        asl
-        asl
-        asl
-        asl
-        sta $22
-        sta $12
         sta $02
 ApplyMotion
         sta $2A
@@ -235,11 +163,20 @@ ApplyMotion
         sbc PlayerY
         tay
         lda PlayerY
-        sec
-        sbc ObjectY
+        clc
+        adc ObjectOfs
         sta ObjectPtr
         sta $02
 SelectPose
+        lda Dead
+        beq AlivePose
+        ; Collapse: Death1 for the first frames, then lying Death2.
+        ldx #3
+        cmp #12
+        bcc PoseReady
+        inx
+        bne PoseReady
+AlivePose
         ; Compare accepted 8.8 coordinates after both clamps.
         lda PlayerX
         cmp PrevX
@@ -255,8 +192,8 @@ SelectPose
         bne Walking
         lda #0
         sta WalkTick
-        lda #>GirlIdle
-        bne PoseReady
+        tax
+        beq PoseReady
 Walking
         ; Tick advances only on accepted movement. First moving frame is StepA.
         ldx WalkTick
@@ -267,22 +204,28 @@ Walking
 SaveTick
         stx WalkTick
         cpx #WalkPoseFrames+1
-        lda #>GirlStepA
         bcc CheckWrap
-        lda #>GirlStepB
+        ldx #2
         bne PoseReady
 CheckWrap
         cpx #0
+        beq WrapStepB
+        ldx #1
         bne PoseReady
-        lda #>GirlStepB
+WrapStepB
+        ldx #2
 PoseReady
+        lda PoseLo,x
+        sta GirlPtr
+        lda PoseHi,x
         sta GirlPtr+1
-        ldx #27
+        ldx #VBlankLines
 Blank
         sta $02
         dex
         bne Blank
-        jmp $FF80
+        jmp ToB2Top
+VBlankLines = 28
         org $F800
 AfterRender
         sta $02
@@ -294,31 +237,23 @@ AfterRender
         sta $0D
         sta $0E
         sta $0F
+        sta $1B
         sta $1C
-        sta $1D
         jsr Combat
 Overscan
         lda $0285
         bpl Overscan
         sta $02
-FrameComplete
-        inc BankTick
         jmp Frame
         include "combat.inc"
+ClearTiaList
+        byte $04,$05,$07,$08,$0A,$0B,$0C,$0D,$0E,$0F,$1B,$1C,$1D,$1E,$1F
+        byte $20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$2B
+ClearTiaEnd
         align 256
         include "tables.inc"
 CodeEnd
         if * > $FF80
         err
         endif
-        org $FF80
-        lda $FFF9
-        jmp $F000
-        org $FF90
-        lda $FFF8
-        jmp AfterRender
-        org $FFA0
-        lda $FFF8
-        jmp $F000
-        org $FFFA
-        word Reset,Reset,Reset
+        include "stubs.inc"

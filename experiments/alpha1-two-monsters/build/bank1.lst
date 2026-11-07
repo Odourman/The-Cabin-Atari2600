@@ -1,1181 +1,917 @@
-------- FILE render.asm LEVEL 1 PASS 2
+------- FILE mid.asm LEVEL 1 PASS 2
       1  fffa					      processor	6502
-      2  fffa		       00 87	   GirlPtr    =	$87
-      3  fffa		       00 98	   ObjectPtr  =	$98
-      4  fffa		       00 a1	   RenderMode =	$A1
-      5  f000					      org	$F000
-      6  f000				   RenderStart
-------- FILE raster.inc LEVEL 2 PASS 2
-      0  f000					      include	"raster.inc"
+      2  10000 ????						; Banks 1 and 3: room rows 37..154. Bank 1 holds monster/tip sprites, bank 3 the axe sprites.
+------- FILE ram.inc LEVEL 2 PASS 2
+      0  10000 ????				       include	"ram.inc"
+      1  10000 ????		00 80	    PlayerX    =	$80
+      2  10000 ????		00 81	    XFrac      =	$81
+      3  10000 ????		00 82	    PlayerY    =	$82
+      4  10000 ????		00 83	    YFrac      =	$83
+      5  10000 ????		00 84	    PrevX      =	$84
+      6  10000 ????		00 85	    PrevXFrac  =	$85
+      7  10000 ????		00 86	    PrevY      =	$86
+      8  10000 ????		00 87	    PrevYFrac  =	$87
+      9  10000 ????		00 88	    Facing     =	$88
+     10  10000 ????		00 89	    Direction  =	$89
+     11  10000 ????		00 8a	    GirlPtr    =	$8A
+     12  10000 ????		00 8c	    WalkTick   =	$8C
+     13  10000 ????		00 8d	    Dead       =	$8D
+     14  10000 ????		00 8e	    Tick       =	$8E
+     15  10000 ????		00 8f	    AttackDir  =	$8F
+     16  10000 ????		00 90	    Cooldown   =	$90
+     17  10000 ????		00 91	    Swing      =	$91
+     18  10000 ????		00 92	    PreviousFire =	$92
+     19  10000 ????		00 93	    SwingHit   =	$93
+     20  10000 ????		00 94	    ObjectPtr  =	$94
+     21  10000 ????		00 96	    ObjectX    =	$96
+     22  10000 ????		00 97	    ObjectOfs  =	$97
+     23  10000 ????		00 98	    RenderPhase =	$98
+     24  10000 ????		00 99	    KernelVec  =	$99
+     25  10000 ????		00 9b	    Temp       =	$9B
+     26  10000 ????		00 9c	    Temp2      =	$9C
+     27  10000 ????		00 9d	    AxeX       =	$9D
+     28  10000 ????		00 9e	    AxeY       =	$9E
+     29  10000 ????		00 9f	    Rand       =	$9F
+     30  10000 ????		00 a0	    Temp3      =	$A0
+     31  10000 ????		00 a1	    MonsterX   =	$A1
+     32  10000 ????		00 a3	    MonsterY   =	$A3
+     33  10000 ????		00 a5	    HP	       =	$A5
+     34  10000 ????		00 a7	    ChaseDir   =	$A7
+     35  10000 ????		00 a9	    DoorTimer  =	$A9
+     36  10000 ????		00 ab	    DoorOpen   =	$AB
+     37  10000 ????		00 ad	    Speed      =	$AD
+     38  10000 ????		00 af	    SpeedAcc   =	$AF
+     39  10000 ????		00 b1	    Stun       =	$B1
+     40  10000 ????		00 b3	    DoorPF     =	$B3
+     41  10000 ????		00 bc	    MinBin     =	$BC
+     42  10000 ????		00 bd	    SecBin     =	$BD
+     43  10000 ????		00 be	    FrameCnt   =	$BE
+     44  10000 ????		00 bf	    HudColor   =	$BF
+     45  10000 ????		00 c0	    SndA       =	$C0
+     46  10000 ????		00 c1	    SndB       =	$C1
+     47  10000 ????		00 c2	    TipCol     =	$C2
+     48  10000 ????		00 c4	    TipRow     =	$C4
+     49  10000 ????		00 c6	    VineDir    =	$C6
+     50  10000 ????		00 c8	    GrowTimer  =	$C8
+     51  10000 ????		00 ca	    VineRun    =	$CA
+     52  10000 ????		00 cc	    CutCell    =	$CC
+     53  10000 ????		00 ce	    VineMap    =	$CE
+     54  10000 ????		00 ec	    Captured   =	$EC
+     55  10000 ????		00 ed	    EscapeCount =	$ED
+     56  10000 ????		00 ee	    Grace      =	$EE
+     57  10000 ????		00 ef	    RamEnd     =	$EF
+------- FILE mid.asm
+      4  f000					      org	$F000
+      5  f000				   MidKernel
+------- FILE raster_mid.inc LEVEL 2 PASS 2
+      0  f000					      include	"raster_mid.inc"
       1  f000		       a2 01		      ldx	#1
-      2  f002				   Row0
+      2  f002				   Row21
       3  f002		       85 02		      sta	$02
-      4  f004				   Pixels0
-      5  f004		       a9 00		      lda	#$00
-      6  f006		       85 0d		      sta	$0D	; c5
-      7  f008		       a9 00		      lda	#$00
-      8  f00a		       85 01		      sta	$01	; c10
-      9  f00c		       a9 22		      lda	#$22
-     10  f00e		       85 08		      sta	$08	; c15
-     11  f010		       a9 00		      lda	#$00
-     12  f012		       85 0e		      sta	$0E	; c20
-     13  f014		       b1 87		      lda	(GirlPtr),y
-     14  f016		       85 1b		      sta	$1B	; c28
-     15  f018		       a9 00		      lda	#$00
-     16  f01a		       85 0f		      sta	$0F	; c33
-     17  f01c		       a9 00		      lda	#$00
-     18  f01e		       85 0d		      sta	$0D	; c38
-     19  f020		       a9 00		      lda	#$00
-     20  f022		       85 0e		      sta	$0E	; c43
-     21  f024		       24 80		      bit	$80
-     22  f026		       a9 00		      lda	#$00
-     23  f028		       85 0f		      sta	$0F	; c51
-     24  f02a		       c8		      iny
-     25  f02b		       ca		      dex
-     26  f02c		       d0 d4		      bne	Row0
-     27  f02e		       a2 0f		      ldx	#15
-     28  f030				   Row1
-     29  f030		       85 02		      sta	$02
-     30  f032				   Pixels1
-     31  f032		       a9 00		      lda	#$00
-     32  f034		       85 0d		      sta	$0D	; c5
-     33  f036		       a9 22		      lda	#$22
-     34  f038		       85 08		      sta	$08	; c10
-     35  f03a		       a9 00		      lda	#$00
-     36  f03c		       85 0e		      sta	$0E	; c15
-     37  f03e		       b1 87		      lda	(GirlPtr),y
-     38  f040		       85 1b		      sta	$1B	; c23
-     39  f042		       a9 00		      lda	#$00
-     40  f044		       85 0f		      sta	$0F	; c28
-     41  f046		       a9 00		      lda	#$00
-     42  f048		       85 0d		      sta	$0D	; c33
-     43  f04a		       24 80		      bit	$80
-     44  f04c		       a9 00		      lda	#$00
-     45  f04e		       85 0e		      sta	$0E	; c41
-     46  f050		       24 80		      bit	$80
-     47  f052		       ea		      nop
-     48  f053		       a9 00		      lda	#$00
-     49  f055		       85 0f		      sta	$0F	; c51
-     50  f057		       c8		      iny
-     51  f058		       ca		      dex
-     52  f059		       d0 d5		      bne	Row1
-     53  f05b		       a2 09		      ldx	#9
-     54  f05d				   Row2
-     55  f05d		       85 02		      sta	$02
-     56  f05f				   Pixels2
-     57  f05f		       a9 00		      lda	#$00
-     58  f061		       85 0d		      sta	$0D	; c5
-     59  f063		       a9 ff		      lda	#$FF
-     60  f065		       85 0e		      sta	$0E	; c10
-     61  f067		       a9 22		      lda	#$22
-     62  f069		       85 08		      sta	$08	; c15
-     63  f06b		       b1 87		      lda	(GirlPtr),y
-     64  f06d		       85 1b		      sta	$1B	; c23
-     65  f06f		       a9 ff		      lda	#$FF
-     66  f071		       85 0f		      sta	$0F	; c28
-     67  f073		       a9 f0		      lda	#$F0
-     68  f075		       85 0d		      sta	$0D	; c33
-     69  f077		       24 80		      bit	$80
-     70  f079		       a9 ff		      lda	#$FF
-     71  f07b		       85 0e		      sta	$0E	; c41
-     72  f07d		       24 80		      bit	$80
-     73  f07f		       ea		      nop
-     74  f080		       a9 0f		      lda	#$0F
-     75  f082		       85 0f		      sta	$0F	; c51
-     76  f084		       c8		      iny
-     77  f085		       ca		      dex
-     78  f086		       d0 d5		      bne	Row2
-     79  f088		       a2 01		      ldx	#1
-     80  f08a				   Row3
-     81  f08a		       85 02		      sta	$02
-     82  f08c				   Pixels3
-     83  f08c		       a9 00		      lda	#$00
-     84  f08e		       85 0d		      sta	$0D	; c5
-     85  f090		       a9 22		      lda	#$22
-     86  f092		       85 08		      sta	$08	; c10
-     87  f094		       a9 00		      lda	#$00
-     88  f096		       85 0e		      sta	$0E	; c15
-     89  f098		       b1 87		      lda	(GirlPtr),y
-     90  f09a		       85 1b		      sta	$1B	; c23
-     91  f09c		       a9 00		      lda	#$00
-     92  f09e		       85 0f		      sta	$0F	; c28
-     93  f0a0		       a9 00		      lda	#$00
-     94  f0a2		       85 0d		      sta	$0D	; c33
-     95  f0a4		       24 80		      bit	$80
-     96  f0a6		       a9 00		      lda	#$00
-     97  f0a8		       85 0e		      sta	$0E	; c41
-     98  f0aa		       24 80		      bit	$80
-     99  f0ac		       ea		      nop
-    100  f0ad		       a9 00		      lda	#$00
-    101  f0af		       85 0f		      sta	$0F	; c51
-    102  f0b1		       c8		      iny
-    103  f0b2		       ca		      dex
-    104  f0b3		       d0 d5		      bne	Row3
-    105  f0b5		       a2 09		      ldx	#9
-    106  f0b7				   Row4
-    107  f0b7		       85 02		      sta	$02
-    108  f0b9				   Pixels4
-    109  f0b9		       a9 80		      lda	#$80
-    110  f0bb		       85 0d		      sta	$0D	; c5
-    111  f0bd		       a9 22		      lda	#$22
-    112  f0bf		       85 08		      sta	$08	; c10
-    113  f0c1		       a9 ff		      lda	#$FF
-    114  f0c3		       85 0e		      sta	$0E	; c15
-    115  f0c5		       b1 87		      lda	(GirlPtr),y
-    116  f0c7		       85 1b		      sta	$1B	; c23
-    117  f0c9		       a9 3f		      lda	#$3F
-    118  f0cb		       85 0f		      sta	$0F	; c28
-    119  f0cd		       a9 00		      lda	#$00
-    120  f0cf		       85 09		      sta	$09	; c33
-    121  f0d1		       a9 c0		      lda	#$C0
-    122  f0d3		       85 0d		      sta	$0D	; c38
-    123  f0d5		       a9 ff		      lda	#$FF
-    124  f0d7		       85 0e		      sta	$0E	; c43
-    125  f0d9		       24 80		      bit	$80
-    126  f0db		       a9 1f		      lda	#$1F
-    127  f0dd		       85 0f		      sta	$0F	; c51
-    128  f0df		       a9 2a		      lda	#$2A
-    129  f0e1		       85 09		      sta	$09	; c56
-    130  f0e3		       c8		      iny
-    131  f0e4		       ca		      dex
-    132  f0e5		       d0 d0		      bne	Row4
-    133  f0e7		       a2 01		      ldx	#1
-    134  f0e9				   Row5
-    135  f0e9		       85 02		      sta	$02
-    136  f0eb				   Pixels5
-    137  f0eb		       a9 00		      lda	#$00
-    138  f0ed		       85 0d		      sta	$0D	; c5
-    139  f0ef		       a9 22		      lda	#$22
-    140  f0f1		       85 08		      sta	$08	; c10
-    141  f0f3		       a9 00		      lda	#$00
-    142  f0f5		       85 0e		      sta	$0E	; c15
-    143  f0f7		       b1 87		      lda	(GirlPtr),y
-    144  f0f9		       85 1b		      sta	$1B	; c23
-    145  f0fb		       a9 00		      lda	#$00
-    146  f0fd		       85 0f		      sta	$0F	; c28
-    147  f0ff		       a9 00		      lda	#$00
-    148  f101		       85 0d		      sta	$0D	; c33
-    149  f103		       24 80		      bit	$80
-    150  f105		       a9 00		      lda	#$00
-    151  f107		       85 0e		      sta	$0E	; c41
-    152  f109		       24 80		      bit	$80
-    153  f10b		       ea		      nop
-    154  f10c		       a9 00		      lda	#$00
-    155  f10e		       85 0f		      sta	$0F	; c51
-    156  f110		       c8		      iny
-    157  f111		       ca		      dex
-    158  f112		       d0 d5		      bne	Row5
-    159  f114		       a2 01		      ldx	#1
-    160  f116				   Row6
-    161  f116		       85 02		      sta	$02
-    162  f118				   Pixels6
-    163  f118		       a9 00		      lda	#$00
-    164  f11a		       85 0d		      sta	$0D	; c5
-    165  f11c		       a9 ff		      lda	#$FF
-    166  f11e		       85 0e		      sta	$0E	; c10
-    167  f120		       a9 22		      lda	#$22
-    168  f122		       85 08		      sta	$08	; c15
-    169  f124		       b1 87		      lda	(GirlPtr),y
-    170  f126		       85 1b		      sta	$1B	; c23
-    171  f128		       a9 ff		      lda	#$FF
-    172  f12a		       85 0f		      sta	$0F	; c28
-    173  f12c		       a9 f0		      lda	#$F0
-    174  f12e		       85 0d		      sta	$0D	; c33
-    175  f130		       24 80		      bit	$80
-    176  f132		       a9 ff		      lda	#$FF
-    177  f134		       85 0e		      sta	$0E	; c41
-    178  f136		       24 80		      bit	$80
-    179  f138		       ea		      nop
-    180  f139		       a9 0f		      lda	#$0F
-    181  f13b		       85 0f		      sta	$0F	; c51
-    182  f13d		       c8		      iny
-    183  f13e		       ca		      dex
-    184  f13f		       d0 d5		      bne	Row6
-    185  f141		       a2 01		      ldx	#1
-    186  f143				   Row7
-    187  f143		       85 02		      sta	$02
-    188  f145				   Pixels7
-    189  f145		       a9 00		      lda	#$00
-    190  f147		       85 0d		      sta	$0D	; c5
-    191  f149		       a9 ff		      lda	#$FF
-    192  f14b		       85 0e		      sta	$0E	; c10
-    193  f14d		       a9 22		      lda	#$22
-    194  f14f		       85 08		      sta	$08	; c15
-    195  f151		       b1 87		      lda	(GirlPtr),y
-    196  f153		       85 1b		      sta	$1B	; c23
-    197  f155		       a9 ff		      lda	#$FF
-    198  f157		       85 0f		      sta	$0F	; c28
-    199  f159		       a9 f0		      lda	#$F0
-    200  f15b		       85 0d		      sta	$0D	; c33
-    201  f15d		       24 80		      bit	$80
-    202  f15f		       a9 ff		      lda	#$FF
-    203  f161		       85 0e		      sta	$0E	; c41
-    204  f163		       24 80		      bit	$80
-    205  f165		       ea		      nop
-    206  f166		       a9 0f		      lda	#$0F
-    207  f168		       85 0f		      sta	$0F	; c51
-    208  f16a		       c8		      iny
-    209  f16b		       b1 98		      lda	(ObjectPtr),y
-    210  f16d		       ca		      dex
-    211  f16e		       d0 d3		      bne	Row7
-    212  f170		       a2 07		      ldx	#7
-    213  f172				   Row8
-    214  f172		       24 a1		      bit	RenderMode
-    215  f174		       30 07		      bmi	AxeLine8
-    216  f176		       85 02		      sta	$02
-    217  f178		       85 1c		      sta	$1C
-    218  f17a		       4c 84 f1 	      jmp	Pixels8
-    219  f17d				   AxeLine8
-    220  f17d		       85 02		      sta	$02
-    221  f17f		       85 1d		      sta	$1D
-    222  f181		       4c 84 f1 	      jmp	Pixels8
-    223  f184				   Pixels8
-    224  f184		       a9 00		      lda	#$00
-    225  f186		       85 0d		      sta	$0D	; c11
-    226  f188		       a9 ff		      lda	#$FF
-    227  f18a		       85 0e		      sta	$0E	; c16
-    228  f18c		       a9 22		      lda	#$22
-    229  f18e		       85 08		      sta	$08	; c21
-    230  f190		       b1 87		      lda	(GirlPtr),y
-    231  f192		       85 1b		      sta	$1B	; c29
-    232  f194		       a9 ff		      lda	#$FF
-    233  f196		       85 0f		      sta	$0F	; c34
-    234  f198		       a9 f0		      lda	#$F0
-    235  f19a		       85 0d		      sta	$0D	; c39
-    236  f19c		       a9 ff		      lda	#$FF
-    237  f19e		       85 0e		      sta	$0E	; c44
-    238  f1a0		       ea		      nop
-    239  f1a1		       a9 0f		      lda	#$0F
-    240  f1a3		       85 0f		      sta	$0F	; c51
-    241  f1a5		       c8		      iny
-    242  f1a6		       b1 98		      lda	(ObjectPtr),y
-    243  f1a8		       ca		      dex
-    244  f1a9		       d0 c7		      bne	Row8
-    245  f1ab		       a2 01		      ldx	#1
-    246  f1ad				   Row9
-    247  f1ad		       24 a1		      bit	RenderMode
-    248  f1af		       30 07		      bmi	AxeLine9
-    249  f1b1		       85 02		      sta	$02
-    250  f1b3		       85 1c		      sta	$1C
-    251  f1b5		       4c bf f1 	      jmp	Pixels9
-    252  f1b8				   AxeLine9
-    253  f1b8		       85 02		      sta	$02
-    254  f1ba		       85 1d		      sta	$1D
-    255  f1bc		       4c bf f1 	      jmp	Pixels9
-    256  f1bf				   Pixels9
-    257  f1bf		       a9 00		      lda	#$00
-    258  f1c1		       85 0d		      sta	$0D	; c11
-    259  f1c3		       a9 22		      lda	#$22
-    260  f1c5		       85 08		      sta	$08	; c16
-    261  f1c7		       a9 00		      lda	#$00
-    262  f1c9		       85 0e		      sta	$0E	; c21
-    263  f1cb		       b1 87		      lda	(GirlPtr),y
-    264  f1cd		       85 1b		      sta	$1B	; c29
-    265  f1cf		       a9 00		      lda	#$00
-    266  f1d1		       85 0f		      sta	$0F	; c34
-    267  f1d3		       a9 00		      lda	#$00
-    268  f1d5		       85 0d		      sta	$0D	; c39
-    269  f1d7		       a9 00		      lda	#$00
-    270  f1d9		       85 0e		      sta	$0E	; c44
-    271  f1db		       ea		      nop
-    272  f1dc		       a9 00		      lda	#$00
-    273  f1de		       85 0f		      sta	$0F	; c51
-    274  f1e0		       c8		      iny
-    275  f1e1		       b1 98		      lda	(ObjectPtr),y
-    276  f1e3		       ca		      dex
-    277  f1e4		       d0 c7		      bne	Row9
-    278  f1e6		       a2 09		      ldx	#9
-    279  f1e8				   Row10
-    280  f1e8		       24 a1		      bit	RenderMode
-    281  f1ea		       30 07		      bmi	AxeLine10
-    282  f1ec		       85 02		      sta	$02
-    283  f1ee		       85 1c		      sta	$1C
-    284  f1f0		       4c fa f1 	      jmp	Pixels10
-    285  f1f3				   AxeLine10
-    286  f1f3		       85 02		      sta	$02
-    287  f1f5		       85 1d		      sta	$1D
-    288  f1f7		       4c fa f1 	      jmp	Pixels10
-    289  f1fa				   Pixels10
-    290  f1fa		       a9 80		      lda	#$80
-    291  f1fc		       85 0d		      sta	$0D	; c11
-    292  f1fe		       a9 22		      lda	#$22
-    293  f200		       85 08		      sta	$08	; c16
-    294  f202		       a9 c0		      lda	#$C0
-    295  f204		       85 0e		      sta	$0E	; c21
-    296  f206		       b1 87		      lda	(GirlPtr),y
-    297  f208		       85 1b		      sta	$1B	; c29
-    298  f20a		       a9 00		      lda	#$00
-    299  f20c		       85 0f		      sta	$0F	; c34
-    300  f20e		       a9 00		      lda	#$00
-    301  f210		       85 0d		      sta	$0D	; c39
-    302  f212		       a9 00		      lda	#$00
-    303  f214		       85 0e		      sta	$0E	; c44
-    304  f216		       ea		      nop
-    305  f217		       a9 1c		      lda	#$1C
-    306  f219		       85 0f		      sta	$0F	; c51
-    307  f21b		       c8		      iny
-    308  f21c		       b1 98		      lda	(ObjectPtr),y
-    309  f21e		       ca		      dex
-    310  f21f		       d0 c7		      bne	Row10
-    311  f221		       a2 01		      ldx	#1
-    312  f223				   Row11
-    313  f223		       24 a1		      bit	RenderMode
-    314  f225		       30 07		      bmi	AxeLine11
-    315  f227		       85 02		      sta	$02
-    316  f229		       85 1c		      sta	$1C
-    317  f22b		       4c 35 f2 	      jmp	Pixels11
-    318  f22e				   AxeLine11
-    319  f22e		       85 02		      sta	$02
-    320  f230		       85 1d		      sta	$1D
-    321  f232		       4c 35 f2 	      jmp	Pixels11
-    322  f235				   Pixels11
-    323  f235		       a9 00		      lda	#$00
-    324  f237		       85 0d		      sta	$0D	; c11
-    325  f239		       a9 22		      lda	#$22
-    326  f23b		       85 08		      sta	$08	; c16
-    327  f23d		       a9 00		      lda	#$00
-    328  f23f		       85 0e		      sta	$0E	; c21
-    329  f241		       b1 87		      lda	(GirlPtr),y
-    330  f243		       85 1b		      sta	$1B	; c29
-    331  f245		       a9 00		      lda	#$00
-    332  f247		       85 0f		      sta	$0F	; c34
-    333  f249		       a9 00		      lda	#$00
-    334  f24b		       85 0d		      sta	$0D	; c39
-    335  f24d		       a9 00		      lda	#$00
-    336  f24f		       85 0e		      sta	$0E	; c44
-    337  f251		       ea		      nop
-    338  f252		       a9 00		      lda	#$00
-    339  f254		       85 0f		      sta	$0F	; c51
-    340  f256		       c8		      iny
-    341  f257		       b1 98		      lda	(ObjectPtr),y
-    342  f259		       ca		      dex
-    343  f25a		       d0 c7		      bne	Row11
-    344  f25c		       a2 09		      ldx	#9
-    345  f25e				   Row12
-    346  f25e		       24 a1		      bit	RenderMode
-    347  f260		       30 07		      bmi	AxeLine12
-    348  f262		       85 02		      sta	$02
-    349  f264		       85 1c		      sta	$1C
-    350  f266		       4c 70 f2 	      jmp	Pixels12
-    351  f269				   AxeLine12
-    352  f269		       85 02		      sta	$02
-    353  f26b		       85 1d		      sta	$1D
-    354  f26d		       4c 70 f2 	      jmp	Pixels12
-    355  f270				   Pixels12
-    356  f270		       a9 80		      lda	#$80
-    357  f272		       85 0d		      sta	$0D	; c11
-    358  f274		       a9 22		      lda	#$22
-    359  f276		       85 08		      sta	$08	; c16
-    360  f278		       a9 e0		      lda	#$E0
-    361  f27a		       85 0e		      sta	$0E	; c21
-    362  f27c		       b1 87		      lda	(GirlPtr),y
-    363  f27e		       85 1b		      sta	$1B	; c29
-    364  f280		       a9 00		      lda	#$00
-    365  f282		       85 0f		      sta	$0F	; c34
-    366  f284		       a9 00		      lda	#$00
-    367  f286		       85 0d		      sta	$0D	; c39
-    368  f288		       a9 00		      lda	#$00
-    369  f28a		       85 0e		      sta	$0E	; c44
-    370  f28c		       ea		      nop
-    371  f28d		       a9 1e		      lda	#$1E
-    372  f28f		       85 0f		      sta	$0F	; c51
-    373  f291		       c8		      iny
-    374  f292		       b1 98		      lda	(ObjectPtr),y
-    375  f294		       ca		      dex
-    376  f295		       d0 c7		      bne	Row12
-    377  f297		       a2 01		      ldx	#1
-    378  f299				   Row13
-    379  f299		       24 a1		      bit	RenderMode
-    380  f29b		       30 07		      bmi	AxeLine13
-    381  f29d		       85 02		      sta	$02
-    382  f29f		       85 1c		      sta	$1C
-    383  f2a1		       4c ab f2 	      jmp	Pixels13
-    384  f2a4				   AxeLine13
-    385  f2a4		       85 02		      sta	$02
-    386  f2a6		       85 1d		      sta	$1D
-    387  f2a8		       4c ab f2 	      jmp	Pixels13
-    388  f2ab				   Pixels13
-    389  f2ab		       a9 00		      lda	#$00
-    390  f2ad		       85 0d		      sta	$0D	; c11
-    391  f2af		       a9 22		      lda	#$22
-    392  f2b1		       85 08		      sta	$08	; c16
-    393  f2b3		       a9 00		      lda	#$00
-    394  f2b5		       85 0e		      sta	$0E	; c21
-    395  f2b7		       b1 87		      lda	(GirlPtr),y
-    396  f2b9		       85 1b		      sta	$1B	; c29
-    397  f2bb		       a9 00		      lda	#$00
-    398  f2bd		       85 0f		      sta	$0F	; c34
-    399  f2bf		       a9 00		      lda	#$00
-    400  f2c1		       85 0d		      sta	$0D	; c39
-    401  f2c3		       a9 00		      lda	#$00
-    402  f2c5		       85 0e		      sta	$0E	; c44
-    403  f2c7		       ea		      nop
-    404  f2c8		       a9 00		      lda	#$00
-    405  f2ca		       85 0f		      sta	$0F	; c51
-    406  f2cc		       c8		      iny
-    407  f2cd		       b1 98		      lda	(ObjectPtr),y
-    408  f2cf		       ca		      dex
-    409  f2d0		       d0 c7		      bne	Row13
-    410  f2d2		       a2 09		      ldx	#9
-    411  f2d4				   Row14
-    412  f2d4		       24 a1		      bit	RenderMode
-    413  f2d6		       30 07		      bmi	AxeLine14
-    414  f2d8		       85 02		      sta	$02
-    415  f2da		       85 1c		      sta	$1C
-    416  f2dc		       4c e6 f2 	      jmp	Pixels14
-    417  f2df				   AxeLine14
-    418  f2df		       85 02		      sta	$02
-    419  f2e1		       85 1d		      sta	$1D
-    420  f2e3		       4c e6 f2 	      jmp	Pixels14
-    421  f2e6				   Pixels14
-    422  f2e6		       a9 80		      lda	#$80
-    423  f2e8		       85 0d		      sta	$0D	; c11
-    424  f2ea		       a9 22		      lda	#$22
-    425  f2ec		       85 08		      sta	$08	; c16
-    426  f2ee		       a9 c0		      lda	#$C0
-    427  f2f0		       85 0e		      sta	$0E	; c21
-    428  f2f2		       b1 87		      lda	(GirlPtr),y
-    429  f2f4		       85 1b		      sta	$1B	; c29
-    430  f2f6		       a9 00		      lda	#$00
-    431  f2f8		       85 0f		      sta	$0F	; c34
-    432  f2fa		       a9 00		      lda	#$00
-    433  f2fc		       85 0d		      sta	$0D	; c39
-    434  f2fe		       a9 00		      lda	#$00
-    435  f300		       85 0e		      sta	$0E	; c44
-    436  f302		       ea		      nop
-    437  f303		       a9 1c		      lda	#$1C
-    438  f305		       85 0f		      sta	$0F	; c51
-    439  f307		       c8		      iny
-    440  f308		       b1 98		      lda	(ObjectPtr),y
-    441  f30a		       ca		      dex
-    442  f30b		       d0 c7		      bne	Row14
-    443  f30d		       a2 01		      ldx	#1
-    444  f30f				   Row15
-    445  f30f		       24 a1		      bit	RenderMode
-    446  f311		       30 07		      bmi	AxeLine15
-    447  f313		       85 02		      sta	$02
-    448  f315		       85 1c		      sta	$1C
-    449  f317		       4c 21 f3 	      jmp	Pixels15
-    450  f31a				   AxeLine15
-    451  f31a		       85 02		      sta	$02
-    452  f31c		       85 1d		      sta	$1D
-    453  f31e		       4c 21 f3 	      jmp	Pixels15
-    454  f321				   Pixels15
-    455  f321		       a9 00		      lda	#$00
-    456  f323		       85 0d		      sta	$0D	; c11
-    457  f325		       a9 22		      lda	#$22
-    458  f327		       85 08		      sta	$08	; c16
-    459  f329		       a9 00		      lda	#$00
-    460  f32b		       85 0e		      sta	$0E	; c21
-    461  f32d		       b1 87		      lda	(GirlPtr),y
-    462  f32f		       85 1b		      sta	$1B	; c29
-    463  f331		       a9 00		      lda	#$00
-    464  f333		       85 0f		      sta	$0F	; c34
-    465  f335		       a9 00		      lda	#$00
-    466  f337		       85 0d		      sta	$0D	; c39
-    467  f339		       a9 00		      lda	#$00
-    468  f33b		       85 0e		      sta	$0E	; c44
-    469  f33d		       ea		      nop
-    470  f33e		       a9 00		      lda	#$00
-    471  f340		       85 0f		      sta	$0F	; c51
-    472  f342		       c8		      iny
-    473  f343		       b1 98		      lda	(ObjectPtr),y
-    474  f345		       ca		      dex
-    475  f346		       d0 c7		      bne	Row15
-    476  f348		       a2 09		      ldx	#9
-    477  f34a				   Row16
-    478  f34a		       24 a1		      bit	RenderMode
-    479  f34c		       30 07		      bmi	AxeLine16
-    480  f34e		       85 02		      sta	$02
-    481  f350		       85 1c		      sta	$1C
-    482  f352		       4c 5c f3 	      jmp	Pixels16
-    483  f355				   AxeLine16
-    484  f355		       85 02		      sta	$02
-    485  f357		       85 1d		      sta	$1D
-    486  f359		       4c 5c f3 	      jmp	Pixels16
-    487  f35c				   Pixels16
-    488  f35c		       a9 80		      lda	#$80
-    489  f35e		       85 0d		      sta	$0D	; c11
-    490  f360		       a9 22		      lda	#$22
-    491  f362		       85 08		      sta	$08	; c16
-    492  f364		       a9 e0		      lda	#$E0
-    493  f366		       85 0e		      sta	$0E	; c21
-    494  f368		       b1 87		      lda	(GirlPtr),y
-    495  f36a		       85 1b		      sta	$1B	; c29
-    496  f36c		       a9 00		      lda	#$00
-    497  f36e		       85 0f		      sta	$0F	; c34
-    498  f370		       a9 00		      lda	#$00
-    499  f372		       85 0d		      sta	$0D	; c39
-    500  f374		       a9 00		      lda	#$00
-    501  f376		       85 0e		      sta	$0E	; c44
-    502  f378		       ea		      nop
-    503  f379		       a9 1e		      lda	#$1E
-    504  f37b		       85 0f		      sta	$0F	; c51
-    505  f37d		       c8		      iny
-    506  f37e		       b1 98		      lda	(ObjectPtr),y
-    507  f380		       ca		      dex
-    508  f381		       d0 c7		      bne	Row16
-    509  f383		       a2 02		      ldx	#2
-    510  f385				   Row17
-    511  f385		       24 a1		      bit	RenderMode
-    512  f387		       30 07		      bmi	AxeLine17
-    513  f389		       85 02		      sta	$02
-    514  f38b		       85 1c		      sta	$1C
-    515  f38d		       4c 97 f3 	      jmp	Pixels17
-    516  f390				   AxeLine17
-    517  f390		       85 02		      sta	$02
-    518  f392		       85 1d		      sta	$1D
-    519  f394		       4c 97 f3 	      jmp	Pixels17
-    520  f397				   Pixels17
-    521  f397		       a9 00		      lda	#$00
-    522  f399		       85 0d		      sta	$0D	; c11
-    523  f39b		       a9 24		      lda	#$24
-    524  f39d		       85 08		      sta	$08	; c16
-    525  f39f		       a9 00		      lda	#$00
-    526  f3a1		       85 0e		      sta	$0E	; c21
-    527  f3a3		       b1 87		      lda	(GirlPtr),y
-    528  f3a5		       85 1b		      sta	$1B	; c29
-    529  f3a7		       a9 00		      lda	#$00
-    530  f3a9		       85 0f		      sta	$0F	; c34
-    531  f3ab		       a9 00		      lda	#$00
-    532  f3ad		       85 0d		      sta	$0D	; c39
-    533  f3af		       a9 00		      lda	#$00
-    534  f3b1		       85 0e		      sta	$0E	; c44
-    535  f3b3		       ea		      nop
-    536  f3b4		       a9 00		      lda	#$00
-    537  f3b6		       85 0f		      sta	$0F	; c51
-    538  f3b8		       c8		      iny
-    539  f3b9		       b1 98		      lda	(ObjectPtr),y
-    540  f3bb		       ca		      dex
-    541  f3bc		       d0 c7		      bne	Row17
-    542  f3be		       a2 04		      ldx	#4
-    543  f3c0				   Row18
-    544  f3c0		       24 a1		      bit	RenderMode
-    545  f3c2		       30 07		      bmi	AxeLine18
-    546  f3c4		       85 02		      sta	$02
-    547  f3c6		       85 1c		      sta	$1C
-    548  f3c8		       4c d2 f3 	      jmp	Pixels18
-    549  f3cb				   AxeLine18
-    550  f3cb		       85 02		      sta	$02
-    551  f3cd		       85 1d		      sta	$1D
-    552  f3cf		       4c d2 f3 	      jmp	Pixels18
-    553  f3d2				   Pixels18
-    554  f3d2		       a9 80		      lda	#$80
-    555  f3d4		       85 0d		      sta	$0D	; c11
-    556  f3d6		       ad b0 00 	      lda.w	$00B0
-    557  f3d9		       85 0e		      sta	$0E	; c18
-    558  f3db		       b1 87		      lda	(GirlPtr),y
-    559  f3dd		       85 1b		      sta	$1B	; c26
-    560  f3df		       a9 00		      lda	#$00
-    561  f3e1		       85 0f		      sta	$0F	; c31
-    562  f3e3		       a9 00		      lda	#$00
-    563  f3e5		       85 0d		      sta	$0D	; c36
-    564  f3e7		       ad b1 00 	      lda.w	$00B1
-    565  f3ea		       85 0e		      sta	$0E	; c43
-    566  f3ec		       ea		      nop
-    567  f3ed		       ad b2 00 	      lda.w	$00B2
-    568  f3f0		       85 0f		      sta	$0F	; c52
-    569  f3f2		       c8		      iny
-    570  f3f3		       b1 98		      lda	(ObjectPtr),y
-    571  f3f5		       ca		      dex
-    572  f3f6		       d0 c8		      bne	Row18
-    573  f3f8		       a2 0a		      ldx	#10
-    574  f3fa				   Row19
-    575  f3fa		       24 a1		      bit	RenderMode
-    576  f3fc		       30 07		      bmi	AxeLine19
-    577  f3fe		       85 02		      sta	$02
-    578  f400		       85 1c		      sta	$1C
-    579  f402		       4c 0c f4 	      jmp	Pixels19
-    580  f405				   AxeLine19
-    581  f405		       85 02		      sta	$02
-    582  f407		       85 1d		      sta	$1D
-    583  f409		       4c 0c f4 	      jmp	Pixels19
-    584  f40c				   Pixels19
-    585  f40c		       a9 80		      lda	#$80
-    586  f40e		       85 0d		      sta	$0D	; c11
-    587  f410		       ad b3 00 	      lda.w	$00B3
-    588  f413		       85 0e		      sta	$0E	; c18
-    589  f415		       b1 87		      lda	(GirlPtr),y
-    590  f417		       85 1b		      sta	$1B	; c26
-    591  f419		       a9 00		      lda	#$00
-    592  f41b		       85 0f		      sta	$0F	; c31
-    593  f41d		       a9 00		      lda	#$00
-    594  f41f		       85 0d		      sta	$0D	; c36
-    595  f421		       ad b4 00 	      lda.w	$00B4
-    596  f424		       85 0e		      sta	$0E	; c43
-    597  f426		       ea		      nop
-    598  f427		       ad b5 00 	      lda.w	$00B5
-    599  f42a		       85 0f		      sta	$0F	; c52
-    600  f42c		       c8		      iny
-    601  f42d		       b1 98		      lda	(ObjectPtr),y
-    602  f42f		       ca		      dex
-    603  f430		       d0 c8		      bne	Row19
-    604  f432		       a2 04		      ldx	#4
-    605  f434				   Row20
-    606  f434		       24 a1		      bit	RenderMode
-    607  f436		       30 07		      bmi	AxeLine20
-    608  f438		       85 02		      sta	$02
-    609  f43a		       85 1c		      sta	$1C
-    610  f43c		       4c 46 f4 	      jmp	Pixels20
-    611  f43f				   AxeLine20
-    612  f43f		       85 02		      sta	$02
-    613  f441		       85 1d		      sta	$1D
-    614  f443		       4c 46 f4 	      jmp	Pixels20
-    615  f446				   Pixels20
-    616  f446		       a9 80		      lda	#$80
-    617  f448		       85 0d		      sta	$0D	; c11
-    618  f44a		       ad b6 00 	      lda.w	$00B6
-    619  f44d		       85 0e		      sta	$0E	; c18
-    620  f44f		       b1 87		      lda	(GirlPtr),y
-    621  f451		       85 1b		      sta	$1B	; c26
-    622  f453		       a9 00		      lda	#$00
-    623  f455		       85 0f		      sta	$0F	; c31
-    624  f457		       a9 00		      lda	#$00
-    625  f459		       85 0d		      sta	$0D	; c36
-    626  f45b		       ad b7 00 	      lda.w	$00B7
-    627  f45e		       85 0e		      sta	$0E	; c43
-    628  f460		       ea		      nop
-    629  f461		       ad b8 00 	      lda.w	$00B8
-    630  f464		       85 0f		      sta	$0F	; c52
-    631  f466		       c8		      iny
-    632  f467		       b1 98		      lda	(ObjectPtr),y
-    633  f469		       ca		      dex
-    634  f46a		       d0 c8		      bne	Row20
-    635  f46c		       a2 01		      ldx	#1
-    636  f46e				   Row21
-    637  f46e		       24 a1		      bit	RenderMode
-    638  f470		       30 07		      bmi	AxeLine21
-    639  f472		       85 02		      sta	$02
-    640  f474		       85 1c		      sta	$1C
-    641  f476		       4c 80 f4 	      jmp	Pixels21
-    642  f479				   AxeLine21
-    643  f479		       85 02		      sta	$02
-    644  f47b		       85 1d		      sta	$1D
-    645  f47d		       4c 80 f4 	      jmp	Pixels21
-    646  f480				   Pixels21
-    647  f480		       a9 00		      lda	#$00
-    648  f482		       85 0d		      sta	$0D	; c11
-    649  f484		       a9 22		      lda	#$22
-    650  f486		       85 08		      sta	$08	; c16
-    651  f488		       a9 00		      lda	#$00
-    652  f48a		       85 0e		      sta	$0E	; c21
-    653  f48c		       b1 87		      lda	(GirlPtr),y
-    654  f48e		       85 1b		      sta	$1B	; c29
-    655  f490		       a9 00		      lda	#$00
-    656  f492		       85 0f		      sta	$0F	; c34
-    657  f494		       a9 00		      lda	#$00
-    658  f496		       85 0d		      sta	$0D	; c39
-    659  f498		       a9 00		      lda	#$00
-    660  f49a		       85 0e		      sta	$0E	; c44
-    661  f49c		       ea		      nop
-    662  f49d		       a9 00		      lda	#$00
-    663  f49f		       85 0f		      sta	$0F	; c51
-    664  f4a1		       c8		      iny
-    665  f4a2		       b1 98		      lda	(ObjectPtr),y
-    666  f4a4		       ca		      dex
-    667  f4a5		       d0 c7		      bne	Row21
-    668  f4a7		       a2 09		      ldx	#9
-    669  f4a9				   Row22
-    670  f4a9		       24 a1		      bit	RenderMode
-    671  f4ab		       30 07		      bmi	AxeLine22
-    672  f4ad		       85 02		      sta	$02
-    673  f4af		       85 1c		      sta	$1C
-    674  f4b1		       4c bb f4 	      jmp	Pixels22
-    675  f4b4				   AxeLine22
-    676  f4b4		       85 02		      sta	$02
-    677  f4b6		       85 1d		      sta	$1D
-    678  f4b8		       4c bb f4 	      jmp	Pixels22
-    679  f4bb				   Pixels22
-    680  f4bb		       a9 80		      lda	#$80
-    681  f4bd		       85 0d		      sta	$0D	; c11
-    682  f4bf		       a9 22		      lda	#$22
-    683  f4c1		       85 08		      sta	$08	; c16
-    684  f4c3		       a9 c0		      lda	#$C0
-    685  f4c5		       85 0e		      sta	$0E	; c21
-    686  f4c7		       b1 87		      lda	(GirlPtr),y
-    687  f4c9		       85 1b		      sta	$1B	; c29
-    688  f4cb		       a9 00		      lda	#$00
-    689  f4cd		       85 0f		      sta	$0F	; c34
-    690  f4cf		       a9 00		      lda	#$00
-    691  f4d1		       85 0d		      sta	$0D	; c39
-    692  f4d3		       a9 00		      lda	#$00
-    693  f4d5		       85 0e		      sta	$0E	; c44
-    694  f4d7		       ea		      nop
-    695  f4d8		       a9 1c		      lda	#$1C
-    696  f4da		       85 0f		      sta	$0F	; c51
-    697  f4dc		       c8		      iny
-    698  f4dd		       b1 98		      lda	(ObjectPtr),y
-    699  f4df		       ca		      dex
-    700  f4e0		       d0 c7		      bne	Row22
-    701  f4e2		       a2 01		      ldx	#1
-    702  f4e4				   Row23
-    703  f4e4		       24 a1		      bit	RenderMode
-    704  f4e6		       30 07		      bmi	AxeLine23
-    705  f4e8		       85 02		      sta	$02
-    706  f4ea		       85 1c		      sta	$1C
-    707  f4ec		       4c f6 f4 	      jmp	Pixels23
-    708  f4ef				   AxeLine23
-    709  f4ef		       85 02		      sta	$02
-    710  f4f1		       85 1d		      sta	$1D
-    711  f4f3		       4c f6 f4 	      jmp	Pixels23
-    712  f4f6				   Pixels23
-    713  f4f6		       a9 00		      lda	#$00
-    714  f4f8		       85 0d		      sta	$0D	; c11
-    715  f4fa		       a9 22		      lda	#$22
-    716  f4fc		       85 08		      sta	$08	; c16
-    717  f4fe		       a9 00		      lda	#$00
-    718  f500		       85 0e		      sta	$0E	; c21
-    719  f502		       b1 87		      lda	(GirlPtr),y
-    720  f504		       85 1b		      sta	$1B	; c29
-    721  f506		       a9 00		      lda	#$00
-    722  f508		       85 0f		      sta	$0F	; c34
-    723  f50a		       a9 00		      lda	#$00
-    724  f50c		       85 0d		      sta	$0D	; c39
-    725  f50e		       a9 00		      lda	#$00
-    726  f510		       85 0e		      sta	$0E	; c44
-    727  f512		       ea		      nop
-    728  f513		       a9 00		      lda	#$00
-    729  f515		       85 0f		      sta	$0F	; c51
-    730  f517		       c8		      iny
-    731  f518		       b1 98		      lda	(ObjectPtr),y
-    732  f51a		       ca		      dex
-    733  f51b		       d0 c7		      bne	Row23
-    734  f51d		       a2 09		      ldx	#9
-    735  f51f				   Row24
-    736  f51f		       24 a1		      bit	RenderMode
-    737  f521		       30 07		      bmi	AxeLine24
-    738  f523		       85 02		      sta	$02
-    739  f525		       85 1c		      sta	$1C
-    740  f527		       4c 31 f5 	      jmp	Pixels24
-    741  f52a				   AxeLine24
-    742  f52a		       85 02		      sta	$02
-    743  f52c		       85 1d		      sta	$1D
-    744  f52e		       4c 31 f5 	      jmp	Pixels24
-    745  f531				   Pixels24
-    746  f531		       a9 80		      lda	#$80
-    747  f533		       85 0d		      sta	$0D	; c11
-    748  f535		       a9 22		      lda	#$22
-    749  f537		       85 08		      sta	$08	; c16
-    750  f539		       a9 e0		      lda	#$E0
-    751  f53b		       85 0e		      sta	$0E	; c21
-    752  f53d		       b1 87		      lda	(GirlPtr),y
-    753  f53f		       85 1b		      sta	$1B	; c29
-    754  f541		       a9 00		      lda	#$00
-    755  f543		       85 0f		      sta	$0F	; c34
-    756  f545		       a9 00		      lda	#$00
-    757  f547		       85 0d		      sta	$0D	; c39
-    758  f549		       a9 00		      lda	#$00
-    759  f54b		       85 0e		      sta	$0E	; c44
-    760  f54d		       ea		      nop
-    761  f54e		       a9 1e		      lda	#$1E
-    762  f550		       85 0f		      sta	$0F	; c51
-    763  f552		       c8		      iny
-    764  f553		       b1 98		      lda	(ObjectPtr),y
-    765  f555		       ca		      dex
-    766  f556		       d0 c7		      bne	Row24
-    767  f558		       a2 01		      ldx	#1
-    768  f55a				   Row25
-    769  f55a		       24 a1		      bit	RenderMode
-    770  f55c		       30 07		      bmi	AxeLine25
-    771  f55e		       85 02		      sta	$02
-    772  f560		       85 1c		      sta	$1C
-    773  f562		       4c 6c f5 	      jmp	Pixels25
-    774  f565				   AxeLine25
-    775  f565		       85 02		      sta	$02
-    776  f567		       85 1d		      sta	$1D
-    777  f569		       4c 6c f5 	      jmp	Pixels25
-    778  f56c				   Pixels25
-    779  f56c		       a9 00		      lda	#$00
-    780  f56e		       85 0d		      sta	$0D	; c11
-    781  f570		       a9 22		      lda	#$22
-    782  f572		       85 08		      sta	$08	; c16
-    783  f574		       a9 00		      lda	#$00
-    784  f576		       85 0e		      sta	$0E	; c21
-    785  f578		       b1 87		      lda	(GirlPtr),y
-    786  f57a		       85 1b		      sta	$1B	; c29
-    787  f57c		       a9 00		      lda	#$00
-    788  f57e		       85 0f		      sta	$0F	; c34
-    789  f580		       a9 00		      lda	#$00
-    790  f582		       85 0d		      sta	$0D	; c39
-    791  f584		       a9 00		      lda	#$00
-    792  f586		       85 0e		      sta	$0E	; c44
-    793  f588		       ea		      nop
-    794  f589		       a9 00		      lda	#$00
-    795  f58b		       85 0f		      sta	$0F	; c51
-    796  f58d		       c8		      iny
-    797  f58e		       b1 98		      lda	(ObjectPtr),y
-    798  f590		       ca		      dex
-    799  f591		       d0 c7		      bne	Row25
-    800  f593		       a2 09		      ldx	#9
-    801  f595				   Row26
-    802  f595		       24 a1		      bit	RenderMode
-    803  f597		       30 07		      bmi	AxeLine26
-    804  f599		       85 02		      sta	$02
-    805  f59b		       85 1c		      sta	$1C
-    806  f59d		       4c a7 f5 	      jmp	Pixels26
-    807  f5a0				   AxeLine26
-    808  f5a0		       85 02		      sta	$02
-    809  f5a2		       85 1d		      sta	$1D
-    810  f5a4		       4c a7 f5 	      jmp	Pixels26
-    811  f5a7				   Pixels26
-    812  f5a7		       a9 80		      lda	#$80
-    813  f5a9		       85 0d		      sta	$0D	; c11
-    814  f5ab		       a9 22		      lda	#$22
-    815  f5ad		       85 08		      sta	$08	; c16
-    816  f5af		       a9 c0		      lda	#$C0
-    817  f5b1		       85 0e		      sta	$0E	; c21
-    818  f5b3		       b1 87		      lda	(GirlPtr),y
-    819  f5b5		       85 1b		      sta	$1B	; c29
-    820  f5b7		       a9 00		      lda	#$00
-    821  f5b9		       85 0f		      sta	$0F	; c34
-    822  f5bb		       a9 00		      lda	#$00
-    823  f5bd		       85 0d		      sta	$0D	; c39
-    824  f5bf		       a9 00		      lda	#$00
-    825  f5c1		       85 0e		      sta	$0E	; c44
-    826  f5c3		       ea		      nop
-    827  f5c4		       a9 1c		      lda	#$1C
-    828  f5c6		       85 0f		      sta	$0F	; c51
-    829  f5c8		       c8		      iny
-    830  f5c9		       b1 98		      lda	(ObjectPtr),y
-    831  f5cb		       ca		      dex
-    832  f5cc		       d0 c7		      bne	Row26
-    833  f5ce		       a2 01		      ldx	#1
-    834  f5d0				   Row27
-    835  f5d0		       24 a1		      bit	RenderMode
-    836  f5d2		       30 07		      bmi	AxeLine27
-    837  f5d4		       85 02		      sta	$02
-    838  f5d6		       85 1c		      sta	$1C
-    839  f5d8		       4c e2 f5 	      jmp	Pixels27
-    840  f5db				   AxeLine27
-    841  f5db		       85 02		      sta	$02
-    842  f5dd		       85 1d		      sta	$1D
-    843  f5df		       4c e2 f5 	      jmp	Pixels27
-    844  f5e2				   Pixels27
-    845  f5e2		       a9 00		      lda	#$00
-    846  f5e4		       85 0d		      sta	$0D	; c11
-    847  f5e6		       a9 22		      lda	#$22
-    848  f5e8		       85 08		      sta	$08	; c16
-    849  f5ea		       a9 00		      lda	#$00
-    850  f5ec		       85 0e		      sta	$0E	; c21
-    851  f5ee		       b1 87		      lda	(GirlPtr),y
-    852  f5f0		       85 1b		      sta	$1B	; c29
-    853  f5f2		       a9 00		      lda	#$00
-    854  f5f4		       85 0f		      sta	$0F	; c34
-    855  f5f6		       a9 00		      lda	#$00
-    856  f5f8		       85 0d		      sta	$0D	; c39
-    857  f5fa		       a9 00		      lda	#$00
-    858  f5fc		       85 0e		      sta	$0E	; c44
-    859  f5fe		       ea		      nop
-    860  f5ff		       a9 00		      lda	#$00
-    861  f601		       85 0f		      sta	$0F	; c51
-    862  f603		       c8		      iny
-    863  f604		       b1 98		      lda	(ObjectPtr),y
-    864  f606		       ca		      dex
-    865  f607		       d0 c7		      bne	Row27
-    866  f609		       a2 09		      ldx	#9
-    867  f60b				   Row28
-    868  f60b		       24 a1		      bit	RenderMode
-    869  f60d		       30 07		      bmi	AxeLine28
-    870  f60f		       85 02		      sta	$02
-    871  f611		       85 1c		      sta	$1C
-    872  f613		       4c 1d f6 	      jmp	Pixels28
-    873  f616				   AxeLine28
-    874  f616		       85 02		      sta	$02
-    875  f618		       85 1d		      sta	$1D
-    876  f61a		       4c 1d f6 	      jmp	Pixels28
-    877  f61d				   Pixels28
-    878  f61d		       a9 80		      lda	#$80
-    879  f61f		       85 0d		      sta	$0D	; c11
-    880  f621		       a9 22		      lda	#$22
-    881  f623		       85 08		      sta	$08	; c16
-    882  f625		       a9 e0		      lda	#$E0
-    883  f627		       85 0e		      sta	$0E	; c21
-    884  f629		       b1 87		      lda	(GirlPtr),y
-    885  f62b		       85 1b		      sta	$1B	; c29
-    886  f62d		       a9 00		      lda	#$00
-    887  f62f		       85 0f		      sta	$0F	; c34
-    888  f631		       a9 00		      lda	#$00
-    889  f633		       85 0d		      sta	$0D	; c39
-    890  f635		       a9 00		      lda	#$00
-    891  f637		       85 0e		      sta	$0E	; c44
-    892  f639		       ea		      nop
-    893  f63a		       a9 1e		      lda	#$1E
-    894  f63c		       85 0f		      sta	$0F	; c51
-    895  f63e		       c8		      iny
-    896  f63f		       b1 98		      lda	(ObjectPtr),y
-    897  f641		       ca		      dex
-    898  f642		       d0 c7		      bne	Row28
-    899  f644		       a2 01		      ldx	#1
-    900  f646				   Row29
-    901  f646		       24 a1		      bit	RenderMode
-    902  f648		       30 07		      bmi	AxeLine29
-    903  f64a		       85 02		      sta	$02
-    904  f64c		       85 1c		      sta	$1C
-    905  f64e		       4c 58 f6 	      jmp	Pixels29
-    906  f651				   AxeLine29
-    907  f651		       85 02		      sta	$02
-    908  f653		       85 1d		      sta	$1D
-    909  f655		       4c 58 f6 	      jmp	Pixels29
-    910  f658				   Pixels29
-    911  f658		       a9 00		      lda	#$00
-    912  f65a		       85 0d		      sta	$0D	; c11
-    913  f65c		       a9 22		      lda	#$22
-    914  f65e		       85 08		      sta	$08	; c16
-    915  f660		       a9 00		      lda	#$00
-    916  f662		       85 0e		      sta	$0E	; c21
-    917  f664		       b1 87		      lda	(GirlPtr),y
-    918  f666		       85 1b		      sta	$1B	; c29
-    919  f668		       a9 00		      lda	#$00
-    920  f66a		       85 0f		      sta	$0F	; c34
-    921  f66c		       a9 00		      lda	#$00
-    922  f66e		       85 0d		      sta	$0D	; c39
-    923  f670		       a9 00		      lda	#$00
-    924  f672		       85 0e		      sta	$0E	; c44
-    925  f674		       ea		      nop
-    926  f675		       a9 00		      lda	#$00
-    927  f677		       85 0f		      sta	$0F	; c51
-    928  f679		       c8		      iny
-    929  f67a		       b1 98		      lda	(ObjectPtr),y
-    930  f67c		       ca		      dex
-    931  f67d		       d0 c7		      bne	Row29
-    932  f67f		       a2 08		      ldx	#8
-    933  f681				   Row30
-    934  f681		       24 a1		      bit	RenderMode
-    935  f683		       30 07		      bmi	AxeLine30
-    936  f685		       85 02		      sta	$02
-    937  f687		       85 1c		      sta	$1C
-    938  f689		       4c 93 f6 	      jmp	Pixels30
-    939  f68c				   AxeLine30
-    940  f68c		       85 02		      sta	$02
-    941  f68e		       85 1d		      sta	$1D
-    942  f690		       4c 93 f6 	      jmp	Pixels30
-    943  f693				   Pixels30
-    944  f693		       a9 00		      lda	#$00
-    945  f695		       85 0d		      sta	$0D	; c11
-    946  f697		       a9 ff		      lda	#$FF
-    947  f699		       85 0e		      sta	$0E	; c16
-    948  f69b		       a9 22		      lda	#$22
-    949  f69d		       85 08		      sta	$08	; c21
-    950  f69f		       b1 87		      lda	(GirlPtr),y
-    951  f6a1		       85 1b		      sta	$1B	; c29
-    952  f6a3		       a9 ff		      lda	#$FF
-    953  f6a5		       85 0f		      sta	$0F	; c34
-    954  f6a7		       a9 f0		      lda	#$F0
-    955  f6a9		       85 0d		      sta	$0D	; c39
-    956  f6ab		       a9 ff		      lda	#$FF
-    957  f6ad		       85 0e		      sta	$0E	; c44
-    958  f6af		       ea		      nop
-    959  f6b0		       a9 0f		      lda	#$0F
-    960  f6b2		       85 0f		      sta	$0F	; c51
-    961  f6b4		       c8		      iny
-    962  f6b5		       b1 98		      lda	(ObjectPtr),y
-    963  f6b7		       ca		      dex
-    964  f6b8		       d0 c7		      bne	Row30
-    965  f6ba		       a2 01		      ldx	#1
-    966  f6bc				   Row31
-    967  f6bc		       24 a1		      bit	RenderMode
-    968  f6be		       30 07		      bmi	AxeLine31
-    969  f6c0		       85 02		      sta	$02
-    970  f6c2		       85 1c		      sta	$1C
-    971  f6c4		       4c ce f6 	      jmp	Pixels31
-    972  f6c7				   AxeLine31
-    973  f6c7		       85 02		      sta	$02
-    974  f6c9		       85 1d		      sta	$1D
-    975  f6cb		       4c ce f6 	      jmp	Pixels31
-    976  f6ce				   Pixels31
-    977  f6ce		       a9 00		      lda	#$00
-    978  f6d0		       85 0d		      sta	$0D	; c11
-    979  f6d2		       a9 ff		      lda	#$FF
-    980  f6d4		       85 0e		      sta	$0E	; c16
-    981  f6d6		       a9 22		      lda	#$22
-    982  f6d8		       85 08		      sta	$08	; c21
-    983  f6da		       b1 87		      lda	(GirlPtr),y
-    984  f6dc		       85 1b		      sta	$1B	; c29
-    985  f6de		       a9 ff		      lda	#$FF
-    986  f6e0		       85 0f		      sta	$0F	; c34
-    987  f6e2		       a9 f0		      lda	#$F0
-    988  f6e4		       85 0d		      sta	$0D	; c39
-    989  f6e6		       a9 ff		      lda	#$FF
-    990  f6e8		       85 0e		      sta	$0E	; c44
-    991  f6ea		       ea		      nop
-    992  f6eb		       a9 0f		      lda	#$0F
-    993  f6ed		       85 0f		      sta	$0F	; c51
-    994  f6ef		       c8		      iny
-    995  f6f0		       ca		      dex
-    996  f6f1		       d0 c9		      bne	Row31
-    997  f6f3		       a2 01		      ldx	#1
-    998  f6f5				   Row32
-    999  f6f5		       85 02		      sta	$02
-   1000  f6f7				   Pixels32
-   1001  f6f7		       a9 00		      lda	#$00
-   1002  f6f9		       85 0d		      sta	$0D	; c5
-   1003  f6fb		       a9 22		      lda	#$22
-   1004  f6fd		       85 08		      sta	$08	; c10
-   1005  f6ff		       a9 00		      lda	#$00
-   1006  f701		       85 0e		      sta	$0E	; c15
-   1007  f703		       b1 87		      lda	(GirlPtr),y
-   1008  f705		       85 1b		      sta	$1B	; c23
-   1009  f707		       a9 00		      lda	#$00
-   1010  f709		       85 0f		      sta	$0F	; c28
-   1011  f70b		       a9 00		      lda	#$00
-   1012  f70d		       85 0d		      sta	$0D	; c33
-   1013  f70f		       24 80		      bit	$80
-   1014  f711		       a9 00		      lda	#$00
-   1015  f713		       85 0e		      sta	$0E	; c41
-   1016  f715		       24 80		      bit	$80
-   1017  f717		       ea		      nop
-   1018  f718		       a9 00		      lda	#$00
-   1019  f71a		       85 0f		      sta	$0F	; c51
-   1020  f71c		       c8		      iny
-   1021  f71d		       ca		      dex
-   1022  f71e		       d0 d5		      bne	Row32
-   1023  f720		       a2 09		      ldx	#9
-   1024  f722				   Row33
-   1025  f722		       85 02		      sta	$02
-   1026  f724				   Pixels33
-   1027  f724		       a9 80		      lda	#$80
-   1028  f726		       85 0d		      sta	$0D	; c5
-   1029  f728		       a9 22		      lda	#$22
-   1030  f72a		       85 08		      sta	$08	; c10
-   1031  f72c		       a9 ff		      lda	#$FF
-   1032  f72e		       85 0e		      sta	$0E	; c15
-   1033  f730		       b1 87		      lda	(GirlPtr),y
-   1034  f732		       85 1b		      sta	$1B	; c23
-   1035  f734		       a9 3f		      lda	#$3F
-   1036  f736		       85 0f		      sta	$0F	; c28
-   1037  f738		       a9 00		      lda	#$00
-   1038  f73a		       85 09		      sta	$09	; c33
-   1039  f73c		       a9 c0		      lda	#$C0
-   1040  f73e		       85 0d		      sta	$0D	; c38
-   1041  f740		       a9 ff		      lda	#$FF
-   1042  f742		       85 0e		      sta	$0E	; c43
-   1043  f744		       24 80		      bit	$80
-   1044  f746		       a9 1f		      lda	#$1F
-   1045  f748		       85 0f		      sta	$0F	; c51
-   1046  f74a		       a9 2a		      lda	#$2A
-   1047  f74c		       85 09		      sta	$09	; c56
-   1048  f74e		       c8		      iny
-   1049  f74f		       ca		      dex
-   1050  f750		       d0 d0		      bne	Row33
-   1051  f752		       a2 01		      ldx	#1
-   1052  f754				   Row34
-   1053  f754		       85 02		      sta	$02
-   1054  f756				   Pixels34
-   1055  f756		       a9 00		      lda	#$00
-   1056  f758		       85 0d		      sta	$0D	; c5
-   1057  f75a		       a9 22		      lda	#$22
-   1058  f75c		       85 08		      sta	$08	; c10
-   1059  f75e		       a9 00		      lda	#$00
-   1060  f760		       85 0e		      sta	$0E	; c15
-   1061  f762		       b1 87		      lda	(GirlPtr),y
-   1062  f764		       85 1b		      sta	$1B	; c23
-   1063  f766		       a9 00		      lda	#$00
-   1064  f768		       85 0f		      sta	$0F	; c28
-   1065  f76a		       a9 00		      lda	#$00
-   1066  f76c		       85 0d		      sta	$0D	; c33
-   1067  f76e		       24 80		      bit	$80
-   1068  f770		       a9 00		      lda	#$00
-   1069  f772		       85 0e		      sta	$0E	; c41
-   1070  f774		       24 80		      bit	$80
-   1071  f776		       ea		      nop
-   1072  f777		       a9 00		      lda	#$00
-   1073  f779		       85 0f		      sta	$0F	; c51
-   1074  f77b		       c8		      iny
-   1075  f77c		       ca		      dex
-   1076  f77d		       d0 d5		      bne	Row34
-   1077  f77f		       a2 09		      ldx	#9
-   1078  f781				   Row35
-   1079  f781		       85 02		      sta	$02
-   1080  f783				   Pixels35
-   1081  f783		       a9 00		      lda	#$00
-   1082  f785		       85 0d		      sta	$0D	; c5
-   1083  f787		       a9 ff		      lda	#$FF
-   1084  f789		       85 0e		      sta	$0E	; c10
-   1085  f78b		       a9 22		      lda	#$22
-   1086  f78d		       85 08		      sta	$08	; c15
-   1087  f78f		       b1 87		      lda	(GirlPtr),y
-   1088  f791		       85 1b		      sta	$1B	; c23
-   1089  f793		       a9 ff		      lda	#$FF
-   1090  f795		       85 0f		      sta	$0F	; c28
-   1091  f797		       a9 f0		      lda	#$F0
-   1092  f799		       85 0d		      sta	$0D	; c33
-   1093  f79b		       24 80		      bit	$80
-   1094  f79d		       a9 ff		      lda	#$FF
-   1095  f79f		       85 0e		      sta	$0E	; c41
-   1096  f7a1		       24 80		      bit	$80
-   1097  f7a3		       ea		      nop
-   1098  f7a4		       a9 0f		      lda	#$0F
-   1099  f7a6		       85 0f		      sta	$0F	; c51
-   1100  f7a8		       c8		      iny
-   1101  f7a9		       ca		      dex
-   1102  f7aa		       d0 d5		      bne	Row35
-   1103  f7ac		       a2 11		      ldx	#17
-   1104  f7ae				   Row36
-   1105  f7ae		       85 02		      sta	$02
-   1106  f7b0				   Pixels36
-   1107  f7b0		       a9 00		      lda	#$00
-   1108  f7b2		       85 0d		      sta	$0D	; c5
-   1109  f7b4		       a9 22		      lda	#$22
-   1110  f7b6		       85 08		      sta	$08	; c10
-   1111  f7b8		       a9 00		      lda	#$00
-   1112  f7ba		       85 0e		      sta	$0E	; c15
-   1113  f7bc		       b1 87		      lda	(GirlPtr),y
-   1114  f7be		       85 1b		      sta	$1B	; c23
-   1115  f7c0		       a9 00		      lda	#$00
-   1116  f7c2		       85 0f		      sta	$0F	; c28
-   1117  f7c4		       a9 00		      lda	#$00
-   1118  f7c6		       85 0d		      sta	$0D	; c33
-   1119  f7c8		       24 80		      bit	$80
-   1120  f7ca		       a9 00		      lda	#$00
-   1121  f7cc		       85 0e		      sta	$0E	; c41
-   1122  f7ce		       24 80		      bit	$80
-   1123  f7d0		       ea		      nop
-   1124  f7d1		       a9 00		      lda	#$00
-   1125  f7d3		       85 0f		      sta	$0F	; c51
-   1126  f7d5		       c8		      iny
-   1127  f7d6		       ca		      dex
-   1128  f7d7		       d0 d5		      bne	Row36
-------- FILE render.asm
-      8  f7d9		       4c 90 ff 	      jmp	$FF90
-------- FILE renderdata.inc LEVEL 2 PASS 2
-      0  f7dc					      include	"renderdata.inc"
-      1  f800		       00 00 00 00*	      align	256
-      2  f800				   GirlIdle
-      3  f800		       38 3c 3c 18*	      byte.b	56,60,60,24,62,124,24,60,126,60,36,102
-      4  f80c		       00 00 00 00*	      ds	244,0
-      5  f900					      align	256
-      6  f900				   GirlStepA
-      7  f900		       38 3c 3c 18*	      byte.b	56,60,60,24,60,126,24,60,126,60,98,195
-      8  f90c		       00 00 00 00*	      ds	244,0
-      9  fa00					      align	256
-     10  fa00				   GirlStepB
-     11  fa00		       38 3c 3c 18*	      byte.b	56,60,60,24,62,60,24,60,126,60,24,24
-     12  fa0c		       00 00 00 00*	      ds	244,0
-     13  fb00					      align	256
-     14  fb00				   MonsterData
-     15  fb00		       3c 7e db ff*	      byte.b	60,126,219,255,126,60,126,90,90,102,66,195
-     16  fb0c		       00 00 00 00*	      ds	244,0
-     17  fc00		       3c 7e db ff*	      byte.b	60,126,219,255,126,60,126,90,90,102,66,195
-     18  fc0c		       00 00 00 00*	      ds	244,0
-     19  fd00					      align	256
-     20  fd00				   AxeData
-     21  fd00		       02 02 02 02*	      byte.b	2,2,2,2,2,2,2,2
-     22  fd08		       00 00 00 00*	      ds	248,0
-     23  fe00		       02 02 02 02*	      byte.b	2,2,2,2,2,2,2,2
-     24  fe08		       00 00 00 00*	      ds	248,0
-------- FILE render.asm
-     10  ff00				   CodeEnd
-     11  ff00				  -	      if	* > $FF80
-     12  ff00				  -	      err
-     13  ff00					      endif
-     14  ff80					      org	$FF80
-     15  ff80		       ad f9 ff 	      lda	$FFF9
-     16  ff83		       4c 00 f0 	      jmp	$F000
-     17  ff90					      org	$FF90
-     18  ff90		       ad f8 ff 	      lda	$FFF8
-     19  ff93		       4c 00 f8 	      jmp	$F800
-     20  ffa0					      org	$FFA0
-     21  ffa0		       ad f8 ff 	      lda	$FFF8
-     22  ffa3		       4c 00 f0 	      jmp	$F000
-     23  fffa					      org	$FFFA
-     24  fffa		       a0 ff a0 ff*	      word.w	$FFA0,$FFA0,$FFA0
+      4  f004		       a9 00		      lda	#$00
+      5  f006		       85 0d		      sta	$0D	; c5
+      6  f008		       a9 ff		      lda	#$FF
+      7  f00a		       85 0e		      sta	$0E	; c10
+      8  f00c		       a9 22		      lda	#$22
+      9  f00e		       85 08		      sta	$08	; c15
+     10  f010		       b1 8a		      lda	(GirlPtr),y
+     11  f012		       85 1b		      sta	$1B	; c23
+     12  f014		       a9 ff		      lda	#$FF
+     13  f016		       85 0f		      sta	$0F	; c28
+     14  f018		       a9 f0		      lda	#$F0
+     15  f01a		       85 0d		      sta	$0D	; c33
+     16  f01c		       24 80		      bit	$80
+     17  f01e		       a9 ff		      lda	#$FF
+     18  f020		       85 0e		      sta	$0E	; c41
+     19  f022		       24 80		      bit	$80
+     20  f024		       ea		      nop
+     21  f025		       a9 0f		      lda	#$0F
+     22  f027		       85 0f		      sta	$0F	; c51
+     23  f029		       c8		      iny
+     24  f02a		       b1 94		      lda	(ObjectPtr),y
+     25  f02c		       ca		      dex
+     26  f02d		       d0 d3		      bne	Row21
+     27  f02f		       a2 07		      ldx	#7
+     28  f031				   Row22
+     29  f031		       85 02		      sta	$02
+     30  f033		       85 1c		      sta	$1C
+     31  f035		       a9 00		      lda	#$00
+     32  f037		       85 0d		      sta	$0D	; c8
+     33  f039		       a9 ff		      lda	#$FF
+     34  f03b		       85 0e		      sta	$0E	; c13
+     35  f03d		       a9 22		      lda	#$22
+     36  f03f		       85 08		      sta	$08	; c18
+     37  f041		       b1 8a		      lda	(GirlPtr),y
+     38  f043		       85 1b		      sta	$1B	; c26
+     39  f045		       a9 ff		      lda	#$FF
+     40  f047		       85 0f		      sta	$0F	; c31
+     41  f049		       a9 f0		      lda	#$F0
+     42  f04b		       85 0d		      sta	$0D	; c36
+     43  f04d		       a9 ff		      lda	#$FF
+     44  f04f		       85 0e		      sta	$0E	; c41
+     45  f051		       24 80		      bit	$80
+     46  f053		       ea		      nop
+     47  f054		       a9 0f		      lda	#$0F
+     48  f056		       85 0f		      sta	$0F	; c51
+     49  f058		       c8		      iny
+     50  f059		       b1 94		      lda	(ObjectPtr),y
+     51  f05b		       ca		      dex
+     52  f05c		       d0 d3		      bne	Row22
+     53  f05e		       a2 01		      ldx	#1
+     54  f060				   Row23
+     55  f060		       85 02		      sta	$02
+     56  f062		       85 1c		      sta	$1C
+     57  f064		       a9 00		      lda	#$00
+     58  f066		       85 0d		      sta	$0D	; c8
+     59  f068		       a9 22		      lda	#$22
+     60  f06a		       85 08		      sta	$08	; c13
+     61  f06c		       a9 00		      lda	#$00
+     62  f06e		       85 0e		      sta	$0E	; c18
+     63  f070		       b1 8a		      lda	(GirlPtr),y
+     64  f072		       85 1b		      sta	$1B	; c26
+     65  f074		       a9 00		      lda	#$00
+     66  f076		       85 0f		      sta	$0F	; c31
+     67  f078		       a9 00		      lda	#$00
+     68  f07a		       85 0d		      sta	$0D	; c36
+     69  f07c		       a9 00		      lda	#$00
+     70  f07e		       85 0e		      sta	$0E	; c41
+     71  f080		       24 80		      bit	$80
+     72  f082		       ea		      nop
+     73  f083		       a9 00		      lda	#$00
+     74  f085		       85 0f		      sta	$0F	; c51
+     75  f087		       c8		      iny
+     76  f088		       b1 94		      lda	(ObjectPtr),y
+     77  f08a		       ca		      dex
+     78  f08b		       d0 d3		      bne	Row23
+     79  f08d		       a2 09		      ldx	#9
+     80  f08f				   Row24
+     81  f08f		       85 02		      sta	$02
+     82  f091		       85 1c		      sta	$1C
+     83  f093		       a9 80		      lda	#$80
+     84  f095		       85 0d		      sta	$0D	; c8
+     85  f097		       a9 22		      lda	#$22
+     86  f099		       85 08		      sta	$08	; c13
+     87  f09b		       a9 c0		      lda	#$C0
+     88  f09d		       85 0e		      sta	$0E	; c18
+     89  f09f		       b1 8a		      lda	(GirlPtr),y
+     90  f0a1		       85 1b		      sta	$1B	; c26
+     91  f0a3		       a9 00		      lda	#$00
+     92  f0a5		       85 0f		      sta	$0F	; c31
+     93  f0a7		       a9 00		      lda	#$00
+     94  f0a9		       85 0d		      sta	$0D	; c36
+     95  f0ab		       a9 00		      lda	#$00
+     96  f0ad		       85 0e		      sta	$0E	; c41
+     97  f0af		       24 80		      bit	$80
+     98  f0b1		       ea		      nop
+     99  f0b2		       a9 1c		      lda	#$1C
+    100  f0b4		       85 0f		      sta	$0F	; c51
+    101  f0b6		       c8		      iny
+    102  f0b7		       b1 94		      lda	(ObjectPtr),y
+    103  f0b9		       ca		      dex
+    104  f0ba		       d0 d3		      bne	Row24
+    105  f0bc		       a2 01		      ldx	#1
+    106  f0be				   Row25
+    107  f0be		       85 02		      sta	$02
+    108  f0c0		       85 1c		      sta	$1C
+    109  f0c2		       a9 00		      lda	#$00
+    110  f0c4		       85 0d		      sta	$0D	; c8
+    111  f0c6		       a9 22		      lda	#$22
+    112  f0c8		       85 08		      sta	$08	; c13
+    113  f0ca		       a9 00		      lda	#$00
+    114  f0cc		       85 0e		      sta	$0E	; c18
+    115  f0ce		       b1 8a		      lda	(GirlPtr),y
+    116  f0d0		       85 1b		      sta	$1B	; c26
+    117  f0d2		       a9 00		      lda	#$00
+    118  f0d4		       85 0f		      sta	$0F	; c31
+    119  f0d6		       a9 00		      lda	#$00
+    120  f0d8		       85 0d		      sta	$0D	; c36
+    121  f0da		       a9 00		      lda	#$00
+    122  f0dc		       85 0e		      sta	$0E	; c41
+    123  f0de		       24 80		      bit	$80
+    124  f0e0		       ea		      nop
+    125  f0e1		       a9 00		      lda	#$00
+    126  f0e3		       85 0f		      sta	$0F	; c51
+    127  f0e5		       c8		      iny
+    128  f0e6		       b1 94		      lda	(ObjectPtr),y
+    129  f0e8		       ca		      dex
+    130  f0e9		       d0 d3		      bne	Row25
+    131  f0eb		       a2 09		      ldx	#9
+    132  f0ed				   Row26
+    133  f0ed		       85 02		      sta	$02
+    134  f0ef		       85 1c		      sta	$1C
+    135  f0f1		       a9 80		      lda	#$80
+    136  f0f3		       85 0d		      sta	$0D	; c8
+    137  f0f5		       a9 22		      lda	#$22
+    138  f0f7		       85 08		      sta	$08	; c13
+    139  f0f9		       a9 e0		      lda	#$E0
+    140  f0fb		       85 0e		      sta	$0E	; c18
+    141  f0fd		       b1 8a		      lda	(GirlPtr),y
+    142  f0ff		       85 1b		      sta	$1B	; c26
+    143  f101		       a9 00		      lda	#$00
+    144  f103		       85 0f		      sta	$0F	; c31
+    145  f105		       a9 00		      lda	#$00
+    146  f107		       85 0d		      sta	$0D	; c36
+    147  f109		       a9 00		      lda	#$00
+    148  f10b		       85 0e		      sta	$0E	; c41
+    149  f10d		       24 80		      bit	$80
+    150  f10f		       ea		      nop
+    151  f110		       a9 1e		      lda	#$1E
+    152  f112		       85 0f		      sta	$0F	; c51
+    153  f114		       c8		      iny
+    154  f115		       b1 94		      lda	(ObjectPtr),y
+    155  f117		       ca		      dex
+    156  f118		       d0 d3		      bne	Row26
+    157  f11a		       a2 01		      ldx	#1
+    158  f11c				   Row27
+    159  f11c		       85 02		      sta	$02
+    160  f11e		       85 1c		      sta	$1C
+    161  f120		       a9 00		      lda	#$00
+    162  f122		       85 0d		      sta	$0D	; c8
+    163  f124		       a9 22		      lda	#$22
+    164  f126		       85 08		      sta	$08	; c13
+    165  f128		       a9 00		      lda	#$00
+    166  f12a		       85 0e		      sta	$0E	; c18
+    167  f12c		       b1 8a		      lda	(GirlPtr),y
+    168  f12e		       85 1b		      sta	$1B	; c26
+    169  f130		       a9 00		      lda	#$00
+    170  f132		       85 0f		      sta	$0F	; c31
+    171  f134		       a9 00		      lda	#$00
+    172  f136		       85 0d		      sta	$0D	; c36
+    173  f138		       a9 00		      lda	#$00
+    174  f13a		       85 0e		      sta	$0E	; c41
+    175  f13c		       24 80		      bit	$80
+    176  f13e		       ea		      nop
+    177  f13f		       a9 00		      lda	#$00
+    178  f141		       85 0f		      sta	$0F	; c51
+    179  f143		       c8		      iny
+    180  f144		       b1 94		      lda	(ObjectPtr),y
+    181  f146		       ca		      dex
+    182  f147		       d0 d3		      bne	Row27
+    183  f149		       a2 09		      ldx	#9
+    184  f14b				   Row28
+    185  f14b		       85 02		      sta	$02
+    186  f14d		       85 1c		      sta	$1C
+    187  f14f		       a9 80		      lda	#$80
+    188  f151		       85 0d		      sta	$0D	; c8
+    189  f153		       a9 22		      lda	#$22
+    190  f155		       85 08		      sta	$08	; c13
+    191  f157		       a9 c0		      lda	#$C0
+    192  f159		       85 0e		      sta	$0E	; c18
+    193  f15b		       b1 8a		      lda	(GirlPtr),y
+    194  f15d		       85 1b		      sta	$1B	; c26
+    195  f15f		       a9 00		      lda	#$00
+    196  f161		       85 0f		      sta	$0F	; c31
+    197  f163		       a9 00		      lda	#$00
+    198  f165		       85 0d		      sta	$0D	; c36
+    199  f167		       a9 00		      lda	#$00
+    200  f169		       85 0e		      sta	$0E	; c41
+    201  f16b		       24 80		      bit	$80
+    202  f16d		       ea		      nop
+    203  f16e		       a9 1c		      lda	#$1C
+    204  f170		       85 0f		      sta	$0F	; c51
+    205  f172		       c8		      iny
+    206  f173		       b1 94		      lda	(ObjectPtr),y
+    207  f175		       ca		      dex
+    208  f176		       d0 d3		      bne	Row28
+    209  f178		       a2 01		      ldx	#1
+    210  f17a				   Row29
+    211  f17a		       85 02		      sta	$02
+    212  f17c		       85 1c		      sta	$1C
+    213  f17e		       a9 00		      lda	#$00
+    214  f180		       85 0d		      sta	$0D	; c8
+    215  f182		       a9 22		      lda	#$22
+    216  f184		       85 08		      sta	$08	; c13
+    217  f186		       a9 00		      lda	#$00
+    218  f188		       85 0e		      sta	$0E	; c18
+    219  f18a		       b1 8a		      lda	(GirlPtr),y
+    220  f18c		       85 1b		      sta	$1B	; c26
+    221  f18e		       a9 00		      lda	#$00
+    222  f190		       85 0f		      sta	$0F	; c31
+    223  f192		       a9 00		      lda	#$00
+    224  f194		       85 0d		      sta	$0D	; c36
+    225  f196		       a9 00		      lda	#$00
+    226  f198		       85 0e		      sta	$0E	; c41
+    227  f19a		       24 80		      bit	$80
+    228  f19c		       ea		      nop
+    229  f19d		       a9 00		      lda	#$00
+    230  f19f		       85 0f		      sta	$0F	; c51
+    231  f1a1		       c8		      iny
+    232  f1a2		       b1 94		      lda	(ObjectPtr),y
+    233  f1a4		       ca		      dex
+    234  f1a5		       d0 d3		      bne	Row29
+    235  f1a7		       a2 09		      ldx	#9
+    236  f1a9				   Row30
+    237  f1a9		       85 02		      sta	$02
+    238  f1ab		       85 1c		      sta	$1C
+    239  f1ad		       a9 80		      lda	#$80
+    240  f1af		       85 0d		      sta	$0D	; c8
+    241  f1b1		       a9 22		      lda	#$22
+    242  f1b3		       85 08		      sta	$08	; c13
+    243  f1b5		       a9 e0		      lda	#$E0
+    244  f1b7		       85 0e		      sta	$0E	; c18
+    245  f1b9		       b1 8a		      lda	(GirlPtr),y
+    246  f1bb		       85 1b		      sta	$1B	; c26
+    247  f1bd		       a9 00		      lda	#$00
+    248  f1bf		       85 0f		      sta	$0F	; c31
+    249  f1c1		       a9 00		      lda	#$00
+    250  f1c3		       85 0d		      sta	$0D	; c36
+    251  f1c5		       a9 00		      lda	#$00
+    252  f1c7		       85 0e		      sta	$0E	; c41
+    253  f1c9		       24 80		      bit	$80
+    254  f1cb		       ea		      nop
+    255  f1cc		       a9 1e		      lda	#$1E
+    256  f1ce		       85 0f		      sta	$0F	; c51
+    257  f1d0		       c8		      iny
+    258  f1d1		       b1 94		      lda	(ObjectPtr),y
+    259  f1d3		       ca		      dex
+    260  f1d4		       d0 d3		      bne	Row30
+    261  f1d6		       a2 01		      ldx	#1
+    262  f1d8				   Row31
+    263  f1d8		       85 02		      sta	$02
+    264  f1da		       85 1c		      sta	$1C
+    265  f1dc		       a9 00		      lda	#$00
+    266  f1de		       85 0d		      sta	$0D	; c8
+    267  f1e0		       a9 22		      lda	#$22
+    268  f1e2		       85 08		      sta	$08	; c13
+    269  f1e4		       a9 00		      lda	#$00
+    270  f1e6		       85 0e		      sta	$0E	; c18
+    271  f1e8		       b1 8a		      lda	(GirlPtr),y
+    272  f1ea		       85 1b		      sta	$1B	; c26
+    273  f1ec		       a9 00		      lda	#$00
+    274  f1ee		       85 0f		      sta	$0F	; c31
+    275  f1f0		       a9 00		      lda	#$00
+    276  f1f2		       85 0d		      sta	$0D	; c36
+    277  f1f4		       a9 00		      lda	#$00
+    278  f1f6		       85 0e		      sta	$0E	; c41
+    279  f1f8		       24 80		      bit	$80
+    280  f1fa		       ea		      nop
+    281  f1fb		       a9 00		      lda	#$00
+    282  f1fd		       85 0f		      sta	$0F	; c51
+    283  f1ff		       c8		      iny
+    284  f200		       b1 94		      lda	(ObjectPtr),y
+    285  f202		       ca		      dex
+    286  f203		       d0 d3		      bne	Row31
+    287  f205		       a2 01		      ldx	#1
+    288  f207				   Row32
+    289  f207		       85 02		      sta	$02
+    290  f209		       85 1c		      sta	$1C
+    291  f20b		       a9 00		      lda	#$00
+    292  f20d		       85 0d		      sta	$0D	; c8
+    293  f20f		       a9 24		      lda	#$24
+    294  f211		       85 08		      sta	$08	; c13
+    295  f213		       a9 00		      lda	#$00
+    296  f215		       85 0e		      sta	$0E	; c18
+    297  f217		       b1 8a		      lda	(GirlPtr),y
+    298  f219		       85 1b		      sta	$1B	; c26
+    299  f21b		       a9 00		      lda	#$00
+    300  f21d		       85 0f		      sta	$0F	; c31
+    301  f21f		       a9 00		      lda	#$00
+    302  f221		       85 0d		      sta	$0D	; c36
+    303  f223		       a9 00		      lda	#$00
+    304  f225		       85 0e		      sta	$0E	; c41
+    305  f227		       24 80		      bit	$80
+    306  f229		       ea		      nop
+    307  f22a		       a9 00		      lda	#$00
+    308  f22c		       85 0f		      sta	$0F	; c51
+    309  f22e		       c8		      iny
+    310  f22f		       b1 94		      lda	(ObjectPtr),y
+    311  f231		       ca		      dex
+    312  f232		       d0 d3		      bne	Row32
+    313  f234		       a2 04		      ldx	#4
+    314  f236				   Row33
+    315  f236		       85 02		      sta	$02
+    316  f238		       85 1c		      sta	$1C
+    317  f23a		       a9 80		      lda	#$80
+    318  f23c		       85 0d		      sta	$0D	; c8
+    319  f23e		       ad b3 00 	      lda.w	$00B3
+    320  f241		       85 0e		      sta	$0E	; c15
+    321  f243		       b1 8a		      lda	(GirlPtr),y
+    322  f245		       85 1b		      sta	$1B	; c23
+    323  f247		       a9 00		      lda	#$00
+    324  f249		       85 0f		      sta	$0F	; c28
+    325  f24b		       a9 00		      lda	#$00
+    326  f24d		       85 0d		      sta	$0D	; c33
+    327  f24f		       ea		      nop
+    328  f250		       ad b4 00 	      lda.w	$00B4
+    329  f253		       85 0e		      sta	$0E	; c42
+    330  f255		       ea		      nop
+    331  f256		       ad b5 00 	      lda.w	$00B5
+    332  f259		       85 0f		      sta	$0F	; c51
+    333  f25b		       c8		      iny
+    334  f25c		       b1 94		      lda	(ObjectPtr),y
+    335  f25e		       ca		      dex
+    336  f25f		       d0 d5		      bne	Row33
+    337  f261		       a2 0a		      ldx	#10
+    338  f263				   Row34
+    339  f263		       85 02		      sta	$02
+    340  f265		       85 1c		      sta	$1C
+    341  f267		       a9 80		      lda	#$80
+    342  f269		       85 0d		      sta	$0D	; c8
+    343  f26b		       ad b6 00 	      lda.w	$00B6
+    344  f26e		       85 0e		      sta	$0E	; c15
+    345  f270		       b1 8a		      lda	(GirlPtr),y
+    346  f272		       85 1b		      sta	$1B	; c23
+    347  f274		       a9 00		      lda	#$00
+    348  f276		       85 0f		      sta	$0F	; c28
+    349  f278		       a9 00		      lda	#$00
+    350  f27a		       85 0d		      sta	$0D	; c33
+    351  f27c		       ea		      nop
+    352  f27d		       ad b7 00 	      lda.w	$00B7
+    353  f280		       85 0e		      sta	$0E	; c42
+    354  f282		       ea		      nop
+    355  f283		       ad b8 00 	      lda.w	$00B8
+    356  f286		       85 0f		      sta	$0F	; c51
+    357  f288		       c8		      iny
+    358  f289		       b1 94		      lda	(ObjectPtr),y
+    359  f28b		       ca		      dex
+    360  f28c		       d0 d5		      bne	Row34
+    361  f28e		       a2 04		      ldx	#4
+    362  f290				   Row35
+    363  f290		       85 02		      sta	$02
+    364  f292		       85 1c		      sta	$1C
+    365  f294		       a9 80		      lda	#$80
+    366  f296		       85 0d		      sta	$0D	; c8
+    367  f298		       ad b9 00 	      lda.w	$00B9
+    368  f29b		       85 0e		      sta	$0E	; c15
+    369  f29d		       b1 8a		      lda	(GirlPtr),y
+    370  f29f		       85 1b		      sta	$1B	; c23
+    371  f2a1		       a9 00		      lda	#$00
+    372  f2a3		       85 0f		      sta	$0F	; c28
+    373  f2a5		       a9 00		      lda	#$00
+    374  f2a7		       85 0d		      sta	$0D	; c33
+    375  f2a9		       ea		      nop
+    376  f2aa		       ad ba 00 	      lda.w	$00BA
+    377  f2ad		       85 0e		      sta	$0E	; c42
+    378  f2af		       ea		      nop
+    379  f2b0		       ad bb 00 	      lda.w	$00BB
+    380  f2b3		       85 0f		      sta	$0F	; c51
+    381  f2b5		       c8		      iny
+    382  f2b6		       b1 94		      lda	(ObjectPtr),y
+    383  f2b8		       ca		      dex
+    384  f2b9		       d0 d5		      bne	Row35
+    385  f2bb		       a2 01		      ldx	#1
+    386  f2bd				   Row36
+    387  f2bd		       85 02		      sta	$02
+    388  f2bf		       85 1c		      sta	$1C
+    389  f2c1		       a9 00		      lda	#$00
+    390  f2c3		       85 0d		      sta	$0D	; c8
+    391  f2c5		       a9 22		      lda	#$22
+    392  f2c7		       85 08		      sta	$08	; c13
+    393  f2c9		       a9 00		      lda	#$00
+    394  f2cb		       85 0e		      sta	$0E	; c18
+    395  f2cd		       b1 8a		      lda	(GirlPtr),y
+    396  f2cf		       85 1b		      sta	$1B	; c26
+    397  f2d1		       a9 00		      lda	#$00
+    398  f2d3		       85 0f		      sta	$0F	; c31
+    399  f2d5		       a9 00		      lda	#$00
+    400  f2d7		       85 0d		      sta	$0D	; c36
+    401  f2d9		       a9 00		      lda	#$00
+    402  f2db		       85 0e		      sta	$0E	; c41
+    403  f2dd		       24 80		      bit	$80
+    404  f2df		       ea		      nop
+    405  f2e0		       a9 00		      lda	#$00
+    406  f2e2		       85 0f		      sta	$0F	; c51
+    407  f2e4		       c8		      iny
+    408  f2e5		       b1 94		      lda	(ObjectPtr),y
+    409  f2e7		       ca		      dex
+    410  f2e8		       d0 d3		      bne	Row36
+    411  f2ea		       a2 09		      ldx	#9
+    412  f2ec				   Row37
+    413  f2ec		       85 02		      sta	$02
+    414  f2ee		       85 1c		      sta	$1C
+    415  f2f0		       a9 80		      lda	#$80
+    416  f2f2		       85 0d		      sta	$0D	; c8
+    417  f2f4		       a9 22		      lda	#$22
+    418  f2f6		       85 08		      sta	$08	; c13
+    419  f2f8		       a9 c0		      lda	#$C0
+    420  f2fa		       85 0e		      sta	$0E	; c18
+    421  f2fc		       b1 8a		      lda	(GirlPtr),y
+    422  f2fe		       85 1b		      sta	$1B	; c26
+    423  f300		       a9 00		      lda	#$00
+    424  f302		       85 0f		      sta	$0F	; c31
+    425  f304		       a9 00		      lda	#$00
+    426  f306		       85 0d		      sta	$0D	; c36
+    427  f308		       a9 00		      lda	#$00
+    428  f30a		       85 0e		      sta	$0E	; c41
+    429  f30c		       24 80		      bit	$80
+    430  f30e		       ea		      nop
+    431  f30f		       a9 1c		      lda	#$1C
+    432  f311		       85 0f		      sta	$0F	; c51
+    433  f313		       c8		      iny
+    434  f314		       b1 94		      lda	(ObjectPtr),y
+    435  f316		       ca		      dex
+    436  f317		       d0 d3		      bne	Row37
+    437  f319		       a2 01		      ldx	#1
+    438  f31b				   Row38
+    439  f31b		       85 02		      sta	$02
+    440  f31d		       85 1c		      sta	$1C
+    441  f31f		       a9 00		      lda	#$00
+    442  f321		       85 0d		      sta	$0D	; c8
+    443  f323		       a9 22		      lda	#$22
+    444  f325		       85 08		      sta	$08	; c13
+    445  f327		       a9 00		      lda	#$00
+    446  f329		       85 0e		      sta	$0E	; c18
+    447  f32b		       b1 8a		      lda	(GirlPtr),y
+    448  f32d		       85 1b		      sta	$1B	; c26
+    449  f32f		       a9 00		      lda	#$00
+    450  f331		       85 0f		      sta	$0F	; c31
+    451  f333		       a9 00		      lda	#$00
+    452  f335		       85 0d		      sta	$0D	; c36
+    453  f337		       a9 00		      lda	#$00
+    454  f339		       85 0e		      sta	$0E	; c41
+    455  f33b		       24 80		      bit	$80
+    456  f33d		       ea		      nop
+    457  f33e		       a9 00		      lda	#$00
+    458  f340		       85 0f		      sta	$0F	; c51
+    459  f342		       c8		      iny
+    460  f343		       b1 94		      lda	(ObjectPtr),y
+    461  f345		       ca		      dex
+    462  f346		       d0 d3		      bne	Row38
+    463  f348		       a2 09		      ldx	#9
+    464  f34a				   Row39
+    465  f34a		       85 02		      sta	$02
+    466  f34c		       85 1c		      sta	$1C
+    467  f34e		       a9 80		      lda	#$80
+    468  f350		       85 0d		      sta	$0D	; c8
+    469  f352		       a9 22		      lda	#$22
+    470  f354		       85 08		      sta	$08	; c13
+    471  f356		       a9 e0		      lda	#$E0
+    472  f358		       85 0e		      sta	$0E	; c18
+    473  f35a		       b1 8a		      lda	(GirlPtr),y
+    474  f35c		       85 1b		      sta	$1B	; c26
+    475  f35e		       a9 00		      lda	#$00
+    476  f360		       85 0f		      sta	$0F	; c31
+    477  f362		       a9 00		      lda	#$00
+    478  f364		       85 0d		      sta	$0D	; c36
+    479  f366		       a9 00		      lda	#$00
+    480  f368		       85 0e		      sta	$0E	; c41
+    481  f36a		       24 80		      bit	$80
+    482  f36c		       ea		      nop
+    483  f36d		       a9 1e		      lda	#$1E
+    484  f36f		       85 0f		      sta	$0F	; c51
+    485  f371		       c8		      iny
+    486  f372		       b1 94		      lda	(ObjectPtr),y
+    487  f374		       ca		      dex
+    488  f375		       d0 d3		      bne	Row39
+    489  f377		       a2 01		      ldx	#1
+    490  f379				   Row40
+    491  f379		       85 02		      sta	$02
+    492  f37b		       85 1c		      sta	$1C
+    493  f37d		       a9 00		      lda	#$00
+    494  f37f		       85 0d		      sta	$0D	; c8
+    495  f381		       a9 22		      lda	#$22
+    496  f383		       85 08		      sta	$08	; c13
+    497  f385		       a9 00		      lda	#$00
+    498  f387		       85 0e		      sta	$0E	; c18
+    499  f389		       b1 8a		      lda	(GirlPtr),y
+    500  f38b		       85 1b		      sta	$1B	; c26
+    501  f38d		       a9 00		      lda	#$00
+    502  f38f		       85 0f		      sta	$0F	; c31
+    503  f391		       a9 00		      lda	#$00
+    504  f393		       85 0d		      sta	$0D	; c36
+    505  f395		       a9 00		      lda	#$00
+    506  f397		       85 0e		      sta	$0E	; c41
+    507  f399		       24 80		      bit	$80
+    508  f39b		       ea		      nop
+    509  f39c		       a9 00		      lda	#$00
+    510  f39e		       85 0f		      sta	$0F	; c51
+    511  f3a0		       c8		      iny
+    512  f3a1		       b1 94		      lda	(ObjectPtr),y
+    513  f3a3		       ca		      dex
+    514  f3a4		       d0 d3		      bne	Row40
+    515  f3a6		       a2 09		      ldx	#9
+    516  f3a8				   Row41
+    517  f3a8		       85 02		      sta	$02
+    518  f3aa		       85 1c		      sta	$1C
+    519  f3ac		       a9 80		      lda	#$80
+    520  f3ae		       85 0d		      sta	$0D	; c8
+    521  f3b0		       a9 22		      lda	#$22
+    522  f3b2		       85 08		      sta	$08	; c13
+    523  f3b4		       a9 c0		      lda	#$C0
+    524  f3b6		       85 0e		      sta	$0E	; c18
+    525  f3b8		       b1 8a		      lda	(GirlPtr),y
+    526  f3ba		       85 1b		      sta	$1B	; c26
+    527  f3bc		       a9 00		      lda	#$00
+    528  f3be		       85 0f		      sta	$0F	; c31
+    529  f3c0		       a9 00		      lda	#$00
+    530  f3c2		       85 0d		      sta	$0D	; c36
+    531  f3c4		       a9 00		      lda	#$00
+    532  f3c6		       85 0e		      sta	$0E	; c41
+    533  f3c8		       24 80		      bit	$80
+    534  f3ca		       ea		      nop
+    535  f3cb		       a9 1c		      lda	#$1C
+    536  f3cd		       85 0f		      sta	$0F	; c51
+    537  f3cf		       c8		      iny
+    538  f3d0		       b1 94		      lda	(ObjectPtr),y
+    539  f3d2		       ca		      dex
+    540  f3d3		       d0 d3		      bne	Row41
+    541  f3d5		       a2 01		      ldx	#1
+    542  f3d7				   Row42
+    543  f3d7		       85 02		      sta	$02
+    544  f3d9		       85 1c		      sta	$1C
+    545  f3db		       a9 00		      lda	#$00
+    546  f3dd		       85 0d		      sta	$0D	; c8
+    547  f3df		       a9 22		      lda	#$22
+    548  f3e1		       85 08		      sta	$08	; c13
+    549  f3e3		       a9 00		      lda	#$00
+    550  f3e5		       85 0e		      sta	$0E	; c18
+    551  f3e7		       b1 8a		      lda	(GirlPtr),y
+    552  f3e9		       85 1b		      sta	$1B	; c26
+    553  f3eb		       a9 00		      lda	#$00
+    554  f3ed		       85 0f		      sta	$0F	; c31
+    555  f3ef		       a9 00		      lda	#$00
+    556  f3f1		       85 0d		      sta	$0D	; c36
+    557  f3f3		       a9 00		      lda	#$00
+    558  f3f5		       85 0e		      sta	$0E	; c41
+    559  f3f7		       24 80		      bit	$80
+    560  f3f9		       ea		      nop
+    561  f3fa		       a9 00		      lda	#$00
+    562  f3fc		       85 0f		      sta	$0F	; c51
+    563  f3fe		       c8		      iny
+    564  f3ff		       b1 94		      lda	(ObjectPtr),y
+    565  f401		       ca		      dex
+    566  f402		       d0 d3		      bne	Row42
+    567  f404		       a2 09		      ldx	#9
+    568  f406				   Row43
+    569  f406		       85 02		      sta	$02
+    570  f408		       85 1c		      sta	$1C
+    571  f40a		       a9 80		      lda	#$80
+    572  f40c		       85 0d		      sta	$0D	; c8
+    573  f40e		       a9 22		      lda	#$22
+    574  f410		       85 08		      sta	$08	; c13
+    575  f412		       a9 e0		      lda	#$E0
+    576  f414		       85 0e		      sta	$0E	; c18
+    577  f416		       b1 8a		      lda	(GirlPtr),y
+    578  f418		       85 1b		      sta	$1B	; c26
+    579  f41a		       a9 00		      lda	#$00
+    580  f41c		       85 0f		      sta	$0F	; c31
+    581  f41e		       a9 00		      lda	#$00
+    582  f420		       85 0d		      sta	$0D	; c36
+    583  f422		       a9 00		      lda	#$00
+    584  f424		       85 0e		      sta	$0E	; c41
+    585  f426		       24 80		      bit	$80
+    586  f428		       ea		      nop
+    587  f429		       a9 1e		      lda	#$1E
+    588  f42b		       85 0f		      sta	$0F	; c51
+    589  f42d		       c8		      iny
+    590  f42e		       b1 94		      lda	(ObjectPtr),y
+    591  f430		       ca		      dex
+    592  f431		       d0 d3		      bne	Row43
+    593  f433		       a2 01		      ldx	#1
+    594  f435				   Row44
+    595  f435		       85 02		      sta	$02
+    596  f437		       85 1c		      sta	$1C
+    597  f439		       a9 00		      lda	#$00
+    598  f43b		       85 0d		      sta	$0D	; c8
+    599  f43d		       a9 22		      lda	#$22
+    600  f43f		       85 08		      sta	$08	; c13
+    601  f441		       a9 00		      lda	#$00
+    602  f443		       85 0e		      sta	$0E	; c18
+    603  f445		       b1 8a		      lda	(GirlPtr),y
+    604  f447		       85 1b		      sta	$1B	; c26
+    605  f449		       a9 00		      lda	#$00
+    606  f44b		       85 0f		      sta	$0F	; c31
+    607  f44d		       a9 00		      lda	#$00
+    608  f44f		       85 0d		      sta	$0D	; c36
+    609  f451		       a9 00		      lda	#$00
+    610  f453		       85 0e		      sta	$0E	; c41
+    611  f455		       24 80		      bit	$80
+    612  f457		       ea		      nop
+    613  f458		       a9 00		      lda	#$00
+    614  f45a		       85 0f		      sta	$0F	; c51
+    615  f45c		       c8		      iny
+    616  f45d		       b1 94		      lda	(ObjectPtr),y
+    617  f45f		       ca		      dex
+    618  f460		       d0 d3		      bne	Row44
+    619  f462		       a2 08		      ldx	#8
+    620  f464				   Row45
+    621  f464		       85 02		      sta	$02
+    622  f466		       85 1c		      sta	$1C
+    623  f468		       a9 00		      lda	#$00
+    624  f46a		       85 0d		      sta	$0D	; c8
+    625  f46c		       a9 ff		      lda	#$FF
+    626  f46e		       85 0e		      sta	$0E	; c13
+    627  f470		       a9 22		      lda	#$22
+    628  f472		       85 08		      sta	$08	; c18
+    629  f474		       b1 8a		      lda	(GirlPtr),y
+    630  f476		       85 1b		      sta	$1B	; c26
+    631  f478		       a9 ff		      lda	#$FF
+    632  f47a		       85 0f		      sta	$0F	; c31
+    633  f47c		       a9 f0		      lda	#$F0
+    634  f47e		       85 0d		      sta	$0D	; c36
+    635  f480		       a9 ff		      lda	#$FF
+    636  f482		       85 0e		      sta	$0E	; c41
+    637  f484		       24 80		      bit	$80
+    638  f486		       ea		      nop
+    639  f487		       a9 0f		      lda	#$0F
+    640  f489		       85 0f		      sta	$0F	; c51
+    641  f48b		       c8		      iny
+    642  f48c		       b1 94		      lda	(ObjectPtr),y
+    643  f48e		       ca		      dex
+    644  f48f		       d0 d3		      bne	Row45
+    645  f491		       a2 01		      ldx	#1
+    646  f493				   Row46
+    647  f493		       85 02		      sta	$02
+    648  f495		       85 1c		      sta	$1C
+    649  f497		       a9 00		      lda	#$00
+    650  f499		       85 0d		      sta	$0D	; c8
+    651  f49b		       a9 ff		      lda	#$FF
+    652  f49d		       85 0e		      sta	$0E	; c13
+    653  f49f		       a9 22		      lda	#$22
+    654  f4a1		       85 08		      sta	$08	; c18
+    655  f4a3		       b1 8a		      lda	(GirlPtr),y
+    656  f4a5		       85 1b		      sta	$1B	; c26
+    657  f4a7		       a9 ff		      lda	#$FF
+    658  f4a9		       85 0f		      sta	$0F	; c31
+    659  f4ab		       a9 f0		      lda	#$F0
+    660  f4ad		       85 0d		      sta	$0D	; c36
+    661  f4af		       a9 ff		      lda	#$FF
+    662  f4b1		       85 0e		      sta	$0E	; c41
+    663  f4b3		       24 80		      bit	$80
+    664  f4b5		       ea		      nop
+    665  f4b6		       a9 0f		      lda	#$0F
+    666  f4b8		       85 0f		      sta	$0F	; c51
+    667  f4ba		       c8		      iny
+    668  f4bb		       ca		      dex
+    669  f4bc		       d0 d5		      bne	Row46
+    670  f4be		       4c 98 ff 	      jmp	ToB2Bottom
+------- FILE mid.asm
+------- FILE sprites.inc LEVEL 2 PASS 2
+      0  f4c1					      include	"sprites.inc"
+      1  f500		       00 00 00 00*	      align	256
+      2  f500				   GirlPages
+      3  f500		       38 3c 3c 18*	      byte.b	56,60,60,24,62,124,24,60,126,60,36,102,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      4  f520		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      5  f540		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      6  f560		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      7  f580		       38 3c 3c 18*	      byte.b	56,60,60,24,60,126,24,60,126,60,98,195,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      8  f5a0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+      9  f5c0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     10  f5e0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     11  f600		       38 3c 3c 18*	      byte.b	56,60,60,24,62,60,24,60,126,60,24,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     12  f620		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     13  f640		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     14  f660		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     15  f680		       00 00 00 00*	      byte.b	0,0,0,0,56,60,60,24,126,255,126,36,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     16  f6a0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     17  f6c0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     18  f6e0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     19  f700		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,112,255,254,108,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     20  f720		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     21  f740		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     22  f760		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     23  f780		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     24  f7a0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     25  f7c0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     26  f7e0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     27  f800					      if	AXEBANK == 0
+     28  f800					      align	256
+     29  f800				   Pair1
+     30  f800		       3c 7e db ff*	      byte.b	60,126,219,255,126,60,126,90,90,102,66,195,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     31  f820		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     32  f840		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     33  f860		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     34  f880		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     35  f8a0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     36  f8c0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     37  f8e0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     38  f900		       3c 7e db ff*	      byte.b	60,126,219,255,126,60,126,90,90,102,66,195,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     39  f920		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     40  f940		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     41  f960		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     42  f980		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     43  f9a0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     44  f9c0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     45  f9e0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     46  fa00					      align	256
+     47  fa00				   Pair2
+     48  fa00		       18 3c 7e ff*	      byte.b	24,60,126,255,255,126,60,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     49  fa20		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     50  fa40		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     51  fa60		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     52  fa80		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     53  faa0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     54  fac0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     55  fae0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     56  fb00		       18 3c 7e ff*	      byte.b	24,60,126,255,255,126,60,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     57  fb20		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     58  fb40		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     59  fb60		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     60  fb80		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     61  fba0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     62  fbc0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     63  fbe0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     64  fc00				  -	      else
+     65  fc00				  -	      align	256
+     66  fc00				  -Pair1
+     67  fc00				  -	      byte	6,15,15,255,255,15,15,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     68  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     69  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     70  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     71  fc00				  -	      byte	126,255,126,24,24,24,24,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     72  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     73  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     74  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     75  fc00				  -	      byte	6,15,15,255,255,15,15,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     76  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     77  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     78  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     79  fc00				  -	      byte	126,255,126,24,24,24,24,24,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     80  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     81  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     82  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     83  fc00				  -	      align	256
+     84  fc00				  -Pair2
+     85  fc00				  -	      byte	24,24,24,24,24,126,255,126,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     86  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     87  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     88  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     89  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     90  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     91  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     92  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     93  fc00				  -	      byte	24,24,24,24,24,126,255,126,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     94  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     95  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     96  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     97  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     98  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+     99  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    100  fc00				  -	      byte	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    101  fc00					      endif
+------- FILE mid.asm
+      8  fc00				   CodeEnd
+      9  fc00				  -	      if	* > $FF80
+     10  fc00				  -	      err
+     11  fc00					      endif
+------- FILE stubs.inc LEVEL 2 PASS 2
+      0  fc00					      include	"stubs.inc"
+      1  fc00							; F6 bank-switch stubs, identical addresses in all four banks.
+      2  fc00							; The hotspot read switches bank; the jmp is fetched from the new bank.
+      3  ff80					      org	$FF80
+      4  ff80				   ToB0Reset
+      5  ff80		       ad f6 ff 	      lda	$FFF6
+      6  ff83				  -	      ifconst	Reset
+      7  ff83				  -	      jmp	Reset
+      8  ff83					      else
+      9  ff83		       4c 00 f0 	      jmp	$F000
+     10  ff86					      endif
+     11  ff88					      org	$FF88
+     12  ff88				   ToB0Overscan
+     13  ff88		       ad f6 ff 	      lda	$FFF6
+     14  ff8b				  -	      ifconst	AfterRender
+     15  ff8b				  -	      jmp	AfterRender
+     16  ff8b					      else
+     17  ff8b		       4c 00 f0 	      jmp	$F000
+     18  ff8e					      endif
+     19  ff90					      org	$FF90
+     20  ff90				   ToB2Top
+     21  ff90		       ad f8 ff 	      lda	$FFF8
+     22  ff93				  -	      ifconst	TopKernel
+     23  ff93				  -	      jmp	TopKernel
+     24  ff93					      else
+     25  ff93		       4c 00 f0 	      jmp	$F000
+     26  ff96					      endif
+     27  ff98					      org	$FF98
+     28  ff98				   ToB2Bottom
+     29  ff98		       ad f8 ff 	      lda	$FFF8
+     30  ff9b				  -	      ifconst	BottomKernel
+     31  ff9b				  -	      jmp	BottomKernel
+     32  ff9b					      else
+     33  ff9b		       4c 00 f0 	      jmp	$F000
+     34  ff9e					      endif
+     35  ffa0					      org	$FFA0
+     36  ffa0				   ToB1Mid
+     37  ffa0		       ad f7 ff 	      lda	$FFF7
+     38  ffa3					      ifconst	MidKernel
+     39  ffa3		       4c 00 f0 	      jmp	MidKernel
+     40  ffa6				  -	      else
+     41  ffa6				  -	      jmp	$F000
+     42  ffa6					      endif
+     43  ffa8					      org	$FFA8
+     44  ffa8				   ToB3Mid
+     45  ffa8		       ad f9 ff 	      lda	$FFF9
+     46  ffab					      ifconst	MidKernel
+     47  ffab		       4c 00 f0 	      jmp	MidKernel
+     48  ffae				  -	      else
+     49  ffae				  -	      jmp	$F000
+     50  ffae					      endif
+     51  ffb0					      org	$FFB0
+     52  ffb0				   ToB2Vines
+     53  ffb0		       ad f8 ff 	      lda	$FFF8
+     54  ffb3				  -	      ifconst	VineLogic
+     55  ffb3				  -	      jmp	VineLogic
+     56  ffb3					      else
+     57  ffb3		       4c 00 f0 	      jmp	$F000
+     58  ffb6					      endif
+     59  ffb8					      org	$FFB8
+     60  ffb8				   ToB0Vines
+     61  ffb8		       ad f6 ff 	      lda	$FFF6
+     62  ffbb				  -	      ifconst	AfterVines
+     63  ffbb				  -	      jmp	AfterVines
+     64  ffbb					      else
+     65  ffbb		       4c 00 f0 	      jmp	$F000
+     66  ffbe					      endif
+     67  fffa					      org	$FFFA
+     68  fffa		       80 ff 80 ff*	      word.w	ToB0Reset,ToB0Reset,ToB0Reset
+------- FILE mid.asm

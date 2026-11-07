@@ -8,6 +8,10 @@ DYHigh
         byte 0,1,255,0,0,0,255,0,0,0,255,0,0,1,255,0
 FaceTable
         byte 255,255,255,255,0,0,0,0,8,8,8,8,255,255,255,255
+PoseLo
+        byte 0,128,0,128,0
+PoseHi
+        byte >(GirlPages+0),>(GirlPages+0),>(GirlPages+256),>(GirlPages+256),>(GirlPages+512)
 DoorTable0
         byte 224,32,224,32
 DoorTable1

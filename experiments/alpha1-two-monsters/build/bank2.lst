@@ -1,0 +1,813 @@
+------- FILE edge.asm LEVEL 1 PASS 2
+      1  fffa					      processor	6502
+      2  10000 ????						; Bank 2: rows 0..36 with the MM:SS clock, rows 155..191, clock font tables.
+------- FILE ram.inc LEVEL 2 PASS 2
+      0  10000 ????				       include	"ram.inc"
+      1  10000 ????		00 80	    PlayerX    =	$80
+      2  10000 ????		00 81	    XFrac      =	$81
+      3  10000 ????		00 82	    PlayerY    =	$82
+      4  10000 ????		00 83	    YFrac      =	$83
+      5  10000 ????		00 84	    PrevX      =	$84
+      6  10000 ????		00 85	    PrevXFrac  =	$85
+      7  10000 ????		00 86	    PrevY      =	$86
+      8  10000 ????		00 87	    PrevYFrac  =	$87
+      9  10000 ????		00 88	    Facing     =	$88
+     10  10000 ????		00 89	    Direction  =	$89
+     11  10000 ????		00 8a	    GirlPtr    =	$8A
+     12  10000 ????		00 8c	    WalkTick   =	$8C
+     13  10000 ????		00 8d	    Dead       =	$8D
+     14  10000 ????		00 8e	    Tick       =	$8E
+     15  10000 ????		00 8f	    AttackDir  =	$8F
+     16  10000 ????		00 90	    Cooldown   =	$90
+     17  10000 ????		00 91	    Swing      =	$91
+     18  10000 ????		00 92	    PreviousFire =	$92
+     19  10000 ????		00 93	    SwingHit   =	$93
+     20  10000 ????		00 94	    ObjectPtr  =	$94
+     21  10000 ????		00 96	    ObjectX    =	$96
+     22  10000 ????		00 97	    ObjectOfs  =	$97
+     23  10000 ????		00 98	    RenderPhase =	$98
+     24  10000 ????		00 99	    KernelVec  =	$99
+     25  10000 ????		00 9b	    Temp       =	$9B
+     26  10000 ????		00 9c	    Temp2      =	$9C
+     27  10000 ????		00 9d	    AxeX       =	$9D
+     28  10000 ????		00 9e	    AxeY       =	$9E
+     29  10000 ????		00 9f	    Rand       =	$9F
+     30  10000 ????		00 a0	    Temp3      =	$A0
+     31  10000 ????		00 a1	    MonsterX   =	$A1
+     32  10000 ????		00 a3	    MonsterY   =	$A3
+     33  10000 ????		00 a5	    HP	       =	$A5
+     34  10000 ????		00 a7	    ChaseDir   =	$A7
+     35  10000 ????		00 a9	    DoorTimer  =	$A9
+     36  10000 ????		00 ab	    DoorOpen   =	$AB
+     37  10000 ????		00 ad	    Speed      =	$AD
+     38  10000 ????		00 af	    SpeedAcc   =	$AF
+     39  10000 ????		00 b1	    Stun       =	$B1
+     40  10000 ????		00 b3	    DoorPF     =	$B3
+     41  10000 ????		00 bc	    MinBin     =	$BC
+     42  10000 ????		00 bd	    SecBin     =	$BD
+     43  10000 ????		00 be	    FrameCnt   =	$BE
+     44  10000 ????		00 bf	    HudColor   =	$BF
+     45  10000 ????		00 c0	    SndA       =	$C0
+     46  10000 ????		00 c1	    SndB       =	$C1
+     47  10000 ????		00 c2	    TipCol     =	$C2
+     48  10000 ????		00 c4	    TipRow     =	$C4
+     49  10000 ????		00 c6	    VineDir    =	$C6
+     50  10000 ????		00 c8	    GrowTimer  =	$C8
+     51  10000 ????		00 ca	    VineRun    =	$CA
+     52  10000 ????		00 cc	    CutCell    =	$CC
+     53  10000 ????		00 ce	    VineMap    =	$CE
+     54  10000 ????		00 ec	    Captured   =	$EC
+     55  10000 ????		00 ed	    EscapeCount =	$ED
+     56  10000 ????		00 ee	    Grace      =	$EE
+     57  10000 ????		00 ef	    RamEnd     =	$EF
+------- FILE edge.asm
+      4  f000					      org	$F000
+      5  f000				   TopKernel
+------- FILE raster_top.inc LEVEL 2 PASS 2
+      0  f000					      include	"raster_top.inc"
+      1  f000		       a2 01		      ldx	#1
+      2  f002				   Row0
+      3  f002		       85 02		      sta	$02
+      4  f004		       a9 00		      lda	#$00
+      5  f006		       85 0d		      sta	$0D	; c5
+      6  f008		       a9 00		      lda	#$00
+      7  f00a		       85 01		      sta	$01	; c10
+      8  f00c		       a9 22		      lda	#$22
+      9  f00e		       85 08		      sta	$08	; c15
+     10  f010		       a9 00		      lda	#$00
+     11  f012		       85 0e		      sta	$0E	; c20
+     12  f014		       a9 00		      lda	#$00
+     13  f016		       85 0f		      sta	$0F	; c25
+     14  f018		       a9 00		      lda	#$00
+     15  f01a		       85 0d		      sta	$0D	; c30
+     16  f01c		       ea		      nop
+     17  f01d		       ea		      nop
+     18  f01e		       ea		      nop
+     19  f01f		       a9 00		      lda	#$00
+     20  f021		       85 0e		      sta	$0E	; c41
+     21  f023		       24 80		      bit	$80
+     22  f025		       ea		      nop
+     23  f026		       a9 00		      lda	#$00
+     24  f028		       85 0f		      sta	$0F	; c51
+     25  f02a		       c8		      iny
+     26  f02b		       ca		      dex
+     27  f02c		       d0 d4		      bne	Row0
+     28  f02e		       85 02		      sta	$02
+     29  f030		       a9 00		      lda	#0
+     30  f032		       85 0d		      sta	$0D
+     31  f034		       85 0e		      sta	$0E
+     32  f036		       a5 bf		      lda	HudColor
+     33  f038		       85 08		      sta	$08
+     34  f03a		       a6 bc		      ldx	MinBin
+     35  f03c		       bd 80 f4 	      lda	HudMin0,x
+     36  f03f		       85 0f		      sta	$0F	; c24
+     37  f041		       a9 00		      lda	#$00
+     38  f043		       ea		      nop
+     39  f044		       85 0d		      sta	$0D	; c31
+     40  f046		       a6 bd		      ldx	SecBin
+     41  f048		       bd 00 f5 	      lda	HudSec0,x
+     42  f04b		       ea		      nop
+     43  f04c		       ea		      nop
+     44  f04d		       85 0e		      sta	$0E	; c45
+     45  f04f		       a9 00		      lda	#0
+     46  f051		       ea		      nop
+     47  f052		       ea		      nop
+     48  f053		       85 0f		      sta	$0F	; c54
+     49  f055		       c8		      iny
+     50  f056		       85 02		      sta	$02
+     51  f058		       a9 00		      lda	#0
+     52  f05a		       85 0d		      sta	$0D
+     53  f05c		       85 0e		      sta	$0E
+     54  f05e		       a5 bf		      lda	HudColor
+     55  f060		       85 08		      sta	$08
+     56  f062		       a6 bc		      ldx	MinBin
+     57  f064		       bd 80 f4 	      lda	HudMin0,x
+     58  f067		       85 0f		      sta	$0F	; c24
+     59  f069		       a9 00		      lda	#$00
+     60  f06b		       ea		      nop
+     61  f06c		       85 0d		      sta	$0D	; c31
+     62  f06e		       a6 bd		      ldx	SecBin
+     63  f070		       bd 00 f5 	      lda	HudSec0,x
+     64  f073		       ea		      nop
+     65  f074		       ea		      nop
+     66  f075		       85 0e		      sta	$0E	; c45
+     67  f077		       a9 00		      lda	#0
+     68  f079		       ea		      nop
+     69  f07a		       ea		      nop
+     70  f07b		       85 0f		      sta	$0F	; c54
+     71  f07d		       c8		      iny
+     72  f07e		       85 02		      sta	$02
+     73  f080		       a9 00		      lda	#0
+     74  f082		       85 0d		      sta	$0D
+     75  f084		       85 0e		      sta	$0E
+     76  f086		       a5 bf		      lda	HudColor
+     77  f088		       85 08		      sta	$08
+     78  f08a		       a6 bc		      ldx	MinBin
+     79  f08c		       bd 80 f4 	      lda	HudMin0,x
+     80  f08f		       85 0f		      sta	$0F	; c24
+     81  f091		       a9 00		      lda	#$00
+     82  f093		       ea		      nop
+     83  f094		       85 0d		      sta	$0D	; c31
+     84  f096		       a6 bd		      ldx	SecBin
+     85  f098		       bd 00 f5 	      lda	HudSec0,x
+     86  f09b		       ea		      nop
+     87  f09c		       ea		      nop
+     88  f09d		       85 0e		      sta	$0E	; c45
+     89  f09f		       a9 00		      lda	#0
+     90  f0a1		       ea		      nop
+     91  f0a2		       ea		      nop
+     92  f0a3		       85 0f		      sta	$0F	; c54
+     93  f0a5		       c8		      iny
+     94  f0a6		       85 02		      sta	$02
+     95  f0a8		       a9 00		      lda	#0
+     96  f0aa		       85 0d		      sta	$0D
+     97  f0ac		       85 0e		      sta	$0E
+     98  f0ae		       a5 bf		      lda	HudColor
+     99  f0b0		       85 08		      sta	$08
+    100  f0b2		       a6 bc		      ldx	MinBin
+    101  f0b4		       bd 80 f5 	      lda	HudMin1,x
+    102  f0b7		       85 0f		      sta	$0F	; c24
+    103  f0b9		       a9 20		      lda	#$20
+    104  f0bb		       ea		      nop
+    105  f0bc		       85 0d		      sta	$0D	; c31
+    106  f0be		       a6 bd		      ldx	SecBin
+    107  f0c0		       bd 00 f6 	      lda	HudSec1,x
+    108  f0c3		       ea		      nop
+    109  f0c4		       ea		      nop
+    110  f0c5		       85 0e		      sta	$0E	; c45
+    111  f0c7		       a9 00		      lda	#0
+    112  f0c9		       ea		      nop
+    113  f0ca		       ea		      nop
+    114  f0cb		       85 0f		      sta	$0F	; c54
+    115  f0cd		       c8		      iny
+    116  f0ce		       85 02		      sta	$02
+    117  f0d0		       a9 00		      lda	#0
+    118  f0d2		       85 0d		      sta	$0D
+    119  f0d4		       85 0e		      sta	$0E
+    120  f0d6		       a5 bf		      lda	HudColor
+    121  f0d8		       85 08		      sta	$08
+    122  f0da		       a6 bc		      ldx	MinBin
+    123  f0dc		       bd 80 f5 	      lda	HudMin1,x
+    124  f0df		       85 0f		      sta	$0F	; c24
+    125  f0e1		       a9 20		      lda	#$20
+    126  f0e3		       ea		      nop
+    127  f0e4		       85 0d		      sta	$0D	; c31
+    128  f0e6		       a6 bd		      ldx	SecBin
+    129  f0e8		       bd 00 f6 	      lda	HudSec1,x
+    130  f0eb		       ea		      nop
+    131  f0ec		       ea		      nop
+    132  f0ed		       85 0e		      sta	$0E	; c45
+    133  f0ef		       a9 00		      lda	#0
+    134  f0f1		       ea		      nop
+    135  f0f2		       ea		      nop
+    136  f0f3		       85 0f		      sta	$0F	; c54
+    137  f0f5		       c8		      iny
+    138  f0f6		       85 02		      sta	$02
+    139  f0f8		       a9 00		      lda	#0
+    140  f0fa		       85 0d		      sta	$0D
+    141  f0fc		       85 0e		      sta	$0E
+    142  f0fe		       a5 bf		      lda	HudColor
+    143  f100		       85 08		      sta	$08
+    144  f102		       a6 bc		      ldx	MinBin
+    145  f104		       bd 80 f5 	      lda	HudMin1,x
+    146  f107		       85 0f		      sta	$0F	; c24
+    147  f109		       a9 20		      lda	#$20
+    148  f10b		       ea		      nop
+    149  f10c		       85 0d		      sta	$0D	; c31
+    150  f10e		       a6 bd		      ldx	SecBin
+    151  f110		       bd 00 f6 	      lda	HudSec1,x
+    152  f113		       ea		      nop
+    153  f114		       ea		      nop
+    154  f115		       85 0e		      sta	$0E	; c45
+    155  f117		       a9 00		      lda	#0
+    156  f119		       ea		      nop
+    157  f11a		       ea		      nop
+    158  f11b		       85 0f		      sta	$0F	; c54
+    159  f11d		       c8		      iny
+    160  f11e		       85 02		      sta	$02
+    161  f120		       a9 00		      lda	#0
+    162  f122		       85 0d		      sta	$0D
+    163  f124		       85 0e		      sta	$0E
+    164  f126		       a5 bf		      lda	HudColor
+    165  f128		       85 08		      sta	$08
+    166  f12a		       a6 bc		      ldx	MinBin
+    167  f12c		       bd 80 f6 	      lda	HudMin2,x
+    168  f12f		       85 0f		      sta	$0F	; c24
+    169  f131		       a9 00		      lda	#$00
+    170  f133		       ea		      nop
+    171  f134		       85 0d		      sta	$0D	; c31
+    172  f136		       a6 bd		      ldx	SecBin
+    173  f138		       bd 00 f7 	      lda	HudSec2,x
+    174  f13b		       ea		      nop
+    175  f13c		       ea		      nop
+    176  f13d		       85 0e		      sta	$0E	; c45
+    177  f13f		       a9 00		      lda	#0
+    178  f141		       ea		      nop
+    179  f142		       ea		      nop
+    180  f143		       85 0f		      sta	$0F	; c54
+    181  f145		       c8		      iny
+    182  f146		       85 02		      sta	$02
+    183  f148		       a9 00		      lda	#0
+    184  f14a		       85 0d		      sta	$0D
+    185  f14c		       85 0e		      sta	$0E
+    186  f14e		       a5 bf		      lda	HudColor
+    187  f150		       85 08		      sta	$08
+    188  f152		       a6 bc		      ldx	MinBin
+    189  f154		       bd 80 f6 	      lda	HudMin2,x
+    190  f157		       85 0f		      sta	$0F	; c24
+    191  f159		       a9 00		      lda	#$00
+    192  f15b		       ea		      nop
+    193  f15c		       85 0d		      sta	$0D	; c31
+    194  f15e		       a6 bd		      ldx	SecBin
+    195  f160		       bd 00 f7 	      lda	HudSec2,x
+    196  f163		       ea		      nop
+    197  f164		       ea		      nop
+    198  f165		       85 0e		      sta	$0E	; c45
+    199  f167		       a9 00		      lda	#0
+    200  f169		       ea		      nop
+    201  f16a		       ea		      nop
+    202  f16b		       85 0f		      sta	$0F	; c54
+    203  f16d		       c8		      iny
+    204  f16e		       85 02		      sta	$02
+    205  f170		       a9 00		      lda	#0
+    206  f172		       85 0d		      sta	$0D
+    207  f174		       85 0e		      sta	$0E
+    208  f176		       a5 bf		      lda	HudColor
+    209  f178		       85 08		      sta	$08
+    210  f17a		       a6 bc		      ldx	MinBin
+    211  f17c		       bd 80 f6 	      lda	HudMin2,x
+    212  f17f		       85 0f		      sta	$0F	; c24
+    213  f181		       a9 00		      lda	#$00
+    214  f183		       ea		      nop
+    215  f184		       85 0d		      sta	$0D	; c31
+    216  f186		       a6 bd		      ldx	SecBin
+    217  f188		       bd 00 f7 	      lda	HudSec2,x
+    218  f18b		       ea		      nop
+    219  f18c		       ea		      nop
+    220  f18d		       85 0e		      sta	$0E	; c45
+    221  f18f		       a9 00		      lda	#0
+    222  f191		       ea		      nop
+    223  f192		       ea		      nop
+    224  f193		       85 0f		      sta	$0F	; c54
+    225  f195		       c8		      iny
+    226  f196		       85 02		      sta	$02
+    227  f198		       a9 00		      lda	#0
+    228  f19a		       85 0d		      sta	$0D
+    229  f19c		       85 0e		      sta	$0E
+    230  f19e		       a5 bf		      lda	HudColor
+    231  f1a0		       85 08		      sta	$08
+    232  f1a2		       a6 bc		      ldx	MinBin
+    233  f1a4		       bd 80 f7 	      lda	HudMin3,x
+    234  f1a7		       85 0f		      sta	$0F	; c24
+    235  f1a9		       a9 20		      lda	#$20
+    236  f1ab		       ea		      nop
+    237  f1ac		       85 0d		      sta	$0D	; c31
+    238  f1ae		       a6 bd		      ldx	SecBin
+    239  f1b0		       bd 00 f8 	      lda	HudSec3,x
+    240  f1b3		       ea		      nop
+    241  f1b4		       ea		      nop
+    242  f1b5		       85 0e		      sta	$0E	; c45
+    243  f1b7		       a9 00		      lda	#0
+    244  f1b9		       ea		      nop
+    245  f1ba		       ea		      nop
+    246  f1bb		       85 0f		      sta	$0F	; c54
+    247  f1bd		       c8		      iny
+    248  f1be		       85 02		      sta	$02
+    249  f1c0		       a9 00		      lda	#0
+    250  f1c2		       85 0d		      sta	$0D
+    251  f1c4		       85 0e		      sta	$0E
+    252  f1c6		       a5 bf		      lda	HudColor
+    253  f1c8		       85 08		      sta	$08
+    254  f1ca		       a6 bc		      ldx	MinBin
+    255  f1cc		       bd 80 f7 	      lda	HudMin3,x
+    256  f1cf		       85 0f		      sta	$0F	; c24
+    257  f1d1		       a9 20		      lda	#$20
+    258  f1d3		       ea		      nop
+    259  f1d4		       85 0d		      sta	$0D	; c31
+    260  f1d6		       a6 bd		      ldx	SecBin
+    261  f1d8		       bd 00 f8 	      lda	HudSec3,x
+    262  f1db		       ea		      nop
+    263  f1dc		       ea		      nop
+    264  f1dd		       85 0e		      sta	$0E	; c45
+    265  f1df		       a9 00		      lda	#0
+    266  f1e1		       ea		      nop
+    267  f1e2		       ea		      nop
+    268  f1e3		       85 0f		      sta	$0F	; c54
+    269  f1e5		       c8		      iny
+    270  f1e6		       85 02		      sta	$02
+    271  f1e8		       a9 00		      lda	#0
+    272  f1ea		       85 0d		      sta	$0D
+    273  f1ec		       85 0e		      sta	$0E
+    274  f1ee		       a5 bf		      lda	HudColor
+    275  f1f0		       85 08		      sta	$08
+    276  f1f2		       a6 bc		      ldx	MinBin
+    277  f1f4		       bd 80 f7 	      lda	HudMin3,x
+    278  f1f7		       85 0f		      sta	$0F	; c24
+    279  f1f9		       a9 20		      lda	#$20
+    280  f1fb		       ea		      nop
+    281  f1fc		       85 0d		      sta	$0D	; c31
+    282  f1fe		       a6 bd		      ldx	SecBin
+    283  f200		       bd 00 f8 	      lda	HudSec3,x
+    284  f203		       ea		      nop
+    285  f204		       ea		      nop
+    286  f205		       85 0e		      sta	$0E	; c45
+    287  f207		       a9 00		      lda	#0
+    288  f209		       ea		      nop
+    289  f20a		       ea		      nop
+    290  f20b		       85 0f		      sta	$0F	; c54
+    291  f20d		       c8		      iny
+    292  f20e		       85 02		      sta	$02
+    293  f210		       a9 00		      lda	#0
+    294  f212		       85 0d		      sta	$0D
+    295  f214		       85 0e		      sta	$0E
+    296  f216		       a5 bf		      lda	HudColor
+    297  f218		       85 08		      sta	$08
+    298  f21a		       a6 bc		      ldx	MinBin
+    299  f21c		       bd 80 f8 	      lda	HudMin4,x
+    300  f21f		       85 0f		      sta	$0F	; c24
+    301  f221		       a9 00		      lda	#$00
+    302  f223		       ea		      nop
+    303  f224		       85 0d		      sta	$0D	; c31
+    304  f226		       a6 bd		      ldx	SecBin
+    305  f228		       bd 00 f9 	      lda	HudSec4,x
+    306  f22b		       ea		      nop
+    307  f22c		       ea		      nop
+    308  f22d		       85 0e		      sta	$0E	; c45
+    309  f22f		       a9 00		      lda	#0
+    310  f231		       ea		      nop
+    311  f232		       ea		      nop
+    312  f233		       85 0f		      sta	$0F	; c54
+    313  f235		       c8		      iny
+    314  f236		       85 02		      sta	$02
+    315  f238		       a9 00		      lda	#0
+    316  f23a		       85 0d		      sta	$0D
+    317  f23c		       85 0e		      sta	$0E
+    318  f23e		       a5 bf		      lda	HudColor
+    319  f240		       85 08		      sta	$08
+    320  f242		       a6 bc		      ldx	MinBin
+    321  f244		       bd 80 f8 	      lda	HudMin4,x
+    322  f247		       85 0f		      sta	$0F	; c24
+    323  f249		       a9 00		      lda	#$00
+    324  f24b		       ea		      nop
+    325  f24c		       85 0d		      sta	$0D	; c31
+    326  f24e		       a6 bd		      ldx	SecBin
+    327  f250		       bd 00 f9 	      lda	HudSec4,x
+    328  f253		       ea		      nop
+    329  f254		       ea		      nop
+    330  f255		       85 0e		      sta	$0E	; c45
+    331  f257		       a9 00		      lda	#0
+    332  f259		       ea		      nop
+    333  f25a		       ea		      nop
+    334  f25b		       85 0f		      sta	$0F	; c54
+    335  f25d		       c8		      iny
+    336  f25e		       85 02		      sta	$02
+    337  f260		       a9 00		      lda	#0
+    338  f262		       85 0d		      sta	$0D
+    339  f264		       85 0e		      sta	$0E
+    340  f266		       a5 bf		      lda	HudColor
+    341  f268		       85 08		      sta	$08
+    342  f26a		       a6 bc		      ldx	MinBin
+    343  f26c		       bd 80 f8 	      lda	HudMin4,x
+    344  f26f		       85 0f		      sta	$0F	; c24
+    345  f271		       a9 00		      lda	#$00
+    346  f273		       ea		      nop
+    347  f274		       85 0d		      sta	$0D	; c31
+    348  f276		       a6 bd		      ldx	SecBin
+    349  f278		       bd 00 f9 	      lda	HudSec4,x
+    350  f27b		       ea		      nop
+    351  f27c		       ea		      nop
+    352  f27d		       85 0e		      sta	$0E	; c45
+    353  f27f		       a9 00		      lda	#0
+    354  f281		       ea		      nop
+    355  f282		       ea		      nop
+    356  f283		       85 0f		      sta	$0F	; c54
+    357  f285		       c8		      iny
+    358  f286		       a2 09		      ldx	#9
+    359  f288				   Row16
+    360  f288		       85 02		      sta	$02
+    361  f28a		       a9 00		      lda	#$00
+    362  f28c		       85 0d		      sta	$0D	; c5
+    363  f28e		       a9 ff		      lda	#$FF
+    364  f290		       85 0e		      sta	$0E	; c10
+    365  f292		       a9 22		      lda	#$22
+    366  f294		       85 08		      sta	$08	; c15
+    367  f296		       a9 ff		      lda	#$FF
+    368  f298		       85 0f		      sta	$0F	; c20
+    369  f29a		       24 80		      bit	$80
+    370  f29c		       ea		      nop
+    371  f29d		       a9 f0		      lda	#$F0
+    372  f29f		       85 0d		      sta	$0D	; c30
+    373  f2a1		       ea		      nop
+    374  f2a2		       ea		      nop
+    375  f2a3		       ea		      nop
+    376  f2a4		       a9 ff		      lda	#$FF
+    377  f2a6		       85 0e		      sta	$0E	; c41
+    378  f2a8		       24 80		      bit	$80
+    379  f2aa		       ea		      nop
+    380  f2ab		       a9 0f		      lda	#$0F
+    381  f2ad		       85 0f		      sta	$0F	; c51
+    382  f2af		       c8		      iny
+    383  f2b0		       ca		      dex
+    384  f2b1		       d0 d5		      bne	Row16
+    385  f2b3		       a2 01		      ldx	#1
+    386  f2b5				   Row17
+    387  f2b5		       85 02		      sta	$02
+    388  f2b7		       a9 00		      lda	#$00
+    389  f2b9		       85 0d		      sta	$0D	; c5
+    390  f2bb		       a9 22		      lda	#$22
+    391  f2bd		       85 08		      sta	$08	; c10
+    392  f2bf		       a9 00		      lda	#$00
+    393  f2c1		       85 0e		      sta	$0E	; c15
+    394  f2c3		       a9 00		      lda	#$00
+    395  f2c5		       85 0f		      sta	$0F	; c20
+    396  f2c7		       24 80		      bit	$80
+    397  f2c9		       ea		      nop
+    398  f2ca		       a9 00		      lda	#$00
+    399  f2cc		       85 0d		      sta	$0D	; c30
+    400  f2ce		       ea		      nop
+    401  f2cf		       ea		      nop
+    402  f2d0		       ea		      nop
+    403  f2d1		       a9 00		      lda	#$00
+    404  f2d3		       85 0e		      sta	$0E	; c41
+    405  f2d5		       24 80		      bit	$80
+    406  f2d7		       ea		      nop
+    407  f2d8		       a9 00		      lda	#$00
+    408  f2da		       85 0f		      sta	$0F	; c51
+    409  f2dc		       c8		      iny
+    410  f2dd		       ca		      dex
+    411  f2de		       d0 d5		      bne	Row17
+    412  f2e0		       a2 09		      ldx	#9
+    413  f2e2				   Row18
+    414  f2e2		       85 02		      sta	$02
+    415  f2e4		       a9 80		      lda	#$80
+    416  f2e6		       85 0d		      sta	$0D	; c5
+    417  f2e8		       a9 22		      lda	#$22
+    418  f2ea		       85 08		      sta	$08	; c10
+    419  f2ec		       a9 ff		      lda	#$FF
+    420  f2ee		       85 0e		      sta	$0E	; c15
+    421  f2f0		       a9 3f		      lda	#$3F
+    422  f2f2		       85 0f		      sta	$0F	; c20
+    423  f2f4		       ea		      nop
+    424  f2f5		       ea		      nop
+    425  f2f6		       ea		      nop
+    426  f2f7		       a9 00		      lda	#$00
+    427  f2f9		       85 09		      sta	$09	; c31
+    428  f2fb		       a9 c0		      lda	#$C0
+    429  f2fd		       85 0d		      sta	$0D	; c36
+    430  f2ff		       a9 ff		      lda	#$FF
+    431  f301		       85 0e		      sta	$0E	; c41
+    432  f303		       24 80		      bit	$80
+    433  f305		       ea		      nop
+    434  f306		       a9 1f		      lda	#$1F
+    435  f308		       85 0f		      sta	$0F	; c51
+    436  f30a		       a9 2a		      lda	#$2A
+    437  f30c		       85 09		      sta	$09	; c56
+    438  f30e		       c8		      iny
+    439  f30f		       ca		      dex
+    440  f310		       d0 d0		      bne	Row18
+    441  f312		       a2 01		      ldx	#1
+    442  f314				   Row19
+    443  f314		       85 02		      sta	$02
+    444  f316		       a9 00		      lda	#$00
+    445  f318		       85 0d		      sta	$0D	; c5
+    446  f31a		       a9 22		      lda	#$22
+    447  f31c		       85 08		      sta	$08	; c10
+    448  f31e		       a9 00		      lda	#$00
+    449  f320		       85 0e		      sta	$0E	; c15
+    450  f322		       a9 00		      lda	#$00
+    451  f324		       85 0f		      sta	$0F	; c20
+    452  f326		       24 80		      bit	$80
+    453  f328		       ea		      nop
+    454  f329		       a9 00		      lda	#$00
+    455  f32b		       85 0d		      sta	$0D	; c30
+    456  f32d		       ea		      nop
+    457  f32e		       ea		      nop
+    458  f32f		       ea		      nop
+    459  f330		       a9 00		      lda	#$00
+    460  f332		       85 0e		      sta	$0E	; c41
+    461  f334		       24 80		      bit	$80
+    462  f336		       ea		      nop
+    463  f337		       a9 00		      lda	#$00
+    464  f339		       85 0f		      sta	$0F	; c51
+    465  f33b		       c8		      iny
+    466  f33c		       ca		      dex
+    467  f33d		       d0 d5		      bne	Row19
+    468  f33f		       a2 01		      ldx	#1
+    469  f341				   Row20
+    470  f341		       85 02		      sta	$02
+    471  f343		       a9 00		      lda	#$00
+    472  f345		       85 0d		      sta	$0D	; c5
+    473  f347		       a9 ff		      lda	#$FF
+    474  f349		       85 0e		      sta	$0E	; c10
+    475  f34b		       a9 22		      lda	#$22
+    476  f34d		       85 08		      sta	$08	; c15
+    477  f34f		       a9 ff		      lda	#$FF
+    478  f351		       85 0f		      sta	$0F	; c20
+    479  f353		       24 80		      bit	$80
+    480  f355		       ea		      nop
+    481  f356		       a9 f0		      lda	#$F0
+    482  f358		       85 0d		      sta	$0D	; c30
+    483  f35a		       ea		      nop
+    484  f35b		       ea		      nop
+    485  f35c		       ea		      nop
+    486  f35d		       a9 ff		      lda	#$FF
+    487  f35f		       85 0e		      sta	$0E	; c41
+    488  f361		       24 80		      bit	$80
+    489  f363		       ea		      nop
+    490  f364		       a9 0f		      lda	#$0F
+    491  f366		       85 0f		      sta	$0F	; c51
+    492  f368		       c8		      iny
+    493  f369		       ca		      dex
+    494  f36a		       d0 d5		      bne	Row20
+    495  f36c		       6c 99 00 	      jmp	(KernelVec)
+------- FILE edge.asm
+      7  f36f				   BottomKernel
+------- FILE raster_bot.inc LEVEL 2 PASS 2
+      0  f36f					      include	"raster_bot.inc"
+      1  f36f		       a2 01		      ldx	#1
+      2  f371				   Row47
+      3  f371		       85 02		      sta	$02
+      4  f373		       a9 00		      lda	#$00
+      5  f375		       85 0d		      sta	$0D	; c5
+      6  f377		       a9 22		      lda	#$22
+      7  f379		       85 08		      sta	$08	; c10
+      8  f37b		       a9 00		      lda	#$00
+      9  f37d		       85 0e		      sta	$0E	; c15
+     10  f37f		       a9 00		      lda	#$00
+     11  f381		       85 0f		      sta	$0F	; c20
+     12  f383		       24 80		      bit	$80
+     13  f385		       ea		      nop
+     14  f386		       a9 00		      lda	#$00
+     15  f388		       85 0d		      sta	$0D	; c30
+     16  f38a		       ea		      nop
+     17  f38b		       ea		      nop
+     18  f38c		       ea		      nop
+     19  f38d		       a9 00		      lda	#$00
+     20  f38f		       85 0e		      sta	$0E	; c41
+     21  f391		       24 80		      bit	$80
+     22  f393		       ea		      nop
+     23  f394		       a9 00		      lda	#$00
+     24  f396		       85 0f		      sta	$0F	; c51
+     25  f398		       c8		      iny
+     26  f399		       ca		      dex
+     27  f39a		       d0 d5		      bne	Row47
+     28  f39c		       a2 09		      ldx	#9
+     29  f39e				   Row48
+     30  f39e		       85 02		      sta	$02
+     31  f3a0		       a9 80		      lda	#$80
+     32  f3a2		       85 0d		      sta	$0D	; c5
+     33  f3a4		       a9 22		      lda	#$22
+     34  f3a6		       85 08		      sta	$08	; c10
+     35  f3a8		       a9 ff		      lda	#$FF
+     36  f3aa		       85 0e		      sta	$0E	; c15
+     37  f3ac		       a9 3f		      lda	#$3F
+     38  f3ae		       85 0f		      sta	$0F	; c20
+     39  f3b0		       ea		      nop
+     40  f3b1		       ea		      nop
+     41  f3b2		       ea		      nop
+     42  f3b3		       a9 00		      lda	#$00
+     43  f3b5		       85 09		      sta	$09	; c31
+     44  f3b7		       a9 c0		      lda	#$C0
+     45  f3b9		       85 0d		      sta	$0D	; c36
+     46  f3bb		       a9 ff		      lda	#$FF
+     47  f3bd		       85 0e		      sta	$0E	; c41
+     48  f3bf		       24 80		      bit	$80
+     49  f3c1		       ea		      nop
+     50  f3c2		       a9 1f		      lda	#$1F
+     51  f3c4		       85 0f		      sta	$0F	; c51
+     52  f3c6		       a9 2a		      lda	#$2A
+     53  f3c8		       85 09		      sta	$09	; c56
+     54  f3ca		       c8		      iny
+     55  f3cb		       ca		      dex
+     56  f3cc		       d0 d0		      bne	Row48
+     57  f3ce		       a2 01		      ldx	#1
+     58  f3d0				   Row49
+     59  f3d0		       85 02		      sta	$02
+     60  f3d2		       a9 00		      lda	#$00
+     61  f3d4		       85 0d		      sta	$0D	; c5
+     62  f3d6		       a9 22		      lda	#$22
+     63  f3d8		       85 08		      sta	$08	; c10
+     64  f3da		       a9 00		      lda	#$00
+     65  f3dc		       85 0e		      sta	$0E	; c15
+     66  f3de		       a9 00		      lda	#$00
+     67  f3e0		       85 0f		      sta	$0F	; c20
+     68  f3e2		       24 80		      bit	$80
+     69  f3e4		       ea		      nop
+     70  f3e5		       a9 00		      lda	#$00
+     71  f3e7		       85 0d		      sta	$0D	; c30
+     72  f3e9		       ea		      nop
+     73  f3ea		       ea		      nop
+     74  f3eb		       ea		      nop
+     75  f3ec		       a9 00		      lda	#$00
+     76  f3ee		       85 0e		      sta	$0E	; c41
+     77  f3f0		       24 80		      bit	$80
+     78  f3f2		       ea		      nop
+     79  f3f3		       a9 00		      lda	#$00
+     80  f3f5		       85 0f		      sta	$0F	; c51
+     81  f3f7		       c8		      iny
+     82  f3f8		       ca		      dex
+     83  f3f9		       d0 d5		      bne	Row49
+     84  f3fb		       a2 09		      ldx	#9
+     85  f3fd				   Row50
+     86  f3fd		       85 02		      sta	$02
+     87  f3ff		       a9 00		      lda	#$00
+     88  f401		       85 0d		      sta	$0D	; c5
+     89  f403		       a9 ff		      lda	#$FF
+     90  f405		       85 0e		      sta	$0E	; c10
+     91  f407		       a9 22		      lda	#$22
+     92  f409		       85 08		      sta	$08	; c15
+     93  f40b		       a9 ff		      lda	#$FF
+     94  f40d		       85 0f		      sta	$0F	; c20
+     95  f40f		       24 80		      bit	$80
+     96  f411		       ea		      nop
+     97  f412		       a9 f0		      lda	#$F0
+     98  f414		       85 0d		      sta	$0D	; c30
+     99  f416		       ea		      nop
+    100  f417		       ea		      nop
+    101  f418		       ea		      nop
+    102  f419		       a9 ff		      lda	#$FF
+    103  f41b		       85 0e		      sta	$0E	; c41
+    104  f41d		       24 80		      bit	$80
+    105  f41f		       ea		      nop
+    106  f420		       a9 0f		      lda	#$0F
+    107  f422		       85 0f		      sta	$0F	; c51
+    108  f424		       c8		      iny
+    109  f425		       ca		      dex
+    110  f426		       d0 d5		      bne	Row50
+    111  f428		       a2 11		      ldx	#17
+    112  f42a				   Row51
+    113  f42a		       85 02		      sta	$02
+    114  f42c		       a9 00		      lda	#$00
+    115  f42e		       85 0d		      sta	$0D	; c5
+    116  f430		       a9 22		      lda	#$22
+    117  f432		       85 08		      sta	$08	; c10
+    118  f434		       a9 00		      lda	#$00
+    119  f436		       85 0e		      sta	$0E	; c15
+    120  f438		       a9 00		      lda	#$00
+    121  f43a		       85 0f		      sta	$0F	; c20
+    122  f43c		       24 80		      bit	$80
+    123  f43e		       ea		      nop
+    124  f43f		       a9 00		      lda	#$00
+    125  f441		       85 0d		      sta	$0D	; c30
+    126  f443		       ea		      nop
+    127  f444		       ea		      nop
+    128  f445		       ea		      nop
+    129  f446		       a9 00		      lda	#$00
+    130  f448		       85 0e		      sta	$0E	; c41
+    131  f44a		       24 80		      bit	$80
+    132  f44c		       ea		      nop
+    133  f44d		       a9 00		      lda	#$00
+    134  f44f		       85 0f		      sta	$0F	; c51
+    135  f451		       c8		      iny
+    136  f452		       ca		      dex
+    137  f453		       d0 d5		      bne	Row51
+    138  f455		       4c 88 ff 	      jmp	ToB0Overscan
+------- FILE edge.asm
+------- FILE hud.inc LEVEL 2 PASS 2
+      0  f458					      include	"hud.inc"
+      1  f480		       00 00 00 00*	      align	128
+      2  f480				   HudMin0
+      3  f480		       77 27 77 77*	      byte.b	119,39,119,119,87,119,119,119,119,119,114,34,114,114,82,114,114,114,114,114,119,39,119,119,87,119,119,119,119,119,119,39,119,119,87,119,119,119,119,119,117,37,117,117,85,117,117,117,117,117,119,39,119,119,87,119,119,119,119,119,119,39,119,119,87,119,119,119,119,119,119,39,119,119,87,119,119,119,119,119,119,39,119,119,87,119,119,119,119,119,119,39,119,119,87,119,119,119,119,119
+      4  f500		       00 00 00 00*	      align	128
+      5  f500				   HudSec0
+      6  f500		       ee e4 ee ee*	      byte.b	238,228,238,238,234,238,238,238,238,238,78,68,78,78,74,78,78,78,78,78,238,228,238,238,234,238,238,238,238,238,238,228,238,238,234,238,238,238,238,238,174,164,174,174,170,174,174,174,174,174,238,228,238,238,234,238,238,238,238,238
+      7  f580		       00 00 00 00*	      align	128
+      8  f580				   HudMin1
+      9  f580		       55 35 45 45*	      byte.b	85,53,69,69,85,21,21,69,85,85,83,51,67,67,83,19,19,67,83,83,84,52,68,68,84,20,20,68,84,84,84,52,68,68,84,20,20,68,84,84,85,53,69,69,85,21,21,69,85,85,81,49,65,65,81,17,17,65,81,81,81,49,65,65,81,17,17,65,81,81,84,52,68,68,84,20,20,68,84,84,85,53,69,69,85,21,21,69,85,85,85,53,69,69,85,21,21,69,85,85
+     10  f600		       00 00 00 00*	      align	128
+     11  f600				   HudSec1
+     12  f600		       aa ac a2 a2*	      byte.b	170,172,162,162,170,168,168,162,170,170,202,204,194,194,202,200,200,194,202,202,42,44,34,34,42,40,40,34,42,42,42,44,34,34,42,40,40,34,42,42,170,172,162,162,170,168,168,162,170,170,138,140,130,130,138,136,136,130,138,138
+     13  f680		       00 00 00 00*	      align	128
+     14  f680				   HudMin2
+     15  f680		       55 25 75 75*	      byte.b	85,37,117,117,117,117,117,69,117,117,82,34,114,114,114,114,114,66,114,114,87,39,119,119,119,119,119,71,119,119,87,39,119,119,119,119,119,71,119,119,87,39,119,119,119,119,119,71,119,119,87,39,119,119,119,119,119,71,119,119,87,39,119,119,119,119,119,71,119,119,84,36,116,116,116,116,116,68,116,116,87,39,119,119,119,119,119,71,119,119,87,39,119,119,119,119,119,71,119,119
+     16  f700		       00 00 00 00*	      align	128
+     17  f700				   HudSec2
+     18  f700		       aa a4 ae ae*	      byte.b	170,164,174,174,174,174,174,162,174,174,74,68,78,78,78,78,78,66,78,78,234,228,238,238,238,238,238,226,238,238,234,228,238,238,238,238,238,226,238,238,234,228,238,238,238,238,238,226,238,238,234,228,238,238,238,238,238,226,238,238
+     19  f780		       00 00 00 00*	      align	128
+     20  f780				   HudMin3
+     21  f780		       55 25 15 45*	      byte.b	85,37,21,69,69,69,85,69,85,69,82,34,18,66,66,66,82,66,82,66,81,33,17,65,65,65,81,65,81,65,84,36,20,68,68,68,84,68,84,68,84,36,20,68,68,68,84,68,84,68,84,36,20,68,68,68,84,68,84,68,85,37,21,69,69,69,85,69,85,69,84,36,20,68,68,68,84,68,84,68,85,37,21,69,69,69,85,69,85,69,84,36,20,68,68,68,84,68,84,68
+     22  f800		       00 00 00 00*	      align	128
+     23  f800				   HudSec3
+     24  f800		       aa a4 a8 a2*	      byte.b	170,164,168,162,162,162,170,162,170,162,74,68,72,66,66,66,74,66,74,66,138,132,136,130,130,130,138,130,138,130,42,36,40,34,34,34,42,34,42,34,42,36,40,34,34,34,42,34,42,34,42,36,40,34,34,34,42,34,42,34
+     25  f880		       00 00 00 00*	      align	128
+     26  f880				   HudMin4
+     27  f880		       77 77 77 77*	      byte.b	119,119,119,119,71,119,119,71,119,119,119,119,119,119,71,119,119,71,119,119,119,119,119,119,71,119,119,71,119,119,119,119,119,119,71,119,119,71,119,119,116,116,116,116,68,116,116,68,116,116,119,119,119,119,71,119,119,71,119,119,119,119,119,119,71,119,119,71,119,119,116,116,116,116,68,116,116,68,116,116,119,119,119,119,71,119,119,71,119,119,119,119,119,119,71,119,119,71,119,119
+     28  f900		       00 00 00 00*	      align	128
+     29  f900				   HudSec4
+     30  f900		       ee ee ee ee*	      byte.b	238,238,238,238,226,238,238,226,238,238,238,238,238,238,226,238,238,226,238,238,238,238,238,238,226,238,238,226,238,238,238,238,238,238,226,238,238,226,238,238,46,46,46,46,34,46,46,34,46,46,238,238,238,238,226,238,238,226,238,238
+------- FILE edge.asm
+     10  f93c				   CodeEnd
+     11  f93c				  -	      if	* > $FF80
+     12  f93c				  -	      err
+     13  f93c					      endif
+------- FILE stubs.inc LEVEL 2 PASS 2
+      0  f93c					      include	"stubs.inc"
+      1  f93c							; F6 bank-switch stubs, identical addresses in all four banks.
+      2  f93c							; The hotspot read switches bank; the jmp is fetched from the new bank.
+      3  ff80					      org	$FF80
+      4  ff80				   ToB0Reset
+      5  ff80		       ad f6 ff 	      lda	$FFF6
+      6  ff83				  -	      ifconst	Reset
+      7  ff83				  -	      jmp	Reset
+      8  ff83					      else
+      9  ff83		       4c 00 f0 	      jmp	$F000
+     10  ff86					      endif
+     11  ff88					      org	$FF88
+     12  ff88				   ToB0Overscan
+     13  ff88		       ad f6 ff 	      lda	$FFF6
+     14  ff8b				  -	      ifconst	AfterRender
+     15  ff8b				  -	      jmp	AfterRender
+     16  ff8b					      else
+     17  ff8b		       4c 00 f0 	      jmp	$F000
+     18  ff8e					      endif
+     19  ff90					      org	$FF90
+     20  ff90				   ToB2Top
+     21  ff90		       ad f8 ff 	      lda	$FFF8
+     22  ff93					      ifconst	TopKernel
+     23  ff93		       4c 00 f0 	      jmp	TopKernel
+     24  ff96				  -	      else
+     25  ff96				  -	      jmp	$F000
+     26  ff96					      endif
+     27  ff98					      org	$FF98
+     28  ff98				   ToB2Bottom
+     29  ff98		       ad f8 ff 	      lda	$FFF8
+     30  ff9b					      ifconst	BottomKernel
+     31  ff9b		       4c 6f f3 	      jmp	BottomKernel
+     32  ff9e				  -	      else
+     33  ff9e				  -	      jmp	$F000
+     34  ff9e					      endif
+     35  ffa0					      org	$FFA0
+     36  ffa0				   ToB1Mid
+     37  ffa0		       ad f7 ff 	      lda	$FFF7
+     38  ffa3				  -	      ifconst	MidKernel
+     39  ffa3				  -	      jmp	MidKernel
+     40  ffa3					      else
+     41  ffa3		       4c 00 f0 	      jmp	$F000
+     42  ffa6					      endif
+     43  ffa8					      org	$FFA8
+     44  ffa8				   ToB3Mid
+     45  ffa8		       ad f9 ff 	      lda	$FFF9
+     46  ffab				  -	      ifconst	MidKernel
+     47  ffab				  -	      jmp	MidKernel
+     48  ffab					      else
+     49  ffab		       4c 00 f0 	      jmp	$F000
+     50  ffae					      endif
+     51  ffb0					      org	$FFB0
+     52  ffb0				   ToB2Vines
+     53  ffb0		       ad f8 ff 	      lda	$FFF8
+     54  ffb3				  -	      ifconst	VineLogic
+     55  ffb3				  -	      jmp	VineLogic
+     56  ffb3					      else
+     57  ffb3		       4c 00 f0 	      jmp	$F000
+     58  ffb6					      endif
+     59  ffb8					      org	$FFB8
+     60  ffb8				   ToB0Vines
+     61  ffb8		       ad f6 ff 	      lda	$FFF6
+     62  ffbb				  -	      ifconst	AfterVines
+     63  ffbb				  -	      jmp	AfterVines
+     64  ffbb					      else
+     65  ffbb		       4c 00 f0 	      jmp	$F000
+     66  ffbe					      endif
+     67  fffa					      org	$FFFA
+     68  fffa		       80 ff 80 ff*	      word.w	ToB0Reset,ToB0Reset,ToB0Reset
+------- FILE edge.asm

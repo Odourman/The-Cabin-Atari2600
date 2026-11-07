@@ -1,16 +1,23 @@
 #!/bin/sh
+# 16 KB F6 build: bank0 logic, bank1/bank3 room kernel (monster / axe sprites), bank2 top+bottom kernel.
 set -eu
 cd "$(dirname "$0")"
 mkdir -p build evidence
 python3 src/generate.py
 cd src
-"${DASM:-dasm}" render.asm -f3 -o../build/bank1.bin -l../build/bank1.lst -s../build/bank1.sym
+DASM="${DASM:-dasm}"
+"$DASM" mid.asm -f3 -DAXEBANK=0 -o../build/bank1.bin -l../build/bank1.lst -s../build/bank1.sym
+"$DASM" mid.asm -f3 -DAXEBANK=1 -o../build/bank3.bin -l../build/bank3.lst -s../build/bank3.sym
 python3 - <<'PY'
 from pathlib import Path
 import re
-s=Path('../build/bank1.sym').read_text()
-names=('GirlIdle','GirlStepA','GirlStepB','MonsterData','AxeData')
-Path('renderlabels.inc').write_text(''.join(n+' = $'+re.search(r'^'+n+r'\s+([0-9a-f]+)',s,re.M)[1]+'\n' for n in names))
+def syms(n):return {m[1]:m[2] for m in re.finditer(r'^(\w+)\s+([0-9a-f]+)',Path(f'../build/{n}.sym').read_text(),re.M)}
+b1,b3=syms('bank1'),syms('bank3')
+names=('GirlPages','Pair1','Pair2','MidKernel')
+assert all(b1[n]==b3[n] for n in names),'bank1/bank3 layouts differ'
+Path('renderlabels.inc').write_text(''.join(f'{n} = ${b1[n]}\n' for n in names))
 PY
-"${DASM:-dasm}" main.asm -f3 -o../build/bank0.bin -l../build/bank0.lst -s../build/bank0.sym
-cat ../build/bank0.bin ../build/bank1.bin > ../build/TheCabin_ALPHA1_DOORS_NTSC_F8.bin
+"$DASM" edge.asm -f3 -o../build/bank2.bin -l../build/bank2.lst -s../build/bank2.sym
+"$DASM" main.asm -f3 -o../build/bank0.bin -l../build/bank0.lst -s../build/bank0.sym
+for b in 0 1 2 3; do test "$(wc -c < ../build/bank$b.bin)" -eq 4096; done
+cat ../build/bank0.bin ../build/bank1.bin ../build/bank2.bin ../build/bank3.bin > ../build/TheCabin_NTSC_F6.bin

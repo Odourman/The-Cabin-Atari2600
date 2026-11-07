@@ -1,22 +1,25 @@
-; Door sandbox: monster 0 belongs to the left door, monster 1 to the right door.
-; Monsters move 1/4 px/frame with 16-frame turn latency.
+; Combat, doors, clock and per-frame render selection (bank 0, overscan).
+; Monster 0 belongs to the left door, monster 1 to the right door.
+HudInk = $00
+AxeColour = $0C
+MonsterColour = $66
+TipColour = $CE
 InitCombat
+        ; Clear all game state after the girl's position block, keep Rand.
         lda #0
-        ldx #18
-InitVars
-        sta $8E,x
+        ldx #Rand-Dead-1
+InitState
+        sta Dead,x
         dex
-        bpl InitVars
-        ldx #DoorOpen+1-MonsterX
-InitMonsterVars
-        sta MonsterX,x
+        bpl InitState
+        ldx #RamEnd-Temp3-1
+InitState2
+        sta Temp3,x
         dex
-        bpl InitMonsterVars
-        sta RenderMode
-        lda #32
-        sta ObjectX
-        lda #240
-        sta ObjectY
+        bpl InitState2
+        lda #16
+        sta ObjectOfs
+        jsr UseMonsterKernel
         lda #1
         sta AttackDir
         lda Rand
@@ -30,31 +33,31 @@ InitDoors
         dex
         bpl InitDoors
         jsr PrepareDoors
-        lda #>MonsterData
+        lda #>Pair1
         sta ObjectPtr+1
-        lda #$66
+        lda #MonsterColour
         sta $07
+        lda #HudInk
+        sta HudColor
         lda #0
         sta $04
         sta $05
-        sta $28
-        lda #$30
-        sta $04
+        sta $0C
         rts
 Combat
         sta $02
         jsr NextRand
         lda Dead
         beq CombatLive
-        jmp CombatRender
+        jmp CombatDead
 CombatLive
+        jsr ClockTick
         inc Tick
         ldx Direction
         lda AimTable,x
         bmi AimDone
         sta AttackDir
 AimDone
-        sta $02
         lda Cooldown
         beq CoolReady
         dec Cooldown
@@ -77,12 +80,13 @@ StartSwing
         sta Swing
         lda #1
         sta PreviousFire
-        bne FireDone
+        lda #0
+        sta SwingHit
+        beq FireDone
 FireReleased
         lda #0
         sta PreviousFire
 FireDone
-        sta $02
         ldx AttackDir
         lda PlayerX
         clc
@@ -94,7 +98,7 @@ FireDone
         sta AxeY
         ldx #MonsterCount-1
 MonsterLoop
-        lda Alive,x
+        lda HP,x
         bne MonsterLive
         ; Door timer runs only while this door's monster is gone.
         lda Tick
@@ -193,6 +197,8 @@ BodyY
 ContactDone
         lda Swing
         beq HitDone
+        lda SwingHit
+        bne HitDone
         lda Dead
         bne HitDone
         ; Half-open AABB: axe 8x8 at [x,x+8),[y,y+8), monster 8x12.
@@ -220,8 +226,11 @@ ContactDone
         cmp AxeY
         bcc HitDone
         beq HitDone
-        lda #0
-        sta Alive,x
+        ; One target per swing.
+        lda #1
+        sta SwingHit
+        dec HP,x
+        bne HitDone
         jsr SetDoorWait
 HitDone
         jmp MonsterNext
@@ -247,7 +256,7 @@ DoorDistance
         bcs NoTouch
         lda #0
         sta DoorOpen,x
-        lda Alive,x
+        lda HP,x
         bne NoTouch
         lda DoorTimer,x
         clc
@@ -262,7 +271,7 @@ NoTouch
         jmp RenderStart
 EnterMonster
         lda #1
-        sta Alive,x
+        sta HP,x
         sta DoorOpen,x
         lda #90
         sta MonsterY,x
@@ -302,6 +311,28 @@ NextRand
 RandStore
         sta Rand
         rts
+ClockTick
+        ; Survival time MM:SS, frozen at 99:59.
+        inc FrameCnt
+        lda FrameCnt
+        cmp #60
+        bcc ClockDone
+        lda #0
+        sta FrameCnt
+        lda SecBin
+        cmp #59
+        bcc NextSecond
+        lda MinBin
+        cmp #99
+        bcs ClockDone
+        inc MinBin
+        lda #0
+        sta SecBin
+        rts
+NextSecond
+        inc SecBin
+ClockDone
+        rts
 PrepareDoors
         ; Door state 0..3 = left open + 2 * right open, matching D00_CC..D03_OO.
         lda DoorOpen+1
@@ -327,69 +358,121 @@ PrepareDoors
         lda DoorTable8,y
         sta DoorPF+8
         rts
-CombatRender
-        ; Keep a fixed number of lines while frozen.
-        ldx #8
-DeadWait
-        sta $02
-        dex
-        bne DeadWait
-RenderStart
-        sta $02
-        jsr PrepareDoors
-        ; Next frame's object: phase 0/1 = monster 0/1, phase 2 = axe while swinging.
-        ldy RenderPhase
-        iny
-        cpy #2
-        bcc PhaseSet
-        lda Swing
-        beq PhaseWrap
-        cpy #3
-        bcc PhaseSet
-PhaseWrap
-        ldy #0
-PhaseSet
-        sty RenderPhase
-        cpy #2
-        beq NextAxe
+CombatDead
+        ; Frozen world: collapse pose, then the final time blinks.
+        lda Dead
+        cmp #255
+        beq DeadCounted
+        inc Dead
+DeadCounted
+        inc FrameCnt
+        ldx #HudInk
+        lda Dead
+        cmp #24
+        bcc DeadInk
+        lda FrameCnt
+        and #16
+        beq DeadInk
+        ldx #$2A
+DeadInk
+        stx HudColor
         lda #0
-        sta RenderMode
-        lda #>MonsterData
+        sta Swing
+RenderStart
+        jsr PrepareDoors
+        ; Rotate P1 between visible objects: 0/1 monsters, 2/3 vine tips, 4 axe.
+        ldy #5
+NextPhase
+        ldx RenderPhase
+        inx
+        cpx #5
+        bcc PhaseInRange
+        ldx #0
+PhaseInRange
+        stx RenderPhase
+        jsr PhaseVisible
+        bne PhaseChosen
+        dey
+        bne NextPhase
+        ; Nothing to show: park P1 off its sprite.
+        jsr UseMonsterKernel
+        lda #0
+        sta $0C
+        lda #>Pair1
         sta ObjectPtr+1
-        lda MonsterColor,y
+        lda #16
+        sta ObjectOfs
+        sta $02
+        rts
+PhaseChosen
+        cpx #4
+        beq ShowAxe
+        cpx #2
+        bcs ShowTip
+        jsr UseMonsterKernel
+        lda #0
+        sta $0C
+        lda #MonsterColour
         sta $07
-        lda MonsterX,y
-        sta ObjectX
-        lda MonsterY,y
-        sta ObjectY
-        lda Alive,y
-        bne ObjectReady
-        beq HideObject
-NextAxe
-        lda #$80
-        sta RenderMode
-        lda #>AxeData
+        lda #>Pair1
         sta ObjectPtr+1
+        lda MonsterX,x
+        sta ObjectX
+        lda #0
+        sec
+        sbc MonsterY,x
+        sta ObjectOfs
+        sta $02
+        rts
+ShowTip
+        ; Vine tips are drawn in step 4; until then they are never visible.
+        sta $02
+        rts
+ShowAxe
+        lda #<ToB3Mid
+        sta KernelVec
+        lda #>ToB3Mid
+        sta KernelVec+1
+        lda #AxeColour
+        sta $07
+        ldx AttackDir
+        lda AxeReflect,x
+        sta $0C
+        lda AxePage,x
+        sta ObjectPtr+1
+        lda AxeBase,x
+        sec
+        sbc AxeY
+        sta ObjectOfs
         lda AxeX
         sta ObjectX
-        lda AxeY
-        sta ObjectY
-        lda Swing
-        beq HideObject
-        ldx AttackDir
-        lda AxeWidth,x
-        sta $04
-        bne ObjectReady
-HideObject
-        lda #240
-        sta ObjectY
-ObjectReady
         sta $02
+        rts
+UseMonsterKernel
+        lda #<ToB1Mid
+        sta KernelVec
+        lda #>ToB1Mid
+        sta KernelVec+1
+        rts
+PhaseVisible
+        ; X = phase. Returns Z clear when that object should be drawn.
+        cpx #2
+        bcs PhaseNotMonster
+        lda HP,x
+        rts
+PhaseNotMonster
+        cpx #4
+        bcc PhaseTip
+        lda Dead
+        bne PhaseHidden
+        lda Swing
+        rts
+PhaseTip
+PhaseHidden
+        lda #0
         rts
 DoorX
         byte 28,124
-MonsterColor
-        byte $66,$46
 MonsterDX
         byte 1,255,0,0
 MonsterDY
@@ -398,8 +481,11 @@ AxeDX
         byte 248,8,2,2
 AxeDY
         byte 4,4,248,12
-AxeWidth
-        byte $30,$30,$30,$30
-
+AxeReflect
+        byte 8,0,0,0
+AxePage
+        byte >Pair1,>Pair1,>Pair1,>Pair2
+AxeBase
+        byte 0,0,128,0
 AimTable
         byte 1,1,1,1,1,1,1,1,0,0,0,0,2,3,2,255
