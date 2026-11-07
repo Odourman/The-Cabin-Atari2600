@@ -11,7 +11,7 @@ stella -rominfo "$ROM" > "$OUT/rominfo.log" 2>&1 || true
 echo "Stella ROM info:"
 head -35 "$OUT/rominfo.log"
 export SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy
-stella -fullscreen 0 -vsync 0 -video soft -bs F6 -audio.enabled 0 "$ROM" > "$OUT/stella-runtime.log" 2>&1 &
+stella -fullscreen 0 -vsync 0 -video software -autopause 0 -bs F6 -audio.enabled 0 "$ROM" > "$OUT/stella-runtime.log" 2>&1 &
 SPID=$!
 trap 'kill "$SPID" 2>/dev/null || true; wait "$SPID" 2>/dev/null || true' EXIT
 sleep 3
@@ -20,10 +20,12 @@ if ! kill -0 "$SPID" 2>/dev/null; then
   cat "$OUT/stella-runtime.log"
   exit 2
 fi
-WIN="$(xdotool search --onlyvisible --name '[Ss]tella' 2>/dev/null | tail -1 || true)"
+WIN="$(xdotool search --onlyvisible --pid "$SPID" 2>/dev/null | tail -1 || true)"
+if [ -z "$WIN" ]; then WIN="$(xdotool search --onlyvisible --name '[Ss]tella' 2>/dev/null | tail -1 || true)"; fi
+if [ -z "$WIN" ]; then WIN="$(xdotool search --onlyvisible --name '.' 2>/dev/null | tail -1 || true)"; fi
 if [ -z "$WIN" ]; then
   echo "STELLA_WINDOW_NOT_FOUND"
-  xwininfo -root -tree | head -70 || true
+  xdotool search --name '.' 2>&1 | head -30 || true
   cat "$OUT/stella-runtime.log"
   exit 3
 fi
