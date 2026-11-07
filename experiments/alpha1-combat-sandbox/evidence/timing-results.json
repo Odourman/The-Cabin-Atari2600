@@ -1,0 +1,31 @@
+{
+  "emulator": "Stella 7.0 build 8005 SDL2.32.4",
+  "trace": "cpu-tia-final.log",
+  "scope": "two normally initialized debugger-advanced frames, not all paths; no automatic binding to separately captured SDL presentations",
+  "frames": {
+    "4": {
+      "first": [
+        0,
+        3
+      ],
+      "last": [
+        261,
+        5
+      ],
+      "scanlines": 262,
+      "cpu_cycles_76_per_line": 19912
+    },
+    "5": {
+      "first": [
+        0,
+        3
+      ],
+      "last": [
+        261,
+        5
+      ],
+      "scanlines": 262,
+      "cpu_cycles_76_per_line": 19912
+    }
+  }
+}
