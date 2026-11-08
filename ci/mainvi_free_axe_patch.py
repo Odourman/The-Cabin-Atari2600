@@ -66,7 +66,7 @@ insert=r'''
         static_cast<unsigned>(mem[0x25]));
      // MAIN VI added read-only post-frame state logging for the corrected free-axe test.
      std::fprintf(stderr,
-         "THECABIN_MAINVI_AXE_MONITOR,%llu,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\\n",
+         "THECABIN_MAINVI_AXE_MONITOR,%llu,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u,%u\n",
          frame,
          static_cast<unsigned>(mem[0x6C]),
          static_cast<unsigned>(mem[0x71]),
