@@ -11,7 +11,7 @@ stella -rominfo "$ROM" > "$OUT/rominfo.log" 2>&1 || true
 echo "Stella ROM info:"
 head -35 "$OUT/rominfo.log"
 export SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy
-stella -fullscreen 0 -vsync 0 -video software -autopause 0 -bs F6 -audio.enabled 0 "$ROM" > "$OUT/stella-runtime.log" 2>&1 &
+stella -fullscreen 0 -vsync 0 -video software -autopause 0 -plr.stats 1 -bs F6 -audio.enabled 0 "$ROM" > "$OUT/stella-runtime.log" 2>&1 &
 SPID=$!
 trap 'kill "$SPID" 2>/dev/null || true; wait "$SPID" 2>/dev/null || true' EXIT
 # Xvfb/SDL startup time varies on GitHub runners; poll rather than assuming 3 seconds.
