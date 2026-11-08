@@ -49,7 +49,8 @@ jobs:
           set -euo pipefail
           STELLA_SRC="$RUNNER_TEMP/stella-6.7.1-native"
           git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$STELLA_SRC"
-          test "$(git -C "$STELLA_SRC" rev-parse HEAD^{tree})" = "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94"
+          test "$(git -C "$STELLA_SRC" rev-parse HEAD)" = "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94"
+          test "$(git -C "$STELLA_SRC" rev-parse HEAD^{tree})" = "c591171609d2d8fc86668b4077b64a5a626cbf0a"
           git -C "$STELLA_SRC" rev-parse HEAD > ci/mainv-tia-native-upstream-commit.txt
           python ci/mainv_instrument_stella.py "$STELLA_SRC"
           git -C "$STELLA_SRC" diff > ci/mainv-tia-native-telemetry-only.patch
