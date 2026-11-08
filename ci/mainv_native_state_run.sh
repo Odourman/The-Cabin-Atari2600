@@ -8,7 +8,7 @@ ROOT="$GITHUB_WORKSPACE"
 ROM="$ROOT/experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin"
 OUT="$ROOT/ci/mainv-tia-state/$SCENARIO"
 mkdir -p "$OUT"
-test "$(sha256sum "$ROM" | awk '{print $1}')" = "96f1ecd13d6210d9d2df337efe7c72496533191ed9712505e425eba6d9c22043"
+test "$(sha256sum "$ROM" | awk '{print $1}')" = "e366973862ee1a6bd020465c787ec89287d23ce64234abc335cfb5cce3510a8e"
 export SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy
 echo "starting $SCENARIO on native Stella frame telemetry with pinned ROM"
 THECABIN_TIA_TRACE=1 "$EMU" \
