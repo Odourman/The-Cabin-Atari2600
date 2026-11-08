@@ -21,6 +21,9 @@ BotIdx  = $9A
 Cell    = $9B
 RowOff  = $9C
 Tmp     = $9D
+LeftShadow = $9E
+PF0Shadow = $9F
+PF1Shadow = $A0
 
         org $F000
 Reset
@@ -70,7 +73,7 @@ WaitVblank
         ldx #0
 RenderRow
         lda Grid,x
-        sta PF2
+        sta LeftShadow
         txa
         clc
         adc #1
@@ -80,7 +83,7 @@ RenderRow
         and #$0F
         tay
         lda PF0Lookup,y
-        sta PF0
+        sta PF0Shadow
         lda Tmp
         lsr
         lsr
@@ -88,9 +91,34 @@ RenderRow
         lsr
         tay
         lda PF1Lookup,y
-        sta PF1
+        sta PF1Shadow
         ldy #16
 RenderLine
+        ; Display left half, switch PF0/PF1 for right; clear to avoid repeats.
+        lda #0
+        sta PF0
+        sta PF1
+        lda LeftShadow
+        sta PF2
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        lda PF0Shadow
+        sta PF0
+        lda #0
+        sta PF2
+        lda PF1Shadow
+        sta PF1
+        nop
+        nop
+        nop
+        nop
+        lda #0
+        sta PF0
+        sta PF1
         sta WSYNC
         dey
         bne RenderLine
