@@ -1,0 +1,85 @@
+name: "The Cabin MAIN VI - focused actual monster axe hit in Stella"
+on:
+  push:
+    branches:
+      - "ci/mainvi-monster-hit-focused-20261108"
+    paths:
+      - "ci/mainvi_monster_hit_focused_*.py"
+      - "ci/mainvi_monster_hit_focused_run.sh"
+      - "ci/mainvi_video_state_fields.py"
+      - "ci/mainvi_video_monitor_patch.py"
+      - ".github/workflows/mainvi-monster-hit-focused.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture-entire-playthrough:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 23
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Guard no gameplay modification
+        run: |
+          set -euo pipefail
+          BASE=d6bfb7c40a8bd0d11a538ad31a6934a3c770da38
+          git diff --exit-code "$BASE" HEAD -- experiments/alpha1-two-monsters/ baselines/ GAME_DESIGN.md
+          echo "Gameplay source and frozen baselines unchanged."
+      - name: Install ROM build/recording dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y git g++ make pkg-config dasm xvfb xauth xdotool imagemagick ffmpeg \
+            libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev
+          python -m pip install --disable-pip-version-check --no-input "py65==1.2.0" "Pillow==12.3.0"
+      - name: Check focused controller and analyzer syntax before emulator build
+        run: |
+          python3 -m py_compile ci/mainvi_monster_hit_focused_bot.py ci/mainvi_monster_hit_focused_analyze.py
+      - name: Rebuild EXACT 16KB experimental F6 ROM
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          sh build.sh
+          test "$(wc -c < build/TheCabin_NTSC_F6.bin)" -eq 16384
+          test "$(sha256sum build/TheCabin_NTSC_F6.bin | cut -d' ' -f1)" = "23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5"
+          mkdir -p ../../ci/mainvi-monster-hit-evidence
+          sha256sum build/TheCabin_NTSC_F6.bin >../../ci/mainvi-monster-hit-evidence/build-ROM-sha.txt
+      - name: Rebuild disposable Stella 6.7.1 with read-only frame and game telemetry
+        run: |
+          set -euo pipefail
+          STELLA_SRC="$RUNNER_TEMP/stella-mainvi-real-playthrough"
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$STELLA_SRC"
+          test "$(git -C "$STELLA_SRC" rev-parse HEAD)" = "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94"
+          test "$(git -C "$STELLA_SRC" rev-parse HEAD^{tree})" = "c591171609d2d8fc86668b4077b64a5a626cbf0a"
+          python ci/mainv_native_state_patch.py "$STELLA_SRC"
+          python ci/mainvi_monster_start_native_patch.py "$STELLA_SRC"
+          python ci/mainvi_video_monitor_patch.py "$STELLA_SRC"
+          git -C "$STELLA_SRC" diff > ci/mainvi-monster-hit-evidence/read-only-Stella-tia-patch.diff
+          cd "$STELLA_SRC"
+          ./configure > "$GITHUB_WORKSPACE/ci/mainvi-monster-hit-evidence/stella-configure.log" 2>&1
+          make -j 5 > "$GITHUB_WORKSPACE/ci/mainvi-monster-hit-evidence/stella-compile.log" 2>&1
+          test -x ./stella
+          echo "$STELLA_SRC/stella" > "$GITHUB_WORKSPACE/ci/mainvi-monster-hit-evidence/stella-path.txt"
+      - name: Record one REAL joystick/axe hit with at most 3 natural F2 retries
+        run: |
+          set -euo pipefail
+          export STELLA_INSTRUMENTED="$(cat ci/mainvi-monster-hit-evidence/stella-path.txt)"
+          timeout 250s xvfb-run -a -s "-screen 0 960x720x24" \
+            bash ci/mainvi_monster_hit_focused_run.sh
+      - name: Verify real axe hit from raw per-frame TIA/RIOT HP and SwingHit, independent of bot
+        run: |
+          set -euo pipefail
+          python3 ci/mainvi_monster_hit_focused_analyze.py
+      - name: Preserve exact ROM, all natural attempts, real MP4 and evidence even if test fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mainvi-focused-F6-real-monster-hit-evidence
+          path: |
+            ci/mainvi-monster-hit-evidence/
+            experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin
+          if-no-files-found: warn
