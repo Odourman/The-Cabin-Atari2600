@@ -529,13 +529,74 @@ FindDone
         rts
 
 ; ------------------------------------------------------------ axe and capture
+
 AxeCutCheck
-        ; A swing that has not hit a monster cuts the first vine cell inside the axe box.
+        ; A TIA frame can overrun VBlank if all six sample points invoke
+        ; TestCell. First probe the exact set of six sample cells as three
+        ; byte masks per row. If empty, return; if present, run the original
+        ; first-hit sample loop ONLY on the row that contains a hit.
+        ; All cut/hit semantics and sample priority remain unchanged.
         lda Swing
-        beq AxeCutDone
+        bne AxeCheckSwing
+        rts
+AxeCheckSwing
         lda SwingHit
-        bne AxeCutDone
+        beq AxeCheckActive
+        rts
+AxeCheckActive
+        lda AxeX
+        sec
+        sbc #40                 ; mask table covers x=40..103
+        cmp #64
+        bcc AxeCheckXValid
+        rts                     ; no sample can overlap any vine column
+AxeCheckXValid
+        tax                     ; presence-mask index; X not live after call
+        lda AxeY
+        tay
+        lda RowOfY,y
+        cmp #10
+        bcs AxeProbeBottom
+        tay
+        lda Row3,y
+        tay
+        lda VineMap,y
+        and AxePresence0,x
+        bne AxeProbeTopPositive
+        lda VineMap+1,y
+        and AxePresence1,x
+        bne AxeProbeTopPositive
+        lda VineMap+2,y
+        and AxePresence2,x
+        bne AxeProbeTopPositive
+AxeProbeBottom
+        lda AxeY
+        clc
+        adc #7
+        tay
+        lda RowOfY,y
+        cmp #10
+        bcs AxeCutDone
+        tay
+        lda Row3,y
+        tay
+        lda VineMap,y
+        and AxePresence0,x
+        bne AxeProbeBottomPositive
+        lda VineMap+1,y
+        and AxePresence1,x
+        bne AxeProbeBottomPositive
+        lda VineMap+2,y
+        and AxePresence2,x
+        bne AxeProbeBottomPositive
+AxeCutDone
+        rts
+AxeProbeTopPositive
         lda #0
+        beq AxeCutStart
+AxeProbeBottomPositive
+        lda #3
+AxeCutStart
         sta Temp2
 AxeCutLoop
         ldy Temp2
@@ -560,8 +621,8 @@ AxeCutLoop
         lda Temp2
         cmp #6
         bcc AxeCutLoop
-AxeCutDone
         rts
+
 AxeCutHit
         ldx #0
         lda V1
@@ -678,4 +739,21 @@ AxeSampleX
         byte 0,4,7,0,4,7
 AxeSampleY
         byte 0,0,0,7,7,7
+
+; Exact presence OR for AxeSampleX={0,4,7}, ColOfX x=48..103.
+AxePresence0
+        byte $00,$01,$01,$01,$01,$03,$03,$03,$03,$07,$07,$07,$06,$0E,$0E,$0E
+        byte $0C,$1C,$1C,$1C,$18,$38,$38,$38,$30,$70,$70,$70,$60,$E0,$E0,$E0
+        byte $C0,$C0,$C0,$C0,$80,$80,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00
+        byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+AxePresence1
+        byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        byte $00,$10,$10,$10,$10,$30,$30,$30,$30,$70,$70,$70,$60,$E0,$E0,$E0
+        byte $C0,$C0,$C0,$C0,$80,$80,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00
+AxePresence2
+        byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+        byte $00,$80,$80,$80,$80,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$40,$40,$40,$40
         include "vinetables.inc"
