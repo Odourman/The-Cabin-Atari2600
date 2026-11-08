@@ -5,6 +5,7 @@ on:
       - "ci/mainvi-natural-vine-cut-focused-20261108"
     paths:
       - "ci/mainvi_vine_cut_focused_*.py"
+      - "ci/mainvi_vine_cut_pulsed_bot.py"
       - "ci/mainvi_vine_cut_focused_run.sh"
       - "ci/mainvi_video_state_fields.py"
       - "ci/mainvi_video_monitor_patch.py"
@@ -38,7 +39,7 @@ jobs:
           python -m pip install --disable-pip-version-check --no-input "py65==1.2.0" "Pillow==12.3.0"
       - name: Check focused controller and analyzer syntax before emulator build
         run: |
-          python3 -m py_compile ci/mainvi_vine_cut_focused_bot.py ci/mainvi_vine_cut_focused_analyze.py
+          python3 -m py_compile ci/mainvi_vine_cut_pulsed_bot.py ci/mainvi_vine_cut_focused_analyze.py
       - name: Rebuild EXACT 16KB experimental F6 ROM
         run: |
           set -euo pipefail
