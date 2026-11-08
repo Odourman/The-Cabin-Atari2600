@@ -1,4 +1,4 @@
-name: The Cabin - MAIN V reset fix: every native Stella TIA frame (NOT PROMOTED)
+name: "The Cabin - MAIN V reset fix - native Stella TIA frames (NOT PROMOTED)"
 on:
   push:
     branches:
