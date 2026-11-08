@@ -40,6 +40,26 @@ InitDoors
         jsr SetDoorWait
         dex
         bpl InitDoors
+        ; MAIN VI startup-only decision: first monster after 4x16 NTSC frames
+        ; (~1.07s), second after 19..37x16 frames (~5.07..9.87s).
+        ; Pick the first door randomly; preserve all regular respawn waits.
+        jsr NextRand
+        and #1
+        tax
+        lda #4
+        sta DoorTimer,x
+        txa
+        eor #1
+        tax
+        jsr NextRand
+        and #31
+        cmp #19
+        bcc StartupSecondReady
+        sbc #19                 ; carry is set by CMP above
+StartupSecondReady
+        clc
+        adc #19
+        sta DoorTimer,x
         jsr PrepareDoors
         ; Vines start empty and begin growing from their windows within 1-2 s.
         lda #$FF
