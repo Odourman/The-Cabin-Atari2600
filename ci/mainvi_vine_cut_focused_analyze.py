@@ -34,7 +34,7 @@ for f,s in sorted(states.items()):
         if f==pframe+1 and not p["dead"] and not s["dead"] and not s["captured"]:
             old=[p[f"vine_map_{j:02d}"] for j in range(15,30)]
             new=[s[f"vine_map_{j:02d}"] for j in range(15,30)]
-            removed=sum((old[j] & (~new[j]&255)).bit_count() for j in range(15,30))
+            removed=sum((old[j] & (~new[j]&255)).bit_count() for j in range(15))
             oldtip=p["tip_row1"];newtip=s["tip_row1"]
             retracted=(oldtip!=255 and (newtip==255 or newtip>oldtip))
             hit=(s["swing_hit"]==1 and (s["swing"]>0 or p["swing"]>0))
