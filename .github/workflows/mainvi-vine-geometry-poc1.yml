@@ -31,6 +31,12 @@ jobs:
           set -euo pipefail
           cd experiments/vine-geometry-poc1
           sh build.sh
+      - name: Validate shared-grid path/cut model (Python oracle, not 6502 gameplay)
+        run: |
+          set -euo pipefail
+          cd experiments/vine-geometry-poc1
+          mkdir -p evidence
+          python3 src/test_geometry_poc1.py | tee evidence/geometry_oracle_report.json
       - name: Record an actual 25-second native Stella demo
         run: |
           set -euo pipefail
