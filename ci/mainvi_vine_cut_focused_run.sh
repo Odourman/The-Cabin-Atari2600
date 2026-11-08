@@ -49,8 +49,8 @@ sleep .18
 xdotool keyup F2
 sleep .14
 set +e
-python3 ci/mainvi_vine_cut_focused_bot.py \
- "$OUT/native-tia-riot-frames.log" "$OUT" 56 \
+python3 ci/mainvi_vine_cut_pulsed_bot.py \
+ "$OUT/native-tia-riot-frames.log" "$OUT" 65 \
  >"$OUT/controller-stdout.log" 2>"$OUT/controller-stderr.log"
 BOT_RC=$?
 set -e
