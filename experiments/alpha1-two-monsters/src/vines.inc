@@ -692,6 +692,10 @@ CaptureLoop
         clc
         adc #1
         sta Captured
+        ; GirlBlock was computed earlier in this VBlank. Set it immediately:
+        ; the next InputLine must not permit one final movement after capture.
+        lda #$0F
+        sta GirlBlock
         lda #0
         sta EscapeCount
         lda #4
