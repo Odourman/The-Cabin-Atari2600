@@ -20,6 +20,8 @@ events=[]
 audit=(out/"controller-actions.csv").open("w",newline="")
 writer=csv.writer(audit);writer.writerow(["seconds","frame","attempt","event","mode","x","y","details"]);audit.flush()
 def xcmd(action,key):
+    # Preserve actual key press/release audit; no emulator memory writes.
+    print("INPUT",round(time.monotonic()-start,3),action,key,flush=True)
     subprocess.run(["xdotool",action,key],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=1.5,check=False)
 def emit(f,name,s,details=""):
     obj={"frame":f,"attempt":attempt,"type":name,"mode":mode,"detail":str(details)}
@@ -34,11 +36,11 @@ def kfire(v):
 def go(desired,now,short=False):
     """Wall-clock bounded directional pulses, never let stale RAM snapshots overshoot."""
     global direction,dir_started,pause_until
-    max_hold=.035 if short else .075
+    max_hold=.13 if short else .22
     if direction:
         if desired!=direction or now-dir_started>=max_hold:
             xcmd("keyup",direction);held.discard(direction)
-            direction=None;pause_until=now+(.040 if short else .025)
+            direction=None;pause_until=now+(.06 if short else .045)
     if desired and direction is None and now>=pause_until:
         xcmd("keydown",desired);held.add(desired);direction=desired;dir_started=now
 def neutral():
@@ -117,8 +119,7 @@ def drive(s,f,goal):
         # must approach the axe AABB before the body collision occurs.
         if y>93:return "Up",False
         if y<87:return "Down",False
-        if x>79:return "Left",False
-        if x<73:return "Right",False
+        # Do not re-centre during aiming: that would reverse the axe direction.
         candidates=[i for i in range(2) if s[f"hp{i}"]>0]
         target=(min(candidates,key=lambda i:abs((s[f"monster_x{i}"])-x)) if candidates else first_door)
         if target is None:return None,True
