@@ -91,6 +91,9 @@ def observe(prev,f,s):
 
 try:
     with native.open("r",errors="replace") as stream:
+        # Follow LIVE frames only; emulator warm-up and natural F2 reset may
+        # already have written old frames before this controller starts.
+        stream.seek(0,2)
         while time.monotonic()-t0<seconds:
             line=stream.readline()
             if not line:
@@ -151,7 +154,7 @@ try:
             elif stage=="face_right":
                 if s["attack_dir"]==1:
                     release_all(f)
-                    if not (64<=s["player_x"]<=72 and 46<=s["player_y"]<=53):
+                    if not (64<=s["player_x"]<=70 and 46<=s["player_y"]<=53):
                         errors.append(f"UNSAFE_POSITION_{s['player_x']}_{s['player_y']}")
                         break
                     valid_position=True
