@@ -8,7 +8,16 @@ VineLogic
         beq VineAlive
         jmp ToB0Vines
 VineAlive
-        ; Girl: one blocked bit per joystick direction, all blocked while captured.
+        ; Captured means movement is blocked in ALL directions. The old path
+        ; still called four expensive DirStrip scans before overriding GirlBlock.
+        ; Avoid wasting VBlank here, preserving time for the OTHER live vine.
+        lda Captured
+        beq GirlMaskDynamic
+        lda #$0F
+        sta GirlBlock
+        jmp GirlMaskReady
+GirlMaskDynamic
+        ; Girl: one blocked bit per joystick direction.
         lda PlayerX
         sta V0
         lda PlayerY
@@ -26,13 +35,10 @@ GirlMaskLoop
 GirlDirFree
         dex
         bpl GirlMaskLoop
-        lda Captured
-        beq GirlMaskDone
-        lda #$0F
-        sta Temp
 GirlMaskDone
         lda Temp
         sta GirlBlock
+GirlMaskReady
         ; Monsters: is the next pixel in the current move direction a vine?
         ldx #1
 MonsterMaskLoop
