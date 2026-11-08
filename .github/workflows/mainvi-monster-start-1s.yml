@@ -7,6 +7,7 @@ on:
       - "experiments/alpha1-two-monsters/src/combat.inc"
       - "ci/mainvi_monster_start_*.py"
       - "ci/mainvi_monster_start_run.sh"
+      - "ci/mainvi_monster_start_joystick.py"
       - ".github/workflows/mainvi-monster-start-1s.yml"
   workflow_dispatch:
 permissions:
@@ -63,7 +64,10 @@ jobs:
           test "$(git -C "$STELLA_SRC" rev-parse HEAD)" = "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94"
           test "$(git -C "$STELLA_SRC" rev-parse HEAD^{tree})" = "c591171609d2d8fc86668b4077b64a5a626cbf0a"
           python ci/mainv_native_state_patch.py "$STELLA_SRC"
+          python ci/mainvi_monster_start_native_patch.py "$STELLA_SRC"
           git -C "$STELLA_SRC" diff > ci/mainvi-monster-start/stella-readonly-telemetry.patch
+          # Keep the working instrumented binary in raw artifacts for repeatability.
+          
           cd "$STELLA_SRC"
           ./configure > "$GITHUB_WORKSPACE/ci/mainvi-monster-start/stella-configure.log" 2>&1
           make -j 5 > "$GITHUB_WORKSPACE/ci/mainvi-monster-start/stella-compile.log" 2>&1
