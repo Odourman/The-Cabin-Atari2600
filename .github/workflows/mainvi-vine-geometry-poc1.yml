@@ -1,0 +1,47 @@
+name: "The Cabin - MAIN VI 16x12 shared-vine Atari 2600 PoC1 (not gameplay)"
+on:
+  push:
+    branches:
+      - "experiment/mainvi-vine-geometry-poc1-20261108"
+    paths:
+      - "experiments/vine-geometry-poc1/**"
+      - ".github/workflows/mainvi-vine-geometry-poc1.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-poc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Prove original F6 code and baselines unchanged
+        run: |
+          set -euo pipefail
+          git diff --exit-code cf6e7ce6017b54e0c8b0d1d3310818fe4f488ede HEAD -- experiments/alpha1-two-monsters/ baselines/ docs/canon/ GAME_DESIGN.md
+      - name: Install build emulator and recorder
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y dasm stella xvfb xauth ffmpeg xdotool
+      - name: Assemble an actual Atari 2600 4K ROM
+        run: |
+          set -euo pipefail
+          cd experiments/vine-geometry-poc1
+          sh build.sh
+      - name: Record an actual 25-second native Stella demo
+        run: |
+          set -euo pipefail
+          cd experiments/vine-geometry-poc1
+          timeout 100s xvfb-run -a -s "-screen 0 960x720x24" bash capture.sh
+      - name: Upload executable PoC ROM and runtime evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TheCabin_MAINVI_VineGeometry_PoC1_real_ROM
+          path: |
+            experiments/vine-geometry-poc1/build/
+            experiments/vine-geometry-poc1/evidence/
+          if-no-files-found: warn
