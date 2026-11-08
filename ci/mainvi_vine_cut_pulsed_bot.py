@@ -14,7 +14,7 @@ from mainvi_video_state_fields import NAMES
 
 source=Path(sys.argv[1]);out=Path(sys.argv[2]);timeout=float(sys.argv[3])
 out.mkdir(parents=True,exist_ok=True)
-started=time.monotonic();events=[];held=set();stage="left_pulse";last=None
+started=time.monotonic();events=[];held=set();stage="horiz_pulse";last=None
 f_last=-1;stage_f=-1;settled_f=-1;pulse_count=0
 attempt=1;resets=0;dead_f=None;reset_f=None;done_t=None
 cut=None;first_swing=None;root_seen=0;position_confirmed=False
@@ -31,7 +31,7 @@ def note(f,kind,s=None,value=""):
                      str(value),s.get("player_x","") if s else "",s.get("player_y","") if s else ""])
     csvhandle.flush()
     if kind in ("start","pulse","pulse_result","position_confirmed",
-                "first_root","swing","CUT","death","F2","failure"):
+                "first_bottom_root","swing","CUT","death","F2","failure"):
         print(json.dumps(item),flush=True)
 
 def key(name,down,f):
@@ -57,7 +57,7 @@ def pulse(name,seconds,f,s):
     note(f,"pulse",s,{"key":name,"duration_s":seconds,"number":pulse_count})
     # Latency measured in earlier failures: both keydown and keyup appear
     # about 40 TIA frames AFTER the host sends them. Wait for both.
-    return f + 95 + round(75*seconds)
+    return f + 60 + round(75*seconds)
 
 def parse(line):
     try:
@@ -67,22 +67,22 @@ def parse(line):
     return None,None
 
 def root(s):
-    return bool(s["vine_map_01"] & 16)
+    return bool(s["vine_map_28"] & 16)
 
 def check_transition(old,f,s):
     global cut,first_swing,root_seen
     if root(s):
         root_seen+=1
-        if root_seen==1:note(f,"first_root",s,{"tip_row0":s["tip_row0"]})
+        if root_seen==1:note(f,"first_bottom_root",s,{"tip_row1":s["tip_row1"]})
     if s["swing"]>0 and first_swing is None:
         first_swing=f;note(f,"swing",s,{"swing":s["swing"],"aim":s["attack_dir"]})
     if not old or old[0]!=f-1:return
     p=old[1]
     if p["dead"] or s["dead"] or s["captured"]:return
     count=sum((p[f"vine_map_{i:02d}"] & (~s[f"vine_map_{i:02d}"]&255)).bit_count()
-              for i in range(15))
-    prior=p["tip_row0"];after=s["tip_row0"]
-    retract=prior!=255 and (after==255 or after<prior)
+              for i in range(15,30))
+    prior=p["tip_row1"];after=s["tip_row1"]
+    retract=prior!=255 and (after==255 or after>prior)
     active=s["swing_hit"]==1 and (s["swing"]>0 or p["swing"]>0)
     if count and retract and active:
         cut={"frame":f,"attempt":attempt,"map_removed_cells":count,
@@ -108,7 +108,7 @@ try:
             f,s=parse(line)
             if s is None or f<=f_last:continue
             if f_last==-1:
-                note(f,"start",s,"naturally F2-reset exact F6 ROM; target x66 y47")
+                note(f,"start",s,"natural cold-start exact F6 ROM; target x90 y127")
                 stage_f=f
             old=last;last=(f,s);f_last=f
             check_transition(old,f,s)
@@ -132,59 +132,59 @@ try:
                 if not s["dead"] and (s["player_x"],s["player_y"])==(76,90) and f>reset_f+2:
                     attempt+=1;last=None;first_swing=None;root_seen=0
                     pulse_count=0
-                    transition("left_pulse",f,s)
+                    transition("horiz_pulse",f,s)
                 elif f-reset_f>100:
                     errors.append("RESET_NOT_ACKNOWLEDGED");break
                 continue
             if s["captured"]:
                 errors.append("CAPTURED_DURING_SIDE_APPROACH");break
-            if stage=="left_pulse":
-                dx=s["player_x"]-66
-                if 64<=s["player_x"]<=68:
-                    transition("up_pulse",f,s)
+            if stage=="horiz_pulse":
+                dx=90-s["player_x"]
+                if 88<=s["player_x"]<=92:
+                    transition("down_pulse",f,s)
                 else:
-                    name="Left" if dx>0 else "Right"
+                    name="Right" if dx>0 else "Left"
                     duration=max(.045,min(.17,abs(dx)/75.0))
                     settled_f=pulse(name,duration,f,s)
-                    transition("left_settle",f,s)
-            elif stage=="left_settle":
+                    transition("horiz_settle",f,s)
+            elif stage=="horiz_settle":
                 if f>=settled_f:
-                    note(f,"pulse_result",s,{"x":s["player_x"],"goal_x":66})
+                    note(f,"pulse_result",s,{"x":s["player_x"],"goal_x":90})
                     if pulse_count>4:errors.append("LEFT_PULSES_EXCEEDED");break
-                    transition("left_pulse",f,s)
-            elif stage=="up_pulse":
-                dy=s["player_y"]-47
-                if 46<=s["player_y"]<=49:
-                    transition("right_pulse",f,s)
+                    transition("horiz_pulse",f,s)
+            elif stage=="down_pulse":
+                dy=127-s["player_y"]
+                if 125<=s["player_y"]<=129:
+                    transition("aim_pulse",f,s)
                 else:
-                    if s["player_x"]>70:errors.append("DANGEROUS_X_DURING_UP");break
-                    name="Up" if dy>0 else "Down"
+                    if (s["player_x"]<86 or s["player_x"]>94):errors.append("DANGEROUS_X_DURING_DOWN");break
+                    name="Down" if dy>0 else "Up"
                     duration=max(.05,min(.59,abs(dy)/75.0))
                     settled_f=pulse(name,duration,f,s)
-                    transition("up_settle",f,s)
-            elif stage=="up_settle":
+                    transition("down_settle",f,s)
+            elif stage=="down_settle":
                 if f>=settled_f:
-                    note(f,"pulse_result",s,{"y":s["player_y"],"goal_y":47})
-                    if pulse_count>8:errors.append("UP_PULSES_EXCEEDED");break
-                    transition("up_pulse",f,s)
-            elif stage=="right_pulse":
-                if s["attack_dir"]==1:
-                    if not (64<=s["player_x"]<=71 and 46<=s["player_y"]<=53):
+                    note(f,"pulse_result",s,{"y":s["player_y"],"goal_y":127})
+                    if pulse_count>8:errors.append("DOWN_PULSES_EXCEEDED");break
+                    transition("down_pulse",f,s)
+            elif stage=="aim_pulse":
+                if s["attack_dir"]==0:
+                    if not (86<=s["player_x"]<=94 and 125<=s["player_y"]<=132):
                         errors.append(f"UNSAFE_AIM_COORDS_{s['player_x']}_{s['player_y']}")
                         break
                     position_confirmed=True
-                    note(f,"position_confirmed",s,{"x":s["player_x"],"y":s["player_y"],"aim":1})
+                    note(f,"position_confirmed",s,{"x":s["player_x"],"y":s["player_y"],"aim":0)
                     key("space",True,f);fire_f=f
                     transition("fire",f,s)
                 else:
                     # Just a few pixels to change orientation; do not approach tip.
-                    settled_f=pulse("Right",.038,f,s)
-                    transition("right_settle",f,s)
-            elif stage=="right_settle":
+                    settled_f=pulse("Left",.038,f,s)
+                    transition("aim_settle",f,s)
+            elif stage=="aim_settle":
                 if f>=settled_f:
-                    note(f,"pulse_result",s,{"right_aim":s["attack_dir"],"x":s["player_x"]})
-                    if pulse_count>11:errors.append("RIGHT_AIM_NOT_REACHED");break
-                    transition("right_pulse",f,s)
+                    note(f,"pulse_result",s,{"left_aim":s["attack_dir"],"x":s["player_x"]})
+                    if pulse_count>11:errors.append("LEFT_AIM_NOT_REACHED");break
+                    transition("aim_pulse",f,s)
             elif stage=="fire":
                 key("space",True,f)
                 if f-fire_f>650:
@@ -192,8 +192,8 @@ try:
                 if f-fire_f>90 and first_swing is None:
                     errors.append("FIRE_NOT_RECOGNIZED");break
                 if f%100==0:
-                    note(f,"observation",s,{"top_tip":s["tip_row0"],
-                         "root":root(s),"map_row0":s["vine_map_01"],
+                    note(f,"observation",s,{"bottom_tip":s["tip_row1"],
+                         "root":root(s),"map_row9":s["vine_map_28"],
                          "SwingHit":s["swing_hit"],"player_x":s["player_x"],
                          "player_y":s["player_y"],"hp":[s["hp0"],s["hp1"]]})
             if pulse_count>14:errors.append("OVER_14_KEY_PULSES");break

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Real Stella 6.7.1 game, genuine X11 joystick/FIRE/F2, NO forced RAM state.
-# One continuous capture of focused natural top-window vine cut, including retries.
+# One continuous capture of focused natural bottom-window vine cut, including retries.
 set -euo pipefail
 ROOT="$GITHUB_WORKSPACE"
 ROM="$ROOT/experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin"
@@ -33,21 +33,16 @@ for i in $(seq 1 75);do
 done
 test -n "$WIN" || { echo "Cannot find Stella window"; exit 3; }
 timeout 5 xdotool windowactivate --sync "$WIN" >/dev/null 2>&1 || true
-# Stella/SDL first paint can be black for 2-3 sec in headless X11. Pre-warm
-# BEFORE recording, then use the ordinary physical F2 console-reset key.
-sleep 3.5
-echo "Stella window: $WIN ; physical F2 restarts actual game" | tee "$OUT/display-and-reset.txt"
+# Start live controller immediately. Do not allow the new 1s monster to defeat
+# the unprotected girl during a multi-second visual prewarm.
+echo "Stella window: $WIN ; actual initial ROM startup; no forced reset" | tee "$OUT/display-and-reset.txt"
 ffmpeg -y -hide_banner -loglevel warning -nostdin \
  -f x11grab -draw_mouse 0 -framerate 30 -video_size 960x720 -i "$DISPLAY+0,0" \
  -t 80 -an -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p \
- -movflags +faststart "$OUT/TheCabin_MAINVI_REAL_top_vine_cut_attempt.mp4" \
+ -movflags +faststart "$OUT/TheCabin_MAINVI_REAL_bottom_vine_cut_attempt.mp4" \
  >"$OUT/ffmpeg-stdout.log" 2>"$OUT/ffmpeg-stderr.log" &
 VIDEO_PID=$!
 sleep .12
-xdotool keydown F2
-sleep .18
-xdotool keyup F2
-sleep .14
 set +e
 python3 ci/mainvi_vine_cut_pulsed_bot.py \
  "$OUT/native-tia-riot-frames.log" "$OUT" 65 \
@@ -58,9 +53,9 @@ echo "$BOT_RC" >"$OUT/controller-exit-code.txt"
 kill -INT "$VIDEO_PID" 2>/dev/null || true
 wait "$VIDEO_PID" 2>/dev/null || true
 VIDEO_PID=""
-test -s "$OUT/TheCabin_MAINVI_REAL_top_vine_cut_attempt.mp4"
+test -s "$OUT/TheCabin_MAINVI_REAL_bottom_vine_cut_attempt.mp4"
 ffprobe -v error -show_entries format=duration,size \
- -of default=nw=1 "$OUT/TheCabin_MAINVI_REAL_top_vine_cut_attempt.mp4" | tee "$OUT/video-info.txt"
+ -of default=nw=1 "$OUT/TheCabin_MAINVI_REAL_bottom_vine_cut_attempt.mp4" | tee "$OUT/video-info.txt"
 kill -KILL "$STELLA_PID" 2>/dev/null || true
 wait "$STELLA_PID" 2>/dev/null || true
 trap - EXIT
