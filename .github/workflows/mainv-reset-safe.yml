@@ -107,6 +107,7 @@ jobs:
             experiments/alpha1-two-monsters/build/bank*.sym
             experiments/alpha1-two-monsters/build/bank*.lst
             ci/turn-*.log
+            ci/reset-scanlines.log
             ci/turn-candidate-sha256.txt
             ci/mainv_vine_turn_probe_results.json
             ci/stella-reset-safe/
