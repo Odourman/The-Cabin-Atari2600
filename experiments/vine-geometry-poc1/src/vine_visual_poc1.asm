@@ -106,17 +106,20 @@ RenderLine
         nop
         nop
         nop
+        nop
+        nop
+        nop
+        nop
+        nop
         lda PF0Shadow
         sta PF0
-        lda #0
-        sta PF2
         lda PF1Shadow
         sta PF1
-        nop
-        nop
-        nop
-        nop
         lda #0
+        sta PF2
+        nop
+        nop
+        nop
         sta PF0
         sta PF1
         sta WSYNC
