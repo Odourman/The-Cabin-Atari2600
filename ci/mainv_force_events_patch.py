@@ -44,9 +44,9 @@ insert=r'''
       w[0x48] = 210; w[0x49] = 5;           // bottom vine due imminently
       w[0x4A] = 0; w[0x4B] = 0;             // straight-run counters
       w[0x4C] = 255; w[0x4D] = 255;         // no cut pending
-      for (unsigned i = 0; i < 30; ++i) w[0x4E+i] = 0;
+      for (unsigned i = 0; i < 30; ++i) w[0x4E + i] = 0;
       for (unsigned r = 0; r <= (captureTest ? 0u : 4u); ++r)
-        w[0x4E+3*r+1] = 0x10;              // connected vine at column 8
+        w[0x4E + 3*r + 1] = 0x10;              // connected vine at column 8
       w[0x6C] = 0; w[0x6D] = 0; w[0x6E] = 0; // captured/escapes/grace
       w[0x71] = 0;                         // GirlBlock not yet set
       std::fprintf(stderr, "THECABIN_FORCED_STATE,%llu,%s\n",frame,
