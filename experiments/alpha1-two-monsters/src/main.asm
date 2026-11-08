@@ -63,11 +63,7 @@ SyncOff
         sta $00
         sta $02
 InputLine
-        lda $0282
-        and #1
-        bne ReadJoy
-        jmp Reset
-ReadJoy
+        ; GAME RESET is handled during overscan to keep VSYNC frame length.
         lda $0280
         ldx Dead
         beq JoyAlive
@@ -282,6 +278,24 @@ AfterRender
         sta $0F
         sta $1B
         sta $1C
+        lda $0282
+        and #1
+        bne OverscanPlay
+        ; Reset game state while the overscan timer is still running.
+        ; Do not jump to the power-on Reset label: doing so truncates
+        ; the current frame (31 scanlines while holding GAME RESET).
+        lda #0
+        sta XFrac
+        sta YFrac
+        sta Facing
+        sta WalkTick
+        lda #76
+        sta PlayerX
+        lda #90
+        sta PlayerY
+        jsr InitCombat
+        jmp Overscan
+OverscanPlay
         jsr Combat
 Overscan
         lda $0285
