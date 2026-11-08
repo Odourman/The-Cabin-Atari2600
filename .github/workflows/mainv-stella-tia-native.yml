@@ -1,0 +1,124 @@
+name: The Cabin - Stella 6.7.1 native TIA frame telemetry (temporary instrumented core)
+on:
+  push:
+    branches:
+      - ci/mainv-stella-tia-20261108
+    paths:
+      - ci/mainv_instrument_stella.py
+      - ci/mainv_stella_tia_native_run.sh
+      - .github/workflows/mainv-stella-tia-native.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-tia-frame-observation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Confirm candidate game code and frozen baselines unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code 3e09ec36f0c69a250ee6d31d9460a45f5a264b50 HEAD -- experiments/ baselines/ docs/ GAME_DESIGN.md
+      - name: Install build dependencies for unmodified 6.7.1 Stella and F6 ROM
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y git g++ make pkg-config dasm xvfb xauth xdotool imagemagick \
+            libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev
+          python -m pip install --disable-pip-version-check --no-input "Pillow==12.3.0"
+      - name: Build pinned unmodified F6 ROM from sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          sha256sum --check SHA256SUMS
+          sh build.sh 2>&1 | tee ../../ci/mainv-tia-native-rom-build.log
+          sha256sum build/TheCabin_NTSC_F6.bin | tee ../../ci/mainv-tia-native-rom-sha256.txt
+          test "$(sha256sum build/TheCabin_NTSC_F6.bin | awk '{print $1}')" = "9a6413b401babe3c05f00e4be7782b6ae31b9a9f87aaca3c15f3d3c791c14c71"
+      - name: Fetch exact original Stella 6.7.1 tag and instrument ONLY its frame-end logger
+        shell: bash
+        run: |
+          set -euo pipefail
+          STELLA_SRC="$RUNNER_TEMP/stella-6.7.1-native"
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$STELLA_SRC"
+          test "$(git -C "$STELLA_SRC" rev-parse HEAD^{tree})" = "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94"
+          git -C "$STELLA_SRC" rev-parse HEAD > ci/mainv-tia-native-upstream-commit.txt
+          python ci/mainv_instrument_stella.py "$STELLA_SRC"
+          git -C "$STELLA_SRC" diff > ci/mainv-tia-native-telemetry-only.patch
+          test "$(grep -c 'THECABIN_TIA_FRAME' ci/mainv-tia-native-telemetry-only.patch)" -ge 1
+          cd "$STELLA_SRC"
+          ./configure 2>&1 | tee "$GITHUB_WORKSPACE/ci/mainv-tia-native-configure.log"
+          make -j 3 2>&1 | tee "$GITHUB_WORKSPACE/ci/mainv-tia-native-compiler.log"
+          test -x ./stella
+          echo "$STELLA_SRC/stella" > "$GITHUB_WORKSPACE/ci/mainv-tia-native-executable.txt"
+      - name: Run REAL TIA native per-frame trace - idle/vines/monsters
+        shell: bash
+        run: |
+          set -euo pipefail
+          export STELLA_INSTRUMENTED="$(cat ci/mainv-tia-native-executable.txt)"
+          chmod +x ci/mainv_stella_tia_native_run.sh
+          timeout 70s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_stella_tia_native_run.sh idle_growth_monsters
+      - name: Run REAL TIA native per-frame trace - movement and attacks
+        shell: bash
+        run: |
+          set -euo pipefail
+          export STELLA_INSTRUMENTED="$(cat ci/mainv-tia-native-executable.txt)"
+          timeout 70s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_stella_tia_native_run.sh movement_attack
+      - name: Run REAL TIA native per-frame trace - console GAME RESET
+        shell: bash
+        run: |
+          set -euo pipefail
+          export STELLA_INSTRUMENTED="$(cat ci/mainv-tia-native-executable.txt)"
+          timeout 70s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_stella_tia_native_run.sh reset
+      - name: Analyze every TIA frame (no scanline inference from screenshots)
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from collections import Counter
+          import json,re
+          folder=Path('ci/mainv-tia-native')
+          scenarios=[]
+          for path in folder.glob('*/tia-frame-log.txt'):
+              t=path.read_text(errors='replace')
+              matches=re.findall(r'^THECABIN_TIA_FRAME,(\d+),(\d+)$',t,re.MULTILINE)
+              vals=[int(n) for _,n in matches]
+              bad=[{'frame':int(i),'lines':int(n)} for i,n in matches if int(n)!=262]
+              scenarios.append({
+                'scenario':path.parent.name,'frames':len(vals),'scanlines_histogram':dict(sorted(Counter(vals).items())),
+                'min':min(vals) if vals else None,'max':max(vals) if vals else None,
+                'non262_count':len(bad),'non262_first_25':bad[:25],
+                'sequential_frame_numbers':all(int(i)==j for j,(i,_) in enumerate(matches,1))
+              })
+          report={
+            'status':'STELLA_NATIVE_TIA_OBSERVATION' if len(scenarios)==3 and all(s['frames']>=150 for s in scenarios) else 'PARTIAL_OR_BLOCKED',
+            'original_emulator_tag':'6.7.1','temporary_instrumentation':'fprintf after onFrameComplete myFrontBufferScanlines assignment',
+            'game_rom_sha256':'9a6413b401babe3c05f00e4be7782b6ae31b9a9f87aaca3c15f3d3c791c14c71',
+            'scenarios':scenarios,
+            'limitations':'developer-run emulator telemetry; not independent hardware verification; input not proven to cause cuts/capture'
+          }
+          folder.mkdir(exist_ok=True,parents=True)
+          (folder/'TIA_SCANLINE_REPORT.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2)[:12000])
+          assert report['status']=='STELLA_NATIVE_TIA_OBSERVATION', 'Native Stella telemetry was incomplete; investigate raw logs'
+          PY
+      - name: Save exact measurements, screenshots, emulator patch and build provenance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mainv-native-stella-tia-frame-telemetry
+          path: |
+            ci/mainv-tia-native/
+            ci/mainv-tia-native-*.txt
+            ci/mainv-tia-native-*.log
+            ci/mainv-tia-native-*.patch
+          if-no-files-found: warn
