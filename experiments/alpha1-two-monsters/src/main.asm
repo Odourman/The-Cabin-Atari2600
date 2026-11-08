@@ -294,6 +294,9 @@ AfterRender
         lda #90
         sta PlayerY
         jsr InitCombat
+        ; InitCombat clears NUSIZ1 ($05); restore 4px M1 roots after F2.
+        lda #$20
+        sta $05
         jmp Overscan
 OverscanPlay
         jsr Combat
