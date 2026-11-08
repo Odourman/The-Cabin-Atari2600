@@ -173,7 +173,7 @@ try:
                         errors.append(f"UNSAFE_AIM_COORDS_{s['player_x']}_{s['player_y']}")
                         break
                     position_confirmed=True
-                    note(f,"position_confirmed",s,{"x":s["player_x"],"y":s["player_y"],"aim":0)
+                    note(f,"position_confirmed",s,{"x":s["player_x"],"y":s["player_y"],"aim":0})
                     key("space",True,f);fire_f=f
                     transition("fire",f,s)
                 else:
