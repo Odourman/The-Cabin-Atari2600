@@ -13,3 +13,20 @@
 **Branch:** `experiment/mainvi-monster-start-1s-5to10s-20261108`. Ingen sammanblandning med `VINE-GEOMETRY-PoC1`: den nya gemensamma 16×12-kartan är ett separat, ännu inte integrerat experiment.
 
 **Grind:** `ci/mainvi_monster_start_cpu.py` och `ci/mainvi_monster_start_analyze.py` samt video/logg från GitHub Actions. CI-PASS är utvecklarverifiering, inte oberoende slutligt godkännande.
+
+
+## Resultat från faktisk Stella-körning – PASS inom avgränsat utvecklartest
+
+- **Lyckad CI-körning:** https://github.com/Odourman/The-Cabin-Atari2600/actions/runs/42509790816
+- **Exakt ombyggd F6-ROM:** 16 384 byte, SHA-256 `23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5`.
+- **Stella:** 6.7.1 med tillfällig TIA/RIOT-telemetri; ingen RAM-injektion; riktig X11-joystickinmatning. Källkod/ROM från denna experimentgren.
+- Första monstret, **höger dörr**, första observerade HP-övergång på **TIA-bild 65**, cirka **1,083 s**.
+- Andra monstret, **vänster dörr**, första observerade HP-övergång på **TIA-bild 449**, cirka **7,483 s**.
+- Flickan var levande tills det andra monstret kom; den dog därefter i den automatiska testsekvensen. Detta är ett avgränsat tidsprov, inte balansgodkännande.
+- **TIA:** 1 025 totalbilder; 1 uppstartsbild 30 skanningsrader och resterande **1 024/1 024 exakt 262 skanningsrader**.
+- **CPU-utfall:** 510/510 initialiseringsfall godkända, 255 frön × Normal/Expert. Alla 19 sekundärväntelägen i 19..37 timersteg observerades.
+- **Ingen ändring av andra spelregler**, ingen merge, ingen ROM-promotion.
+- **Google Drive, exakt arkiv med ROM, ursprunglig RAM-logg, testresultat och 15s-skärminspelning:** https://drive.google.com/file/d/1aFMGg4MmhbVuYA4ymkD-GK7a4jmZGfny/view
+- **Bevisnivå:** Utvecklar-PASS för monsterstartens tidsfönster i en faktisk Stella-spelomgång. Inte oberoende VERIFICATION II, PAL, fysisk Atari eller helhets-PASS.
+
+Flera tidigare CI-försök är bevarade som historiska FAIL/NEEDS_REVIEW på grund av bildbiblioteks-/testfixturfel samt att spelaren dog innan andra monstret hann dyka upp. Den slutligt godkända körningen använde samma identifierade ROM-bytes och visar båda monsterankomsterna.
