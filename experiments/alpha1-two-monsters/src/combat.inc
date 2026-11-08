@@ -43,7 +43,8 @@ InitDoors
         ; MAIN VI startup-only decision: first monster after 4x16 NTSC frames
         ; (~1.07s), second after 19..37x16 frames (~5.07..9.87s).
         ; Pick the first door randomly; preserve all regular respawn waits.
-        jsr NextRand
+        ; Reuse the existing RNG byte: no extra draws or changed vine RNG.
+        lda Rand
         and #1
         tax
         lda #4
@@ -51,7 +52,8 @@ InitDoors
         txa
         eor #1
         tax
-        jsr NextRand
+        lda Rand
+        lsr
         and #31
         cmp #19
         bcc StartupSecondReady
