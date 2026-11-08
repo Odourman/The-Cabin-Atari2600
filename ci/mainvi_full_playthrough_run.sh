@@ -44,7 +44,7 @@ ffmpeg -y -hide_banner -loglevel warning -nostdin \
    >"$OUT/ffmpeg-stdout.log" 2>"$OUT/ffmpeg-stderr.log" &
 VIDPID=$!
 sleep .3
-python3 ci/mainvi_full_playthrough_bot.py "$OUT/native-tia-riot-frames.log" "$OUT" 165 \
+python3 ci/mainvi_full_playthrough_bot_v2.py "$OUT/native-tia-riot-frames.log" "$OUT" 165 \
   >"$OUT/controller-stdout.log" 2>"$OUT/controller-stderr.log"
 # Safely finalize an MP4 even on partial achievement, after the full gameplay.
 kill -INT "$VIDPID" 2>/dev/null || true

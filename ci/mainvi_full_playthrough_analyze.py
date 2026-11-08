@@ -49,7 +49,7 @@ for f,s in sorted(states.items()):
         oldbits=sum(old[f"vine_map_{j:02d}"].bit_count() for j in range(30))
         newbits=sum(s[f"vine_map_{j:02d}"].bit_count() for j in range(30))
         tipold=old[f"tip_row{i}"];tipnew=s[f"tip_row{i}"]
-        shorter=(tipold!=255 and tipnew!=255 and (tipnew>tipold if i==0 else tipnew<tipold))
+        shorter=(tipold!=255 and (tipnew==255 or (tipnew<tipold if i==0 else tipnew>tipold)))
         if ((a0==255 and b0!=255 and (s["swing_hit"] or s["swing"] or old["swing"])) or
             (shorter and newbits<oldbits and s["swing_hit"] and s["captured"]==0)):
             cuts.append({"frame":f,"vine":i,"cut_before":a0,"cut_after":b0,
