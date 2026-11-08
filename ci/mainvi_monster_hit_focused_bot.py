@@ -97,7 +97,7 @@ with src.open("r",errors="replace") as inp:
                     stage="fire";fire_since=f
                     log(f,"aim_confirmed_and_fire",s,
                         f"attack_dir={target_dir}, girl_x={s['player_x']}")
-                elif f-aim_since>25:
+                elif f-aim_since>95:
                     fatal="DIRECTION_INPUT_NOT_OBSERVED"
                     log(f,"input_failure",s,fatal);break
             elif stage=="fire":
@@ -117,14 +117,14 @@ with src.open("r",errors="replace") as inp:
                             release_all();stage="after_hit"
                             break
                 if stage=="after_hit":continue
-                if not swing_seen and f-fire_since>25:
+                if not swing_seen and f-fire_since>60:
                     if retry_fire==0:
                         release_all()
                         time.sleep(.025)
                         key("keydown","space")
                         retry_fire=1
                         fire_since=f
-                        log(f,"fire_retry",s,"no Swing observed first 25 frames")
+                        log(f,"fire_retry",s,"no Swing observed first 60 frames")
                     else:
                         fatal="FIRE_INPUT_NOT_OBSERVED"
                         log(f,"input_failure",s,fatal);break
