@@ -98,8 +98,8 @@ for at in (1100,1500):
     expected_initial=bool(injected) and all(injected[k]==v for k,v in
                     [('player_x',76),('player_y',90),('captured',0),('cut_top',255),
                      ('tip_row_top',4),('tip_col_top',8),('top_map_byte',16),('monster_hp',2)])
-    timely=bool(start and cut and retract and hit) and
-            (0<=cut[0]-start[0]<=20) and (cut[0]<=retract[0]<=cut[0]+30)
+    timely=(bool(start and cut and retract and hit) and
+            (0<=cut[0]-start[0]<=20) and (cut[0]<=retract[0]<=cut[0]+30))
     alive=bool(safe) and all(s['monster_hp']>0 and s['dead']==0 for s in safe)
     ok=expected_initial and static and free and geometry and timely and alive
     summary['mainvi_free_axe_evidence'].append({
