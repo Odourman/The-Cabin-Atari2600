@@ -1,0 +1,79 @@
+name: "The Cabin - MAIN V controlled Stella capture, escape and cuts (NOT PROMOTED)"
+on:
+  push:
+    branches:
+      - "ci/mainv-forced-capture-cut-stella-20261108"
+    paths:
+      - "ci/mainv_force_events_patch.py"
+      - "ci/mainv_force_events_run.sh"
+      - "ci/mainv_force_events_analyze.py"
+      - ".github/workflows/mainv-forced-stella-capture-cut.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  controlled-native-tia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Prove gameplay code, frozen baselines and original ROM remain unchanged
+        run: |
+          set -euo pipefail
+          git diff --exit-code cf6e7ce6017b54e0c8b0d1d3310818fe4f488ede HEAD -- experiments/ baselines/ docs/ GAME_DESIGN.md
+          cd experiments/alpha1-two-monsters
+          sha256sum --check SHA256SUMS
+      - name: Install pinned build and virtual-screen tooling
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y git g++ make pkg-config dasm xvfb xauth xdotool imagemagick \
+            libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev
+          python -m pip install --disable-pip-version-check --no-input "Pillow==12.3.0"
+      - name: Build exact unmodified experimental F6 candidate
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          sh build.sh 2>&1 | tee ../../ci/mainv-forced-build.log
+          sha256sum build/TheCabin_NTSC_F6.bin | tee ../../ci/mainv-forced-rom-sha256.txt
+          test "$(sha256sum build/TheCabin_NTSC_F6.bin | cut -d' ' -f1)" = "cd96d4f3bc8f229ac7fadfaaee96f08431d6f7ca00fbc122c30f80f36d43cc4d"
+      - name: Instrument disposable official Stella 6.7.1 with explicitly forced game-state stress
+        run: |
+          set -euo pipefail
+          STELLA_SRC="$RUNNER_TEMP/stella-6.7.1-force-only"
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$STELLA_SRC"
+          test "$(git -C "$STELLA_SRC" rev-parse HEAD)" = "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94"
+          test "$(git -C "$STELLA_SRC" rev-parse HEAD^{tree})" = "c591171609d2d8fc86668b4077b64a5a626cbf0a"
+          python ci/mainv_force_events_patch.py "$STELLA_SRC"
+          git -C "$STELLA_SRC" diff > ci/mainv-forced-stella-only.patch
+          cd "$STELLA_SRC"
+          ./configure 2>&1 | tee "$GITHUB_WORKSPACE/ci/mainv-forced-configure.log"
+          make -j 5 2>&1 | tee "$GITHUB_WORKSPACE/ci/mainv-forced-compile.log"
+          test -x ./stella
+          echo "$STELLA_SRC/stella" > "$GITHUB_WORKSPACE/ci/mainv-forced-executable.txt"
+      - name: Run native TIA with repeated explicitly forced capture/cut and real key presses
+        run: |
+          set -euo pipefail
+          export STELLA_INSTRUMENTED="$(cat ci/mainv-forced-executable.txt)"
+          chmod +x ci/mainv_force_events_run.sh
+          timeout 105s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_force_events_run.sh | tee ci/mainv-forced-runtime-summary.log
+      - name: Check frame count, event transitions and complete raw log
+        run: |
+          set -euo pipefail
+          python ci/mainv_force_events_analyze.py | tee ci/mainv-forced-results.log
+      - name: Upload all evidence (success or failure, no merge)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mainv-native-actual-stella-forced-capture-cut
+          path: |
+            ci/forced-stella/
+            ci/mainv-forced-*.log
+            ci/mainv-forced-*.txt
+            ci/mainv-forced-*.patch
+          if-no-files-found: warn
