@@ -1,0 +1,51 @@
+name: "The Cabin MAIN VI - 60s gameplay recording from immutable ROM (not a test)"
+on:
+  push:
+    branches:
+      - "ci/mainvi-record-gameplay-video-20261108"
+    paths:
+      - "ci/mainvi_record_gameplay_video.sh"
+      - ".github/workflows/mainvi-record-gameplay-video.yml"
+permissions:
+  contents: read
+jobs:
+  gameplay-recording:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Preserve experimental gameplay source and frozen baselines
+        run: |
+          set -euo pipefail
+          git diff --exit-code cf6e7ce6017b54e0c8b0d1d3310818fe4f488ede HEAD -- experiments/ baselines/ docs/ GAME_DESIGN.md
+      - name: Install pinned build dependencies, official packaged Stella 6.7.1 and video capture
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y dasm stella xvfb xauth xdotool ffmpeg libsdl2-2.0-0
+          python -m pip install --disable-pip-version-check --no-input "Pillow==12.3.0"
+          stella -help 2>&1 | head -30 || true
+      - name: Rebuild and identify the exact unchanged 16KB NTSC F6 candidate
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          sh build.sh
+          sha256sum build/TheCabin_NTSC_F6.bin
+          test "$(sha256sum build/TheCabin_NTSC_F6.bin | awk '{print $1}')" = "cd96d4f3bc8f229ac7fadfaaee96f08431d6f7ca00fbc122c30f80f36d43cc4d"
+      - name: Record one minute of native Stella screen with physical key inputs
+        run: |
+          set -euo pipefail
+          chmod +x ci/mainvi_record_gameplay_video.sh
+          timeout 140s xvfb-run -a -s "-screen 0 960x720x24" bash ci/mainvi_record_gameplay_video.sh
+      - name: Upload example video and provenance even if capture fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mainvi-one-minute-actual-stella-gameplay
+          path: ci/mainvi-gameplay-video/
+          if-no-files-found: warn
