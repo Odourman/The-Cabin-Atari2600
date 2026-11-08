@@ -28,6 +28,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update -qq
           sudo apt-get install -y dasm stella xvfb xauth xdotool imagemagick
+          python -m pip install --disable-pip-version-check --no-input "Pillow==12.3.0"
           stella -help > ci/mainv-stella-tia-help.log 2>&1 || true
           grep -E -i -C 1 'dbg\.|debug|script|logexec|logtoconsole' ci/mainv-stella-tia-help.log | head -80 || true
       - name: Rebuild exact locked experiment source
@@ -84,6 +85,7 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           import json,re
+          Path('ci/mainv-tia').mkdir(parents=True,exist_ok=True)
           files=list(Path('ci/mainv-tia').rglob('*'))
           files += list(Path('experiments/alpha1-two-monsters/build').glob('*.output.txt'))
           files=[f for f in files if f.is_file() and f.stat().st_size<5_000_000]
