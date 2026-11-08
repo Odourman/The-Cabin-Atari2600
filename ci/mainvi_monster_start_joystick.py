@@ -15,6 +15,7 @@ lastswitch=-100
 lastx,lasty=None,None
 stuck=0
 ncommands=0
+first_door=None
 start=time.monotonic()
 
 events=out.open("w",newline="")
@@ -48,9 +49,12 @@ try:
         if f>=700 or dead:
             print("controller_exit",{"frame":f,"dead":dead,"hp0":hp0,"hp1":hp1},flush=True)
             break
-        # Before the first monster appears, run away from its scheduled door.
+        # Latch the original first door. Both timers count down:
+        # comparing timer0 against 4 each frame reverses after 16 frames!
+        if first_door is None and hp0==hp1==0:
+            first_door=0 if timer0<timer1 else 1
         if hp0==hp1==0:
-            desired="Right" if timer0==4 else "Left"
+            desired="Right" if first_door==0 else "Left"
         else:
             monsters=[]
             if hp0:monsters.append((mx0,my0))
