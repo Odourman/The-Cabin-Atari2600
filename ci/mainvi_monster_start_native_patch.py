@@ -7,8 +7,8 @@ import sys
 if len(sys.argv)!=2:raise SystemExit("Usage: patch.py STELLA_DIRECTORY")
 f=Path(sys.argv[1])/"src/emucore/tia/TIA.cxx"
 s=f.read_text()
-old="        static_cast<unsigned>(mem[0x6C]));\n  }"
-addition=r'''        static_cast<unsigned>(mem[0x6C]));
+old="static_cast<unsigned>(mem[0x6C]));\n  }"
+addition=r'''static_cast<unsigned>(mem[0x6C]));
     // MAIN VI: enemy positions and girl collision mask, all read-only.
     std::fprintf(stderr,
         "THECABIN_MAINVI_MONSTER_FRAME,%llu,%u,%u,%u,%u,%u,%u,%u\n",
