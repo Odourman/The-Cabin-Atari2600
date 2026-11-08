@@ -1,0 +1,125 @@
+{
+  "schema": "the-cabin-mainvi-vine-geometry-research-only-v1",
+  "status": "visual research concept / NOT implemented in game ROM",
+  "date": "2026-11-08",
+  "source_approved_canon": "The Cabin Swedish Master Spec v1.1 plus later documented choices",
+  "proposed_grid": {
+    "columns": 16,
+    "rows": 12,
+    "shared_playfield": true,
+    "bitset_bytes": 24
+  },
+  "demonstration": {
+    "not_an_emulator": true,
+    "not_a_validated_6800_kernelframe": true,
+    "stella_rom_sha256": "cd96d4f3bc8f229ac7fadfaaee96f08431d6f7ca00fbc122c30f80f36d43cc4d",
+    "real_stella_seconds": 25,
+    "concept_seconds": 35,
+    "frame_rate": 30,
+    "proposed_slow_growth_timelapse": true,
+    "root_source": "inside each black window",
+    "two_vines": true,
+    "no_branches": true,
+    "light_green_capturing_tip": true,
+    "paths": {
+      "top": [
+        [
+          8,
+          0
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          7
+        ]
+      ],
+      "bottom": [
+        [
+          8,
+          11
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          4,
+          6
+        ]
+      ]
+    }
+  },
+  "unverified": [
+    "shared vine identity and ownership",
+    "cut and retraction in shared map",
+    "passage accessibility",
+    "TIA/PF kernel and mixed door timing",
+    "peak stack usage",
+    "sprite flicker and player hazard visibility",
+    "real ROM gameplay with new grid"
+  ],
+  "do_not_promote": true
+}
