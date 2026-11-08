@@ -6,7 +6,7 @@ ROM="$ROOT/experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin"
 OUT="$ROOT/ci/mainvi-monster-start"
 mkdir -p "$OUT"
 export SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy
-THECABIN_TIA_TRACE=1 "$STELLA_INSTRUMENTED" \
+THECABIN_PACE_MONSTER_TEST=1 THECABIN_TIA_TRACE=1 "$STELLA_INSTRUMENTED" \
   -fullscreen 1 -vsync 0 -speed 100 -turbo 0 -video software -autopause 0 \
   -plr.stats 1 -bs F6 -audio.enabled 0 "$ROM" \
   >"$OUT/stella.stdout" 2>"$OUT/tia-and-monster-states.log" &
