@@ -9,9 +9,13 @@
 - Contributor experiment `experimental-the-cabin`: `bd702a3df828bff3ac3b16b5be7082e71a3ac0c2` (unchanged).
 - F6 study baseline `experiment/mainv-captured-vblank-budget-20261108`: `cf6e7ce6017b54e0c8b0d1d3310818fe4f488ede` (unchanged).
 - Archived rebuilt NTSC F6 16,384-byte ROM SHA-256 **as reported by MAIN VI's prior archive byte audit**, *not newly independently recalculated in this handoff*: `cd96d4f3bc8f229ac7fadfaaee96f08431d6f7ca00fbc122c30f80f36d43cc4d`.
-- Later, separate monster-arrival experiment `experiment/mainvi-monster-start-1s-5to10s-20261108` at `d6bfb7c40a8bd0d11a538ad31a6934a3c770da38`; not automatically canonical/approved.
+- Later **explicitly user-decided** start-arrival timing (MAIN VI documented 2026-11-08): first monster approximately 1 second after start; second monster 5–10 seconds after start; the first door is randomized. This later decision supersedes older default start-wait numbers **for this exact aspect**. Implemented only in separate experiment `experiment/mainvi-monster-start-1s-5to10s-20261108` at `d6bfb7c40a8bd0d11a538ad31a6934a3c770da38`. Not merged/promoted or independently verified; existing post-kill respawn waits unchanged.
 - 34 project branches existed at check; PR [#9](https://github.com/Odourman/The-Cabin-Atari2600/pull/9) and [#11](https://github.com/Odourman/The-Cabin-Atari2600/pull/11) remained **open drafts, unmerged**. No Actions runs were `in_progress` or `queued` at the readback.
 - The documentation branch holding this file is **not** a new default/production branch.
+
+## Correction entered 2026-11-09: first/second monster arrivals
+
+The previous handoff incorrectly described the 1-second / 5–10-second start as unapproved. MAIN VI's 2026-11-08 experiment explicitly documents the user's later decision and its scope. This correction does not authorize integration, merge, or independent test results. Source: [MAIN VI monster start experiment](https://github.com/Odourman/The-Cabin-Atari2600/blob/d6bfb7c40a8bd0d11a538ad31a6934a3c770da38/experiments/alpha1-two-monsters/MAINVI_MONSTER_START_2026-11-08.md), [targeted Stella run](https://github.com/Odourman/The-Cabin-Atari2600/actions/runs/42510704687).
 
 ## MAIN VI's last results — evidence boundaries
 
@@ -35,7 +39,7 @@ Based on [MAIN VI's full technical study](https://drive.google.com/file/d/1_Xu72
 - The current five-phase P1 rendering schedule implies potential flicker near **15 Hz per active object** with four contending objects or **12 Hz** with five; this is code-based analytical risk, **not a physical-console measurement**.
 - Extra cartridge RAM (F6SC), altered gameplay limits or visual compromises **require explicit user decisions**.
 
-Canon is the Swedish Master Spec v1.1, questions 1–50 and later explicit user/MAIN decisions. Two slow, connected vines must start at the black top/bottom windows; no silent gameplay maximum length. Girl capture stops movement immediately; three separate button presses free her while the other vine keeps growing. Monster strikes have priority over vine cuts. Door timers begin independently/randomly; a 1-second first-monster test setup is not automatically the official rules.
+Canon is the Swedish Master Spec v1.1, questions 1–50 and later explicit user/MAIN decisions. Two slow, connected vines must start at the black top/bottom windows; no silent gameplay maximum length. Girl capture stops movement immediately; three separate button presses free her while the other vine keeps growing. Monster strikes have priority over vine cuts. Older original door timers and initial waits are superseded **only for first/second game-start arrival timings** by the user's later explicit decision (first ≈1s; second 5–10s, random which door goes first). The implementation remains an unmerged experiment and has only targeted developer verification, not independent full-game PASS.
 
 ## Migration sources, in priority order
 
