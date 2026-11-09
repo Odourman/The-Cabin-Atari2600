@@ -1,0 +1,90 @@
+name: "The Cabin MAIN VI - 3x isolated right-key latency and release in real Stella"
+on:
+  push:
+    branches:
+      - "ci/mainvi-right-key-latency-3x-20261109"
+    paths:
+      - "ci/mainvi_single_right_input_*.py"
+      - ".github/workflows/mainvi-right-key-latency-3x.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: "mainvi-right-key-latency-three-fresh-rom-launches"
+  cancel-in-progress: false
+jobs:
+  right-button-3x:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 19
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Prove F6 gameplay and frozen source unchanged
+        run: |
+          set -euo pipefail
+          BASE=d6bfb7c40a8bd0d11a538ad31a6934a3c770da38
+          git diff --exit-code "$BASE" HEAD -- experiments/alpha1-two-monsters/ baselines/ GAME_DESIGN.md
+          echo "PASS: no game source, game binary, or canonical baseline changes"
+      - name: Static-check new input test and report scripts
+        run: |
+          set -euo pipefail
+          python3 -m py_compile ci/mainvi_single_right_input_trials.py ci/mainvi_single_right_input_analyze.py
+      - name: Install original build and native Stella telemetry toolchain
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y git g++ make pkg-config dasm xvfb xauth xdotool \
+            libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev
+          python -m pip install --disable-pip-version-check --no-input "Pillow==12.3.0"
+      - name: Rebuild immutable 16KB NTSC F6 game cartridge
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          sh build.sh
+          ROM=build/TheCabin_NTSC_F6.bin
+          test "$(wc -c < "$ROM")" -eq 16384
+          EXPECTED=23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5
+          test "$(sha256sum "$ROM" | cut -d' ' -f1)" = "$EXPECTED"
+          mkdir -p ../../ci/mainvi-right-input
+          sha256sum "$ROM" >../../ci/mainvi-right-input/ROM_SHA256.txt
+      - name: Build pinned official Stella 6.7.1 in disposable checkout with READ-ONLY traces
+        run: |
+          set -euo pipefail
+          SRC="$RUNNER_TEMP/stella-mainvi-single-right-input"
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$SRC"
+          test "$(git -C "$SRC" rev-parse HEAD)" = "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94"
+          test "$(git -C "$SRC" rev-parse HEAD^{tree})" = "c591171609d2d8fc86668b4077b64a5a626cbf0a"
+          python ci/mainv_native_state_patch.py "$SRC"
+          python ci/mainvi_monster_start_native_patch.py "$SRC"
+          python ci/mainvi_video_monitor_patch.py "$SRC"
+          git -C "$SRC" diff > ci/mainvi-right-input/read-only-Stella-instrumentation.patch
+          cd "$SRC"
+          ./configure > "$GITHUB_WORKSPACE/ci/mainvi-right-input/stella-configure.log" 2>&1
+          make -j 5 > "$GITHUB_WORKSPACE/ci/mainvi-right-input/stella-compile.log" 2>&1
+          test -x ./stella
+          echo "$SRC/stella" > "$GITHUB_WORKSPACE/ci/mainvi-right-input/stella-path.txt"
+      - name: Execute EXACTLY THREE fresh genuine game launches with one Right press and release each
+        run: |
+          set -euo pipefail
+          STELLA="$(cat ci/mainvi-right-input/stella-path.txt)"
+          ROM="$GITHUB_WORKSPACE/experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin"
+          timeout 85s xvfb-run -a -s "-screen 0 960x720x24" \
+            python3 ci/mainvi_single_right_input_trials.py \
+              "$ROM" "$STELLA" "$GITHUB_WORKSPACE/ci/mainvi-right-input"
+      - name: Independently evaluate first motion, post-release halt and exact NTSC timing in all three trials
+        run: |
+          set -euo pipefail
+          python3 ci/mainvi_single_right_input_analyze.py
+      - name: Preserve all three raw native TIA/RIOT runs and host key timings even on failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mainvi-x11-right-key-down-up-three-trials
+          path: |
+            ci/mainvi-right-input/
+            experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin
+          if-no-files-found: warn
