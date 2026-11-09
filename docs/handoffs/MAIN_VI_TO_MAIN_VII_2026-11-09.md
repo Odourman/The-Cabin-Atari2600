@@ -52,6 +52,14 @@ Canon is the Swedish Master Spec v1.1, questions 1–50 and later explicit user/
 4. [Project Sources 00–07 (historical dated base)](https://drive.google.com/drive/folders/1iawY4f8Ci3M3URC8cqC3ohvFHcKyQDs4)
 5. [Original Swedish Master Spec v1.1](https://drive.google.com/file/d/1ZIA4H784vfvYRlkN-x5nFxulKv--ANry/view), [questions 1–50](https://drive.google.com/file/d/16_plohQ03Vaouj-5VTSN1YQH_--d4scb/view), [open questions](https://drive.google.com/file/d/1eHxXG40P94E433Aijd4ly1KIWKh4gq_N/view)
 
+## MAIN VII preparation package (2026-11-09; drafts, not authorization)
+
+- [03 — Technical integrated-vine analysis](03_TEKNISK_INTEGRATIONSANALYS_VINRANKOR_MAIN_VII_2026-11-09.md): shared grid, cut ownership, F6 128-byte RIOT-RAM, TIA/deadline and test gates.
+- [04 — Prepared Codex implementation task; NOT AUTHORIZED](04_CODEX_UPPDRAG_UTKAST_F6_VINRANKOR_MAIN_VII_2026-11-09.md): proposes exact d6bfb7c4 F6 starting commit to retain user's later monster-start decision, but requires a fresh explicit decision before code changes.
+- [05 — Prepared independent verification plan; NOT ORDERED](05_VERIFICATION_II_TESTPLAN_UTKAST_F6_VINRANKOR_MAIN_VII_2026-11-09.md): no target integrated ROM exists yet, so no actual verification has been performed.
+
+[Google Drive folder with all six documents](https://drive.google.com/drive/folders/1txgNI6OK3uwFNnn_B_LmDhrRyAARbVDO)
+
 ## Gates / what this handoff **does not** authorize
 
 - Do not merge PR #9/#11, promote any experiment, touch official `main` or start new Actions just because this document exists.
