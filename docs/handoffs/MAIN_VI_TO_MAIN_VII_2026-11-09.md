@@ -52,6 +52,14 @@ Canon is the Swedish Master Spec v1.1, questions 1–50 and later explicit user/
 4. [Project Sources 00–07 (historical dated base)](https://drive.google.com/drive/folders/1iawY4f8Ci3M3URC8cqC3ohvFHcKyQDs4)
 5. [Original Swedish Master Spec v1.1](https://drive.google.com/file/d/1ZIA4H784vfvYRlkN-x5nFxulKv--ANry/view), [questions 1–50](https://drive.google.com/file/d/16_plohQ03Vaouj-5VTSN1YQH_--d4scb/view), [open questions](https://drive.google.com/file/d/1eHxXG40P94E433Aijd4ly1KIWKh4gq_N/view)
 
+## NEW USER DECISION – vine-tip safe cooldown/color (2026-11-09)
+
+**Decision, not yet implemented:** After an axe cut, the removed distal vine segment disappears immediately, and the newly exposed tip is harmless and the same dark green as the vine body for approximately 2–3 seconds. Only when it becomes dangerous again does the tip change to light green, in the **same gameplay frame** as its ability to capture. Dark green must never capture; light green always means dangerous. The same rule applies after freeing the girl with three valid button presses. The exact cooldown frame count remains test-tunable. This supplements Master Spec v1.1 §8, and supersedes old F6 implementation behavior for this point.
+
+- **Authoritative dated decision record:** [2026-11-09 vine tip color/recovery decision](../decisions/DECISION_2026-11-09_VINE_TIP_RECOVERY_COLOR.md).
+- **Google Drive canon supplement:** https://docs.google.com/document/d/1IFQUsFNPV9oKLKe5TxQwqAt1_zOHEQhqMAAJaFarSNE/edit
+- This is NOT a new implementation, test, ROM approval or authority to merge. The prepared Codex/verification drafts must respect this rule in their future separately authorized scope.
+
 ## MAIN VII preparation package (2026-11-09; drafts, not authorization)
 
 - [03 — Technical integrated-vine analysis](03_TEKNISK_INTEGRATIONSANALYS_VINRANKOR_MAIN_VII_2026-11-09.md): shared grid, cut ownership, F6 128-byte RIOT-RAM, TIA/deadline and test gates.
