@@ -92,3 +92,66 @@ r'''  myFrontBufferScanlines = scanlinesLastFrame();
   }''')
 tia.write_text(s)
 print(f"PATCHED {eh} and {tia}; no game-source modifications")
+
+# Second-stage remediation: Stella's UI poll was only called at f=0 and f=50
+# in the first true 50-frame trace. Thus, GUI/EventHandler input is too coarse.
+# Model a physical digital joystick on the controller's read side instead:
+# SWCHA -> Controller::read(DigitalPin) and INPT4 -> same DigitalPin::Six.
+control = root / "src/emucore/Control.cxx"
+s = control.read_text()
+s = replace_one(s, '#include "Control.hxx"',
+                '#include <cstdlib>\n#include <cstring>\n#include "TIA.hxx"\n#include "Control.hxx"')
+s = replace_one(s,
+'''bool Controller::read(DigitalPin pin)
+{
+  return getPin(pin);
+}''',
+r'''bool Controller::read(DigitalPin pin)
+{
+  // Deterministic test-only virtual left joystick in original Stella hardware
+  // read path. No ROM/RAM writes and no dependence on UI polling frequency.
+  const char* which = std::getenv("PACHINKO_CASE");
+  if (which && myJack == Jack::Left)
+  {
+    const uInt32 frame = mySystem.tia().frameCount();
+    const bool held = frame >= 10 && frame < 22;
+    const bool right = held && (!std::strcmp(which, "R") ||
+                                !std::strcmp(which, "RF") ||
+                                !std::strcmp(which, "RESET"));
+    const bool left = held && !std::strcmp(which, "L");
+    const bool up = held && !std::strcmp(which, "U");
+    const bool down = held && !std::strcmp(which, "D");
+    const bool fire = held && (!std::strcmp(which, "F") ||
+                               !std::strcmp(which, "RF"));
+    switch (pin)
+    {
+      case DigitalPin::One: return !up;
+      case DigitalPin::Two: return !down;
+      case DigitalPin::Three: return !left;
+      case DigitalPin::Four: return !right;
+      case DigitalPin::Six: return !fire;
+      default: break;
+    }
+  }
+  return getPin(pin);
+}''')
+control.write_text(s)
+
+# GAME RESET is a console switch rather than a joystick pin. The temporary
+# virtual switch driver supplies the low SWCHB bit only when the ROM reads it.
+# It never edits CPU RAM, cartridge data, timer counters, or official source.
+riot = root / "src/emucore/M6532.cxx"
+s = riot.read_text()
+s = replace_one(s, '#include "M6532.hxx"',
+                '#include <cstdlib>\n#include <cstring>\n#include "TIA.hxx"\n#include "M6532.hxx"')
+s = replace_one(s,
+'''      return (myOutB | ~myDDRB) & (myConsole.switches().read() | myDDRB);''',
+r'''      const uInt8 swchb = (myOutB | ~myDDRB) &
+                            (myConsole.switches().read() | myDDRB);
+      const char* which = std::getenv("PACHINKO_CASE");
+      const uInt32 frame = mySystem->tia().frameCount();
+      if (which && !std::strcmp(which, "RESET") && frame >= 24 && frame < 26)
+        return swchb & 0xFE;
+      return swchb;''')
+riot.write_text(s)
+print("PATCHED virtual physical controller and console reset port")
