@@ -49,6 +49,13 @@ Gör en reproducerbar första checkpoint med exakt fönster-/dörr-/rankkontrakt
 Registrera en separat test som explicit placerar DEN ÖVRE rankans segment på en tidigare nedre regionrad och DEN NEDRE på en tidigare övre regionrad; slå med yxan där. Detta är bästa diskriminerande testet för den hittills hårdkodade rad=>ägare-kopplingen.
 Kräv visuell/collision-synkronisering och rätt ägare även på dörrbandets delade PF1R-skrivningar. Maskera inte förlorad dörrgrafik som godkänt rankrendering.
 Ingen ny PAL/hårdvaru-PASS och inget officiellt nytt Steg 3C utan oberoende verifiering och separat MAIN-/användarbeslut.
+8. EFTERKONTROLL AV PF1-HÖGER OCH MINSTA RASTERBUDGET – 2026-11-09
+Källor vid samma SHA d6bfb7c4: src/tables.inc, src/generate.py, src/raster.py, evidence/raster_plan.json, src/vines.inc.
+- Byteprov direkt ur tabellerna: DoorTable1 0,0,7,7; DoorTable4 0,0,0,0; DoorTable7 0,0,0,0. Rankkolumnerna c12 och c13 i src/generate.py använder ColMask=$80 respektive $40. Alla dörrbyte AND $C0 = 0. Bitvis kombination av aktiva dörr- och rankbitar utan geometrisk kollision är därför en MÖJLIG optimeringsväg för dessa celler.
+- Raderna 87–104 är mittkärna med cap=59, start=3; den befintliga schemaläggaren har GRP0 8 cykler. Med FÖRESLAGNA dynamiska dörr+rank-källor i samtliga sex PF-register är minimikostnaden PF0-vänster 5 + PF1-vänster 7 + PF2-vänster 7 + PF0-höger 7 + PF1-höger 7 + PF2-höger 7 = 40, plus GRP0 8 och två COLUPF à 5 = 10. Med start c3 når man tidigast c61, alltså TVÅ cykler för sent för c59 innan övervägande av enskilda skrivfönster. Detta är ett matematiskt motexempel mot NAIV kombination i aktuell scheduler, inte mot optimerad Atari-implementation.
+- Detta kräver optimerad kod/andra källa/förladdning eller annan verifierad rasterstrategi. Enbart OR av PF1R-värden löser inte tidsgränsen. Kontrollera att värden byggs och uppdateras vid rätt rank- och dörrgränser.
+- Ägarskap: en occupancy-bitkarta lagrar bara om en cell är belagd, inte vilken ranka som äger den. Utan ett ägarformat måste algoritmen härleda ägarskap (t.ex. via uppmätt rotansluten väg) på en tid som tillåter OMEDELBART snitt. Ett extra andra 16x13-bytepars ägarfält skulle ensamt ta ytterligare 26 bytes och överskrida dagens RAM-budget utan omfördelning. Ingen metod är ännu bevisad i ROM.
+- Ingen 6502-byte eller RAM har ändrats, och ingen emulator/profilering har utförts i denna kontroll.
 KÄLLFILER (pinnade till samma SHA)
 https://github.com/Odourman/The-Cabin-Atari2600/blob/d6bfb7c40a8bd0d11a538ad31a6934a3c770da38/experiments/alpha1-two-monsters/src/generate.py
 https://github.com/Odourman/The-Cabin-Atari2600/blob/d6bfb7c40a8bd0d11a538ad31a6934a3c770da38/experiments/alpha1-two-monsters/src/vines.inc
