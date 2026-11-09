@@ -57,6 +57,7 @@ Canon is the Swedish Master Spec v1.1, questions 1–50 and later explicit user/
 - [03 — Technical integrated-vine analysis](03_TEKNISK_INTEGRATIONSANALYS_VINRANKOR_MAIN_VII_2026-11-09.md): shared grid, cut ownership, F6 128-byte RIOT-RAM, TIA/deadline and test gates.
 - [04 — Prepared Codex implementation task; NOT AUTHORIZED](04_CODEX_UPPDRAG_UTKAST_F6_VINRANKOR_MAIN_VII_2026-11-09.md): proposes exact d6bfb7c4 F6 starting commit to retain user's later monster-start decision, but requires a fresh explicit decision before code changes.
 - [05 — Prepared independent verification plan; NOT ORDERED](05_VERIFICATION_II_TESTPLAN_UTKAST_F6_VINRANKOR_MAIN_VII_2026-11-09.md): no target integrated ROM exists yet, so no actual verification has been performed.
+- [06 — Read-only pre-Codex code preflight](06_MAIN_VII_PRE_CODEX_KODKONTROLL_2026-11-09.md): exact grid/8-bit mapping math, PF1R door-band register conflict, M1 root overlap, ownership-of-cut and RAM/stack limits; 04 and 05 were amended accordingly.
 
 [Google Drive folder with all six documents](https://drive.google.com/drive/folders/1txgNI6OK3uwFNnn_B_LmDhrRyAARbVDO)
 
