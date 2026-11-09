@@ -80,7 +80,9 @@ def run_trial(i):
             time.sleep(.025)
         if not wid:raise RuntimeError("No visible Stella window + native frame within 6.5s")
         # Guarantee all injected XTEST key events address Stella, not a terminal.
-        command("xdotool","windowactivate","--sync",wid,timeout=4)
+        # Xvfb has NO EWMH window manager: windowactivate fails with
+        # "_NET_ACTIVE_WINDOW unsupported" before any key can be sent.
+        # XSetInputFocus via windowfocus works directly on mapped X11 windows.
         command("xdotool","windowfocus","--sync",wid,timeout=4)
         focus=command("xdotool","getwindowfocus")
         event("window_focused",window_id=wid,focused_id=focus,
