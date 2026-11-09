@@ -1,0 +1,79 @@
+name: "THE CABIN Pachinko - 24 observed ROM sessions via native input"
+on:
+  push:
+    branches: ["ci/pachinko-rom-population-20261109"]
+    paths:
+      - ".github/workflows/pachinko-rom-population.yml"
+      - "ci/pachinko_population_run.py"
+      - "ci/pachinko_population_patch.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: the-cabin-pachinko-24-sessions-20261109
+  cancel-in-progress: true
+jobs:
+  population:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Prove no game code or immutable cartridge changed
+        run: |
+          set -euo pipefail
+          git diff --exit-code d6bfb7c40a8bd0d11a538ad31a6934a3c770da38 HEAD -- experiments/alpha1-two-monsters/ baselines/ GAME_DESIGN.md
+          python3 -m py_compile ci/pachinko_native_input_patch.py ci/pachinko_population_patch.py ci/pachinko_population_run.py
+          mkdir -p ci/pachinko-population-results
+      - name: Install original build and native emulator toolchain
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y git g++ make pkg-config dasm xvfb xauth libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev
+          python3 -m pip install --disable-pip-version-check --no-input "Pillow==12.3.0"
+      - name: Rebuild and SHA-check immutable exact 16KB NTSC F6 ROM
+        run: |
+          set -euo pipefail
+          (cd experiments/alpha1-two-monsters && sh build.sh)
+          ROM="experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin"
+          test "$(wc -c < "$ROM")" -eq 16384
+          echo "23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5  $ROM" | sha256sum -c
+          sha256sum "$ROM" > ci/pachinko-population-results/ROM_SHA256.txt
+      - name: Build pinned Stella 6.7.1 with frame-synced virtual left controller only
+        run: |
+          set -euo pipefail
+          SRC="$RUNNER_TEMP/stella-pachinko-population"
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$SRC"
+          test "$(git -C "$SRC" rev-parse HEAD)" = "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94"
+          test "$(git -C "$SRC" rev-parse HEAD^{tree})" = "c591171609d2d8fc86668b4077b64a5a626cbf0a"
+          python3 ci/pachinko_native_input_patch.py "$SRC"
+          python3 ci/pachinko_population_patch.py "$SRC"
+          git -C "$SRC" diff > ci/pachinko-population-results/stella-instrumentation-only.patch
+          (cd "$SRC" && ./configure) > ci/pachinko-population-results/stella-configure.log 2>&1
+          (cd "$SRC" && make -j 5) > ci/pachinko-population-results/stella-compile.log 2>&1
+          test -x "$SRC/stella"
+          echo "$SRC/stella" > ci/pachinko-population-results/stella-executable.txt
+      - name: Run 24 genuine, time-limited ROM sessions, capture every native frame and actual RIOT lines
+        run: |
+          set -euo pipefail
+          OUT="$GITHUB_WORKSPACE/ci/pachinko-population-results"
+          STELLA="$(cat "$OUT/stella-executable.txt")"
+          ROM="$GITHUB_WORKSPACE/experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin"
+          timeout 630s xvfb-run -a -s "-screen 0 960x720x24" \
+            python3 ci/pachinko_population_run.py "$ROM" "$STELLA" "$OUT"
+      - name: Preserve all raw authentic TIA/RIOT frame logs and analyses on success or failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-cabin-pachinko-24-native-rom-sessions
+          path: |
+            ci/pachinko-population-results/
+            ci/pachinko_population_patch.py
+            ci/pachinko_population_run.py
+            ci/pachinko_native_input_patch.py
+            experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin
+          if-no-files-found: warn
