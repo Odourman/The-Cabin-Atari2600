@@ -1,0 +1,76 @@
+name: "THE CABIN Pachinko - native RIOT/TIA joystick FIRE input pilot"
+on:
+  push:
+    branches: ["ci/pachinko-native-input-20261109"]
+    paths:
+      - ".github/workflows/pachinko-native-input.yml"
+      - "ci/pachinko_native_input_patch.py"
+      - "ci/pachinko_native_input_run.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: the-cabin-pachinko-native-input-20261109
+  cancel-in-progress: false
+jobs:
+  native-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Prove gameplay source and original ROM unchanged versus immutable F6 candidate
+        run: |
+          set -euo pipefail
+          git diff --exit-code d6bfb7c40a8bd0d11a538ad31a6934a3c770da38 HEAD -- experiments/alpha1-two-monsters/ baselines/ GAME_DESIGN.md
+          python3 -m py_compile ci/pachinko_native_input_patch.py ci/pachinko_native_input_run.py
+          mkdir -p ci/pachinko-native-input-artifacts
+      - name: Install exact build dependencies on disposable GitHub runner
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y git g++ make pkg-config dasm xvfb xauth libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev
+          python3 -m pip install --disable-pip-version-check --no-input "Pillow==12.3.0"
+      - name: Build original ROM source, compare exact bytes by SHA-256
+        run: |
+          set -euo pipefail
+          (cd experiments/alpha1-two-monsters && sh build.sh)
+          ROM="experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin"
+          test "$(wc -c < "$ROM")" -eq 16384
+          echo "23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5  $ROM" | sha256sum -c
+          sha256sum "$ROM" > ci/pachinko-native-input-artifacts/ROM_SHA256.txt
+      - name: Build pinned official Stella 6.7.1 with isolated native EventHandler control
+        run: |
+          set -euo pipefail
+          SRC="$RUNNER_TEMP/stella-pachinko-native"
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$SRC"
+          test "$(git -C "$SRC" rev-parse HEAD)" = "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94"
+          test "$(git -C "$SRC" rev-parse HEAD^{tree})" = "c591171609d2d8fc86668b4077b64a5a626cbf0a"
+          python3 ci/pachinko_native_input_patch.py "$SRC"
+          git -C "$SRC" diff > ci/pachinko-native-input-artifacts/stella-test-only.patch
+          (cd "$SRC" && ./configure) > ci/pachinko-native-input-artifacts/stella-configure.log 2>&1
+          (cd "$SRC" && make -j 5) > ci/pachinko-native-input-artifacts/stella-compile.log 2>&1
+          test -x "$SRC/stella"
+          "$SRC/stella" -help > ci/pachinko-native-input-artifacts/stella-help.txt 2>&1 || true
+          echo "$SRC/stella" > ci/pachinko-native-input-artifacts/stella-executable.txt
+      - name: Run ten fresh RIGHT replays and direction FIRE reset controls in real Stella
+        run: |
+          set -euo pipefail
+          OUT="$GITHUB_WORKSPACE/ci/pachinko-native-input-artifacts"
+          STELLA="$(cat "$OUT/stella-executable.txt")"
+          ROM="$GITHUB_WORKSPACE/experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin"
+          timeout 270s xvfb-run -a -s "-screen 0 960x720x24" \
+            python3 ci/pachinko_native_input_run.py "$ROM" "$STELLA" "$OUT"
+      - name: Preserve all raw RIOT/TIA samples and input sequences even on FAIL
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-cabin-pachinko-native-input-pilot
+          path: |
+            ci/pachinko-native-input-artifacts/
+            ci/pachinko_native_input_patch.py
+            ci/pachinko_native_input_run.py
+            experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin
+          if-no-files-found: warn
