@@ -104,7 +104,7 @@ jobs:
               "$STELLA" -fullscreen 1 -vsync 0 -speed 100 -turbo 0 \
               -video software -autopause 0 -plr.ramrandom 0 \
               -bs F6 -audio.enabled 0 "$ROM" \
-              2> "ci/f650-hstrip-native/$mode.stderr.log"
+              > "ci/f650-hstrip-native/$mode.stderr.log" 2>&1
           done
           python3 - <<'PY'
           import collections,hashlib,json,pathlib
@@ -129,12 +129,16 @@ jobs:
             "baseline_f650_lines":int(old[650][0]),"candidate_f650_lines":int(new[650][0]),
             "world_mismatch_count":len(world_deltas),"first_world_mismatch":world_deltas[:12],
             "scanline_mismatches":line_deltas,
+            "gate":"F650_262_NOT_MET" if int(new[650][0])!=262 else "F650_262_PASS",
+            "source_capture":"both Stella stdout and stderr redirected into archived raw log",
             "normal_frames_candidate":sum(int(new[i][0])==262 for i in range(2,701)),
             "all_normal_candidate_262":all(int(new[i][0])==262 for i in range(2,701)),
             "limits":"Developer experiment only; neither instant-cut nor color/capture cooldown implemented."}
           (folder/"native_f650_comparison.json").write_text(json.dumps(result,indent=2)+"\n")
           print(json.dumps(result,indent=2))
           assert not world_deltas,"Candidate changed game world; invalid mask equivalence"
+          assert int(new[650][0])<=int(old[650][0]),"Candidate worsened f650 frame length"
+          # A valid scoped PoC can pass while reporting that 262-line final gate remains unmet.
           PY
       - name: Preserve full isolated developer evidence, including on failure
         if: always()
