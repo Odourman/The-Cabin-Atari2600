@@ -1,0 +1,77 @@
+name: "THE CABIN - isolated F650 HStrip mask feasibility (not promoted)"
+on:
+  push:
+    branches: ["experiment/mainvii-f650-hstrip-feasibility-20261110"]
+    paths:
+      - "experiments/alpha1-two-monsters/src/vines.inc"
+      - "ci/f650_hstrip_cpu_equivalence.py"
+      - ".github/workflows/mainvii-f650-hstrip-feasibility.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-differential:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Ensure scope is only isolated source and tests, no main or canon modifications
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=d6bfb7c40a8bd0d11a538ad31a6934a3c770da38
+          git diff --exit-code "$BASE" HEAD -- baselines/ docs/ GAME_DESIGN.md experiments/alpha1-combat-sandbox/
+          echo "Changed paths:"
+          git diff --name-only "$BASE" HEAD
+          test "$(git diff --name-only "$BASE" HEAD | grep -vE '^(experiments/alpha1-two-monsters/src/vines.inc|ci/f650_hstrip_cpu_equivalence.py|.github/workflows/mainvii-f650-hstrip-feasibility.yml)$' | wc -l)" -eq 0
+          python3 -m py_compile ci/f650_hstrip_cpu_equivalence.py
+      - name: Install disposable assembler and CPU emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y dasm
+          python3 -m pip install --disable-pip-version-check --no-input "py65==1.2.0" "Pillow==12.3.0"
+      - name: Build unchanged pinned F6 and isolated experiment separately
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE=d6bfb7c40a8bd0d11a538ad31a6934a3c770da38
+          git worktree add --detach "$RUNNER_TEMP/cabin-original" "$BASE"
+          (cd "$RUNNER_TEMP/cabin-original/experiments/alpha1-two-monsters" && sh build.sh)
+          OLD="$RUNNER_TEMP/cabin-original/experiments/alpha1-two-monsters/build"
+          echo "23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5  $OLD/TheCabin_NTSC_F6.bin" | sha256sum -c
+          (cd experiments/alpha1-two-monsters && sh build.sh)
+          NEW="experiments/alpha1-two-monsters/build"
+          test "$(wc -c < "$NEW/TheCabin_NTSC_F6.bin")" -eq 16384
+          sha256sum "$OLD/bank2.bin" "$NEW/bank2.bin"
+          sha256sum "$NEW/TheCabin_NTSC_F6.bin" > ci/f650-hstrip-experimental-rom-sha256.txt
+          cat ci/f650-hstrip-experimental-rom-sha256.txt
+          cp "$OLD/bank2.sym" ci/f650-hstrip-base-bank2.sym
+          cp "$OLD/bank2.lst" ci/f650-hstrip-base-bank2.lst
+          cp "$NEW/bank2.lst" ci/f650-hstrip-candidate-bank2.lst
+          cp "$NEW/bank2.sym" ci/f650-hstrip-candidate-bank2.sym
+      - name: Compare original and candidate actual 6502 obstruction routines
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 ci/f650_hstrip_cpu_equivalence.py \
+            "$RUNNER_TEMP/cabin-original/experiments/alpha1-two-monsters/build" \
+            "experiments/alpha1-two-monsters/build" \
+            | tee ci/f650-hstrip-equivalence.log
+      - name: Preserve full isolated developer evidence, including on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: the-cabin-mainvii-f650-hstrip-cpu-equivalence
+          path: |
+            ci/f650-hstrip-*
+            ci/f650_hstrip_cpu_equivalence.py
+            experiments/alpha1-two-monsters/build/bank2.bin
+            experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin
+          if-no-files-found: warn
