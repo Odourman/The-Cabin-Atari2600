@@ -164,34 +164,44 @@ TestColRow
         lda Temp3
         jmp TestCell
 HStrip
-        ; Row at pixel y=A, columns covering V0..V0+7.
+        ; EXPERIMENTAL: evaluate exactly the existing 0/4/7 pixel probes by
+        ; reusing the three AxePresence byte masks. No new lookup table or RAM.
+        ; This is a mask-equivalent fast path, NOT the final instant-cut logic.
         tay
         lda RowOfY,y
         cmp #10
         bcs StripNone
         sta Temp3
-        ldy V0
-        lda ColOfX,y
-        ldy Temp3
-        jsr TestCell
-        bne StripHit
+        ; AxePresence covers exactly X=40..103. For X<40, even X+7
+        ; misses the first vine cell (x=48); for X>=104 all miss.
+        txa
+        pha
         lda V0
-        clc
-        adc #4
-        tay
-        lda ColOfX,y
+        sec
+        sbc #40
+        cmp #64
+        bcs HStripMaskMiss
+        tax
         ldy Temp3
-        jsr TestCell
-        bne StripHit
-        lda V0
-        clc
-        adc #7
+        lda Row3,y
         tay
-        lda ColOfX,y
-        ldy Temp3
-        jsr TestCell
-        bne StripHit
-        beq StripNone
+        lda VineMap,y
+        and AxePresence0,x
+        bne HStripMaskHit
+        lda VineMap+1,y
+        and AxePresence1,x
+        bne HStripMaskHit
+        lda VineMap+2,y
+        and AxePresence2,x
+        beq HStripMaskMiss
+HStripMaskHit
+        pla
+        tax
+        jmp StripHit
+HStripMaskMiss
+        pla
+        tax
+        jmp StripNone
 
 ; ------------------------------------------------------------ cell access
 TestCell
