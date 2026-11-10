@@ -1,0 +1,83 @@
+name: "THE CABIN Pachinko - f650 CPU timing trace, read-only ROM"
+on:
+  push:
+    branches: ["ci/pachinko-f650-timing-diagnostics-20261110"]
+    paths:
+      - ".github/workflows/pachinko-f650-timing.yml"
+      - "ci/pachinko_f650_trace_patch.py"
+      - "ci/pachinko_f650_trace_run.py"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: the-cabin-pachinko-f650-isolated
+  cancel-in-progress: true
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Prove no changes to the pinned game source or ROM
+        run: |
+          set -euo pipefail
+          git diff --exit-code d6bfb7c40a8bd0d11a538ad31a6934a3c770da38 HEAD -- experiments/alpha1-two-monsters/ baselines/ GAME_DESIGN.md
+          python3 -m py_compile ci/pachinko_native_input_patch.py ci/pachinko_population_patch.py ci/pachinko_f650_trace_patch.py ci/pachinko_f650_trace_run.py
+          mkdir -p ci/pachinko-f650-diagnostic-results
+      - name: Install disposable compiler and emulator toolchain
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y git g++ make pkg-config dasm xvfb xauth libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev
+          python3 -m pip install --disable-pip-version-check --no-input "Pillow==12.3.0"
+      - name: Rebuild immutable F6 game and verify its exact SHA256
+        run: |
+          set -euo pipefail
+          (cd experiments/alpha1-two-monsters && sh build.sh)
+          ROM="experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin"
+          test "$(wc -c < "$ROM")" -eq 16384
+          echo "23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5  $ROM" | sha256sum -c
+          sha256sum "$ROM" > ci/pachinko-f650-diagnostic-results/ROM_SHA256.txt
+          cp experiments/alpha1-two-monsters/build/bank0.sym ci/pachinko-f650-diagnostic-results/bank0.sym
+          cp experiments/alpha1-two-monsters/build/bank2.sym ci/pachinko-f650-diagnostic-results/bank2.sym
+      - name: Instrument disposable, pinned official Stella 6.7.1 PC and RIOT timer tracing
+        run: |
+          set -euo pipefail
+          SRC="$RUNNER_TEMP/stella-pachinko-f650"
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$SRC"
+          test "$(git -C "$SRC" rev-parse HEAD)" = "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94"
+          test "$(git -C "$SRC" rev-parse HEAD^{tree})" = "c591171609d2d8fc86668b4077b64a5a626cbf0a"
+          python3 ci/pachinko_native_input_patch.py "$SRC"
+          python3 ci/pachinko_population_patch.py "$SRC"
+          python3 ci/pachinko_f650_trace_patch.py "$SRC"
+          git -C "$SRC" diff > ci/pachinko-f650-diagnostic-results/disposable-stella-trace.patch
+          (cd "$SRC" && ./configure) > ci/pachinko-f650-diagnostic-results/stella-configure.log 2>&1
+          (cd "$SRC" && make -j 5) > ci/pachinko-f650-diagnostic-results/stella-compile.log 2>&1
+          test -x "$SRC/stella"
+          echo "$SRC/stella" > ci/pachinko-f650-diagnostic-results/stella-executable.txt
+      - name: Reproduce exact old game RNG and time f650 CPU instructions
+        run: |
+          set -euo pipefail
+          OUT="$GITHUB_WORKSPACE/ci/pachinko-f650-diagnostic-results"
+          STELLA="$(cat "$OUT/stella-executable.txt")"
+          ROM="$GITHUB_WORKSPACE/experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin"
+          timeout 240s xvfb-run -a -s "-screen 0 960x720x24" \
+            python3 ci/pachinko_f650_trace_run.py "$ROM" "$STELLA" "$OUT"
+      - name: Preserve complete diagnostic artifact even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pachinko-f650-6507-PC-cycle-and-RIOT-timer
+          path: |
+            ci/pachinko-f650-diagnostic-results/
+            ci/pachinko_native_input_patch.py
+            ci/pachinko_population_patch.py
+            ci/pachinko_f650_trace_patch.py
+            ci/pachinko_f650_trace_run.py
+            experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin
+          if-no-files-found: warn
