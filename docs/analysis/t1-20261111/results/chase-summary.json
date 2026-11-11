@@ -1,0 +1,74 @@
+{
+  "scope": "Actual old Combat/DirStrip CPU fixture on synthetically initialized static terrain; no native TIA/RIOT timing or full-game reachability proof. Rand is only forced during fixture terrain construction, not during the 1024 chase updates.",
+  "rom_sha256": "23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5",
+  "body": [
+    8,
+    12
+  ],
+  "top_vine_legacy_cells": [
+    [
+      8,
+      0
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      8,
+      4
+    ]
+  ],
+  "other_vine_legacy_cells": [
+    [
+      8,
+      9
+    ]
+  ],
+  "monster_start": [
+    64,
+    62
+  ],
+  "girl_fixed_goal": [
+    96,
+    62
+  ],
+  "monster_HP": 5,
+  "monster_speed": 127,
+  "updates": 1024,
+  "terrain_component_sizes": [
+    8105
+  ],
+  "cardinal_shortest_path_pixels": 80,
+  "goal_reached": false,
+  "observed_x_range": [
+    64,
+    72
+  ],
+  "observed_y_range": [
+    56,
+    69
+  ],
+  "steering_subsystem_cycle": {
+    "first_update": 272,
+    "repeat_update": 784,
+    "period_updates": 512,
+    "state": [
+      72,
+      62,
+      0,
+      240,
+      0,
+      0
+    ]
+  },
+  "cycle_ignores_other_world_state": true
+}

@@ -1,0 +1,268 @@
+{
+  "scope": "Future shared-grid host fixture using the OLD root-bypass semantics. Assumes the lower bitmap root can be cut/absent and regrown, as existing code permits. Not a reset/LFSR/cooldown-timing reachability proof; not a canon-permitted clearance exemption.",
+  "grid": "hybrid4x8",
+  "h_margin_px": 12,
+  "v_margin_px": 16,
+  "old_source_branch": "TryGrow empty-tip branch (before GrowFromTip) jumps directly to GrowPlace, bypassing TestCell/Clearance",
+  "root_wall_exception_must_not_exempt_other_vine_clearance": true,
+  "ordinary_root_clearance_would_accept": false,
+  "gap_after_regrowth_px": 8,
+  "actor_height_px": 12,
+  "stages": [
+    {
+      "stage": "both_roots_upper_to_row9",
+      "paths": [
+        [
+          [
+            13,
+            0
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            13,
+            7
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            13,
+            9
+          ]
+        ],
+        [
+          [
+            13,
+            12
+          ]
+        ]
+      ],
+      "topology": {
+        "component_sizes": [
+          7709
+        ],
+        "free_anchors": 7709,
+        "left_spawn_component": 0,
+        "right_spawn_component": 0,
+        "center_component": -1,
+        "left_close_zone_free_anchors": 58,
+        "right_close_zone_free_anchors": 58
+      }
+    },
+    {
+      "stage": "lower_root_cut",
+      "paths": [
+        [
+          [
+            13,
+            0
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            13,
+            7
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            13,
+            9
+          ]
+        ],
+        []
+      ],
+      "topology": {
+        "component_sizes": [
+          7797
+        ],
+        "free_anchors": 7797,
+        "left_spawn_component": 0,
+        "right_spawn_component": 0,
+        "center_component": -1,
+        "left_close_zone_free_anchors": 58,
+        "right_close_zone_free_anchors": 58
+      }
+    },
+    {
+      "stage": "upper_advances_one_cell_during_absence",
+      "paths": [
+        [
+          [
+            13,
+            0
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            13,
+            7
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            13,
+            9
+          ],
+          [
+            13,
+            10
+          ]
+        ],
+        []
+      ],
+      "topology": {
+        "component_sizes": [
+          7709
+        ],
+        "free_anchors": 7709,
+        "left_spawn_component": 0,
+        "right_spawn_component": 0,
+        "center_component": -1,
+        "left_close_zone_free_anchors": 58,
+        "right_close_zone_free_anchors": 58
+      }
+    },
+    {
+      "stage": "lower_root_returns_with_old_bypass",
+      "paths": [
+        [
+          [
+            13,
+            0
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            13,
+            6
+          ],
+          [
+            13,
+            7
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            13,
+            9
+          ],
+          [
+            13,
+            10
+          ]
+        ],
+        [
+          [
+            13,
+            12
+          ]
+        ]
+      ],
+      "topology": {
+        "component_sizes": [
+          4005,
+          3649
+        ],
+        "free_anchors": 7654,
+        "left_spawn_component": 0,
+        "right_spawn_component": 1,
+        "center_component": -1,
+        "left_close_zone_free_anchors": 58,
+        "right_close_zone_free_anchors": 58
+      }
+    }
+  ]
+}

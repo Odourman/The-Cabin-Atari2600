@@ -1,0 +1,92 @@
+[
+  {
+    "vine": 0,
+    "other_root_present": false,
+    "normal_target_cells": 180,
+    "constructively_reached": 180,
+    "no_witness_found": [],
+    "not_an_unreachability_proof_for_unfound": true
+  },
+  {
+    "vine": 1,
+    "other_root_present": false,
+    "normal_target_cells": 180,
+    "constructively_reached": 180,
+    "no_witness_found": [],
+    "not_an_unreachability_proof_for_unfound": true
+  },
+  {
+    "vine": 0,
+    "other_root_present": true,
+    "normal_target_cells": 180,
+    "constructively_reached": 173,
+    "no_witness_found": [
+      [
+        10,
+        10
+      ],
+      [
+        11,
+        10
+      ],
+      [
+        12,
+        10
+      ],
+      [
+        13,
+        10
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        15,
+        10
+      ],
+      [
+        16,
+        10
+      ]
+    ],
+    "not_an_unreachability_proof_for_unfound": true
+  },
+  {
+    "vine": 1,
+    "other_root_present": true,
+    "normal_target_cells": 180,
+    "constructively_reached": 173,
+    "no_witness_found": [
+      [
+        10,
+        2
+      ],
+      [
+        11,
+        2
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        14,
+        2
+      ],
+      [
+        15,
+        2
+      ],
+      [
+        16,
+        2
+      ]
+    ],
+    "not_an_unreachability_proof_for_unfound": true
+  }
+]

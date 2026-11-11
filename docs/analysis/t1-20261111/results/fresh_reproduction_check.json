@@ -1,0 +1,57 @@
+{
+  "all_ten_principal_artifacts_byte_identical": true,
+  "files": [
+    {
+      "file": "geometry_results.json",
+      "sha256": "70ff225ac07ec78389df8c7d81e2d675cdf9ba4da0ea75811c0e46a6a2aab54f",
+      "byte_identical_after_fresh_extraction": true
+    },
+    {
+      "file": "constructive_coverage.json",
+      "sha256": "3e570d91dc8f5c331dcb0395952bdb02630009ab597b0fa046a173ddfa90346a",
+      "byte_identical_after_fresh_extraction": true
+    },
+    {
+      "file": "artwork_pixel_runs.json",
+      "sha256": "1983ec1521317b6d76e2ce081e73ee7e7231732d32d6dc8967a41ec2e416ed68",
+      "byte_identical_after_fresh_extraction": true
+    },
+    {
+      "file": "wall_envelopes.json",
+      "sha256": "d4ef0c32684dbed499b9b13f834dd8f0517573e9c7d5206d4766c638d4f08004",
+      "byte_identical_after_fresh_extraction": true
+    },
+    {
+      "file": "existing_chase_probe.json",
+      "sha256": "0d1ba2b062c44de70565d9e784fc92b324080d293381866defbbeb06a81617b6",
+      "byte_identical_after_fresh_extraction": true
+    },
+    {
+      "file": "root_regrowth_probe.json",
+      "sha256": "301373c53716c03fa0635e75321a01aecfbd774c4c3d6ff9101a223e79b9a649",
+      "byte_identical_after_fresh_extraction": true
+    },
+    {
+      "file": "input_verification.json",
+      "sha256": "8151354fefe3072c154aaf6d4b5fbb23a50e2793de3758dc118dad156270c053",
+      "byte_identical_after_fresh_extraction": true
+    },
+    {
+      "file": "shared_crossing_fixture.svg",
+      "sha256": "c322727b808c888eb7c2792c68df1493dc8ac7f13b56cd8f2fc765958e15d293",
+      "byte_identical_after_fresh_extraction": true
+    },
+    {
+      "file": "naive_4px_clearance_failure.svg",
+      "sha256": "8c2e7e2c5983dfabb6c96f228edacbcf3e47ec5c3a3bd6fe29c8d4df8f3438a5",
+      "byte_identical_after_fresh_extraction": true
+    },
+    {
+      "file": "root_regrowth_failure.svg",
+      "sha256": "b77bcea4874a7dc810e6f0330e4827ddd3e026fad209eaf8a04e67c652f9a314",
+      "byte_identical_after_fresh_extraction": true
+    }
+  ],
+  "temporary_input_archive_sha256": "ff492f02ed6bdf525e9bd5fc8e439dbc10c9c1880b1b7eed69ff8cec09b00d02",
+  "scope": "Fresh extraction, identical dependencies, all five host scripts successful; no game ROM assembly or Stella run."
+}

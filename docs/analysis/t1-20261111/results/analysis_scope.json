@@ -1,0 +1,16 @@
+{
+  "executed": "T1 only",
+  "work_order_commit": "debc8b4ebfdc7781d870de8800c23c245279360f",
+  "overall_T1_all_states": "INCONCLUSIVE",
+  "measured_geometry": "PASS within static developer scope",
+  "positive_fixture": "PASS for exact host fixture",
+  "unscaled_grid_port": "FAIL for exact host hypothesis",
+  "root_bypass_reuse": "FAIL for exact host hypothesis",
+  "greedy_navigation_guarantee": "FAIL for isolated static CPU fixture",
+  "game_RNG_reachability": "NOT TESTED; Issue 13 / 13A-4 not duplicated",
+  "T2_T3_T4_T5": "NOT EXECUTED",
+  "new_ROM_built": false,
+  "game_source_changed": false,
+  "new_mapper_selected": false,
+  "independent_Verification_PASS_claimed": false
+}

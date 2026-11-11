@@ -1,0 +1,35 @@
+{
+  "ordinary_root_clearance_accepts": false,
+  "final_component_sizes": [
+    4005,
+    3649
+  ],
+  "gap_px": 8,
+  "stages": [
+    {
+      "stage": "both_roots_upper_to_row9",
+      "component_sizes": [
+        7709
+      ]
+    },
+    {
+      "stage": "lower_root_cut",
+      "component_sizes": [
+        7797
+      ]
+    },
+    {
+      "stage": "upper_advances_one_cell_during_absence",
+      "component_sizes": [
+        7709
+      ]
+    },
+    {
+      "stage": "lower_root_returns_with_old_bypass",
+      "component_sizes": [
+        4005,
+        3649
+      ]
+    }
+  ]
+}

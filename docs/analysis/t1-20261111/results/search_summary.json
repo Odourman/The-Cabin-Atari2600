@@ -1,0 +1,82 @@
+[
+  {
+    "grid": "hybrid4x8",
+    "h": 8,
+    "v": 12,
+    "cases": 8,
+    "max_cells": 41,
+    "max_segments": 13,
+    "cuts": 33,
+    "disconnections": 0
+  },
+  {
+    "grid": "hybrid4x8",
+    "h": 8,
+    "v": 16,
+    "cases": 8,
+    "max_cells": 41,
+    "max_segments": 13,
+    "cuts": 37,
+    "disconnections": 0
+  },
+  {
+    "grid": "hybrid4x8",
+    "h": 12,
+    "v": 12,
+    "cases": 8,
+    "max_cells": 61,
+    "max_segments": 17,
+    "cuts": 27,
+    "disconnections": 0
+  },
+  {
+    "grid": "hybrid4x8",
+    "h": 12,
+    "v": 16,
+    "cases": 8,
+    "max_cells": 59,
+    "max_segments": 15,
+    "cuts": 28,
+    "disconnections": 0
+  },
+  {
+    "grid": "uniform4x4",
+    "h": 8,
+    "v": 12,
+    "cases": 8,
+    "max_cells": 71,
+    "max_segments": 17,
+    "cuts": 31,
+    "disconnections": 0
+  },
+  {
+    "grid": "uniform4x4",
+    "h": 8,
+    "v": 16,
+    "cases": 8,
+    "max_cells": 58,
+    "max_segments": 14,
+    "cuts": 35,
+    "disconnections": 0
+  },
+  {
+    "grid": "uniform4x4",
+    "h": 12,
+    "v": 12,
+    "cases": 8,
+    "max_cells": 77,
+    "max_segments": 17,
+    "cuts": 28,
+    "disconnections": 0
+  },
+  {
+    "grid": "uniform4x4",
+    "h": 12,
+    "v": 16,
+    "cases": 8,
+    "max_cells": 70,
+    "max_segments": 16,
+    "cuts": 29,
+    "disconnections": 0
+  }
+]

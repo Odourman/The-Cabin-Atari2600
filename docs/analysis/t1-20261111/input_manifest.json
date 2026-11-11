@@ -1,0 +1,298 @@
+{
+  "work_order_commit": "debc8b4ebfdc7781d870de8800c23c245279360f",
+  "technical_source_commit": "d6bfb7c40a8bd0d11a538ad31a6934a3c770da38",
+  "evidence_snapshot_commit": "54a5f090a50b8eab7adfb1261380c18e5ea0cc0d",
+  "frozen_artwork_commit": "85c6bad9bc3545c87a955f89a5cfeb85bda9d96c",
+  "files": [
+    {
+      "path": "inputs/frozen-step3a/D00_CC_160x192.png",
+      "bytes": 684,
+      "sha256": "694c7ed702fe97374ee16e3a8131e4d19d50f13c5e7993ba3f5499fbfcf0d495"
+    },
+    {
+      "path": "inputs/original/assets/D00_CC_160x192.png",
+      "bytes": 684,
+      "sha256": "694c7ed702fe97374ee16e3a8131e4d19d50f13c5e7993ba3f5499fbfcf0d495"
+    },
+    {
+      "path": "inputs/original/assets/Girl_L_Idle.txt",
+      "bytes": 228,
+      "sha256": "d94fd4a4e55a6538222d295cf439c273193388a1f884a58e16644d57fd786c30"
+    },
+    {
+      "path": "inputs/original/assets/Girl_L_StepA.txt",
+      "bytes": 229,
+      "sha256": "6b4b3518eeedbbef804042bb3eeec8719fea040bb0773e873c039b3645005b41"
+    },
+    {
+      "path": "inputs/original/assets/Girl_L_StepB.txt",
+      "bytes": 229,
+      "sha256": "e778445343451990a9096562a455d55fd7a5475c1c5aa50757cc9a799b7c54fb"
+    },
+    {
+      "path": "inputs/original/assets/Girl_R_Idle.txt",
+      "bytes": 228,
+      "sha256": "1fc174736f13916bc4b9d4b6ec1dc91ea7c2e99da3fc5ac9998f1f348bc1ad48"
+    },
+    {
+      "path": "inputs/original/assets/Girl_R_StepA.txt",
+      "bytes": 229,
+      "sha256": "478ad289e8c2b632183cf844e8a51fda9e2609527ab3919eb764ed06627555d5"
+    },
+    {
+      "path": "inputs/original/assets/Girl_R_StepB.txt",
+      "bytes": 229,
+      "sha256": "1131f89f1ad628f3e8e11c03a29e40ad1860c36b2faf20cc0ea9f936b15642c3"
+    },
+    {
+      "path": "inputs/original/assets/doors/D00_CC.png",
+      "bytes": 684,
+      "sha256": "694c7ed702fe97374ee16e3a8131e4d19d50f13c5e7993ba3f5499fbfcf0d495"
+    },
+    {
+      "path": "inputs/original/assets/doors/D01_OC.png",
+      "bytes": 697,
+      "sha256": "9fa76bdf8723457fab4869e3a4d0599873ec8dfe47f66b3f917dfe2aa2f35aed"
+    },
+    {
+      "path": "inputs/original/assets/doors/D02_CO.png",
+      "bytes": 703,
+      "sha256": "58557c8bc234a002dbfa3a6a16bcc786596748293594438f5be53cb4b7e09819"
+    },
+    {
+      "path": "inputs/original/assets/doors/D03_OO.png",
+      "bytes": 708,
+      "sha256": "c9fa6546b1ba083059ec769c95da7f77fc40aa2b344181b4a7fc2a6446a45e48"
+    },
+    {
+      "path": "inputs/original/build/TheCabin_NTSC_F6.bin",
+      "bytes": 16384,
+      "sha256": "23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5"
+    },
+    {
+      "path": "inputs/original/build/bank0.bin",
+      "bytes": 4096,
+      "sha256": "05854a2c368723d69b8df808ebd86f3bad2fd85d23c93e999bd26e0ea9de9927"
+    },
+    {
+      "path": "inputs/original/build/bank0.lst",
+      "bytes": 60077,
+      "sha256": "d177584832116b3ee48b1ef5dd83b17f4f40020544859175efa134d4e30309f5"
+    },
+    {
+      "path": "inputs/original/build/bank0.sym",
+      "bytes": 11819,
+      "sha256": "7d980b31a90179567a8dfae45a541786ec20c029efa1899e37e82d1c2c15fdbd"
+    },
+    {
+      "path": "inputs/original/build/bank1.bin",
+      "bytes": 4096,
+      "sha256": "1c0c1997101269743c84410963c8b01087037290a39b2ad1766c5324b81f1d48"
+    },
+    {
+      "path": "inputs/original/build/bank1.lst",
+      "bytes": 61868,
+      "sha256": "4f973411cf75a0a1b1a44cc180e5ba7f62e3fdd07b0ac9bbe7f89a8ec30af102"
+    },
+    {
+      "path": "inputs/original/build/bank1.sym",
+      "bytes": 5771,
+      "sha256": "f051cc888510d5f126e5d47af4f8d6d4f0751f0a042f7a3eac2aec1cd1660d7e"
+    },
+    {
+      "path": "inputs/original/build/bank2.bin",
+      "bytes": 4096,
+      "sha256": "5885586147eb5cf86183b3d9e1c7b6046074f5949cdf9451979236eea37827d2"
+    },
+    {
+      "path": "inputs/original/build/bank2.lst",
+      "bytes": 77107,
+      "sha256": "c100d2cb84bac0725dfd4a02ec0c307d2579d1ac3364bcb5ddc96bf7c077cb76"
+    },
+    {
+      "path": "inputs/original/build/bank2.sym",
+      "bytes": 10043,
+      "sha256": "9f55fd85e1e8c32877088a2f250bce78e674ec5aa7c2aae38e6fe878e1def80d"
+    },
+    {
+      "path": "inputs/original/build/bank3.bin",
+      "bytes": 4096,
+      "sha256": "2c9c2909514910411a4137d22c005e364171b8d58bff3d26e94922378c020ea8"
+    },
+    {
+      "path": "inputs/original/build/bank3.lst",
+      "bytes": 61865,
+      "sha256": "cf41d09ebbb8d900e730d5ac5b0e64f83024a202707e2e4d49ccb86b20c0d156"
+    },
+    {
+      "path": "inputs/original/build/bank3.sym",
+      "bytes": 5819,
+      "sha256": "9585f12afa43f77cf9a897a2867d3687ab70d322574499f2307b5903c364b01d"
+    },
+    {
+      "path": "inputs/original/build.sh",
+      "bytes": 1308,
+      "sha256": "0ca0a35cdec5b7572d1aa54837733fbcbc85628a8a94b59a82664789725531a4"
+    },
+    {
+      "path": "inputs/original/src/combat.inc",
+      "bytes": 16682,
+      "sha256": "ec4424e2db4befc7048f2a2fec0b2c9202fd18737cbced82c34fd8151091dab0"
+    },
+    {
+      "path": "inputs/original/src/edge.asm",
+      "bytes": 375,
+      "sha256": "26bb66d9dd518eaa76cf3cd3397e201b3e0ec45aff56e16504dff2cf9c294119"
+    },
+    {
+      "path": "inputs/original/src/generate.py",
+      "bytes": 13726,
+      "sha256": "b38fdf86476edc69db92ac92603252da56e987ac8f30f920594b12472140ad88"
+    },
+    {
+      "path": "inputs/original/src/hud.inc",
+      "bytes": 3050,
+      "sha256": "c9067b599b41b2a89017049f6e7d645d79795e49ae6555378bcc911dc7dabf95"
+    },
+    {
+      "path": "inputs/original/src/main.asm",
+      "bytes": 6665,
+      "sha256": "e3aea889c1c63053a4764dc5e665a4a8aebc1255a7c105d2e563fdf3f2c91e04"
+    },
+    {
+      "path": "inputs/original/src/mid.asm",
+      "bytes": 317,
+      "sha256": "8982cf3532c114ffd25d6dd0515eac0f04ab4e6fa614196fb2b0aff3d5fba803"
+    },
+    {
+      "path": "inputs/original/src/ram.inc",
+      "bytes": 867,
+      "sha256": "731b50b4c0923a13cd01e00d34493313e5056366e49746e1917862bf77c9dc7e"
+    },
+    {
+      "path": "inputs/original/src/raster.py",
+      "bytes": 2604,
+      "sha256": "50d10aa4bdd440ccd095761af37fb2e47411265b85c0f390e05be9c2f14da909"
+    },
+    {
+      "path": "inputs/original/src/raster_bot.inc",
+      "bytes": 2330,
+      "sha256": "4bd91b590f224b313145bf882a9725f626fc3d6043d047a2ef768bfdaa1e87e9"
+    },
+    {
+      "path": "inputs/original/src/raster_mid.inc",
+      "bytes": 17503,
+      "sha256": "0dbc9901f7acdd920d2ae84e21c56c2a1b44ea093334ccd2b17fe3c987d0d454"
+    },
+    {
+      "path": "inputs/original/src/raster_top.inc",
+      "bytes": 8390,
+      "sha256": "65726378eb5f2ad2875a1a8b4ede78980fcfdb4ac83606e91e783d0a9d533f8a"
+    },
+    {
+      "path": "inputs/original/src/renderlabels.inc",
+      "bytes": 90,
+      "sha256": "7e7e5f84ca7e80caf9a57bf06b93abde5afcf4fc3266cb08aa21f05a5f1735fb"
+    },
+    {
+      "path": "inputs/original/src/sprites.inc",
+      "bytes": 9042,
+      "sha256": "e2fc241bbc1bb166c636a7e0ecac17fdda8a5f9514bf1414a3479b298b89db73"
+    },
+    {
+      "path": "inputs/original/src/stubs.inc",
+      "bytes": 1310,
+      "sha256": "84eac69010b7ceb3f25fd5a21334f018720ae05ab7d1f9ae89bfa680eb102d23"
+    },
+    {
+      "path": "inputs/original/src/tables.inc",
+      "bytes": 812,
+      "sha256": "2c6dc1b0b0f531e25dd72b666ee4f3fbcdead2be25aa1764bf722b720cd147dd"
+    },
+    {
+      "path": "inputs/original/src/vines.inc",
+      "bytes": 16962,
+      "sha256": "4092d2da1a0e5d73211a026d03d4899b6899ac0e0b7c60a6edb7cbf7f5849909"
+    },
+    {
+      "path": "inputs/original/src/vinetables.inc",
+      "bytes": 1973,
+      "sha256": "d3562c38d0690933a5ac39a4b3d069220630c6469a7e78dee75bb490d319f605"
+    },
+    {
+      "path": "inputs/source_versions.json",
+      "bytes": 14635,
+      "sha256": "2903fdef4f729999b25634d9282118f9b75757f0a68ad265677960575ab58acc"
+    },
+    {
+      "path": "authority/AGENTS.md",
+      "bytes": 8120,
+      "sha256": "eb8b3f9733a37b354c469e9c94190513613cd9da8e833bf1e0eaac5dd2eaa588"
+    },
+    {
+      "path": "authority/GAME_DESIGN.md",
+      "bytes": 48442,
+      "sha256": "ec67dd6b4e6e479b050371ace55e8fdf518f254c64d80ffc579ed040e35f3cff"
+    },
+    {
+      "path": "authority/README.md",
+      "bytes": 7087,
+      "sha256": "fb70d91647424393702409e0d4ad1a584b2f6d26b9c4a6e46bd21d80c137f60f"
+    },
+    {
+      "path": "authority/docs/analysis/MAIN_X_INTEGRERAD_GENOMFORBARHET_2026-11-11.md",
+      "bytes": 7164,
+      "sha256": "b8b73daa1ba92a7fc67094c8cf08dd44b25e727a946e58028503423e5fc14cf1"
+    },
+    {
+      "path": "authority/docs/canon/README.md",
+      "bytes": 3267,
+      "sha256": "18b6c088c7810feb7a0172cf2639462a650eaff4d604a99b8e018d18726f11a6"
+    },
+    {
+      "path": "authority/docs/canon/sources/00_READ_FIRST_sv.md",
+      "bytes": 3866,
+      "sha256": "a669eb710eaa2ccf72df799b43a038609327911908820152fa8ac62442917b4d"
+    },
+    {
+      "path": "authority/docs/canon/sources/01_MASTER_SPEC_v1_1_sv.md",
+      "bytes": 30838,
+      "sha256": "30fcf6f7b25a83cf2d4be34e52570b4cfd914c60c729b49029ec9b6f3098aeca"
+    },
+    {
+      "path": "authority/docs/canon/sources/02_DECISION_AUDIT_01_50_sv.md",
+      "bytes": 13270,
+      "sha256": "78ca103bfe6f015d65e5138040ae2b333ad49af370768070dbf73f997ea36554"
+    },
+    {
+      "path": "authority/docs/canon/sources/03_OPEN_QUESTIONS_sv.md",
+      "bytes": 9006,
+      "sha256": "f243f129a678a5a9adfd09e667a57c15ba3e8d908d1eb05c3d16f5623c000aec"
+    },
+    {
+      "path": "authority/docs/canon/sources/10_DOOR_VISUAL_sv.md",
+      "bytes": 4713,
+      "sha256": "680ece53b7b9ae1f69ac628eb125de9a68175544759d726a1045981312e148e8"
+    },
+    {
+      "path": "authority/docs/canon/sources/11_DOOR_HINGES_sv.md",
+      "bytes": 2115,
+      "sha256": "d438fcd60a32946147e37f3a51789469f270ac1cad3e0791532c5921ae153d74"
+    },
+    {
+      "path": "authority/docs/canon/sources/17_FLICKER_TOLERANCE_sv.md",
+      "bytes": 3398,
+      "sha256": "e6447be6ff55d42734698c479ab82c251f79b80f3eb2d60f5c5b8fa6f94a093a"
+    },
+    {
+      "path": "authority/docs/canon/sources/18_MINIMIZE_FLICKER_sv.md",
+      "bytes": 3400,
+      "sha256": "c1087370eb0b4f559203be94a54c103497bee8d260dcd2a18bf62ae0e94ee4d3"
+    },
+    {
+      "path": "authority/docs/canon/sources/19_MONSTER_FLICKER_AND_AXE_sv.md",
+      "bytes": 3284,
+      "sha256": "6ae0be90011fd9ddbea5af1f305dd2433436c86b1fe9ba9cbda9422a236e6d26"
+    }
+  ]
+}

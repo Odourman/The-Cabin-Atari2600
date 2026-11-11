@@ -1,0 +1,9 @@
+{
+  "input_files_verified": 58,
+  "all_manifest_hashes_match": true,
+  "generator_outputs_match_preserved_sources_without_disk_writes": true,
+  "renderlabels_match_preserved_bank_symbols": true,
+  "existing_rom_sha256": "23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5",
+  "closed_cabin_pixels_match_frozen_step3a": true,
+  "no_game_build_performed": true
+}

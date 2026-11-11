@@ -1,0 +1,28 @@
+{
+  "half_open_envelopes_not_filled_collision_masks": {
+    "top": [
+      12,
+      16,
+      148,
+      45
+    ],
+    "bottom": [
+      12,
+      146,
+      148,
+      175
+    ],
+    "left": [
+      12,
+      46,
+      28,
+      145
+    ],
+    "right": [
+      132,
+      46,
+      148,
+      145
+    ]
+  }
+}
