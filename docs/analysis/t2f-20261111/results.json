@@ -1,0 +1,2451 @@
+{
+  "cache_code_bytes": 194,
+  "cache_code_sha256": "24aa4561c7067f39243240c16702c4bcb4d97ec4c0656cd45de5149be015393d",
+  "coordinate_oracle_checks": 51798,
+  "cpu": "py65 1.2.0 NMOS 6502",
+  "code_bytes": 85,
+  "code_sha256": "6d0b3c3f168df07ffaffd5e88006cb50aa5f78402e48ef0af38a6f008d98ae67",
+  "rows": [
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 0,
+      "removed": 15,
+      "cut": 1389,
+      "cache": 2264,
+      "total": 3653,
+      "stale_cache_exposed": true,
+      "t2e": 2577
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 1,
+      "removed": 14,
+      "cut": 1357,
+      "cache": 2435,
+      "total": 3792,
+      "stale_cache_exposed": true,
+      "t2e": 2555
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 2,
+      "removed": 13,
+      "cut": 1267,
+      "cache": 2435,
+      "total": 3702,
+      "stale_cache_exposed": true,
+      "t2e": 2533
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 3,
+      "removed": 12,
+      "cut": 1168,
+      "cache": 2281,
+      "total": 3449,
+      "stale_cache_exposed": true,
+      "t2e": 2511
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 4,
+      "removed": 11,
+      "cut": 1060,
+      "cache": 2324,
+      "total": 3384,
+      "stale_cache_exposed": true,
+      "t2e": 2489
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 5,
+      "removed": 10,
+      "cut": 977,
+      "cache": 2219,
+      "total": 3196,
+      "stale_cache_exposed": true,
+      "t2e": 2467
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 6,
+      "removed": 9,
+      "cut": 887,
+      "cache": 2435,
+      "total": 3322,
+      "stale_cache_exposed": true,
+      "t2e": 2445
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 7,
+      "removed": 8,
+      "cut": 788,
+      "cache": 2389,
+      "total": 3177,
+      "stale_cache_exposed": true,
+      "t2e": 2423
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 8,
+      "removed": 7,
+      "cut": 680,
+      "cache": 2489,
+      "total": 3169,
+      "stale_cache_exposed": true,
+      "t2e": 2401
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 9,
+      "removed": 6,
+      "cut": 597,
+      "cache": 2589,
+      "total": 3186,
+      "stale_cache_exposed": true,
+      "t2e": 2379
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 10,
+      "removed": 5,
+      "cut": 507,
+      "cache": 2489,
+      "total": 2996,
+      "stale_cache_exposed": true,
+      "t2e": 2357
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 11,
+      "removed": 4,
+      "cut": 408,
+      "cache": 2389,
+      "total": 2797,
+      "stale_cache_exposed": true,
+      "t2e": 2335
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 12,
+      "removed": 3,
+      "cut": 300,
+      "cache": 2489,
+      "total": 2789,
+      "stale_cache_exposed": true,
+      "t2e": 2313
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 13,
+      "removed": 2,
+      "cut": 217,
+      "cache": 2589,
+      "total": 2806,
+      "stale_cache_exposed": true,
+      "t2e": 2291
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 14,
+      "removed": 1,
+      "cut": 127,
+      "cache": 2273,
+      "total": 2400,
+      "stale_cache_exposed": true,
+      "t2e": 2269
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 0,
+      "removed": 15,
+      "cut": 1417,
+      "cache": 2086,
+      "total": 3503,
+      "stale_cache_exposed": true,
+      "t2e": 2577
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 1,
+      "removed": 14,
+      "cut": 1385,
+      "cache": 2233,
+      "total": 3618,
+      "stale_cache_exposed": false,
+      "t2e": 2555
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 2,
+      "removed": 13,
+      "cut": 1284,
+      "cache": 2215,
+      "total": 3499,
+      "stale_cache_exposed": false,
+      "t2e": 2533
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 3,
+      "removed": 12,
+      "cut": 1192,
+      "cache": 2150,
+      "total": 3342,
+      "stale_cache_exposed": true,
+      "t2e": 2511
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 4,
+      "removed": 11,
+      "cut": 1107,
+      "cache": 2182,
+      "total": 3289,
+      "stale_cache_exposed": true,
+      "t2e": 2489
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 5,
+      "removed": 10,
+      "cut": 997,
+      "cache": 1843,
+      "total": 2840,
+      "stale_cache_exposed": true,
+      "t2e": 2467
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 6,
+      "removed": 9,
+      "cut": 896,
+      "cache": 1725,
+      "total": 2621,
+      "stale_cache_exposed": true,
+      "t2e": 2445
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 7,
+      "removed": 8,
+      "cut": 804,
+      "cache": 1775,
+      "total": 2579,
+      "stale_cache_exposed": false,
+      "t2e": 2423
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 8,
+      "removed": 7,
+      "cut": 719,
+      "cache": 2281,
+      "total": 3000,
+      "stale_cache_exposed": true,
+      "t2e": 2401
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 9,
+      "removed": 6,
+      "cut": 609,
+      "cache": 2388,
+      "total": 2997,
+      "stale_cache_exposed": false,
+      "t2e": 2379
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 10,
+      "removed": 5,
+      "cut": 508,
+      "cache": 2391,
+      "total": 2899,
+      "stale_cache_exposed": false,
+      "t2e": 2357
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 11,
+      "removed": 4,
+      "cut": 416,
+      "cache": 2076,
+      "total": 2492,
+      "stale_cache_exposed": false,
+      "t2e": 2335
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 12,
+      "removed": 3,
+      "cut": 331,
+      "cache": 2281,
+      "total": 2612,
+      "stale_cache_exposed": true,
+      "t2e": 2313
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 13,
+      "removed": 2,
+      "cut": 221,
+      "cache": 2491,
+      "total": 2712,
+      "stale_cache_exposed": false,
+      "t2e": 2291
+    },
+    {
+      "fixture": "T1",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 14,
+      "removed": 1,
+      "cut": 120,
+      "cache": 2337,
+      "total": 2457,
+      "stale_cache_exposed": false,
+      "t2e": 2269
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 0,
+      "removed": 49,
+      "cut": 4620,
+      "cache": 2264,
+      "total": 6884,
+      "stale_cache_exposed": true,
+      "t2e": 8361
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 1,
+      "removed": 48,
+      "cut": 4588,
+      "cache": 2435,
+      "total": 7023,
+      "stale_cache_exposed": true,
+      "t2e": 8339
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 2,
+      "removed": 47,
+      "cut": 4498,
+      "cache": 2435,
+      "total": 6933,
+      "stale_cache_exposed": true,
+      "t2e": 8317
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 3,
+      "removed": 46,
+      "cut": 4399,
+      "cache": 2281,
+      "total": 6680,
+      "stale_cache_exposed": true,
+      "t2e": 8295
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 4,
+      "removed": 45,
+      "cut": 4291,
+      "cache": 2324,
+      "total": 6615,
+      "stale_cache_exposed": true,
+      "t2e": 8273
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 5,
+      "removed": 44,
+      "cut": 4208,
+      "cache": 2219,
+      "total": 6427,
+      "stale_cache_exposed": true,
+      "t2e": 8251
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 6,
+      "removed": 43,
+      "cut": 4118,
+      "cache": 2435,
+      "total": 6553,
+      "stale_cache_exposed": true,
+      "t2e": 8229
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 7,
+      "removed": 42,
+      "cut": 4019,
+      "cache": 2281,
+      "total": 6300,
+      "stale_cache_exposed": true,
+      "t2e": 8207
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 8,
+      "removed": 41,
+      "cut": 3911,
+      "cache": 2324,
+      "total": 6235,
+      "stale_cache_exposed": true,
+      "t2e": 8185
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 9,
+      "removed": 40,
+      "cut": 3828,
+      "cache": 2219,
+      "total": 6047,
+      "stale_cache_exposed": true,
+      "t2e": 8163
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 10,
+      "removed": 39,
+      "cut": 3738,
+      "cache": 2267,
+      "total": 6005,
+      "stale_cache_exposed": true,
+      "t2e": 8141
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 11,
+      "removed": 38,
+      "cut": 3639,
+      "cache": 2023,
+      "total": 5662,
+      "stale_cache_exposed": true,
+      "t2e": 8119
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 12,
+      "removed": 37,
+      "cut": 3531,
+      "cache": 2237,
+      "total": 5768,
+      "stale_cache_exposed": true,
+      "t2e": 8097
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 13,
+      "removed": 36,
+      "cut": 3448,
+      "cache": 2169,
+      "total": 5617,
+      "stale_cache_exposed": true,
+      "t2e": 8075
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 14,
+      "removed": 35,
+      "cut": 3358,
+      "cache": 1775,
+      "total": 5133,
+      "stale_cache_exposed": true,
+      "t2e": 8053
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 15,
+      "removed": 34,
+      "cut": 3259,
+      "cache": 1843,
+      "total": 5102,
+      "stale_cache_exposed": true,
+      "t2e": 8031
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 16,
+      "removed": 33,
+      "cut": 3151,
+      "cache": 2069,
+      "total": 5220,
+      "stale_cache_exposed": true,
+      "t2e": 8009
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 17,
+      "removed": 32,
+      "cut": 3068,
+      "cache": 2001,
+      "total": 5069,
+      "stale_cache_exposed": true,
+      "t2e": 7987
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 18,
+      "removed": 31,
+      "cut": 2978,
+      "cache": 1775,
+      "total": 4753,
+      "stale_cache_exposed": true,
+      "t2e": 7965
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 19,
+      "removed": 30,
+      "cut": 2879,
+      "cache": 1843,
+      "total": 4722,
+      "stale_cache_exposed": true,
+      "t2e": 7943
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 20,
+      "removed": 29,
+      "cut": 2771,
+      "cache": 2138,
+      "total": 4909,
+      "stale_cache_exposed": true,
+      "t2e": 7921
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 21,
+      "removed": 28,
+      "cut": 2688,
+      "cache": 1962,
+      "total": 4650,
+      "stale_cache_exposed": true,
+      "t2e": 7899
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 22,
+      "removed": 27,
+      "cut": 2598,
+      "cache": 1658,
+      "total": 4256,
+      "stale_cache_exposed": true,
+      "t2e": 7877
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 23,
+      "removed": 26,
+      "cut": 2499,
+      "cache": 1791,
+      "total": 4290,
+      "stale_cache_exposed": true,
+      "t2e": 7855
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 24,
+      "removed": 25,
+      "cut": 2391,
+      "cache": 2059,
+      "total": 4450,
+      "stale_cache_exposed": true,
+      "t2e": 7833
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 25,
+      "removed": 24,
+      "cut": 2308,
+      "cache": 1843,
+      "total": 4151,
+      "stale_cache_exposed": true,
+      "t2e": 7811
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 26,
+      "removed": 23,
+      "cut": 2218,
+      "cache": 1725,
+      "total": 3943,
+      "stale_cache_exposed": true,
+      "t2e": 7789
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 27,
+      "removed": 22,
+      "cut": 2119,
+      "cache": 1775,
+      "total": 3894,
+      "stale_cache_exposed": false,
+      "t2e": 7767
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 28,
+      "removed": 21,
+      "cut": 2011,
+      "cache": 2281,
+      "total": 4292,
+      "stale_cache_exposed": true,
+      "t2e": 7745
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 29,
+      "removed": 20,
+      "cut": 1928,
+      "cache": 2388,
+      "total": 4316,
+      "stale_cache_exposed": false,
+      "t2e": 7723
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 30,
+      "removed": 19,
+      "cut": 1838,
+      "cache": 1963,
+      "total": 3801,
+      "stale_cache_exposed": true,
+      "t2e": 7701
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 31,
+      "removed": 18,
+      "cut": 1739,
+      "cache": 2192,
+      "total": 3931,
+      "stale_cache_exposed": false,
+      "t2e": 7679
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 32,
+      "removed": 17,
+      "cut": 1631,
+      "cache": 2281,
+      "total": 3912,
+      "stale_cache_exposed": true,
+      "t2e": 7657
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 33,
+      "removed": 16,
+      "cut": 1548,
+      "cache": 2490,
+      "total": 4038,
+      "stale_cache_exposed": true,
+      "t2e": 7635
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 34,
+      "removed": 15,
+      "cut": 1458,
+      "cache": 1755,
+      "total": 3213,
+      "stale_cache_exposed": true,
+      "t2e": 7613
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 35,
+      "removed": 14,
+      "cut": 1359,
+      "cache": 2085,
+      "total": 3444,
+      "stale_cache_exposed": true,
+      "t2e": 7591
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 36,
+      "removed": 13,
+      "cut": 1251,
+      "cache": 2185,
+      "total": 3436,
+      "stale_cache_exposed": true,
+      "t2e": 7569
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 37,
+      "removed": 12,
+      "cut": 1168,
+      "cache": 1969,
+      "total": 3137,
+      "stale_cache_exposed": true,
+      "t2e": 7547
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 38,
+      "removed": 11,
+      "cut": 1078,
+      "cache": 1869,
+      "total": 2947,
+      "stale_cache_exposed": true,
+      "t2e": 7525
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 39,
+      "removed": 10,
+      "cut": 979,
+      "cache": 2085,
+      "total": 3064,
+      "stale_cache_exposed": true,
+      "t2e": 7503
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 40,
+      "removed": 9,
+      "cut": 871,
+      "cache": 1980,
+      "total": 2851,
+      "stale_cache_exposed": true,
+      "t2e": 7481
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 41,
+      "removed": 8,
+      "cut": 788,
+      "cache": 2491,
+      "total": 3279,
+      "stale_cache_exposed": false,
+      "t2e": 7459
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 42,
+      "removed": 7,
+      "cut": 698,
+      "cache": 2337,
+      "total": 3035,
+      "stale_cache_exposed": false,
+      "t2e": 7437
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 43,
+      "removed": 6,
+      "cut": 599,
+      "cache": 2182,
+      "total": 2781,
+      "stale_cache_exposed": true,
+      "t2e": 7415
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 44,
+      "removed": 5,
+      "cut": 491,
+      "cache": 2232,
+      "total": 2723,
+      "stale_cache_exposed": true,
+      "t2e": 7393
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 45,
+      "removed": 4,
+      "cut": 408,
+      "cache": 1915,
+      "total": 2323,
+      "stale_cache_exposed": true,
+      "t2e": 7371
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 46,
+      "removed": 3,
+      "cut": 318,
+      "cache": 1815,
+      "total": 2133,
+      "stale_cache_exposed": true,
+      "t2e": 7349
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 47,
+      "removed": 2,
+      "cut": 219,
+      "cache": 1971,
+      "total": 2190,
+      "stale_cache_exposed": true,
+      "t2e": 7327
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 48,
+      "removed": 1,
+      "cut": 111,
+      "cache": 2202,
+      "total": 2313,
+      "stale_cache_exposed": true,
+      "t2e": 7305
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 0,
+      "removed": 18,
+      "cut": 1713,
+      "cache": 2086,
+      "total": 3799,
+      "stale_cache_exposed": true,
+      "t2e": 2994
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 1,
+      "removed": 17,
+      "cut": 1681,
+      "cache": 2233,
+      "total": 3914,
+      "stale_cache_exposed": false,
+      "t2e": 2972
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 2,
+      "removed": 16,
+      "cut": 1580,
+      "cache": 2215,
+      "total": 3795,
+      "stale_cache_exposed": false,
+      "t2e": 2950
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 3,
+      "removed": 15,
+      "cut": 1488,
+      "cache": 2150,
+      "total": 3638,
+      "stale_cache_exposed": true,
+      "t2e": 2928
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 4,
+      "removed": 14,
+      "cut": 1403,
+      "cache": 2182,
+      "total": 3585,
+      "stale_cache_exposed": true,
+      "t2e": 2906
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 5,
+      "removed": 13,
+      "cut": 1293,
+      "cache": 2386,
+      "total": 3679,
+      "stale_cache_exposed": true,
+      "t2e": 2884
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 6,
+      "removed": 12,
+      "cut": 1192,
+      "cache": 1657,
+      "total": 2849,
+      "stale_cache_exposed": true,
+      "t2e": 2862
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 7,
+      "removed": 11,
+      "cut": 1100,
+      "cache": 2085,
+      "total": 3185,
+      "stale_cache_exposed": true,
+      "t2e": 2840
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 8,
+      "removed": 10,
+      "cut": 1015,
+      "cache": 2185,
+      "total": 3200,
+      "stale_cache_exposed": true,
+      "t2e": 2818
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 9,
+      "removed": 9,
+      "cut": 905,
+      "cache": 2188,
+      "total": 3093,
+      "stale_cache_exposed": true,
+      "t2e": 2796
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 10,
+      "removed": 8,
+      "cut": 804,
+      "cache": 1790,
+      "total": 2594,
+      "stale_cache_exposed": true,
+      "t2e": 2774
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 11,
+      "removed": 7,
+      "cut": 712,
+      "cache": 1791,
+      "total": 2503,
+      "stale_cache_exposed": true,
+      "t2e": 2752
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 12,
+      "removed": 6,
+      "cut": 627,
+      "cache": 2059,
+      "total": 2686,
+      "stale_cache_exposed": true,
+      "t2e": 2730
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 13,
+      "removed": 5,
+      "cut": 517,
+      "cache": 1711,
+      "total": 2228,
+      "stale_cache_exposed": true,
+      "t2e": 2708
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 14,
+      "removed": 4,
+      "cut": 416,
+      "cache": 1765,
+      "total": 2181,
+      "stale_cache_exposed": false,
+      "t2e": 2686
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 15,
+      "removed": 3,
+      "cut": 324,
+      "cache": 2076,
+      "total": 2400,
+      "stale_cache_exposed": false,
+      "t2e": 2664
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 16,
+      "removed": 2,
+      "cut": 239,
+      "cache": 1991,
+      "total": 2230,
+      "stale_cache_exposed": true,
+      "t2e": 2642
+    },
+    {
+      "fixture": "T2E",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 17,
+      "removed": 1,
+      "cut": 129,
+      "cache": 2323,
+      "total": 2452,
+      "stale_cache_exposed": false,
+      "t2e": 2620
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 0,
+      "removed": 62,
+      "cut": 5850,
+      "cache": 2264,
+      "total": 8114,
+      "stale_cache_exposed": true,
+      "t2e": 10674
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 1,
+      "removed": 61,
+      "cut": 5818,
+      "cache": 2435,
+      "total": 8253,
+      "stale_cache_exposed": true,
+      "t2e": 10652
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 2,
+      "removed": 60,
+      "cut": 5728,
+      "cache": 2435,
+      "total": 8163,
+      "stale_cache_exposed": true,
+      "t2e": 10630
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 3,
+      "removed": 59,
+      "cut": 5629,
+      "cache": 2151,
+      "total": 7780,
+      "stale_cache_exposed": true,
+      "t2e": 10608
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 4,
+      "removed": 58,
+      "cut": 5521,
+      "cache": 2290,
+      "total": 7811,
+      "stale_cache_exposed": true,
+      "t2e": 10586
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 5,
+      "removed": 57,
+      "cut": 5438,
+      "cache": 1915,
+      "total": 7353,
+      "stale_cache_exposed": true,
+      "t2e": 10564
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 6,
+      "removed": 56,
+      "cut": 5348,
+      "cache": 2286,
+      "total": 7634,
+      "stale_cache_exposed": true,
+      "t2e": 10542
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 7,
+      "removed": 55,
+      "cut": 5249,
+      "cache": 1971,
+      "total": 7220,
+      "stale_cache_exposed": true,
+      "t2e": 10520
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 8,
+      "removed": 54,
+      "cut": 5141,
+      "cache": 2286,
+      "total": 7427,
+      "stale_cache_exposed": true,
+      "t2e": 10498
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 9,
+      "removed": 53,
+      "cut": 5058,
+      "cache": 1969,
+      "total": 7027,
+      "stale_cache_exposed": true,
+      "t2e": 10476
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 10,
+      "removed": 52,
+      "cut": 4968,
+      "cache": 2286,
+      "total": 7254,
+      "stale_cache_exposed": true,
+      "t2e": 10454
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 11,
+      "removed": 51,
+      "cut": 4869,
+      "cache": 2389,
+      "total": 7258,
+      "stale_cache_exposed": true,
+      "t2e": 10432
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 12,
+      "removed": 50,
+      "cut": 4761,
+      "cache": 2390,
+      "total": 7151,
+      "stale_cache_exposed": true,
+      "t2e": 10410
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 13,
+      "removed": 49,
+      "cut": 4678,
+      "cache": 2490,
+      "total": 7168,
+      "stale_cache_exposed": true,
+      "t2e": 10388
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 14,
+      "removed": 48,
+      "cut": 4588,
+      "cache": 1970,
+      "total": 6558,
+      "stale_cache_exposed": true,
+      "t2e": 10366
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 15,
+      "removed": 47,
+      "cut": 4489,
+      "cache": 1887,
+      "total": 6376,
+      "stale_cache_exposed": true,
+      "t2e": 10344
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 16,
+      "removed": 46,
+      "cut": 4381,
+      "cache": 2202,
+      "total": 6583,
+      "stale_cache_exposed": true,
+      "t2e": 10322
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 17,
+      "removed": 45,
+      "cut": 4298,
+      "cache": 2421,
+      "total": 6719,
+      "stale_cache_exposed": true,
+      "t2e": 10300
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 18,
+      "removed": 44,
+      "cut": 4208,
+      "cache": 2489,
+      "total": 6697,
+      "stale_cache_exposed": true,
+      "t2e": 10278
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 19,
+      "removed": 43,
+      "cut": 4109,
+      "cache": 2161,
+      "total": 6270,
+      "stale_cache_exposed": true,
+      "t2e": 10256
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 20,
+      "removed": 42,
+      "cut": 4001,
+      "cache": 2216,
+      "total": 6217,
+      "stale_cache_exposed": true,
+      "t2e": 10234
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 21,
+      "removed": 41,
+      "cut": 3918,
+      "cache": 2111,
+      "total": 6029,
+      "stale_cache_exposed": true,
+      "t2e": 10212
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 22,
+      "removed": 40,
+      "cut": 3828,
+      "cache": 2273,
+      "total": 6101,
+      "stale_cache_exposed": true,
+      "t2e": 10190
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 23,
+      "removed": 39,
+      "cut": 3729,
+      "cache": 2209,
+      "total": 5938,
+      "stale_cache_exposed": true,
+      "t2e": 10168
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 24,
+      "removed": 38,
+      "cut": 3621,
+      "cache": 2216,
+      "total": 5837,
+      "stale_cache_exposed": true,
+      "t2e": 10146
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 25,
+      "removed": 37,
+      "cut": 3538,
+      "cache": 2199,
+      "total": 5737,
+      "stale_cache_exposed": true,
+      "t2e": 10124
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 26,
+      "removed": 36,
+      "cut": 3448,
+      "cache": 2317,
+      "total": 5765,
+      "stale_cache_exposed": true,
+      "t2e": 10102
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 27,
+      "removed": 35,
+      "cut": 3349,
+      "cache": 2076,
+      "total": 5425,
+      "stale_cache_exposed": true,
+      "t2e": 10080
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 28,
+      "removed": 34,
+      "cut": 3241,
+      "cache": 2378,
+      "total": 5619,
+      "stale_cache_exposed": true,
+      "t2e": 10058
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 29,
+      "removed": 33,
+      "cut": 3158,
+      "cache": 2491,
+      "total": 5649,
+      "stale_cache_exposed": true,
+      "t2e": 10036
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 30,
+      "removed": 32,
+      "cut": 3068,
+      "cache": 2288,
+      "total": 5356,
+      "stale_cache_exposed": true,
+      "t2e": 10014
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 31,
+      "removed": 31,
+      "cut": 2969,
+      "cache": 2278,
+      "total": 5247,
+      "stale_cache_exposed": true,
+      "t2e": 9992
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 32,
+      "removed": 30,
+      "cut": 2861,
+      "cache": 2281,
+      "total": 5142,
+      "stale_cache_exposed": true,
+      "t2e": 9970
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 33,
+      "removed": 29,
+      "cut": 2778,
+      "cache": 2479,
+      "total": 5257,
+      "stale_cache_exposed": true,
+      "t2e": 9948
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 34,
+      "removed": 28,
+      "cut": 2688,
+      "cache": 2391,
+      "total": 5079,
+      "stale_cache_exposed": true,
+      "t2e": 9926
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 35,
+      "removed": 27,
+      "cut": 2589,
+      "cache": 2278,
+      "total": 4867,
+      "stale_cache_exposed": true,
+      "t2e": 9904
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 36,
+      "removed": 26,
+      "cut": 2481,
+      "cache": 2378,
+      "total": 4859,
+      "stale_cache_exposed": true,
+      "t2e": 9882
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 37,
+      "removed": 25,
+      "cut": 2398,
+      "cache": 2273,
+      "total": 4671,
+      "stale_cache_exposed": true,
+      "t2e": 9860
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 38,
+      "removed": 24,
+      "cut": 2308,
+      "cache": 2391,
+      "total": 4699,
+      "stale_cache_exposed": false,
+      "t2e": 9838
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 39,
+      "removed": 23,
+      "cut": 2209,
+      "cache": 2076,
+      "total": 4285,
+      "stale_cache_exposed": true,
+      "t2e": 9816
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 40,
+      "removed": 22,
+      "cut": 2101,
+      "cache": 2227,
+      "total": 4328,
+      "stale_cache_exposed": true,
+      "t2e": 9794
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 41,
+      "removed": 21,
+      "cut": 2018,
+      "cache": 2535,
+      "total": 4553,
+      "stale_cache_exposed": true,
+      "t2e": 9772
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 42,
+      "removed": 20,
+      "cut": 1928,
+      "cache": 2435,
+      "total": 4363,
+      "stale_cache_exposed": true,
+      "t2e": 9750
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 43,
+      "removed": 19,
+      "cut": 1829,
+      "cache": 2281,
+      "total": 4110,
+      "stale_cache_exposed": true,
+      "t2e": 9728
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 44,
+      "removed": 18,
+      "cut": 1721,
+      "cache": 2156,
+      "total": 3877,
+      "stale_cache_exposed": true,
+      "t2e": 9706
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 45,
+      "removed": 17,
+      "cut": 1638,
+      "cache": 2253,
+      "total": 3891,
+      "stale_cache_exposed": true,
+      "t2e": 9684
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 46,
+      "removed": 16,
+      "cut": 1548,
+      "cache": 2195,
+      "total": 3743,
+      "stale_cache_exposed": true,
+      "t2e": 9662
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 47,
+      "removed": 15,
+      "cut": 1449,
+      "cache": 2095,
+      "total": 3544,
+      "stale_cache_exposed": true,
+      "t2e": 9640
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 48,
+      "removed": 14,
+      "cut": 1341,
+      "cache": 1958,
+      "total": 3299,
+      "stale_cache_exposed": true,
+      "t2e": 9618
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 49,
+      "removed": 13,
+      "cut": 1258,
+      "cache": 2001,
+      "total": 3259,
+      "stale_cache_exposed": true,
+      "t2e": 9596
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 50,
+      "removed": 12,
+      "cut": 1168,
+      "cache": 1775,
+      "total": 2943,
+      "stale_cache_exposed": true,
+      "t2e": 9574
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 51,
+      "removed": 11,
+      "cut": 1069,
+      "cache": 1843,
+      "total": 2912,
+      "stale_cache_exposed": true,
+      "t2e": 9552
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 52,
+      "removed": 10,
+      "cut": 961,
+      "cache": 2138,
+      "total": 3099,
+      "stale_cache_exposed": true,
+      "t2e": 9530
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 53,
+      "removed": 9,
+      "cut": 878,
+      "cache": 2070,
+      "total": 2948,
+      "stale_cache_exposed": true,
+      "t2e": 9508
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 54,
+      "removed": 8,
+      "cut": 788,
+      "cache": 1802,
+      "total": 2590,
+      "stale_cache_exposed": true,
+      "t2e": 9486
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 55,
+      "removed": 7,
+      "cut": 689,
+      "cache": 2011,
+      "total": 2700,
+      "stale_cache_exposed": true,
+      "t2e": 9464
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 56,
+      "removed": 6,
+      "cut": 581,
+      "cache": 2195,
+      "total": 2776,
+      "stale_cache_exposed": true,
+      "t2e": 9442
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 57,
+      "removed": 5,
+      "cut": 498,
+      "cache": 2292,
+      "total": 2790,
+      "stale_cache_exposed": true,
+      "t2e": 9420
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 58,
+      "removed": 4,
+      "cut": 408,
+      "cache": 1790,
+      "total": 2198,
+      "stale_cache_exposed": true,
+      "t2e": 9398
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 59,
+      "removed": 3,
+      "cut": 309,
+      "cache": 1941,
+      "total": 2250,
+      "stale_cache_exposed": true,
+      "t2e": 9376
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 60,
+      "removed": 2,
+      "cut": 201,
+      "cache": 2059,
+      "total": 2260,
+      "stale_cache_exposed": true,
+      "t2e": 9354
+    },
+    {
+      "fixture": "longer search",
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 61,
+      "removed": 1,
+      "cut": 118,
+      "cache": 1843,
+      "total": 1961,
+      "stale_cache_exposed": true,
+      "t2e": 9332
+    },
+    {
+      "fixture": "two root cuts",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "cuts": [
+        1389,
+        1417
+      ],
+      "cache": 2190,
+      "total": 4996
+    },
+    {
+      "fixture": "two root cuts",
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "cuts": [
+        1417,
+        1389
+      ],
+      "cache": 2190,
+      "total": 4996
+    },
+    {
+      "fixture": "two root cuts",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "cuts": [
+        4620,
+        1713
+      ],
+      "cache": 2190,
+      "total": 8523
+    },
+    {
+      "fixture": "two root cuts",
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "cuts": [
+        1713,
+        4620
+      ],
+      "cache": 2190,
+      "total": 8523
+    }
+  ]
+}
