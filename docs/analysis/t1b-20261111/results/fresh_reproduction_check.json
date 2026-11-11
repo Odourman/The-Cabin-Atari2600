@@ -1,0 +1,37 @@
+{
+  "all_five_principal_artifacts_byte_identical": true,
+  "temporary_input_archive_sha256": "ed1af88271d363e4e00949ef7aa0c8ddaa1b1bfd4d0c3a38d01879caeca7fe28",
+  "files": [
+    {
+      "file": "reference_verification.json",
+      "bytes": 436,
+      "sha256": "f16bbeba0e45fbbba24e2d20bbddb9555acb3fbd52b3c870d58efc4a4bd90163",
+      "fresh_reproduction_byte_identical": true
+    },
+    {
+      "file": "local_certificates.json",
+      "bytes": 3514105,
+      "sha256": "5591a9fd2fa245d6d13ed5bb3bc8f30e38e71b87ba8457e806fb3ddc44522e90",
+      "fresh_reproduction_byte_identical": true
+    },
+    {
+      "file": "transition_results.json",
+      "bytes": 543339,
+      "sha256": "69b9d5c9bb56ffa07eae73d4db8e6808e64cf0770b17795cf962fc14b42082ac",
+      "fresh_reproduction_byte_identical": true
+    },
+    {
+      "file": "chase_extended.json",
+      "bytes": 293288,
+      "sha256": "d21797c747b40c95709167b8f8103b86daa86bb1fc7288ef8fe4a67ff5099b6a",
+      "fresh_reproduction_byte_identical": true
+    },
+    {
+      "file": "bypass_certificate.svg",
+      "bytes": 25812,
+      "sha256": "8e0d064ae7df8247cfb0cd547ba7d96b748d5708d3c0c7a0a8f546ee14e0682d",
+      "fresh_reproduction_byte_identical": true
+    }
+  ],
+  "not_a_runtime_or_independent_Verification_PASS": true
+}

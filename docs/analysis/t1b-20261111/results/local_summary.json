@@ -1,0 +1,19 @@
+{
+  "all_local_obligations_satisfied": true,
+  "single_cell_collision_formulas_checked": 988,
+  "certified_root_insertions": 4,
+  "certified_tip_extensions": 3908,
+  "excluded_unreachable_outward_entry_edges": 12,
+  "per_grid": {
+    "hybrid4x8": {
+      "roots": 2,
+      "extensions": 1328
+    },
+    "uniform4x4": {
+      "roots": 2,
+      "extensions": 2580
+    }
+  },
+  "not_a_global_state_enumeration": true,
+  "scope": "Finite local set inclusions + entry-chain structure. The all-history claim additionally uses the explicit mathematical induction in PROOF.md."
+}

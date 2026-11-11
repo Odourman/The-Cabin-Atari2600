@@ -1,0 +1,16 @@
+{
+  "unchecked_root_components": [
+    4005,
+    3649
+  ],
+  "unsafe_double_growth_components": [
+    4005,
+    3649
+  ],
+  "both_serial_orders_accept_only_first": true,
+  "exhaustive_prefix_cut_pairs": 256,
+  "history_cases": 16,
+  "scheduled_events": 4096,
+  "terminal_deletions_checked": 1285,
+  "history_invariants_preserved": true
+}

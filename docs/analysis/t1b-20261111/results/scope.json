@@ -1,0 +1,24 @@
+{
+  "task": "T1B only",
+  "T1_base_commit": "9523f98e2daec6708194f5776cb866d84db1ead1",
+  "test_grids": [
+    "hybrid4x8",
+    "uniform4x4"
+  ],
+  "H_px": 12,
+  "V_px": 16,
+  "body": [
+    8,
+    12
+  ],
+  "G1_connected_free_body_graph_all_finite_histories": "CONDITIONALLY_PROVED in PROOF.md with local obligations exhaustively checked",
+  "G0_unchecked_root_safety": "DISPROVED for specified host transition policy",
+  "G2_stale_snapshot_double_growth_safety": "DISPROVED for specified host transition policy",
+  "monster_navigation": "Failure reproduced on isolated old-code CPU fixture; not a full world cycle",
+  "actual_ROM_conformance_to_G1": "NOT VERIFIED",
+  "canon_parameters_approved": "NO; preliminary analysis parameters",
+  "independent_Verification_PASS": "NOT CLAIMED",
+  "T2_T3_T4_T5": "NOT STARTED",
+  "new_ROM_or_game_source_changes": false,
+  "runtime_BFS_filter_implemented": false
+}

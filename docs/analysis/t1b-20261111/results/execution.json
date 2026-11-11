@@ -1,0 +1,47 @@
+[
+  {
+    "command": [
+      "/workspace/toolchain/cabin-build-venv/bin/python",
+      "/workspace/cabin-mainx-t1b/verify_reference.py"
+    ],
+    "exit_code": 0,
+    "stdout": "reference_summary.json",
+    "stderr": "verify_reference.stderr.txt"
+  },
+  {
+    "command": [
+      "/workspace/toolchain/cabin-build-venv/bin/python",
+      "/workspace/cabin-mainx-t1b/verify_local_certificates.py"
+    ],
+    "exit_code": 0,
+    "stdout": "local_summary.json",
+    "stderr": "verify_local_certificates.stderr.txt"
+  },
+  {
+    "command": [
+      "/workspace/toolchain/cabin-build-venv/bin/python",
+      "/workspace/cabin-mainx-t1b/check_transitions.py"
+    ],
+    "exit_code": 0,
+    "stdout": "transition_summary.json",
+    "stderr": "check_transitions.stderr.txt"
+  },
+  {
+    "command": [
+      "/workspace/toolchain/cabin-build-venv/bin/python",
+      "/workspace/cabin-mainx-t1b/probe_chase_extended.py"
+    ],
+    "exit_code": 0,
+    "stdout": "chase_summary.json",
+    "stderr": "probe_chase_extended.stderr.txt"
+  },
+  {
+    "command": [
+      "/workspace/toolchain/cabin-build-venv/bin/python",
+      "/workspace/cabin-mainx-t1b/render_bypass.py"
+    ],
+    "exit_code": 0,
+    "stdout": "diagram_stdout.txt",
+    "stderr": "render_bypass.stderr.txt"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "T1_commit": "9523f98e2daec6708194f5776cb866d84db1ead1",
+  "work_order_commit": "debc8b4ebfdc7781d870de8800c23c245279360f",
+  "T1_archive_sha256": "07e50f992421b4aa61d638cf146484dd2c425df6acf33cccd7909c9783b75aef",
+  "T1_archive_entries_verified": 91,
+  "all_extracted_reference_bytes_unchanged": true,
+  "existing_ROM_sha256": "23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5",
+  "no_game_build_performed": true
+}
