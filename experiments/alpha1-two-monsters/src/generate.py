@@ -162,7 +162,7 @@ for r in range(5):
 
 # ---------------------------------------------------------------- vine tables (bank 2)
 # Indexed by pixel; callers stay below 160 (x up to PlayerX+8, y up to PlayerY+12).
-col_of_x=[(x-48)//4 if 48<=x<48+4*VINE_COLS else 255 for x in range(160)]
+col_of_x=[(x-48)//4 if 48<=x<48+4*VINE_COLS else 255 for x in range(140)]
 row_of_y=[vine_row(y) if vine_row(y) is not None else 255 for y in range(160)]
 col_byte=[0 if c<8 else 1 if c<12 else 2 for c in range(VINE_COLS)]
 col_mask=[1<<c if c<8 else 1<<(c-8+4) if c<12 else 0x80>>(c-12) for c in range(VINE_COLS)]

@@ -994,6 +994,13 @@
      51,
      5,
      null
+    ],
+    [
+     "ENAM1",
+     2,
+     56,
+     0,
+     null
     ]
    ]
   ],
@@ -1359,12 +1366,88 @@
      51,
      5,
      null
+    ],
+    [
+     "COLUP1",
+     0,
+     57,
+     0,
+     "V3"
     ]
    ]
   ],
   [
    46,
-   8,
+   1,
+   [
+    [
+     "PF0",
+     128,
+     8,
+     0,
+     null
+    ],
+    [
+     "PF1",
+     192,
+     13,
+     0,
+     null
+    ],
+    [
+     "GRP0",
+     0,
+     21,
+     0,
+     "(GirlPtr),y"
+    ],
+    [
+     "PF2",
+     0,
+     28,
+     0,
+     "$00CE"
+    ],
+    [
+     "COLUPF",
+     198,
+     35,
+     2,
+     null
+    ],
+    [
+     "PF0",
+     0,
+     42,
+     0,
+     "$00CF"
+    ],
+    [
+     "PF1",
+     0,
+     49,
+     0,
+     "$00D0"
+    ],
+    [
+     "PF2",
+     28,
+     54,
+     0,
+     null
+    ],
+    [
+     "COLUPF2",
+     34,
+     59,
+     0,
+     null
+    ]
+   ]
+  ],
+  [
+   47,
+   7,
    [
     [
      "PF0",
@@ -3171,7 +3254,7 @@
   ],
   [
    138,
-   7,
+   6,
    [
     [
      "PF0",
@@ -3239,6 +3322,68 @@
    ]
   ],
   [
+   144,
+   1,
+   [
+    [
+     "PF0",
+     128,
+     8,
+     0,
+     null
+    ],
+    [
+     "PF1",
+     224,
+     13,
+     0,
+     null
+    ],
+    [
+     "GRP0",
+     0,
+     21,
+     0,
+     "(GirlPtr),y"
+    ],
+    [
+     "PF2",
+     0,
+     28,
+     0,
+     "$00E9"
+    ],
+    [
+     "PF0",
+     0,
+     35,
+     0,
+     "$00EA"
+    ],
+    [
+     "PF1",
+     0,
+     42,
+     0,
+     "$00EB"
+    ],
+    [
+     "PF2",
+     30,
+     51,
+     4,
+     null
+    ],
+    [
+     "COLUP1",
+     198,
+     63,
+     7,
+     null
+    ]
+   ]
+  ],
+  [
    145,
    1,
    [
@@ -3271,37 +3416,30 @@
      "$00E9"
     ],
     [
-     "COLUPF",
-     198,
-     35,
-     2,
-     null
-    ],
-    [
      "PF0",
      0,
-     42,
+     35,
      0,
      "$00EA"
     ],
     [
      "PF1",
      0,
-     49,
+     42,
      0,
      "$00EB"
     ],
     [
      "PF2",
      0,
-     54,
-     0,
+     51,
+     4,
      null
     ],
     [
-     "COLUPF2",
-     34,
-     59,
+     "ENAM1",
+     2,
+     56,
      0,
      null
     ]
@@ -3606,6 +3744,13 @@
      0,
      51,
      5,
+     null
+    ],
+    [
+     "ENAM1",
+     0,
+     56,
+     0,
      null
     ]
    ]
@@ -5236,6 +5381,14 @@
     "latest_end": 21,
     "RAM_source": null,
     "load_store_cycles": 5
+   },
+   {
+    "register": "ENAM1",
+    "value": 2,
+    "earliest_end": 55,
+    "latest_end": 65,
+    "RAM_source": null,
+    "load_store_cycles": 5
    }
   ],
   "26": [
@@ -6593,7 +6746,7 @@
     "register": "PF2",
     "value": 0,
     "earliest_end": 51,
-    "latest_end": 59,
+    "latest_end": 64,
     "RAM_source": null,
     "load_store_cycles": 5
    },
@@ -6612,6 +6765,14 @@
     "latest_end": 21,
     "RAM_source": null,
     "load_store_cycles": 5
+   },
+   {
+    "register": "COLUP1",
+    "value": 0,
+    "earliest_end": 52,
+    "latest_end": 65,
+    "RAM_source": "V3",
+    "load_store_cycles": 6
    }
   ],
   "46": [
@@ -13607,7 +13768,7 @@
     "register": "PF2",
     "value": 30,
     "earliest_end": 51,
-    "latest_end": 59,
+    "latest_end": 64,
     "RAM_source": null,
     "load_store_cycles": 5
    },
@@ -13620,18 +13781,10 @@
     "load_store_cycles": 8
    },
    {
-    "register": "COLUPF",
+    "register": "COLUP1",
     "value": 198,
-    "earliest_end": 34,
-    "latest_end": 38,
-    "RAM_source": null,
-    "load_store_cycles": 5
-   },
-   {
-    "register": "COLUPF2",
-    "value": 34,
-    "earliest_end": 58,
-    "latest_end": 59,
+    "earliest_end": 63,
+    "latest_end": 69,
     "RAM_source": null,
     "load_store_cycles": 5
    }
@@ -13694,17 +13847,9 @@
     "load_store_cycles": 8
    },
    {
-    "register": "COLUPF",
-    "value": 198,
-    "earliest_end": 34,
-    "latest_end": 38,
-    "RAM_source": null,
-    "load_store_cycles": 5
-   },
-   {
-    "register": "COLUPF2",
-    "value": 34,
-    "earliest_end": 58,
+    "register": "ENAM1",
+    "value": 2,
+    "earliest_end": 56,
     "latest_end": 59,
     "RAM_source": null,
     "load_store_cycles": 5
@@ -15082,6 +15227,14 @@
     "value": 34,
     "earliest_end": 5,
     "latest_end": 21,
+    "RAM_source": null,
+    "load_store_cycles": 5
+   },
+   {
+    "register": "ENAM1",
+    "value": 0,
+    "earliest_end": 55,
+    "latest_end": 65,
     "RAM_source": null,
     "load_store_cycles": 5
    }

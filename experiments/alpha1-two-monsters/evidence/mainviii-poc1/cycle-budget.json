@@ -1,0 +1,417 @@
+{
+  "warning": "PACHINKO_PC frame counter precedes the corresponding completed PACHINKO_FRAME presentation: PC counter 649 contains the work producing reported frame 650. CPU totals are measured elapsed cycles between VineLogic and ToB0Vines, not host estimates.",
+  "variants": {
+    "old": {
+      "rom_sha256": "23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5",
+      "CodeEnd": "0xff38",
+      "bank2_room_before_FF80": 72,
+      "frames": {
+        "648": {
+          "vine_entry": [
+            {
+              "frame": 648,
+              "cycles": 12886044,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 648,
+              "cycles": 12886562,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 22
+            }
+          ],
+          "elapsed_cycles": 518,
+          "minimum_sp": 251
+        },
+        "649": {
+          "vine_entry": [
+            {
+              "frame": 649,
+              "cycles": 12905956,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 649,
+              "cycles": 12908326,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 126
+            }
+          ],
+          "elapsed_cycles": 2370,
+          "minimum_sp": 249
+        },
+        "650": {
+          "vine_entry": [
+            {
+              "frame": 650,
+              "cycles": 12926324,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 650,
+              "cycles": 12928035,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 4
+            }
+          ],
+          "elapsed_cycles": 1711,
+          "minimum_sp": 251
+        },
+        "651": {
+          "vine_entry": [
+            {
+              "frame": 651,
+              "cycles": 12946236,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 651,
+              "cycles": 12947947,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 4
+            }
+          ],
+          "elapsed_cycles": 1711,
+          "minimum_sp": 251
+        }
+      }
+    },
+    "hstrip": {
+      "rom_sha256": "9fbabc43bacc35f0383e41559eb9cc39010bbcfdcb90fae7ebb9bffbbd0b84f0",
+      "CodeEnd": "0xff3e",
+      "bank2_room_before_FF80": 66,
+      "frames": {
+        "648": {
+          "vine_entry": [
+            {
+              "frame": 648,
+              "cycles": 12886044,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 648,
+              "cycles": 12886564,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 22
+            }
+          ],
+          "elapsed_cycles": 520,
+          "minimum_sp": 251
+        },
+        "649": {
+          "vine_entry": [
+            {
+              "frame": 649,
+              "cycles": 12905956,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 649,
+              "cycles": 12908060,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 136
+            }
+          ],
+          "elapsed_cycles": 2104,
+          "minimum_sp": 249
+        },
+        "650": {
+          "vine_entry": [
+            {
+              "frame": 650,
+              "cycles": 12926020,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 650,
+              "cycles": 12927380,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 9
+            }
+          ],
+          "elapsed_cycles": 1360,
+          "minimum_sp": 251
+        },
+        "651": {
+          "vine_entry": [
+            {
+              "frame": 651,
+              "cycles": 12945932,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 651,
+              "cycles": 12947292,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 9
+            }
+          ],
+          "elapsed_cycles": 1360,
+          "minimum_sp": 251
+        }
+      }
+    },
+    "p1": {
+      "rom_sha256": "20977d36635c36b048e4f32221390bcb24e36ef8d10e6ebeb2e7a182278e673c",
+      "CodeEnd": "0xff56",
+      "bank2_room_before_FF80": 42,
+      "frames": {
+        "648": {
+          "vine_entry": [
+            {
+              "frame": 648,
+              "cycles": 12886044,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 648,
+              "cycles": 12886513,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 23
+            }
+          ],
+          "elapsed_cycles": 469,
+          "minimum_sp": 251
+        },
+        "649": {
+          "vine_entry": [
+            {
+              "frame": 649,
+              "cycles": 12905956,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 649,
+              "cycles": 12907907,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 0
+            }
+          ],
+          "elapsed_cycles": 1951,
+          "minimum_sp": 249
+        },
+        "650": {
+          "vine_entry": [
+            {
+              "frame": 650,
+              "cycles": 12925868,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 650,
+              "cycles": 12927075,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 12
+            }
+          ],
+          "elapsed_cycles": 1207,
+          "minimum_sp": 251
+        },
+        "651": {
+          "vine_entry": [
+            {
+              "frame": 651,
+              "cycles": 12945780,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 651,
+              "cycles": 12946987,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 12
+            }
+          ],
+          "elapsed_cycles": 1207,
+          "minimum_sp": 251
+        }
+      }
+    },
+    "p2-final": {
+      "rom_sha256": "c4379a7b687cbda1bf30494454e9c242e624e48c9d96516a9676d8fb0b2a79c9",
+      "CodeEnd": "0xff68",
+      "bank2_room_before_FF80": 24,
+      "frames": {
+        "648": {
+          "vine_entry": [
+            {
+              "frame": 648,
+              "cycles": 12886044,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 648,
+              "cycles": 12886514,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 23
+            }
+          ],
+          "elapsed_cycles": 470,
+          "minimum_sp": 251
+        },
+        "649": {
+          "vine_entry": [
+            {
+              "frame": 649,
+              "cycles": 12905956,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 649,
+              "cycles": 12907793,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 2
+            }
+          ],
+          "elapsed_cycles": 1837,
+          "minimum_sp": 251
+        },
+        "650": {
+          "vine_entry": [
+            {
+              "frame": 650,
+              "cycles": 12925868,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 650,
+              "cycles": 12927065,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 12
+            }
+          ],
+          "elapsed_cycles": 1197,
+          "minimum_sp": 251
+        },
+        "651": {
+          "vine_entry": [
+            {
+              "frame": 651,
+              "cycles": 12945780,
+              "pc": 62560,
+              "bank": 2,
+              "sp": 255,
+              "timer": 31
+            }
+          ],
+          "vine_exit": [
+            {
+              "frame": 651,
+              "cycles": 12946977,
+              "pc": 65464,
+              "bank": 2,
+              "sp": 255,
+              "timer": 12
+            }
+          ],
+          "elapsed_cycles": 1197,
+          "minimum_sp": 251
+        }
+      }
+    }
+  }
+}

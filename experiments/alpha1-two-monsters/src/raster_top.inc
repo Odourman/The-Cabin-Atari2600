@@ -406,6 +406,8 @@ Row17
         nop
         lda #$00
         sta $0F ; c51
+        lda #$02
+        sta $1E ; c56
         iny
         dex
         bne Row17

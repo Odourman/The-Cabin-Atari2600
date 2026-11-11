@@ -72,12 +72,38 @@ Row23
         nop
         lda #$00
         sta $0F ; c51
+        lda V3
+        sta $07 ; c57
         iny
         lda (ObjectPtr),y
-        dex
-        bne Row23
-        ldx #8
+        ldx #1
 Row24
+        sta $02
+        sta $1C
+        lda #$80
+        sta $0D ; c8
+        sta $1E ; M1 off, A & 2 = 0
+        lda #$C0
+        sta $0E ; c13
+        lda (GirlPtr),y
+        sta $1B ; c21
+        lda $00CE
+        sta $0F ; c28
+        nop
+        lda #$C6
+        sta $08 ; c35
+        lda $00CF
+        sta $0D ; c42
+        lda $00D0
+        sta $0E ; c49
+        lda #$1C
+        sta $0F ; c54
+        lda #$22
+        sta $08 ; c59
+        iny
+        lda (ObjectPtr),y
+        ldx #7
+Row25
         sta $02
         sta $1C
         lda #$80
@@ -102,9 +128,9 @@ Row24
         iny
         lda (ObjectPtr),y
         dex
-        bne Row24
+        bne Row25
         ldx #1
-Row25
+Row26
         sta $02
         sta $1C
         lda #$80
@@ -129,41 +155,14 @@ Row25
         iny
         lda (ObjectPtr),y
         dex
-        bne Row25
-        ldx #1
-Row26
-        sta $02
-        sta $1C
-        lda #$00
-        sta $0D ; c8
-        lda #$00
-        sta $0E ; c13
-        lda (GirlPtr),y
-        sta $1B ; c21
-        lda.w $00D1
-        sta $0F ; c28
-        nop
-        lda #$C6
-        sta $08 ; c35
-        lda.w $00D2
-        sta $0D ; c42
-        lda.w $00D3
-        sta $0E ; c49
-        lda #$00
-        sta $0F ; c54
-        lda #$22
-        sta $08 ; c59
-        iny
-        lda (ObjectPtr),y
-        dex
         bne Row26
-        ldx #6
+        ldx #1
 Row27
         sta $02
         sta $1C
-        lda #$80
+        lda #$00
         sta $0D ; c8
-        lda #$E0
+        lda #$00
         sta $0E ; c13
         lda (GirlPtr),y
         sta $1B ; c21
@@ -176,7 +175,7 @@ Row27
         sta $0D ; c42
         lda.w $00D3
         sta $0E ; c49
-        lda #$1E
+        lda #$00
         sta $0F ; c54
         lda #$22
         sta $08 ; c59
@@ -184,7 +183,7 @@ Row27
         lda (ObjectPtr),y
         dex
         bne Row27
-        ldx #3
+        ldx #6
 Row28
         sta $02
         sta $1C
@@ -194,14 +193,14 @@ Row28
         sta $0E ; c13
         lda (GirlPtr),y
         sta $1B ; c21
-        lda.w $00D4
+        lda.w $00D1
         sta $0F ; c28
         nop
         lda #$C6
         sta $08 ; c35
-        lda.w $00D5
+        lda.w $00D2
         sta $0D ; c42
-        lda.w $00D6
+        lda.w $00D3
         sta $0E ; c49
         lda #$1E
         sta $0F ; c54
@@ -211,13 +210,13 @@ Row28
         lda (ObjectPtr),y
         dex
         bne Row28
-        ldx #1
+        ldx #3
 Row29
         sta $02
         sta $1C
-        lda #$00
+        lda #$80
         sta $0D ; c8
-        lda #$00
+        lda #$E0
         sta $0E ; c13
         lda (GirlPtr),y
         sta $1B ; c21
@@ -230,7 +229,7 @@ Row29
         sta $0D ; c42
         lda.w $00D6
         sta $0E ; c49
-        lda #$00
+        lda #$1E
         sta $0F ; c54
         lda #$22
         sta $08 ; c59
@@ -238,13 +237,13 @@ Row29
         lda (ObjectPtr),y
         dex
         bne Row29
-        ldx #4
+        ldx #1
 Row30
         sta $02
         sta $1C
-        lda #$80
+        lda #$00
         sta $0D ; c8
-        lda #$C0
+        lda #$00
         sta $0E ; c13
         lda (GirlPtr),y
         sta $1B ; c21
@@ -257,7 +256,7 @@ Row30
         sta $0D ; c42
         lda.w $00D6
         sta $0E ; c49
-        lda #$1C
+        lda #$00
         sta $0F ; c54
         lda #$22
         sta $08 ; c59
@@ -265,7 +264,7 @@ Row30
         lda (ObjectPtr),y
         dex
         bne Row30
-        ldx #5
+        ldx #4
 Row31
         sta $02
         sta $1C
@@ -275,6 +274,33 @@ Row31
         sta $0E ; c13
         lda (GirlPtr),y
         sta $1B ; c21
+        lda.w $00D4
+        sta $0F ; c28
+        nop
+        lda #$C6
+        sta $08 ; c35
+        lda.w $00D5
+        sta $0D ; c42
+        lda.w $00D6
+        sta $0E ; c49
+        lda #$1C
+        sta $0F ; c54
+        lda #$22
+        sta $08 ; c59
+        iny
+        lda (ObjectPtr),y
+        dex
+        bne Row31
+        ldx #5
+Row32
+        sta $02
+        sta $1C
+        lda #$80
+        sta $0D ; c8
+        lda #$C0
+        sta $0E ; c13
+        lda (GirlPtr),y
+        sta $1B ; c21
         lda.w $00D7
         sta $0F ; c28
         nop
@@ -291,41 +317,14 @@ Row31
         iny
         lda (ObjectPtr),y
         dex
-        bne Row31
-        ldx #1
-Row32
-        sta $02
-        sta $1C
-        lda #$00
-        sta $0D ; c8
-        lda #$00
-        sta $0E ; c13
-        lda (GirlPtr),y
-        sta $1B ; c21
-        lda.w $00D7
-        sta $0F ; c28
-        nop
-        lda #$C6
-        sta $08 ; c35
-        lda.w $00D8
-        sta $0D ; c42
-        lda.w $00D9
-        sta $0E ; c49
-        lda #$00
-        sta $0F ; c54
-        lda #$22
-        sta $08 ; c59
-        iny
-        lda (ObjectPtr),y
-        dex
         bne Row32
-        ldx #2
+        ldx #1
 Row33
         sta $02
         sta $1C
-        lda #$80
+        lda #$00
         sta $0D ; c8
-        lda #$E0
+        lda #$00
         sta $0E ; c13
         lda (GirlPtr),y
         sta $1B ; c21
@@ -338,7 +337,7 @@ Row33
         sta $0D ; c42
         lda.w $00D9
         sta $0E ; c49
-        lda #$1E
+        lda #$00
         sta $0F ; c54
         lda #$22
         sta $08 ; c59
@@ -346,7 +345,7 @@ Row33
         lda (ObjectPtr),y
         dex
         bne Row33
-        ldx #7
+        ldx #2
 Row34
         sta $02
         sta $1C
@@ -356,6 +355,33 @@ Row34
         sta $0E ; c13
         lda (GirlPtr),y
         sta $1B ; c21
+        lda.w $00D7
+        sta $0F ; c28
+        nop
+        lda #$C6
+        sta $08 ; c35
+        lda.w $00D8
+        sta $0D ; c42
+        lda.w $00D9
+        sta $0E ; c49
+        lda #$1E
+        sta $0F ; c54
+        lda #$22
+        sta $08 ; c59
+        iny
+        lda (ObjectPtr),y
+        dex
+        bne Row34
+        ldx #7
+Row35
+        sta $02
+        sta $1C
+        lda #$80
+        sta $0D ; c8
+        lda #$E0
+        sta $0E ; c13
+        lda (GirlPtr),y
+        sta $1B ; c21
         lda.w $00DA
         sta $0F ; c28
         nop
@@ -372,9 +398,9 @@ Row34
         iny
         lda (ObjectPtr),y
         dex
-        bne Row34
+        bne Row35
         ldx #1
-Row35
+Row36
         sta $02
         sta $1C
         lda #$00
@@ -399,9 +425,9 @@ Row35
         iny
         lda (ObjectPtr),y
         dex
-        bne Row35
+        bne Row36
         ldx #1
-Row36
+Row37
         sta $02
         sta $1C
         lda #$00
@@ -425,9 +451,9 @@ Row36
         iny
         lda (ObjectPtr),y
         dex
-        bne Row36
+        bne Row37
         ldx #4
-Row37
+Row38
         sta $02
         sta $1C
         lda #$80
@@ -449,9 +475,9 @@ Row37
         iny
         lda (ObjectPtr),y
         dex
-        bne Row37
+        bne Row38
         ldx #10
-Row38
+Row39
         sta $02
         sta $1C
         lda #$80
@@ -473,9 +499,9 @@ Row38
         iny
         lda (ObjectPtr),y
         dex
-        bne Row38
+        bne Row39
         ldx #4
-Row39
+Row40
         sta $02
         sta $1C
         lda #$80
@@ -497,9 +523,9 @@ Row39
         iny
         lda (ObjectPtr),y
         dex
-        bne Row39
+        bne Row40
         ldx #1
-Row40
+Row41
         sta $02
         sta $1C
         lda #$00
@@ -523,9 +549,9 @@ Row40
         iny
         lda (ObjectPtr),y
         dex
-        bne Row40
+        bne Row41
         ldx #8
-Row41
+Row42
         sta $02
         sta $1C
         lda #$80
@@ -550,9 +576,9 @@ Row41
         iny
         lda (ObjectPtr),y
         dex
-        bne Row41
+        bne Row42
         ldx #1
-Row42
+Row43
         sta $02
         sta $1C
         lda #$80
@@ -577,41 +603,14 @@ Row42
         iny
         lda (ObjectPtr),y
         dex
-        bne Row42
-        ldx #1
-Row43
-        sta $02
-        sta $1C
-        lda #$00
-        sta $0D ; c8
-        lda #$00
-        sta $0E ; c13
-        lda (GirlPtr),y
-        sta $1B ; c21
-        lda.w $00E0
-        sta $0F ; c28
-        nop
-        lda #$C6
-        sta $08 ; c35
-        lda.w $00E1
-        sta $0D ; c42
-        lda.w $00E2
-        sta $0E ; c49
-        lda #$00
-        sta $0F ; c54
-        lda #$22
-        sta $08 ; c59
-        iny
-        lda (ObjectPtr),y
-        dex
         bne Row43
-        ldx #6
+        ldx #1
 Row44
         sta $02
         sta $1C
-        lda #$80
+        lda #$00
         sta $0D ; c8
-        lda #$E0
+        lda #$00
         sta $0E ; c13
         lda (GirlPtr),y
         sta $1B ; c21
@@ -624,7 +623,7 @@ Row44
         sta $0D ; c42
         lda.w $00E2
         sta $0E ; c49
-        lda #$1E
+        lda #$00
         sta $0F ; c54
         lda #$22
         sta $08 ; c59
@@ -632,7 +631,7 @@ Row44
         lda (ObjectPtr),y
         dex
         bne Row44
-        ldx #3
+        ldx #6
 Row45
         sta $02
         sta $1C
@@ -642,14 +641,14 @@ Row45
         sta $0E ; c13
         lda (GirlPtr),y
         sta $1B ; c21
-        lda.w $00E3
+        lda.w $00E0
         sta $0F ; c28
         nop
         lda #$C6
         sta $08 ; c35
-        lda.w $00E4
+        lda.w $00E1
         sta $0D ; c42
-        lda.w $00E5
+        lda.w $00E2
         sta $0E ; c49
         lda #$1E
         sta $0F ; c54
@@ -659,13 +658,13 @@ Row45
         lda (ObjectPtr),y
         dex
         bne Row45
-        ldx #1
+        ldx #3
 Row46
         sta $02
         sta $1C
-        lda #$00
+        lda #$80
         sta $0D ; c8
-        lda #$00
+        lda #$E0
         sta $0E ; c13
         lda (GirlPtr),y
         sta $1B ; c21
@@ -678,7 +677,7 @@ Row46
         sta $0D ; c42
         lda.w $00E5
         sta $0E ; c49
-        lda #$00
+        lda #$1E
         sta $0F ; c54
         lda #$22
         sta $08 ; c59
@@ -686,13 +685,13 @@ Row46
         lda (ObjectPtr),y
         dex
         bne Row46
-        ldx #4
+        ldx #1
 Row47
         sta $02
         sta $1C
-        lda #$80
+        lda #$00
         sta $0D ; c8
-        lda #$C0
+        lda #$00
         sta $0E ; c13
         lda (GirlPtr),y
         sta $1B ; c21
@@ -705,7 +704,7 @@ Row47
         sta $0D ; c42
         lda.w $00E5
         sta $0E ; c49
-        lda #$1C
+        lda #$00
         sta $0F ; c54
         lda #$22
         sta $08 ; c59
@@ -713,7 +712,7 @@ Row47
         lda (ObjectPtr),y
         dex
         bne Row47
-        ldx #5
+        ldx #4
 Row48
         sta $02
         sta $1C
@@ -723,6 +722,33 @@ Row48
         sta $0E ; c13
         lda (GirlPtr),y
         sta $1B ; c21
+        lda.w $00E3
+        sta $0F ; c28
+        nop
+        lda #$C6
+        sta $08 ; c35
+        lda.w $00E4
+        sta $0D ; c42
+        lda.w $00E5
+        sta $0E ; c49
+        lda #$1C
+        sta $0F ; c54
+        lda #$22
+        sta $08 ; c59
+        iny
+        lda (ObjectPtr),y
+        dex
+        bne Row48
+        ldx #5
+Row49
+        sta $02
+        sta $1C
+        lda #$80
+        sta $0D ; c8
+        lda #$C0
+        sta $0E ; c13
+        lda (GirlPtr),y
+        sta $1B ; c21
         lda.w $00E6
         sta $0F ; c28
         nop
@@ -739,41 +765,14 @@ Row48
         iny
         lda (ObjectPtr),y
         dex
-        bne Row48
-        ldx #1
-Row49
-        sta $02
-        sta $1C
-        lda #$00
-        sta $0D ; c8
-        lda #$00
-        sta $0E ; c13
-        lda (GirlPtr),y
-        sta $1B ; c21
-        lda.w $00E6
-        sta $0F ; c28
-        nop
-        lda #$C6
-        sta $08 ; c35
-        lda.w $00E7
-        sta $0D ; c42
-        lda.w $00E8
-        sta $0E ; c49
-        lda #$00
-        sta $0F ; c54
-        lda #$22
-        sta $08 ; c59
-        iny
-        lda (ObjectPtr),y
-        dex
         bne Row49
-        ldx #2
+        ldx #1
 Row50
         sta $02
         sta $1C
-        lda #$80
+        lda #$00
         sta $0D ; c8
-        lda #$E0
+        lda #$00
         sta $0E ; c13
         lda (GirlPtr),y
         sta $1B ; c21
@@ -786,7 +785,7 @@ Row50
         sta $0D ; c42
         lda.w $00E8
         sta $0E ; c49
-        lda #$1E
+        lda #$00
         sta $0F ; c54
         lda #$22
         sta $08 ; c59
@@ -794,7 +793,7 @@ Row50
         lda (ObjectPtr),y
         dex
         bne Row50
-        ldx #7
+        ldx #2
 Row51
         sta $02
         sta $1C
@@ -804,6 +803,33 @@ Row51
         sta $0E ; c13
         lda (GirlPtr),y
         sta $1B ; c21
+        lda.w $00E6
+        sta $0F ; c28
+        nop
+        lda #$C6
+        sta $08 ; c35
+        lda.w $00E7
+        sta $0D ; c42
+        lda.w $00E8
+        sta $0E ; c49
+        lda #$1E
+        sta $0F ; c54
+        lda #$22
+        sta $08 ; c59
+        iny
+        lda (ObjectPtr),y
+        dex
+        bne Row51
+        ldx #6
+Row52
+        sta $02
+        sta $1C
+        lda #$80
+        sta $0D ; c8
+        lda #$E0
+        sta $0E ; c13
+        lda (GirlPtr),y
+        sta $1B ; c21
         lda.w $00E9
         sta $0F ; c28
         nop
@@ -820,9 +846,36 @@ Row51
         iny
         lda (ObjectPtr),y
         dex
-        bne Row51
+        bne Row52
         ldx #1
-Row52
+Row53
+        sta $02
+        sta $1C
+        lda #$80
+        sta $0D ; c8
+        lda #$E0
+        sta $0E ; c13
+        lda (GirlPtr),y
+        sta $1B ; c21
+        lda.w $00E9
+        sta $0F ; c28
+        lda.w $00EA
+        sta $0D ; c35
+        lda.w $00EB
+        sta $0E ; c42
+        nop
+        nop
+        lda #$1E
+        sta $0F ; c51
+        bit $80
+        nop
+        nop
+        lda #$C6
+        sta $07 ; c63
+        iny
+        lda (ObjectPtr),y
+        ldx #1
+Row54
         sta $02
         sta $1C
         lda #$00
@@ -833,70 +886,69 @@ Row52
         sta $1B ; c21
         lda.w $00E9
         sta $0F ; c28
-        nop
-        lda #$C6
-        sta $08 ; c35
         lda.w $00EA
-        sta $0D ; c42
+        sta $0D ; c35
         lda.w $00EB
-        sta $0E ; c49
+        sta $0E ; c42
+        nop
+        nop
         lda #$00
-        sta $0F ; c54
-        lda #$22
-        sta $08 ; c59
+        sta $0F ; c51
+        lda #$02
+        sta $1E ; c56
         iny
         lda (ObjectPtr),y
-        dex
-        bne Row52
-        ldx #8
-Row53
-        sta $02
-        sta $1C
-        lda #$00
-        sta $0D ; c8
-        lda #$FF
-        sta $0E ; c13
-        lda #$22
-        sta $08 ; c18
-        lda (GirlPtr),y
-        sta $1B ; c26
-        lda #$FF
-        sta $0F ; c31
-        lda #$F0
-        sta $0D ; c36
-        lda #$FF
-        sta $0E ; c41
-        bit $80
-        nop
-        lda #$0F
-        sta $0F ; c51
-        iny
-        lda (ObjectPtr),y
-        dex
-        bne Row53
-        ldx #1
-Row54
-        sta $02
-        sta $1C
-        lda #$00
-        sta $0D ; c8
-        lda #$FF
-        sta $0E ; c13
-        lda #$22
-        sta $08 ; c18
-        lda (GirlPtr),y
-        sta $1B ; c26
-        lda #$FF
-        sta $0F ; c31
-        lda #$F0
-        sta $0D ; c36
-        lda #$FF
-        sta $0E ; c41
-        bit $80
-        nop
-        lda #$0F
-        sta $0F ; c51
-        iny
         dex
         bne Row54
+        ldx #8
+Row55
+        sta $02
+        sta $1C
+        lda #$00
+        sta $0D ; c8
+        lda #$FF
+        sta $0E ; c13
+        lda #$22
+        sta $08 ; c18
+        lda (GirlPtr),y
+        sta $1B ; c26
+        lda #$FF
+        sta $0F ; c31
+        lda #$F0
+        sta $0D ; c36
+        lda #$FF
+        sta $0E ; c41
+        bit $80
+        nop
+        lda #$0F
+        sta $0F ; c51
+        iny
+        lda (ObjectPtr),y
+        dex
+        bne Row55
+        ldx #1
+Row56
+        sta $02
+        sta $1C
+        lda #$00
+        sta $0D ; c8
+        lda #$FF
+        sta $0E ; c13
+        lda #$22
+        sta $08 ; c18
+        lda (GirlPtr),y
+        sta $1B ; c26
+        lda #$FF
+        sta $0F ; c31
+        lda #$F0
+        sta $0D ; c36
+        lda #$FF
+        sta $0E ; c41
+        bit $80
+        nop
+        lda #$0F
+        sta $0F ; c51
+        iny
+        dex
+        bne Row56
         jmp ToB2Bottom

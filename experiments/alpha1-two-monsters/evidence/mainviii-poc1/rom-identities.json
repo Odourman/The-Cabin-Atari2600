@@ -1,0 +1,18 @@
+{
+  "original": {
+    "bytes": 16384,
+    "sha256": "23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5"
+  },
+  "hstrip": {
+    "bytes": 16384,
+    "sha256": "9fbabc43bacc35f0383e41559eb9cc39010bbcfdcb90fae7ebb9bffbbd0b84f0"
+  },
+  "p1": {
+    "bytes": 16384,
+    "sha256": "20977d36635c36b048e4f32221390bcb24e36ef8d10e6ebeb2e7a182278e673c"
+  },
+  "final": {
+    "bytes": 16384,
+    "sha256": "c4379a7b687cbda1bf30494454e9c242e624e48c9d96516a9676d8fb0b2a79c9"
+  }
+}

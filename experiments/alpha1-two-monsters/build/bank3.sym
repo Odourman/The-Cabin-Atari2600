@@ -3,14 +3,14 @@ AfterRender              0000 ????         (R )
 AfterVines               0000 ????         (R )
 AttackDir                008f                  
 AXEBANK                  0001              (R )
-AxePair1                 fa00                  
-AxePair2                 fc00                  
+AxePair1                 fb00                  
+AxePair2                 fd00                  
 AxeX                     009d                  
 AxeY                     009e                  
 BottomKernel             0000 ????         (R )
 Captured                 00ec                  
 ChaseDir                 00a7                  
-CodeEnd                  fe00                  
+CodeEnd                  ff00                  
 Cooldown                 0090                  
 CutCell                  00cc                  
 Dead                     008d                  
@@ -22,7 +22,7 @@ EscapeCount              00ed
 Facing                   0088                  
 FrameCnt                 00be                  
 GirlBlock                00f1                  
-GirlPages                f700                  
+GirlPages                f800                  
 GirlPtr                  008a              (R )
 Grace                    00ee                  
 GrowTimer                00c8                  
@@ -51,38 +51,40 @@ RenderPhase              0098
 Reset                    0000 ????         (R )
 Row21                    f002              (R )
 Row22                    f031              (R )
-Row23                    f060              (R )
-Row24                    f08f              (R )
-Row25                    f0c3              (R )
-Row26                    f0f7              (R )
-Row27                    f12b              (R )
-Row28                    f15f              (R )
-Row29                    f193              (R )
-Row30                    f1c7              (R )
-Row31                    f1fb              (R )
-Row32                    f22f              (R )
-Row33                    f263              (R )
-Row34                    f297              (R )
-Row35                    f2cb              (R )
-Row36                    f2ff              (R )
-Row37                    f32e              (R )
-Row38                    f35b              (R )
-Row39                    f388              (R )
-Row40                    f3b5              (R )
-Row41                    f3e4              (R )
-Row42                    f418              (R )
-Row43                    f44c              (R )
-Row44                    f480              (R )
-Row45                    f4b4              (R )
-Row46                    f4e8              (R )
-Row47                    f51c              (R )
-Row48                    f550              (R )
-Row49                    f584              (R )
-Row50                    f5b8              (R )
-Row51                    f5ec              (R )
-Row52                    f620              (R )
-Row53                    f654              (R )
+Row23                    f060                  
+Row24                    f090                  
+Row25                    f0c0              (R )
+Row26                    f0f4              (R )
+Row27                    f128              (R )
+Row28                    f15c              (R )
+Row29                    f190              (R )
+Row30                    f1c4              (R )
+Row31                    f1f8              (R )
+Row32                    f22c              (R )
+Row33                    f260              (R )
+Row34                    f294              (R )
+Row35                    f2c8              (R )
+Row36                    f2fc              (R )
+Row37                    f330              (R )
+Row38                    f35f              (R )
+Row39                    f38c              (R )
+Row40                    f3b9              (R )
+Row41                    f3e6              (R )
+Row42                    f415              (R )
+Row43                    f449              (R )
+Row44                    f47d              (R )
+Row45                    f4b1              (R )
+Row46                    f4e5              (R )
+Row47                    f519              (R )
+Row48                    f54d              (R )
+Row49                    f581              (R )
+Row50                    f5b5              (R )
+Row51                    f5e9              (R )
+Row52                    f61d              (R )
+Row53                    f651                  
 Row54                    f683              (R )
+Row55                    f6b4              (R )
+Row56                    f6e3              (R )
 SecBin                   00bd                  
 SndA                     00c0                  
 SndB                     00c1                  
@@ -109,7 +111,7 @@ TopKernel                0000 ????         (R )
 V0                       00f4                  
 V1                       00f5                  
 V2                       00f6                  
-V3                       00f7                  
+V3                       00f7              (R )
 VineDir                  00c6                  
 VineLogic                0000 ????         (R )
 VineMap                  00ce                  

@@ -1,0 +1,23 @@
+Running Stella configure...
+Looking for C++ compiler... g++
+Checking for compiler version... 14, ok
+Checking hosttype... linux-gnu
+Checking for zlib... yes
+Checking for libpng... yes
+Checking for libsqlite3... yes
+
+Summary:
+   GUI enabled
+   Sound support enabled
+   Debugger support enabled
+   Joystick support enabled
+   Cheatcode support enabled
+   PNG image support enabled
+   ZIP file support enabled
+   Windowed rendering modes enabled
+   Static binary disabled
+   Profiling disabled
+   Debug symbols disabled
+
+Looking for sdl2-config... /workspace/toolchain/root/usr/bin/sdl2-config
+Creating config.mak

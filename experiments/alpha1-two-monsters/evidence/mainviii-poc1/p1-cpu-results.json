@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "test_scope": "DirStrip actual bank2 6502, X and V0/V1 preserved",
+  "cases": {
+    "empty": 2376,
+    "full": 2376,
+    "singlebit": 26488,
+    "random": 8000
+  },
+  "total": 39240,
+  "base_bank2_sha256": "5885586147eb5cf86183b3d9e1c7b6046074f5949cdf9451979236eea37827d2",
+  "candidate_bank2_sha256": "653407b2e92a470b397ea3710d4956c04c5c962866b6e7e0e22f017f39cdcdf5",
+  "cycles_original_minus_candidate": {
+    "empty_2": {
+      "n": 594,
+      "min_saved": -1,
+      "max_saved": 134,
+      "avg_saved": 83.27,
+      "regressions": 132
+    },
+    "full_2": {
+      "n": 594,
+      "min_saved": -5,
+      "max_saved": 92,
+      "avg_saved": 30.75,
+      "regressions": 174
+    },
+    "empty_3": {
+      "n": 594,
+      "min_saved": -1,
+      "max_saved": 134,
+      "avg_saved": 77.29,
+      "regressions": 132
+    },
+    "full_3": {
+      "n": 594,
+      "min_saved": -5,
+      "max_saved": 92,
+      "avg_saved": 28.53,
+      "regressions": 171
+    },
+    "singlebit_2": {
+      "n": 13244,
+      "min_saved": -5,
+      "max_saved": 152,
+      "avg_saved": 93.31,
+      "regressions": 1850
+    },
+    "singlebit_3": {
+      "n": 13244,
+      "min_saved": -5,
+      "max_saved": 152,
+      "avg_saved": 96.31,
+      "regressions": 1696
+    },
+    "random_2": {
+      "n": 2000,
+      "min_saved": -5,
+      "max_saved": 152,
+      "avg_saved": 62.76,
+      "regressions": 492
+    },
+    "random_3": {
+      "n": 2000,
+      "min_saved": -5,
+      "max_saved": 152,
+      "avg_saved": 62.81,
+      "regressions": 484
+    }
+  },
+  "limits": "Not the whole-ROM f650 replay, instant cut, sprite visibility, or hardware proof."
+}

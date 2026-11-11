@@ -1,0 +1,38 @@
+{
+  "old": {
+    "recorded_frames": 700,
+    "f650": 268,
+    "not_262_frames_2_700": {
+      "650": 268
+    }
+  },
+  "hstrip": {
+    "recorded_frames": 700,
+    "f650": 264,
+    "not_262_frames_2_700": {
+      "650": 264
+    }
+  },
+  "p1": {
+    "recorded_frames": 700,
+    "f650": 262,
+    "not_262_frames_2_700": {}
+  },
+  "control": {
+    "recorded_frames": 700,
+    "f650": 262,
+    "not_262_frames_2_700": {
+      "658": 267
+    }
+  },
+  "p1-control": {
+    "recorded_frames": 700,
+    "f650": 262,
+    "not_262_frames_2_700": {}
+  },
+  "p2-final": {
+    "recorded_frames": 700,
+    "f650": 262,
+    "not_262_frames_2_700": {}
+  }
+}

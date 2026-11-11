@@ -67,19 +67,11 @@ VineLoop
         lda CutCell,x
         cmp #$FF
         beq VineGrowth
-        ; Retract from the tip until the cut cell is gone, two cells per frame when time allows.
-        lda $0284
-        cmp #6
-        bcc VineNext
-        jsr RetractStep
-        lda CutCell,x
-        cmp #$FF
-        beq VineNext
-        lda $0284
-        cmp #6
-        bcc VineNext
+        ; Feasibility candidate 2: no timer gate and no per-frame truncation.
+        ; The complete suffix is removed before the following raster.
         jsr RetractStep
         jmp VineNext
+
 VineGrowth
         txa
         clc
@@ -129,12 +121,17 @@ DirUp
         sbc #1
         jmp HStrip
 VStrip
-        ; Column at pixel x=A, rows covering V1..V1+11.
+        ; Cache the column byte and mask once, rather than repeating three
+        ; general TestCell calls. X and V0/V1 stay unchanged.
         tay
         lda ColOfX,y
         cmp #VineCols
         bcs StripNone
+        tay
+        lda ColByte,y
         sta Temp3
+        lda ColMask,y
+        sta V3
         ldy V1
         lda RowOfY,y
         jsr TestColRow
@@ -160,9 +157,19 @@ StripHit
         lda #1
         rts
 TestColRow
+        cmp #10
+        bcs RowMaskMiss
         tay
-        lda Temp3
-        jmp TestCell
+        lda Row3,y
+        clc
+        adc Temp3
+        tay
+        lda VineMap,y
+        and V3
+        rts
+RowMaskMiss
+        lda #0
+        rts
 HStrip
         ; EXPERIMENTAL: evaluate exactly the existing 0/4/7 pixel probes by
         ; reusing the three AxePresence byte masks. No new lookup table or RAM.
@@ -174,8 +181,7 @@ HStrip
         sta Temp3
         ; AxePresence covers exactly X=40..103. For X<40, even X+7
         ; misses the first vine cell (x=48); for X>=104 all miss.
-        txa
-        pha
+        stx V2
         lda V0
         sec
         sbc #40
@@ -195,12 +201,10 @@ HStrip
         and AxePresence2,x
         beq HStripMaskMiss
 HStripMaskHit
-        pla
-        tax
+        ldx V2
         jmp StripHit
 HStripMaskMiss
-        pla
-        tax
+        ldx V2
         jmp StripNone
 
 ; ------------------------------------------------------------ cell access
@@ -460,13 +464,25 @@ CellMonsterNext
 
 ; ------------------------------------------------------------ cutting
 RetractStep
-        ; Remove the tip cell; the new tip is its single remaining neighbour.
+        ; Candidate 2: complete the suffix in one CPU call. The bitmap is
+        ; the current-region ownership source; parent-first neighbour walk.
         lda TipRow,x
         cmp #$FF
-        beq RetractEmpty
-        lda TipCol,x
+        beq InstantEmpty
+InstantLoop
         ldy TipRow,x
-        jsr ClearCell
+        lda Row3,y
+        sta V2
+        ldy TipCol,x
+        lda ColByte,y
+        clc
+        adc V2
+        sta V2
+        lda ColMask,y
+        eor #$FF
+        ldy V2
+        and VineMap,y
+        sta VineMap,y
         lda TipRow,x
         asl
         asl
@@ -474,17 +490,12 @@ RetractStep
         asl
         ora TipCol,x
         cmp CutCell,x
-        bne RetractFind
+        bne InstantFind
         lda #$FF
         sta CutCell,x
-        jsr VineRand
-        and #63
-        clc
-        adc #120
-        sta GrowTimer,x
-RetractFind
+InstantFind
         jsr FindNeighbour
-        bmi RetractNowEmpty
+        bmi InstantEmpty
         tay
         lda TipCol,x
         clc
@@ -494,53 +505,76 @@ RetractFind
         clc
         adc DRow,y
         sta TipRow,x
-        lda #1
-        sta VineRun,x
+        lda Opposite,y
+        sta VineDir,x
+        lda CutCell,x
+        cmp #$FF
+        bne InstantLoop
         jsr FindNeighbour
-        bmi RetractAtRoot
+        bmi InstantRoot
         tay
         lda Opposite,y
         sta VineDir,x
+InstantRoot
+        lda #1
+        sta VineRun,x
+        jsr VineRand
+        and #63
+        clc
+        adc #120
+        sta GrowTimer,x
         rts
-RetractAtRoot
-        lda InitDir,x
-        sta VineDir,x
-        rts
-RetractNowEmpty
+InstantEmpty
         lda #$FF
         sta TipRow,x
-RetractEmpty
-        lda #$FF
         sta CutCell,x
-        lda InitDir,x
-        sta VineDir,x
+        ; Empty-tip direction is set by GrowFromTip on the next placement.
         lda #0
         sta VineRun,x
         rts
 FindNeighbour
-        ; Direction (0..3) from the tip to an adjacent vine cell of this vine, or $FF.
-        lda #3
+        ldy VineDir,x
+        lda Opposite,y
         sta Temp2
-FindLoop
+        lda #4
+        sta V0
+FastFindLoop
         ldy Temp2
         lda TipRow,x
         clc
         adc DRow,y
         cmp RegionLo,x
-        bcc FindNext
+        bcc FastFindNext
         cmp RegionEnd,x
-        bcs FindNext
-        sta Temp3
+        bcs FastFindNext
+        tay
+        lda Row3,y
+        sta V2
+        ldy Temp2
         lda TipCol,x
         clc
         adc DCol,y
-        ldy Temp3
-        jsr TestCell
-        bne FindDone
-FindNext
-        dec Temp2
-        bpl FindLoop
-FindDone
+        cmp #VineCols
+        bcs FastFindNext
+        tay
+        lda ColByte,y
+        clc
+        adc V2
+        sta V2
+        lda ColMask,y
+        ldy V2
+        and VineMap,y
+        bne FastFindDone
+FastFindNext
+        inc Temp2
+        lda Temp2
+        and #3
+        sta Temp2
+        dec V0
+        bne FastFindLoop
+        lda #$FF
+        rts
+FastFindDone
         lda Temp2
         rts
 

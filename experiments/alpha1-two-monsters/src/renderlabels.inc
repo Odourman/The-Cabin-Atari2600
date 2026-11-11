@@ -1,5 +1,5 @@
-GirlPages = $f700
+GirlPages = $f800
 MidKernel = $f000
-MonsterPair = $fc00
-AxePair1 = $fa00
-AxePair2 = $fc00
+MonsterPair = $fd00
+AxePair1 = $fb00
+AxePair2 = $fd00
