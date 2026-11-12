@@ -1,0 +1,88 @@
+F000  A9 FF     LDA_imm 0xff
+F002  85 81     STA_zp 0x81
+F004  A9 00     LDA_imm 0x0
+F006  85 84     STA_zp 0x84
+F008 <walk>:
+F008  A9 FF     LDA_imm 0xff
+F00A  85 82     STA_zp 0x82
+F00C  A4 80     LDY_zp 0x80
+F00E  B9 00 F1  LDA_absY 0xf100
+F011  C9 FF     CMP_imm 0xff
+F013  F0 12     BEQ_rel neighbor_0_done
+F015  C5 81     CMP_zp 0x81
+F017  F0 0E     BEQ_rel neighbor_0_done
+F019  A8        TAY 
+F01A  B9 00 F5  LDA_absY 0xf500
+F01D  AA        TAX 
+F01E  B5 90     LDA_zpX 0x90
+F020  39 00 F6  AND_absY 0xf600
+F023  F0 02     BEQ_rel neighbor_0_done
+F025  84 82     STY_zp 0x82
+F027 <neighbor_0_done>:
+F027  A4 80     LDY_zp 0x80
+F029  B9 00 F2  LDA_absY 0xf200
+F02C  C9 FF     CMP_imm 0xff
+F02E  F0 12     BEQ_rel neighbor_1_done
+F030  C5 81     CMP_zp 0x81
+F032  F0 0E     BEQ_rel neighbor_1_done
+F034  A8        TAY 
+F035  B9 00 F5  LDA_absY 0xf500
+F038  AA        TAX 
+F039  B5 90     LDA_zpX 0x90
+F03B  39 00 F6  AND_absY 0xf600
+F03E  F0 02     BEQ_rel neighbor_1_done
+F040  84 82     STY_zp 0x82
+F042 <neighbor_1_done>:
+F042  A4 80     LDY_zp 0x80
+F044  B9 00 F3  LDA_absY 0xf300
+F047  C9 FF     CMP_imm 0xff
+F049  F0 12     BEQ_rel neighbor_2_done
+F04B  C5 81     CMP_zp 0x81
+F04D  F0 0E     BEQ_rel neighbor_2_done
+F04F  A8        TAY 
+F050  B9 00 F5  LDA_absY 0xf500
+F053  AA        TAX 
+F054  B5 90     LDA_zpX 0x90
+F056  39 00 F6  AND_absY 0xf600
+F059  F0 02     BEQ_rel neighbor_2_done
+F05B  84 82     STY_zp 0x82
+F05D <neighbor_2_done>:
+F05D  A4 80     LDY_zp 0x80
+F05F  B9 00 F4  LDA_absY 0xf400
+F062  C9 FF     CMP_imm 0xff
+F064  F0 12     BEQ_rel neighbor_3_done
+F066  C5 81     CMP_zp 0x81
+F068  F0 0E     BEQ_rel neighbor_3_done
+F06A  A8        TAY 
+F06B  B9 00 F5  LDA_absY 0xf500
+F06E  AA        TAX 
+F06F  B5 90     LDA_zpX 0x90
+F071  39 00 F6  AND_absY 0xf600
+F074  F0 02     BEQ_rel neighbor_3_done
+F076  84 82     STY_zp 0x82
+F078 <neighbor_3_done>:
+F078  A5 80     LDA_zp 0x80
+F07A  C5 83     CMP_zp 0x83
+F07C  D0 04     BNE_rel after_match
+F07E  A9 01     LDA_imm 0x1
+F080  85 84     STA_zp 0x84
+F082 <after_match>:
+F082  A5 84     LDA_zp 0x84
+F084  F0 0F     BEQ_rel after_clear
+F086  A4 80     LDY_zp 0x80
+F088  B9 00 F5  LDA_absY 0xf500
+F08B  AA        TAX 
+F08C  B9 00 F6  LDA_absY 0xf600
+F08F  49 FF     EOR_imm 0xff
+F091  35 90     AND_zpX 0x90
+F093  95 90     STA_zpX 0x90
+F095 <after_clear>:
+F095  A5 80     LDA_zp 0x80
+F097  85 81     STA_zp 0x81
+F099  A5 82     LDA_zp 0x82
+F09B  C9 FF     CMP_imm 0xff
+F09D  F0 05     BEQ_rel end
+F09F  85 80     STA_zp 0x80
+F0A1  4C 08 F0  JMP_abs walk
+F0A4 <end>:
+F0A4  00        BRK 

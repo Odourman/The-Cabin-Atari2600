@@ -1,0 +1,125 @@
+--- Symbol List (sorted by symbol)
+AfterRender              0000 ????         (R )
+AfterVines               0000 ????         (R )
+AttackDir                008f              (R )
+AXEBANK                  0000              (R )
+AxeX                     009d                  
+AxeY                     009e                  
+BottomKernel             0000 ????         (R )
+Captured                 00a9                  
+ChaseDir                 00a7                  
+CodeEnd                  ff00                  
+Cooldown                 0090              (R )
+CutCell                  00cc                  
+Dead                     008d                  
+DiagCommand              0090                  
+Direction                0089                  
+DoorOpen                 00ab                  
+DoorPF                   00b3                  
+DoorTimer                00a9                  
+EscapeCount              00aa                  
+Facing                   0088                  
+FixtureIndex             008f                  
+FrameCnt                 00be                  
+GirlBlock                00af                  
+GirlPages                f800                  
+GirlPtr                  008a              (R )
+Grace                    00ab                  
+GrowTimer                00c8                  
+HP                       00a5                  
+HudColor                 00bf                  
+KernelVec                0099                  
+KnockM                   00ac                  
+Length                   00ca                  
+MidKernel                f000              (R )
+MinBin                   00bc                  
+MonsterBlock             00ad                  
+MonsterPair              fd00                  
+MonsterX                 00a1                  
+MonsterY                 00a3                  
+ObjectOfs                0097                  
+ObjectPtr                0094              (R )
+ObjectX                  0096                  
+PlayerX                  0080                  
+PlayerY                  0082                  
+PreviousFire             0092                  
+PreviousSelect           0091                  
+PrevX                    0084                  
+PrevXFrac                0085                  
+PrevY                    0086                  
+PrevYFrac                0087                  
+RamEnd                   00ec                  
+Rand                     009f                  
+RenderPhase              0098                  
+Reset                    0000 ????         (R )
+Row21                    f002              (R )
+Row22                    f031              (R )
+Row23                    f060                  
+Row24                    f090                  
+Row25                    f0c0              (R )
+Row26                    f0f4              (R )
+Row27                    f128              (R )
+Row28                    f15c              (R )
+Row29                    f190              (R )
+Row30                    f1c4              (R )
+Row31                    f1f8              (R )
+Row32                    f22c              (R )
+Row33                    f260              (R )
+Row34                    f294              (R )
+Row35                    f2c8              (R )
+Row36                    f2fc              (R )
+Row37                    f330              (R )
+Row38                    f35f              (R )
+Row39                    f38c              (R )
+Row40                    f3b9              (R )
+Row41                    f3e6              (R )
+Row42                    f415              (R )
+Row43                    f449              (R )
+Row44                    f47d              (R )
+Row45                    f4b1              (R )
+Row46                    f4e5              (R )
+Row47                    f519              (R )
+Row48                    f54d              (R )
+Row49                    f581              (R )
+Row50                    f5b5              (R )
+Row51                    f5e9              (R )
+Row52                    f61d              (R )
+Row53                    f651                  
+Row54                    f683              (R )
+Row55                    f6b4              (R )
+Row56                    f6e3              (R )
+SecBin                   00bd                  
+SndA                     00c0                  
+SndB                     00c1                  
+Speed                    00ad                  
+SpeedAcc                 00af                  
+Stun                     00b1                  
+Swing                    0091              (R )
+SwingHit                 0093                  
+Temp                     009b                  
+Temp2                    009c                  
+Temp3                    00a0                  
+Tick                     008e                  
+TipCol                   00c2                  
+TipRow                   00c4                  
+ToB0Overscan             ff88                  
+ToB0Reset                ff80              (R )
+ToB0Vines                ffb8                  
+ToB1Mid                  ffa0                  
+ToB2Bottom               ff98              (R )
+ToB2Top                  ff90                  
+ToB2Vines                ffb0                  
+ToB3Mid                  ffa8                  
+TopKernel                0000 ????         (R )
+V0                       00b0                  
+V1                       00b1                  
+V2                       00b2                  
+V3                       009d              (R )
+VineDir                  00c6                  
+VineLogic                0000 ????         (R )
+VineMap                  00ce                  
+VineRun                  00ca              (R )
+WalkTick                 008c                  
+XFrac                    0081                  
+YFrac                    0083                  
+--- End of Symbol List.

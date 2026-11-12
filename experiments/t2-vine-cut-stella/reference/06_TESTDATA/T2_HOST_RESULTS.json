@@ -1,0 +1,1194 @@
+{
+  "reference": "T1 commit 9523f98e... and T1B commit 06efcce6... for temporary G1 geometry; this is independent host reimplementation",
+  "scope": "T2 host serialisation and atomic-state semantic test only; no ROM, no 6502 cycle or verified hardware",
+  "grids": [
+    {
+      "grid": "hybrid4x8",
+      "num_cells": 338,
+      "structural_memory": {
+        "union_bits": 43,
+        "owner_bits": 85,
+        "direction_payload_upper_bytes": 86,
+        "run_payload_upper_bytes": 337,
+        "eligible_positions_under_provisional_G1": 184,
+        "eligible_union_bits": 23,
+        "eligible_owner_bits": 46,
+        "eligible_directions_payload_ub": 47,
+        "RIOT_variables_base_without_legacy_30_byte_map": 90,
+        "RIOT_stack_reserved": 8,
+        "RIOT_capacity": 128,
+        "naive_full_union_plus_path_plus_4_bytes_length_total": 231,
+        "naive_eligible_union_plus_path_plus_4_bytes_length_total": 172,
+        "naive_eligible_path_only_plus_4_bytes_length_total": 149
+      },
+      "positive_fixture": {
+        "path_cells": [
+          15,
+          15
+        ],
+        "two_bit_direction_payload": 8,
+        "run_payload": 6,
+        "union_bitmap_bytes": 43,
+        "owner_bitmap_bytes": 85
+      },
+      "all_prefix_cut_positions_tested": 30,
+      "random_transactions": 3000,
+      "transaction_attempts": {
+        "events": 3429,
+        "accepted_growth": 1247,
+        "rejected_growth": 1552,
+        "accepted_cuts": 620
+      },
+      "maximum_observed_joint_path_cells": 21,
+      "maximum_observed_direction_bytes": 5,
+      "long_path_G1_host_stress": {
+        "path_cells": [
+          26,
+          36
+        ],
+        "two_bit_direction_payload": 16,
+        "run_payload": 25,
+        "union_bitmap_bytes": 43,
+        "owner_bitmap_bytes": 85,
+        "seed": 4,
+        "path_positions": [
+          [
+            [
+              13,
+              0
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              14,
+              2
+            ],
+            [
+              15,
+              2
+            ],
+            [
+              16,
+              2
+            ],
+            [
+              17,
+              2
+            ],
+            [
+              17,
+              3
+            ],
+            [
+              18,
+              3
+            ],
+            [
+              19,
+              3
+            ],
+            [
+              19,
+              4
+            ],
+            [
+              20,
+              4
+            ],
+            [
+              20,
+              5
+            ],
+            [
+              21,
+              5
+            ],
+            [
+              22,
+              5
+            ],
+            [
+              22,
+              6
+            ],
+            [
+              22,
+              7
+            ],
+            [
+              22,
+              8
+            ],
+            [
+              22,
+              9
+            ],
+            [
+              21,
+              9
+            ],
+            [
+              21,
+              10
+            ],
+            [
+              20,
+              10
+            ],
+            [
+              19,
+              10
+            ],
+            [
+              18,
+              10
+            ],
+            [
+              17,
+              10
+            ],
+            [
+              17,
+              9
+            ]
+          ],
+          [
+            [
+              13,
+              12
+            ],
+            [
+              13,
+              11
+            ],
+            [
+              13,
+              10
+            ],
+            [
+              13,
+              9
+            ],
+            [
+              12,
+              9
+            ],
+            [
+              11,
+              9
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              4,
+              10
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              6,
+              2
+            ],
+            [
+              7,
+              2
+            ],
+            [
+              8,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              8,
+              4
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              11,
+              5
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              13,
+              5
+            ]
+          ]
+        ]
+      },
+      "full_grid_snake_codec_only_not_G1": {
+        "length": 338,
+        "two_bit_bytes": 85,
+        "runs_bytes": 25
+      },
+      "atomic_cache_invalidated_and_rebuilt": true,
+      "precise_6502_CPU_cycles_measured": false,
+      "authentic_ROM_raster_or_collision_tested": false,
+      "samples": [
+        {
+          "step": 0,
+          "paths": [
+            1,
+            1
+          ],
+          "results": [
+            [
+              "grow",
+              1,
+              true
+            ],
+            [
+              "grow",
+              0,
+              true
+            ]
+          ]
+        },
+        {
+          "step": 200,
+          "paths": [
+            2,
+            2
+          ],
+          "results": [
+            [
+              "grow",
+              0,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 400,
+          "paths": [
+            1,
+            0
+          ],
+          "results": [
+            [
+              "grow",
+              0,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 600,
+          "paths": [
+            1,
+            6
+          ],
+          "results": [
+            [
+              "grow",
+              1,
+              true
+            ]
+          ]
+        },
+        {
+          "step": 800,
+          "paths": [
+            2,
+            2
+          ],
+          "results": [
+            [
+              "grow",
+              1,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1000,
+          "paths": [
+            2,
+            1
+          ],
+          "results": [
+            [
+              "grow",
+              1,
+              true
+            ]
+          ]
+        },
+        {
+          "step": 1200,
+          "paths": [
+            1,
+            2
+          ],
+          "results": [
+            [
+              "grow",
+              0,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1400,
+          "paths": [
+            1,
+            0
+          ],
+          "results": [
+            [
+              "grow",
+              0,
+              true
+            ],
+            [
+              "cut",
+              1,
+              true
+            ]
+          ]
+        },
+        {
+          "step": 1600,
+          "paths": [
+            0,
+            1
+          ],
+          "results": [
+            [
+              "cut",
+              0,
+              true
+            ]
+          ]
+        },
+        {
+          "step": 1800,
+          "paths": [
+            1,
+            2
+          ],
+          "results": [
+            [
+              "grow",
+              0,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 2000,
+          "paths": [
+            2,
+            1
+          ],
+          "results": [
+            [
+              "grow",
+              0,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 2200,
+          "paths": [
+            1,
+            4
+          ],
+          "results": [
+            [
+              "grow",
+              1,
+              true
+            ]
+          ]
+        },
+        {
+          "step": 2400,
+          "paths": [
+            2,
+            13
+          ],
+          "results": [
+            [
+              "grow",
+              0,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 2600,
+          "paths": [
+            0,
+            2
+          ],
+          "results": [
+            [
+              "cut",
+              0,
+              true
+            ]
+          ]
+        },
+        {
+          "step": 2800,
+          "paths": [
+            5,
+            2
+          ],
+          "results": [
+            [
+              "cut",
+              1,
+              true
+            ],
+            [
+              "cut",
+              1,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "grid": "uniform4x4",
+      "num_cells": 650,
+      "structural_memory": {
+        "union_bits": 82,
+        "owner_bits": 163,
+        "direction_payload_upper_bytes": 164,
+        "run_payload_upper_bytes": 649,
+        "eligible_positions_under_provisional_G1": 348,
+        "eligible_union_bits": 44,
+        "eligible_owner_bits": 87,
+        "eligible_directions_payload_ub": 88,
+        "RIOT_variables_base_without_legacy_30_byte_map": 90,
+        "RIOT_stack_reserved": 8,
+        "RIOT_capacity": 128,
+        "naive_full_union_plus_path_plus_4_bytes_length_total": 348,
+        "naive_eligible_union_plus_path_plus_4_bytes_length_total": 234,
+        "naive_eligible_path_only_plus_4_bytes_length_total": 190
+      },
+      "positive_fixture": {
+        "path_cells": [
+          14,
+          14
+        ],
+        "two_bit_direction_payload": 8,
+        "run_payload": 6,
+        "union_bitmap_bytes": 82,
+        "owner_bitmap_bytes": 163
+      },
+      "all_prefix_cut_positions_tested": 28,
+      "random_transactions": 3000,
+      "transaction_attempts": {
+        "events": 3429,
+        "accepted_growth": 1070,
+        "rejected_growth": 1717,
+        "accepted_cuts": 636
+      },
+      "maximum_observed_joint_path_cells": 18,
+      "maximum_observed_direction_bytes": 5,
+      "long_path_G1_host_stress": {
+        "path_cells": [
+          54,
+          35
+        ],
+        "two_bit_direction_payload": 23,
+        "run_payload": 40,
+        "union_bitmap_bytes": 82,
+        "owner_bitmap_bytes": 163,
+        "seed": 93,
+        "path_positions": [
+          [
+            [
+              13,
+              0
+            ],
+            [
+              13,
+              1
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              13,
+              3
+            ],
+            [
+              13,
+              4
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              11,
+              5
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              9,
+              6
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              8,
+              7
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              5,
+              12
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              3,
+              12
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              3,
+              14
+            ],
+            [
+              3,
+              15
+            ],
+            [
+              3,
+              16
+            ],
+            [
+              3,
+              17
+            ],
+            [
+              3,
+              18
+            ],
+            [
+              3,
+              19
+            ],
+            [
+              3,
+              20
+            ],
+            [
+              4,
+              20
+            ],
+            [
+              5,
+              20
+            ],
+            [
+              6,
+              20
+            ],
+            [
+              7,
+              20
+            ],
+            [
+              7,
+              19
+            ],
+            [
+              8,
+              19
+            ],
+            [
+              8,
+              18
+            ],
+            [
+              9,
+              18
+            ],
+            [
+              9,
+              17
+            ],
+            [
+              9,
+              16
+            ],
+            [
+              9,
+              15
+            ],
+            [
+              10,
+              15
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              11,
+              14
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              13,
+              14
+            ],
+            [
+              14,
+              14
+            ],
+            [
+              14,
+              13
+            ],
+            [
+              14,
+              12
+            ],
+            [
+              15,
+              12
+            ],
+            [
+              15,
+              11
+            ],
+            [
+              15,
+              10
+            ],
+            [
+              16,
+              10
+            ]
+          ],
+          [
+            [
+              13,
+              24
+            ],
+            [
+              13,
+              23
+            ],
+            [
+              13,
+              22
+            ],
+            [
+              13,
+              21
+            ],
+            [
+              13,
+              20
+            ],
+            [
+              14,
+              20
+            ],
+            [
+              14,
+              19
+            ],
+            [
+              15,
+              19
+            ],
+            [
+              16,
+              19
+            ],
+            [
+              17,
+              19
+            ],
+            [
+              18,
+              19
+            ],
+            [
+              19,
+              19
+            ],
+            [
+              19,
+              18
+            ],
+            [
+              19,
+              17
+            ],
+            [
+              19,
+              16
+            ],
+            [
+              19,
+              15
+            ],
+            [
+              20,
+              15
+            ],
+            [
+              20,
+              14
+            ],
+            [
+              20,
+              13
+            ],
+            [
+              21,
+              13
+            ],
+            [
+              22,
+              13
+            ],
+            [
+              22,
+              12
+            ],
+            [
+              22,
+              11
+            ],
+            [
+              22,
+              10
+            ],
+            [
+              22,
+              9
+            ],
+            [
+              22,
+              8
+            ],
+            [
+              22,
+              7
+            ],
+            [
+              21,
+              7
+            ],
+            [
+              21,
+              6
+            ],
+            [
+              21,
+              5
+            ],
+            [
+              20,
+              5
+            ],
+            [
+              19,
+              5
+            ],
+            [
+              18,
+              5
+            ],
+            [
+              18,
+              4
+            ],
+            [
+              17,
+              4
+            ]
+          ]
+        ]
+      },
+      "full_grid_snake_codec_only_not_G1": {
+        "length": 650,
+        "two_bit_bytes": 163,
+        "runs_bytes": 49
+      },
+      "atomic_cache_invalidated_and_rebuilt": true,
+      "precise_6502_CPU_cycles_measured": false,
+      "authentic_ROM_raster_or_collision_tested": false,
+      "samples": [
+        {
+          "step": 0,
+          "paths": [
+            1,
+            1
+          ],
+          "results": [
+            [
+              "grow",
+              1,
+              true
+            ],
+            [
+              "grow",
+              0,
+              true
+            ]
+          ]
+        },
+        {
+          "step": 200,
+          "paths": [
+            1,
+            0
+          ],
+          "results": [
+            [
+              "cut",
+              0,
+              true
+            ]
+          ]
+        },
+        {
+          "step": 400,
+          "paths": [
+            1,
+            4
+          ],
+          "results": [
+            [
+              "grow",
+              1,
+              true
+            ]
+          ]
+        },
+        {
+          "step": 600,
+          "paths": [
+            1,
+            1
+          ],
+          "results": [
+            [
+              "grow",
+              0,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 800,
+          "paths": [
+            0,
+            1
+          ],
+          "results": [
+            [
+              "grow",
+              1,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1000,
+          "paths": [
+            1,
+            0
+          ],
+          "results": [
+            [
+              "cut",
+              1,
+              true
+            ]
+          ]
+        },
+        {
+          "step": 1200,
+          "paths": [
+            0,
+            1
+          ],
+          "results": [
+            [
+              "cut",
+              0,
+              true
+            ]
+          ]
+        },
+        {
+          "step": 1400,
+          "paths": [
+            1,
+            2
+          ],
+          "results": [
+            [
+              "grow",
+              1,
+              true
+            ],
+            [
+              "grow",
+              1,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1600,
+          "paths": [
+            0,
+            1
+          ],
+          "results": [
+            [
+              "grow",
+              1,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 1800,
+          "paths": [
+            2,
+            2
+          ],
+          "results": [
+            [
+              "cut",
+              0,
+              true
+            ]
+          ]
+        },
+        {
+          "step": 2000,
+          "paths": [
+            7,
+            2
+          ],
+          "results": [
+            [
+              "grow",
+              0,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 2200,
+          "paths": [
+            2,
+            10
+          ],
+          "results": [
+            [
+              "grow",
+              1,
+              true
+            ]
+          ]
+        },
+        {
+          "step": 2400,
+          "paths": [
+            1,
+            3
+          ],
+          "results": [
+            [
+              "grow",
+              0,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 2600,
+          "paths": [
+            4,
+            1
+          ],
+          "results": [
+            [
+              "grow",
+              1,
+              false
+            ]
+          ]
+        },
+        {
+          "step": 2800,
+          "paths": [
+            2,
+            5
+          ],
+          "results": [
+            [
+              "grow",
+              0,
+              false
+            ],
+            [
+              "grow",
+              1,
+              true
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

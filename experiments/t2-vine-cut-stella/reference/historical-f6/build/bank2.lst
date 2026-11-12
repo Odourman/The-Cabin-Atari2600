@@ -1,0 +1,1614 @@
+------- FILE edge.asm LEVEL 1 PASS 2
+      1  fffa					      processor	6502
+      2  10000 ????						; Bank 2: rows 0..36 with the MM:SS clock, rows 155..191, clock font, vine logic.
+------- FILE ram.inc LEVEL 2 PASS 2
+      0  10000 ????				       include	"ram.inc"
+      1  10000 ????		00 80	    PlayerX    =	$80
+      2  10000 ????		00 81	    XFrac      =	$81
+      3  10000 ????		00 82	    PlayerY    =	$82
+      4  10000 ????		00 83	    YFrac      =	$83
+      5  10000 ????		00 84	    PrevX      =	$84
+      6  10000 ????		00 85	    PrevXFrac  =	$85
+      7  10000 ????		00 86	    PrevY      =	$86
+      8  10000 ????		00 87	    PrevYFrac  =	$87
+      9  10000 ????		00 88	    Facing     =	$88
+     10  10000 ????		00 89	    Direction  =	$89
+     11  10000 ????		00 8a	    GirlPtr    =	$8A
+     12  10000 ????		00 8c	    WalkTick   =	$8C
+     13  10000 ????		00 8d	    Dead       =	$8D
+     14  10000 ????		00 8e	    Tick       =	$8E
+     15  10000 ????		00 8f	    AttackDir  =	$8F
+     16  10000 ????		00 90	    Cooldown   =	$90
+     17  10000 ????		00 91	    Swing      =	$91
+     18  10000 ????		00 92	    PreviousFire =	$92
+     19  10000 ????		00 93	    SwingHit   =	$93
+     20  10000 ????		00 94	    ObjectPtr  =	$94
+     21  10000 ????		00 96	    ObjectX    =	$96
+     22  10000 ????		00 97	    ObjectOfs  =	$97
+     23  10000 ????		00 98	    RenderPhase =	$98
+     24  10000 ????		00 99	    KernelVec  =	$99
+     25  10000 ????		00 9b	    Temp       =	$9B
+     26  10000 ????		00 9c	    Temp2      =	$9C
+     27  10000 ????		00 9d	    AxeX       =	$9D
+     28  10000 ????		00 9e	    AxeY       =	$9E
+     29  10000 ????		00 9f	    Rand       =	$9F
+     30  10000 ????		00 a0	    Temp3      =	$A0
+     31  10000 ????		00 a1	    MonsterX   =	$A1
+     32  10000 ????		00 a3	    MonsterY   =	$A3
+     33  10000 ????		00 a5	    HP	       =	$A5
+     34  10000 ????		00 a7	    ChaseDir   =	$A7
+     35  10000 ????		00 a9	    DoorTimer  =	$A9
+     36  10000 ????		00 ab	    DoorOpen   =	$AB
+     37  10000 ????		00 ad	    Speed      =	$AD
+     38  10000 ????		00 af	    SpeedAcc   =	$AF
+     39  10000 ????		00 b1	    Stun       =	$B1
+     40  10000 ????		00 b3	    DoorPF     =	$B3
+     41  10000 ????		00 bc	    MinBin     =	$BC
+     42  10000 ????		00 bd	    SecBin     =	$BD
+     43  10000 ????		00 be	    FrameCnt   =	$BE
+     44  10000 ????		00 bf	    HudColor   =	$BF
+     45  10000 ????		00 c0	    SndA       =	$C0
+     46  10000 ????		00 c1	    SndB       =	$C1
+     47  10000 ????		00 c2	    TipCol     =	$C2
+     48  10000 ????		00 c4	    TipRow     =	$C4
+     49  10000 ????		00 c6	    VineDir    =	$C6
+     50  10000 ????		00 c8	    GrowTimer  =	$C8
+     51  10000 ????		00 ca	    VineRun    =	$CA
+     52  10000 ????		00 cc	    CutCell    =	$CC
+     53  10000 ????		00 ce	    VineMap    =	$CE
+     54  10000 ????		00 ec	    Captured   =	$EC
+     55  10000 ????		00 ed	    EscapeCount =	$ED
+     56  10000 ????		00 ee	    Grace      =	$EE
+     57  10000 ????		00 ef	    MonsterBlock =	$EF
+     58  10000 ????		00 f1	    GirlBlock  =	$F1
+     59  10000 ????		00 f2	    KnockM     =	$F2
+     60  10000 ????		00 f4	    V0	       =	$F4
+     61  10000 ????		00 f5	    V1	       =	$F5
+     62  10000 ????		00 f6	    V2	       =	$F6
+     63  10000 ????		00 f7	    V3	       =	$F7
+     64  10000 ????		00 f8	    RamEnd     =	$F8
+------- FILE edge.asm
+      4  f000					      org	$F000
+      5  f000				   TopKernel
+------- FILE raster_top.inc LEVEL 2 PASS 2
+      0  f000					      include	"raster_top.inc"
+      1  f000		       a2 01		      ldx	#1
+      2  f002				   Row0
+      3  f002		       85 02		      sta	$02
+      4  f004		       a9 00		      lda	#$00
+      5  f006		       85 0d		      sta	$0D	; c5
+      6  f008		       a9 00		      lda	#$00
+      7  f00a		       85 01		      sta	$01	; c10
+      8  f00c		       a9 22		      lda	#$22
+      9  f00e		       85 08		      sta	$08	; c15
+     10  f010		       a9 00		      lda	#$00
+     11  f012		       85 0e		      sta	$0E	; c20
+     12  f014		       a9 00		      lda	#$00
+     13  f016		       85 0f		      sta	$0F	; c25
+     14  f018		       a9 00		      lda	#$00
+     15  f01a		       85 0d		      sta	$0D	; c30
+     16  f01c		       ea		      nop
+     17  f01d		       ea		      nop
+     18  f01e		       ea		      nop
+     19  f01f		       a9 00		      lda	#$00
+     20  f021		       85 0e		      sta	$0E	; c41
+     21  f023		       24 80		      bit	$80
+     22  f025		       ea		      nop
+     23  f026		       a9 00		      lda	#$00
+     24  f028		       85 0f		      sta	$0F	; c51
+     25  f02a		       c8		      iny
+     26  f02b		       ca		      dex
+     27  f02c		       d0 d4		      bne	Row0
+     28  f02e		       85 02		      sta	$02
+     29  f030		       a9 00		      lda	#0
+     30  f032		       85 0d		      sta	$0D
+     31  f034		       85 0e		      sta	$0E
+     32  f036		       a5 bf		      lda	HudColor
+     33  f038		       85 08		      sta	$08
+     34  f03a		       a6 bc		      ldx	MinBin
+     35  f03c		       bd 18 fc 	      lda	HudMin0,x
+     36  f03f		       85 0f		      sta	$0F	; c24
+     37  f041		       a9 00		      lda	#$00
+     38  f043		       ea		      nop
+     39  f044		       85 0d		      sta	$0D	; c31
+     40  f046		       a6 bd		      ldx	SecBin
+     41  f048		       bd 7c fc 	      lda	HudSec0,x
+     42  f04b		       ea		      nop
+     43  f04c		       ea		      nop
+     44  f04d		       85 0e		      sta	$0E	; c45
+     45  f04f		       a9 00		      lda	#0
+     46  f051		       ea		      nop
+     47  f052		       ea		      nop
+     48  f053		       85 0f		      sta	$0F	; c54
+     49  f055		       c8		      iny
+     50  f056		       85 02		      sta	$02
+     51  f058		       a9 00		      lda	#0
+     52  f05a		       85 0d		      sta	$0D
+     53  f05c		       85 0e		      sta	$0E
+     54  f05e		       a5 bf		      lda	HudColor
+     55  f060		       85 08		      sta	$08
+     56  f062		       a6 bc		      ldx	MinBin
+     57  f064		       bd 18 fc 	      lda	HudMin0,x
+     58  f067		       85 0f		      sta	$0F	; c24
+     59  f069		       a9 00		      lda	#$00
+     60  f06b		       ea		      nop
+     61  f06c		       85 0d		      sta	$0D	; c31
+     62  f06e		       a6 bd		      ldx	SecBin
+     63  f070		       bd 7c fc 	      lda	HudSec0,x
+     64  f073		       ea		      nop
+     65  f074		       ea		      nop
+     66  f075		       85 0e		      sta	$0E	; c45
+     67  f077		       a9 00		      lda	#0
+     68  f079		       ea		      nop
+     69  f07a		       ea		      nop
+     70  f07b		       85 0f		      sta	$0F	; c54
+     71  f07d		       c8		      iny
+     72  f07e		       85 02		      sta	$02
+     73  f080		       a9 00		      lda	#0
+     74  f082		       85 0d		      sta	$0D
+     75  f084		       85 0e		      sta	$0E
+     76  f086		       a5 bf		      lda	HudColor
+     77  f088		       85 08		      sta	$08
+     78  f08a		       a6 bc		      ldx	MinBin
+     79  f08c		       bd 18 fc 	      lda	HudMin0,x
+     80  f08f		       85 0f		      sta	$0F	; c24
+     81  f091		       a9 00		      lda	#$00
+     82  f093		       ea		      nop
+     83  f094		       85 0d		      sta	$0D	; c31
+     84  f096		       a6 bd		      ldx	SecBin
+     85  f098		       bd 7c fc 	      lda	HudSec0,x
+     86  f09b		       ea		      nop
+     87  f09c		       ea		      nop
+     88  f09d		       85 0e		      sta	$0E	; c45
+     89  f09f		       a9 00		      lda	#0
+     90  f0a1		       ea		      nop
+     91  f0a2		       ea		      nop
+     92  f0a3		       85 0f		      sta	$0F	; c54
+     93  f0a5		       c8		      iny
+     94  f0a6		       85 02		      sta	$02
+     95  f0a8		       a9 00		      lda	#0
+     96  f0aa		       85 0d		      sta	$0D
+     97  f0ac		       85 0e		      sta	$0E
+     98  f0ae		       a5 bf		      lda	HudColor
+     99  f0b0		       85 08		      sta	$08
+    100  f0b2		       a6 bc		      ldx	MinBin
+    101  f0b4		       bd b8 fc 	      lda	HudMin1,x
+    102  f0b7		       85 0f		      sta	$0F	; c24
+    103  f0b9		       a9 20		      lda	#$20
+    104  f0bb		       ea		      nop
+    105  f0bc		       85 0d		      sta	$0D	; c31
+    106  f0be		       a6 bd		      ldx	SecBin
+    107  f0c0		       bd 1c fd 	      lda	HudSec1,x
+    108  f0c3		       ea		      nop
+    109  f0c4		       ea		      nop
+    110  f0c5		       85 0e		      sta	$0E	; c45
+    111  f0c7		       a9 00		      lda	#0
+    112  f0c9		       ea		      nop
+    113  f0ca		       ea		      nop
+    114  f0cb		       85 0f		      sta	$0F	; c54
+    115  f0cd		       c8		      iny
+    116  f0ce		       85 02		      sta	$02
+    117  f0d0		       a9 00		      lda	#0
+    118  f0d2		       85 0d		      sta	$0D
+    119  f0d4		       85 0e		      sta	$0E
+    120  f0d6		       a5 bf		      lda	HudColor
+    121  f0d8		       85 08		      sta	$08
+    122  f0da		       a6 bc		      ldx	MinBin
+    123  f0dc		       bd b8 fc 	      lda	HudMin1,x
+    124  f0df		       85 0f		      sta	$0F	; c24
+    125  f0e1		       a9 20		      lda	#$20
+    126  f0e3		       ea		      nop
+    127  f0e4		       85 0d		      sta	$0D	; c31
+    128  f0e6		       a6 bd		      ldx	SecBin
+    129  f0e8		       bd 1c fd 	      lda	HudSec1,x
+    130  f0eb		       ea		      nop
+    131  f0ec		       ea		      nop
+    132  f0ed		       85 0e		      sta	$0E	; c45
+    133  f0ef		       a9 00		      lda	#0
+    134  f0f1		       ea		      nop
+    135  f0f2		       ea		      nop
+    136  f0f3		       85 0f		      sta	$0F	; c54
+    137  f0f5		       c8		      iny
+    138  f0f6		       85 02		      sta	$02
+    139  f0f8		       a9 00		      lda	#0
+    140  f0fa		       85 0d		      sta	$0D
+    141  f0fc		       85 0e		      sta	$0E
+    142  f0fe		       a5 bf		      lda	HudColor
+    143  f100		       85 08		      sta	$08
+    144  f102		       a6 bc		      ldx	MinBin
+    145  f104		       bd b8 fc 	      lda	HudMin1,x
+    146  f107		       85 0f		      sta	$0F	; c24
+    147  f109		       a9 20		      lda	#$20
+    148  f10b		       ea		      nop
+    149  f10c		       85 0d		      sta	$0D	; c31
+    150  f10e		       a6 bd		      ldx	SecBin
+    151  f110		       bd 1c fd 	      lda	HudSec1,x
+    152  f113		       ea		      nop
+    153  f114		       ea		      nop
+    154  f115		       85 0e		      sta	$0E	; c45
+    155  f117		       a9 00		      lda	#0
+    156  f119		       ea		      nop
+    157  f11a		       ea		      nop
+    158  f11b		       85 0f		      sta	$0F	; c54
+    159  f11d		       c8		      iny
+    160  f11e		       85 02		      sta	$02
+    161  f120		       a9 00		      lda	#0
+    162  f122		       85 0d		      sta	$0D
+    163  f124		       85 0e		      sta	$0E
+    164  f126		       a5 bf		      lda	HudColor
+    165  f128		       85 08		      sta	$08
+    166  f12a		       a6 bc		      ldx	MinBin
+    167  f12c		       bd 58 fd 	      lda	HudMin2,x
+    168  f12f		       85 0f		      sta	$0F	; c24
+    169  f131		       a9 00		      lda	#$00
+    170  f133		       ea		      nop
+    171  f134		       85 0d		      sta	$0D	; c31
+    172  f136		       a6 bd		      ldx	SecBin
+    173  f138		       bd bc fd 	      lda	HudSec2,x
+    174  f13b		       ea		      nop
+    175  f13c		       ea		      nop
+    176  f13d		       85 0e		      sta	$0E	; c45
+    177  f13f		       a9 00		      lda	#0
+    178  f141		       ea		      nop
+    179  f142		       ea		      nop
+    180  f143		       85 0f		      sta	$0F	; c54
+    181  f145		       c8		      iny
+    182  f146		       85 02		      sta	$02
+    183  f148		       a9 00		      lda	#0
+    184  f14a		       85 0d		      sta	$0D
+    185  f14c		       85 0e		      sta	$0E
+    186  f14e		       a5 bf		      lda	HudColor
+    187  f150		       85 08		      sta	$08
+    188  f152		       a6 bc		      ldx	MinBin
+    189  f154		       bd 58 fd 	      lda	HudMin2,x
+    190  f157		       85 0f		      sta	$0F	; c24
+    191  f159		       a9 00		      lda	#$00
+    192  f15b		       ea		      nop
+    193  f15c		       85 0d		      sta	$0D	; c31
+    194  f15e		       a6 bd		      ldx	SecBin
+    195  f160		       bd bc fd 	      lda	HudSec2,x
+    196  f163		       ea		      nop
+    197  f164		       ea		      nop
+    198  f165		       85 0e		      sta	$0E	; c45
+    199  f167		       a9 00		      lda	#0
+    200  f169		       ea		      nop
+    201  f16a		       ea		      nop
+    202  f16b		       85 0f		      sta	$0F	; c54
+    203  f16d		       c8		      iny
+    204  f16e		       85 02		      sta	$02
+    205  f170		       a9 00		      lda	#0
+    206  f172		       85 0d		      sta	$0D
+    207  f174		       85 0e		      sta	$0E
+    208  f176		       a5 bf		      lda	HudColor
+    209  f178		       85 08		      sta	$08
+    210  f17a		       a6 bc		      ldx	MinBin
+    211  f17c		       bd 58 fd 	      lda	HudMin2,x
+    212  f17f		       85 0f		      sta	$0F	; c24
+    213  f181		       a9 00		      lda	#$00
+    214  f183		       ea		      nop
+    215  f184		       85 0d		      sta	$0D	; c31
+    216  f186		       a6 bd		      ldx	SecBin
+    217  f188		       bd bc fd 	      lda	HudSec2,x
+    218  f18b		       ea		      nop
+    219  f18c		       ea		      nop
+    220  f18d		       85 0e		      sta	$0E	; c45
+    221  f18f		       a9 00		      lda	#0
+    222  f191		       ea		      nop
+    223  f192		       ea		      nop
+    224  f193		       85 0f		      sta	$0F	; c54
+    225  f195		       c8		      iny
+    226  f196		       85 02		      sta	$02
+    227  f198		       a9 00		      lda	#0
+    228  f19a		       85 0d		      sta	$0D
+    229  f19c		       85 0e		      sta	$0E
+    230  f19e		       a5 bf		      lda	HudColor
+    231  f1a0		       85 08		      sta	$08
+    232  f1a2		       a6 bc		      ldx	MinBin
+    233  f1a4		       bd f8 fd 	      lda	HudMin3,x
+    234  f1a7		       85 0f		      sta	$0F	; c24
+    235  f1a9		       a9 20		      lda	#$20
+    236  f1ab		       ea		      nop
+    237  f1ac		       85 0d		      sta	$0D	; c31
+    238  f1ae		       a6 bd		      ldx	SecBin
+    239  f1b0		       bd 5c fe 	      lda	HudSec3,x
+    240  f1b3		       ea		      nop
+    241  f1b4		       ea		      nop
+    242  f1b5		       85 0e		      sta	$0E	; c45
+    243  f1b7		       a9 00		      lda	#0
+    244  f1b9		       ea		      nop
+    245  f1ba		       ea		      nop
+    246  f1bb		       85 0f		      sta	$0F	; c54
+    247  f1bd		       c8		      iny
+    248  f1be		       85 02		      sta	$02
+    249  f1c0		       a9 00		      lda	#0
+    250  f1c2		       85 0d		      sta	$0D
+    251  f1c4		       85 0e		      sta	$0E
+    252  f1c6		       a5 bf		      lda	HudColor
+    253  f1c8		       85 08		      sta	$08
+    254  f1ca		       a6 bc		      ldx	MinBin
+    255  f1cc		       bd f8 fd 	      lda	HudMin3,x
+    256  f1cf		       85 0f		      sta	$0F	; c24
+    257  f1d1		       a9 20		      lda	#$20
+    258  f1d3		       ea		      nop
+    259  f1d4		       85 0d		      sta	$0D	; c31
+    260  f1d6		       a6 bd		      ldx	SecBin
+    261  f1d8		       bd 5c fe 	      lda	HudSec3,x
+    262  f1db		       ea		      nop
+    263  f1dc		       ea		      nop
+    264  f1dd		       85 0e		      sta	$0E	; c45
+    265  f1df		       a9 00		      lda	#0
+    266  f1e1		       ea		      nop
+    267  f1e2		       ea		      nop
+    268  f1e3		       85 0f		      sta	$0F	; c54
+    269  f1e5		       c8		      iny
+    270  f1e6		       85 02		      sta	$02
+    271  f1e8		       a9 00		      lda	#0
+    272  f1ea		       85 0d		      sta	$0D
+    273  f1ec		       85 0e		      sta	$0E
+    274  f1ee		       a5 bf		      lda	HudColor
+    275  f1f0		       85 08		      sta	$08
+    276  f1f2		       a6 bc		      ldx	MinBin
+    277  f1f4		       bd f8 fd 	      lda	HudMin3,x
+    278  f1f7		       85 0f		      sta	$0F	; c24
+    279  f1f9		       a9 20		      lda	#$20
+    280  f1fb		       ea		      nop
+    281  f1fc		       85 0d		      sta	$0D	; c31
+    282  f1fe		       a6 bd		      ldx	SecBin
+    283  f200		       bd 5c fe 	      lda	HudSec3,x
+    284  f203		       ea		      nop
+    285  f204		       ea		      nop
+    286  f205		       85 0e		      sta	$0E	; c45
+    287  f207		       a9 00		      lda	#0
+    288  f209		       ea		      nop
+    289  f20a		       ea		      nop
+    290  f20b		       85 0f		      sta	$0F	; c54
+    291  f20d		       c8		      iny
+    292  f20e		       85 02		      sta	$02
+    293  f210		       a9 00		      lda	#0
+    294  f212		       85 0d		      sta	$0D
+    295  f214		       85 0e		      sta	$0E
+    296  f216		       a5 bf		      lda	HudColor
+    297  f218		       85 08		      sta	$08
+    298  f21a		       a6 bc		      ldx	MinBin
+    299  f21c		       bd 98 fe 	      lda	HudMin4,x
+    300  f21f		       85 0f		      sta	$0F	; c24
+    301  f221		       a9 00		      lda	#$00
+    302  f223		       ea		      nop
+    303  f224		       85 0d		      sta	$0D	; c31
+    304  f226		       a6 bd		      ldx	SecBin
+    305  f228		       bd fc fe 	      lda	HudSec4,x
+    306  f22b		       ea		      nop
+    307  f22c		       ea		      nop
+    308  f22d		       85 0e		      sta	$0E	; c45
+    309  f22f		       a9 00		      lda	#0
+    310  f231		       ea		      nop
+    311  f232		       ea		      nop
+    312  f233		       85 0f		      sta	$0F	; c54
+    313  f235		       c8		      iny
+    314  f236		       85 02		      sta	$02
+    315  f238		       a9 00		      lda	#0
+    316  f23a		       85 0d		      sta	$0D
+    317  f23c		       85 0e		      sta	$0E
+    318  f23e		       a5 bf		      lda	HudColor
+    319  f240		       85 08		      sta	$08
+    320  f242		       a6 bc		      ldx	MinBin
+    321  f244		       bd 98 fe 	      lda	HudMin4,x
+    322  f247		       85 0f		      sta	$0F	; c24
+    323  f249		       a9 00		      lda	#$00
+    324  f24b		       ea		      nop
+    325  f24c		       85 0d		      sta	$0D	; c31
+    326  f24e		       a6 bd		      ldx	SecBin
+    327  f250		       bd fc fe 	      lda	HudSec4,x
+    328  f253		       ea		      nop
+    329  f254		       ea		      nop
+    330  f255		       85 0e		      sta	$0E	; c45
+    331  f257		       a9 00		      lda	#0
+    332  f259		       ea		      nop
+    333  f25a		       ea		      nop
+    334  f25b		       85 0f		      sta	$0F	; c54
+    335  f25d		       c8		      iny
+    336  f25e		       85 02		      sta	$02
+    337  f260		       a9 00		      lda	#0
+    338  f262		       85 0d		      sta	$0D
+    339  f264		       85 0e		      sta	$0E
+    340  f266		       a5 bf		      lda	HudColor
+    341  f268		       85 08		      sta	$08
+    342  f26a		       a6 bc		      ldx	MinBin
+    343  f26c		       bd 98 fe 	      lda	HudMin4,x
+    344  f26f		       85 0f		      sta	$0F	; c24
+    345  f271		       a9 00		      lda	#$00
+    346  f273		       ea		      nop
+    347  f274		       85 0d		      sta	$0D	; c31
+    348  f276		       a6 bd		      ldx	SecBin
+    349  f278		       bd fc fe 	      lda	HudSec4,x
+    350  f27b		       ea		      nop
+    351  f27c		       ea		      nop
+    352  f27d		       85 0e		      sta	$0E	; c45
+    353  f27f		       a9 00		      lda	#0
+    354  f281		       ea		      nop
+    355  f282		       ea		      nop
+    356  f283		       85 0f		      sta	$0F	; c54
+    357  f285		       c8		      iny
+    358  f286		       a2 09		      ldx	#9
+    359  f288				   Row16
+    360  f288		       85 02		      sta	$02
+    361  f28a		       a9 00		      lda	#$00
+    362  f28c		       85 0d		      sta	$0D	; c5
+    363  f28e		       a9 ff		      lda	#$FF
+    364  f290		       85 0e		      sta	$0E	; c10
+    365  f292		       a9 22		      lda	#$22
+    366  f294		       85 08		      sta	$08	; c15
+    367  f296		       a9 ff		      lda	#$FF
+    368  f298		       85 0f		      sta	$0F	; c20
+    369  f29a		       24 80		      bit	$80
+    370  f29c		       ea		      nop
+    371  f29d		       a9 f0		      lda	#$F0
+    372  f29f		       85 0d		      sta	$0D	; c30
+    373  f2a1		       ea		      nop
+    374  f2a2		       ea		      nop
+    375  f2a3		       ea		      nop
+    376  f2a4		       a9 ff		      lda	#$FF
+    377  f2a6		       85 0e		      sta	$0E	; c41
+    378  f2a8		       24 80		      bit	$80
+    379  f2aa		       ea		      nop
+    380  f2ab		       a9 0f		      lda	#$0F
+    381  f2ad		       85 0f		      sta	$0F	; c51
+    382  f2af		       c8		      iny
+    383  f2b0		       ca		      dex
+    384  f2b1		       d0 d5		      bne	Row16
+    385  f2b3		       a2 01		      ldx	#1
+    386  f2b5				   Row17
+    387  f2b5		       85 02		      sta	$02
+    388  f2b7		       a9 00		      lda	#$00
+    389  f2b9		       85 0d		      sta	$0D	; c5
+    390  f2bb		       a9 22		      lda	#$22
+    391  f2bd		       85 08		      sta	$08	; c10
+    392  f2bf		       a9 00		      lda	#$00
+    393  f2c1		       85 0e		      sta	$0E	; c15
+    394  f2c3		       a9 00		      lda	#$00
+    395  f2c5		       85 0f		      sta	$0F	; c20
+    396  f2c7		       24 80		      bit	$80
+    397  f2c9		       ea		      nop
+    398  f2ca		       a9 00		      lda	#$00
+    399  f2cc		       85 0d		      sta	$0D	; c30
+    400  f2ce		       ea		      nop
+    401  f2cf		       ea		      nop
+    402  f2d0		       ea		      nop
+    403  f2d1		       a9 00		      lda	#$00
+    404  f2d3		       85 0e		      sta	$0E	; c41
+    405  f2d5		       24 80		      bit	$80
+    406  f2d7		       ea		      nop
+    407  f2d8		       a9 00		      lda	#$00
+    408  f2da		       85 0f		      sta	$0F	; c51
+    409  f2dc		       a9 02		      lda	#$02
+    410  f2de		       85 1e		      sta	$1E	; c56
+    411  f2e0		       c8		      iny
+    412  f2e1		       ca		      dex
+    413  f2e2		       d0 d1		      bne	Row17
+    414  f2e4		       a2 09		      ldx	#9
+    415  f2e6				   Row18
+    416  f2e6		       85 02		      sta	$02
+    417  f2e8		       a9 80		      lda	#$80
+    418  f2ea		       85 0d		      sta	$0D	; c5
+    419  f2ec		       a9 22		      lda	#$22
+    420  f2ee		       85 08		      sta	$08	; c10
+    421  f2f0		       a9 ff		      lda	#$FF
+    422  f2f2		       85 0e		      sta	$0E	; c15
+    423  f2f4		       a9 3f		      lda	#$3F
+    424  f2f6		       85 0f		      sta	$0F	; c20
+    425  f2f8		       ea		      nop
+    426  f2f9		       ea		      nop
+    427  f2fa		       ea		      nop
+    428  f2fb		       a9 00		      lda	#$00
+    429  f2fd		       85 09		      sta	$09	; c31
+    430  f2ff		       a9 c0		      lda	#$C0
+    431  f301		       85 0d		      sta	$0D	; c36
+    432  f303		       a9 ff		      lda	#$FF
+    433  f305		       85 0e		      sta	$0E	; c41
+    434  f307		       24 80		      bit	$80
+    435  f309		       ea		      nop
+    436  f30a		       a9 1f		      lda	#$1F
+    437  f30c		       85 0f		      sta	$0F	; c51
+    438  f30e		       a9 2a		      lda	#$2A
+    439  f310		       85 09		      sta	$09	; c56
+    440  f312		       c8		      iny
+    441  f313		       ca		      dex
+    442  f314		       d0 d0		      bne	Row18
+    443  f316		       a2 01		      ldx	#1
+    444  f318				   Row19
+    445  f318		       85 02		      sta	$02
+    446  f31a		       a9 00		      lda	#$00
+    447  f31c		       85 0d		      sta	$0D	; c5
+    448  f31e		       a9 22		      lda	#$22
+    449  f320		       85 08		      sta	$08	; c10
+    450  f322		       a9 00		      lda	#$00
+    451  f324		       85 0e		      sta	$0E	; c15
+    452  f326		       a9 00		      lda	#$00
+    453  f328		       85 0f		      sta	$0F	; c20
+    454  f32a		       24 80		      bit	$80
+    455  f32c		       ea		      nop
+    456  f32d		       a9 00		      lda	#$00
+    457  f32f		       85 0d		      sta	$0D	; c30
+    458  f331		       ea		      nop
+    459  f332		       ea		      nop
+    460  f333		       ea		      nop
+    461  f334		       a9 00		      lda	#$00
+    462  f336		       85 0e		      sta	$0E	; c41
+    463  f338		       24 80		      bit	$80
+    464  f33a		       ea		      nop
+    465  f33b		       a9 00		      lda	#$00
+    466  f33d		       85 0f		      sta	$0F	; c51
+    467  f33f		       c8		      iny
+    468  f340		       ca		      dex
+    469  f341		       d0 d5		      bne	Row19
+    470  f343		       a2 01		      ldx	#1
+    471  f345				   Row20
+    472  f345		       85 02		      sta	$02
+    473  f347		       a9 00		      lda	#$00
+    474  f349		       85 0d		      sta	$0D	; c5
+    475  f34b		       a9 ff		      lda	#$FF
+    476  f34d		       85 0e		      sta	$0E	; c10
+    477  f34f		       a9 22		      lda	#$22
+    478  f351		       85 08		      sta	$08	; c15
+    479  f353		       a9 ff		      lda	#$FF
+    480  f355		       85 0f		      sta	$0F	; c20
+    481  f357		       24 80		      bit	$80
+    482  f359		       ea		      nop
+    483  f35a		       a9 f0		      lda	#$F0
+    484  f35c		       85 0d		      sta	$0D	; c30
+    485  f35e		       ea		      nop
+    486  f35f		       ea		      nop
+    487  f360		       ea		      nop
+    488  f361		       a9 ff		      lda	#$FF
+    489  f363		       85 0e		      sta	$0E	; c41
+    490  f365		       24 80		      bit	$80
+    491  f367		       ea		      nop
+    492  f368		       a9 0f		      lda	#$0F
+    493  f36a		       85 0f		      sta	$0F	; c51
+    494  f36c		       c8		      iny
+    495  f36d		       ca		      dex
+    496  f36e		       d0 d5		      bne	Row20
+    497  f370		       6c 99 00 	      jmp	(KernelVec)
+------- FILE edge.asm
+      7  f373				   BottomKernel
+------- FILE raster_bot.inc LEVEL 2 PASS 2
+      0  f373					      include	"raster_bot.inc"
+      1  f373		       a2 01		      ldx	#1
+      2  f375				   Row57
+      3  f375		       85 02		      sta	$02
+      4  f377		       a9 00		      lda	#$00
+      5  f379		       85 0d		      sta	$0D	; c5
+      6  f37b		       a9 22		      lda	#$22
+      7  f37d		       85 08		      sta	$08	; c10
+      8  f37f		       a9 00		      lda	#$00
+      9  f381		       85 0e		      sta	$0E	; c15
+     10  f383		       a9 00		      lda	#$00
+     11  f385		       85 0f		      sta	$0F	; c20
+     12  f387		       24 80		      bit	$80
+     13  f389		       ea		      nop
+     14  f38a		       a9 00		      lda	#$00
+     15  f38c		       85 0d		      sta	$0D	; c30
+     16  f38e		       ea		      nop
+     17  f38f		       ea		      nop
+     18  f390		       ea		      nop
+     19  f391		       a9 00		      lda	#$00
+     20  f393		       85 0e		      sta	$0E	; c41
+     21  f395		       24 80		      bit	$80
+     22  f397		       ea		      nop
+     23  f398		       a9 00		      lda	#$00
+     24  f39a		       85 0f		      sta	$0F	; c51
+     25  f39c		       c8		      iny
+     26  f39d		       ca		      dex
+     27  f39e		       d0 d5		      bne	Row57
+     28  f3a0		       a2 09		      ldx	#9
+     29  f3a2				   Row58
+     30  f3a2		       85 02		      sta	$02
+     31  f3a4		       a9 80		      lda	#$80
+     32  f3a6		       85 0d		      sta	$0D	; c5
+     33  f3a8		       a9 22		      lda	#$22
+     34  f3aa		       85 08		      sta	$08	; c10
+     35  f3ac		       a9 ff		      lda	#$FF
+     36  f3ae		       85 0e		      sta	$0E	; c15
+     37  f3b0		       a9 3f		      lda	#$3F
+     38  f3b2		       85 0f		      sta	$0F	; c20
+     39  f3b4		       ea		      nop
+     40  f3b5		       ea		      nop
+     41  f3b6		       ea		      nop
+     42  f3b7		       a9 00		      lda	#$00
+     43  f3b9		       85 09		      sta	$09	; c31
+     44  f3bb		       a9 c0		      lda	#$C0
+     45  f3bd		       85 0d		      sta	$0D	; c36
+     46  f3bf		       a9 ff		      lda	#$FF
+     47  f3c1		       85 0e		      sta	$0E	; c41
+     48  f3c3		       24 80		      bit	$80
+     49  f3c5		       ea		      nop
+     50  f3c6		       a9 1f		      lda	#$1F
+     51  f3c8		       85 0f		      sta	$0F	; c51
+     52  f3ca		       a9 2a		      lda	#$2A
+     53  f3cc		       85 09		      sta	$09	; c56
+     54  f3ce		       c8		      iny
+     55  f3cf		       ca		      dex
+     56  f3d0		       d0 d0		      bne	Row58
+     57  f3d2		       a2 01		      ldx	#1
+     58  f3d4				   Row59
+     59  f3d4		       85 02		      sta	$02
+     60  f3d6		       a9 00		      lda	#$00
+     61  f3d8		       85 0d		      sta	$0D	; c5
+     62  f3da		       a9 22		      lda	#$22
+     63  f3dc		       85 08		      sta	$08	; c10
+     64  f3de		       a9 00		      lda	#$00
+     65  f3e0		       85 0e		      sta	$0E	; c15
+     66  f3e2		       a9 00		      lda	#$00
+     67  f3e4		       85 0f		      sta	$0F	; c20
+     68  f3e6		       24 80		      bit	$80
+     69  f3e8		       ea		      nop
+     70  f3e9		       a9 00		      lda	#$00
+     71  f3eb		       85 0d		      sta	$0D	; c30
+     72  f3ed		       ea		      nop
+     73  f3ee		       ea		      nop
+     74  f3ef		       ea		      nop
+     75  f3f0		       a9 00		      lda	#$00
+     76  f3f2		       85 0e		      sta	$0E	; c41
+     77  f3f4		       24 80		      bit	$80
+     78  f3f6		       ea		      nop
+     79  f3f7		       a9 00		      lda	#$00
+     80  f3f9		       85 0f		      sta	$0F	; c51
+     81  f3fb		       a9 00		      lda	#$00
+     82  f3fd		       85 1e		      sta	$1E	; c56
+     83  f3ff		       c8		      iny
+     84  f400		       ca		      dex
+     85  f401		       d0 d1		      bne	Row59
+     86  f403		       a2 09		      ldx	#9
+     87  f405				   Row60
+     88  f405		       85 02		      sta	$02
+     89  f407		       a9 00		      lda	#$00
+     90  f409		       85 0d		      sta	$0D	; c5
+     91  f40b		       a9 ff		      lda	#$FF
+     92  f40d		       85 0e		      sta	$0E	; c10
+     93  f40f		       a9 22		      lda	#$22
+     94  f411		       85 08		      sta	$08	; c15
+     95  f413		       a9 ff		      lda	#$FF
+     96  f415		       85 0f		      sta	$0F	; c20
+     97  f417		       24 80		      bit	$80
+     98  f419		       ea		      nop
+     99  f41a		       a9 f0		      lda	#$F0
+    100  f41c		       85 0d		      sta	$0D	; c30
+    101  f41e		       ea		      nop
+    102  f41f		       ea		      nop
+    103  f420		       ea		      nop
+    104  f421		       a9 ff		      lda	#$FF
+    105  f423		       85 0e		      sta	$0E	; c41
+    106  f425		       24 80		      bit	$80
+    107  f427		       ea		      nop
+    108  f428		       a9 0f		      lda	#$0F
+    109  f42a		       85 0f		      sta	$0F	; c51
+    110  f42c		       c8		      iny
+    111  f42d		       ca		      dex
+    112  f42e		       d0 d5		      bne	Row60
+    113  f430		       a2 11		      ldx	#17
+    114  f432				   Row61
+    115  f432		       85 02		      sta	$02
+    116  f434		       a9 00		      lda	#$00
+    117  f436		       85 0d		      sta	$0D	; c5
+    118  f438		       a9 22		      lda	#$22
+    119  f43a		       85 08		      sta	$08	; c10
+    120  f43c		       a9 00		      lda	#$00
+    121  f43e		       85 0e		      sta	$0E	; c15
+    122  f440		       a9 00		      lda	#$00
+    123  f442		       85 0f		      sta	$0F	; c20
+    124  f444		       24 80		      bit	$80
+    125  f446		       ea		      nop
+    126  f447		       a9 00		      lda	#$00
+    127  f449		       85 0d		      sta	$0D	; c30
+    128  f44b		       ea		      nop
+    129  f44c		       ea		      nop
+    130  f44d		       ea		      nop
+    131  f44e		       a9 00		      lda	#$00
+    132  f450		       85 0e		      sta	$0E	; c41
+    133  f452		       24 80		      bit	$80
+    134  f454		       ea		      nop
+    135  f455		       a9 00		      lda	#$00
+    136  f457		       85 0f		      sta	$0F	; c51
+    137  f459		       c8		      iny
+    138  f45a		       ca		      dex
+    139  f45b		       d0 d5		      bne	Row61
+    140  f45d		       4c 88 ff 	      jmp	ToB0Overscan
+------- FILE edge.asm
+------- FILE vines.inc LEVEL 2 PASS 2
+      0  f460					      include	"vines.inc"
+      1  f460							; Vine logic and vine collision masks (bank 2, runs in vblank under TIM64T).
+      2  f460							; Vine 0 grows from the top window (map rows 0..4), vine 1 from the bottom window (rows 5..9).
+      3  f460							; Directions: 0 right, 1 left, 2 down, 3 up. Cells are packed as row*16+col; $FF = none.
+      4  f460		       00 08	   VineRoot   =	8
+      5  f460		       00 b4	   GrowDelay  =	180
+      6  f460				   VineLogic
+      7  f460		       a5 8d		      lda	Dead
+      8  f462		       f0 03		      beq	VineAlive
+      9  f464		       4c b8 ff 	      jmp	ToB0Vines
+     10  f467				   VineAlive
+     11  f467							; Captured means movement is blocked in ALL directions. The old path
+     12  f467							; still called four expensive DirStrip scans before overriding GirlBlock.
+     13  f467							; Avoid wasting VBlank here, preserving time for the OTHER live vine.
+     14  f467		       a5 ec		      lda	Captured
+     15  f469		       f0 07		      beq	GirlMaskDynamic
+     16  f46b		       a9 0f		      lda	#$0F
+     17  f46d		       85 f1		      sta	GirlBlock
+     18  f46f		       4c 94 f4 	      jmp	GirlMaskReady
+     19  f472				   GirlMaskDynamic
+     20  f472							; Girl: one blocked bit per joystick direction.
+     21  f472		       a5 80		      lda	PlayerX
+     22  f474		       85 f4		      sta	V0
+     23  f476		       a5 82		      lda	PlayerY
+     24  f478		       85 f5		      sta	V1
+     25  f47a		       a9 00		      lda	#0
+     26  f47c		       85 9b		      sta	Temp
+     27  f47e		       a2 03		      ldx	#3
+     28  f480				   GirlMaskLoop
+     29  f480		       8a		      txa
+     30  f481		       20 01 f5 	      jsr	DirStrip
+     31  f484		       f0 07		      beq	GirlDirFree
+     32  f486		       bd 0c f9 	      lda	DirBit,x
+     33  f489		       05 9b		      ora	Temp
+     34  f48b		       85 9b		      sta	Temp
+     35  f48d				   GirlDirFree
+     36  f48d		       ca		      dex
+     37  f48e		       10 f0		      bpl	GirlMaskLoop
+     38  f490				   GirlMaskDone
+     39  f490		       a5 9b		      lda	Temp
+     40  f492		       85 f1		      sta	GirlBlock
+     41  f494				   GirlMaskReady
+     42  f494							; Monsters: is the next pixel in the current move direction a vine?
+     43  f494		       a2 01		      ldx	#1
+     44  f496				   MonsterMaskLoop
+     45  f496		       a9 00		      lda	#0
+     46  f498		       95 ef		      sta	MonsterBlock,x
+     47  f49a		       b5 a5		      lda	HP,x
+     48  f49c		       f0 15		      beq	MonsterMaskNext
+     49  f49e		       b5 a1		      lda	MonsterX,x
+     50  f4a0		       85 f4		      sta	V0
+     51  f4a2		       b5 a3		      lda	MonsterY,x
+     52  f4a4		       85 f5		      sta	V1
+     53  f4a6		       b5 a7		      lda	ChaseDir,x
+     54  f4a8		       b4 b1		      ldy	Stun,x
+     55  f4aa		       f0 02		      beq	MonsterDirReady
+     56  f4ac		       b5 f2		      lda	KnockM,x
+     57  f4ae				   MonsterDirReady
+     58  f4ae		       20 01 f5 	      jsr	DirStrip
+     59  f4b1		       95 ef		      sta	MonsterBlock,x
+     60  f4b3				   MonsterMaskNext
+     61  f4b3		       ca		      dex
+     62  f4b4		       10 e0		      bpl	MonsterMaskLoop
+     63  f4b6		       20 df f7 	      jsr	AxeCutCheck
+     64  f4b9		       20 a7 f8 	      jsr	CaptureCheck
+     65  f4bc		       a2 01		      ldx	#1
+     66  f4be				   VineLoop
+     67  f4be		       b5 cc		      lda	CutCell,x
+     68  f4c0		       c9 ff		      cmp	#$FF
+     69  f4c2		       f0 1d		      beq	VineGrowth
+     70  f4c4							; Retract from the tip until the cut cell is gone, two cells per frame when time allows.
+     71  f4c4		       ad 84 02 	      lda	$0284
+     72  f4c7		       c9 06		      cmp	#6
+     73  f4c9		       90 30		      bcc	VineNext
+     74  f4cb		       20 4e f7 	      jsr	RetractStep
+     75  f4ce		       b5 cc		      lda	CutCell,x
+     76  f4d0		       c9 ff		      cmp	#$FF
+     77  f4d2		       f0 27		      beq	VineNext
+     78  f4d4		       ad 84 02 	      lda	$0284
+     79  f4d7		       c9 06		      cmp	#6
+     80  f4d9		       90 20		      bcc	VineNext
+     81  f4db		       20 4e f7 	      jsr	RetractStep
+     82  f4de		       4c fb f4 	      jmp	VineNext
+     83  f4e1				   VineGrowth
+     84  f4e1		       8a		      txa
+     85  f4e2		       18		      clc
+     86  f4e3		       69 01		      adc	#1
+     87  f4e5		       c5 ec		      cmp	Captured
+     88  f4e7		       f0 12		      beq	VineNext
+     89  f4e9		       d6 c8		      dec	GrowTimer,x
+     90  f4eb		       d0 0e		      bne	VineNext
+     91  f4ed		       ad 84 02 	      lda	$0284
+     92  f4f0							; TODO: TryGrow can exceed the remaining vblank time; growth stays gated until it is faster.
+     93  f4f0		       c9 13		      cmp	#19
+     94  f4f2		       b0 04		      bcs	VineGrowNow
+     95  f4f4		       f6 c8		      inc	GrowTimer,x
+     96  f4f6		       d0 03		      bne	VineNext
+     97  f4f8				   VineGrowNow
+     98  f4f8		       20 e8 f5 	      jsr	TryGrow
+     99  f4fb				   VineNext
+    100  f4fb		       ca		      dex
+    101  f4fc		       10 c0		      bpl	VineLoop
+    102  f4fe		       4c b8 ff 	      jmp	ToB0Vines
+    103  f501
+    104  f501							; ------------------------------------------------------------ collision strips
+    105  f501				   DirStrip
+    106  f501							; A = direction, box at V0,V1 (8x12). Returns A=1 (Z clear) if the next pixel holds vine.
+    107  f501		       c9 02		      cmp	#2
+    108  f503		       b0 14		      bcs	DirVertical
+    109  f505		       c9 01		      cmp	#1
+    110  f507		       f0 08		      beq	DirLeft
+    111  f509		       a5 f4		      lda	V0
+    112  f50b		       18		      clc
+    113  f50c		       69 08		      adc	#8
+    114  f50e		       4c 2b f5 	      jmp	VStrip
+    115  f511				   DirLeft
+    116  f511		       a5 f4		      lda	V0
+    117  f513		       38		      sec
+    118  f514		       e9 01		      sbc	#1
+    119  f516		       4c 2b f5 	      jmp	VStrip
+    120  f519				   DirVertical
+    121  f519		       d0 08		      bne	DirUp
+    122  f51b		       a5 f5		      lda	V1
+    123  f51d		       18		      clc
+    124  f51e		       69 0c		      adc	#12
+    125  f520		       4c 67 f5 	      jmp	HStrip
+    126  f523				   DirUp
+    127  f523		       a5 f5		      lda	V1
+    128  f525		       38		      sec
+    129  f526		       e9 01		      sbc	#1
+    130  f528		       4c 67 f5 	      jmp	HStrip
+    131  f52b				   VStrip
+    132  f52b							; Column at pixel x=A, rows covering V1..V1+11.
+    133  f52b		       a8		      tay
+    134  f52c		       b9 f4 f9 	      lda	ColOfX,y
+    135  f52f		       c9 0e		      cmp	#VineCols
+    136  f531		       b0 28		      bcs	StripNone
+    137  f533		       85 a0		      sta	Temp3
+    138  f535		       a4 f5		      ldy	V1
+    139  f537		       b9 94 fa 	      lda	RowOfY,y
+    140  f53a		       20 61 f5 	      jsr	TestColRow
+    141  f53d		       d0 1f		      bne	StripHit
+    142  f53f		       a5 f5		      lda	V1
+    143  f541		       18		      clc
+    144  f542		       69 06		      adc	#6
+    145  f544		       a8		      tay
+    146  f545		       b9 94 fa 	      lda	RowOfY,y
+    147  f548		       20 61 f5 	      jsr	TestColRow
+    148  f54b		       d0 11		      bne	StripHit
+    149  f54d		       a5 f5		      lda	V1
+    150  f54f		       18		      clc
+    151  f550		       69 0b		      adc	#11
+    152  f552		       a8		      tay
+    153  f553		       b9 94 fa 	      lda	RowOfY,y
+    154  f556		       20 61 f5 	      jsr	TestColRow
+    155  f559		       d0 03		      bne	StripHit
+    156  f55b				   StripNone
+    157  f55b		       a9 00		      lda	#0
+    158  f55d		       60		      rts
+    159  f55e				   StripHit
+    160  f55e		       a9 01		      lda	#1
+    161  f560		       60		      rts
+    162  f561				   TestColRow
+    163  f561		       a8		      tay
+    164  f562		       a5 a0		      lda	Temp3
+    165  f564		       4c 9f f5 	      jmp	TestCell
+    166  f567				   HStrip
+    167  f567							; Row at pixel y=A, columns covering V0..V0+7.
+    168  f567		       a8		      tay
+    169  f568		       b9 94 fa 	      lda	RowOfY,y
+    170  f56b		       c9 0a		      cmp	#10
+    171  f56d		       b0 ec		      bcs	StripNone
+    172  f56f		       85 a0		      sta	Temp3
+    173  f571		       a4 f4		      ldy	V0
+    174  f573		       b9 f4 f9 	      lda	ColOfX,y
+    175  f576		       a4 a0		      ldy	Temp3
+    176  f578		       20 9f f5 	      jsr	TestCell
+    177  f57b		       d0 e1		      bne	StripHit
+    178  f57d		       a5 f4		      lda	V0
+    179  f57f		       18		      clc
+    180  f580		       69 04		      adc	#4
+    181  f582		       a8		      tay
+    182  f583		       b9 f4 f9 	      lda	ColOfX,y
+    183  f586		       a4 a0		      ldy	Temp3
+    184  f588		       20 9f f5 	      jsr	TestCell
+    185  f58b		       d0 d1		      bne	StripHit
+    186  f58d		       a5 f4		      lda	V0
+    187  f58f		       18		      clc
+    188  f590		       69 07		      adc	#7
+    189  f592		       a8		      tay
+    190  f593		       b9 f4 f9 	      lda	ColOfX,y
+    191  f596		       a4 a0		      ldy	Temp3
+    192  f598		       20 9f f5 	      jsr	TestCell
+    193  f59b		       d0 c1		      bne	StripHit
+    194  f59d		       f0 bc		      beq	StripNone
+    195  f59f
+    196  f59f							; ------------------------------------------------------------ cell access
+    197  f59f				   TestCell
+    198  f59f							; A = col, Y = row. Returns A != 0 (Z clear) if the cell is vine. Uses V3.
+    199  f59f		       c9 0e		      cmp	#VineCols
+    200  f5a1		       b0 19		      bcs	TestMiss
+    201  f5a3		       c0 0a		      cpy	#10
+    202  f5a5		       b0 15		      bcs	TestMiss
+    203  f5a7		       85 f7		      sta	V3
+    204  f5a9		       b9 50 fb 	      lda	Row3,y
+    205  f5ac		       a4 f7		      ldy	V3
+    206  f5ae		       18		      clc
+    207  f5af		       79 34 fb 	      adc	ColByte,y
+    208  f5b2		       a8		      tay
+    209  f5b3		       b9 ce 00 	      lda	VineMap,y
+    210  f5b6		       a4 f7		      ldy	V3
+    211  f5b8		       39 42 fb 	      and	ColMask,y
+    212  f5bb		       60		      rts
+    213  f5bc				   TestMiss
+    214  f5bc		       a9 00		      lda	#0
+    215  f5be		       60		      rts
+    216  f5bf				   CellAddress
+    217  f5bf							; A = col, Y = row -> V2 = byte index, A = mask. Uses V3.
+    218  f5bf		       85 f7		      sta	V3
+    219  f5c1		       b9 50 fb 	      lda	Row3,y
+    220  f5c4		       a4 f7		      ldy	V3
+    221  f5c6		       18		      clc
+    222  f5c7		       79 34 fb 	      adc	ColByte,y
+    223  f5ca		       85 f6		      sta	V2
+    224  f5cc		       b9 42 fb 	      lda	ColMask,y
+    225  f5cf		       a4 f6		      ldy	V2
+    226  f5d1		       60		      rts
+    227  f5d2				   SetCell
+    228  f5d2		       20 bf f5 	      jsr	CellAddress
+    229  f5d5		       19 ce 00 	      ora	VineMap,y
+    230  f5d8		       99 ce 00 	      sta	VineMap,y
+    231  f5db		       60		      rts
+    232  f5dc				   ClearCell
+    233  f5dc		       20 bf f5 	      jsr	CellAddress
+    234  f5df		       49 ff		      eor	#$FF
+    235  f5e1		       39 ce 00 	      and	VineMap,y
+    236  f5e4		       99 ce 00 	      sta	VineMap,y
+    237  f5e7		       60		      rts
+    238  f5e8
+    239  f5e8							; ------------------------------------------------------------ growth
+    240  f5e8				   TryGrow
+    241  f5e8							; X = vine. Candidate cell in V0 (col), V1 (row), direction in Temp.
+    242  f5e8		       b5 c4		      lda	TipRow,x
+    243  f5ea		       c9 ff		      cmp	#$FF
+    244  f5ec		       d0 13		      bne	GrowFromTip
+    245  f5ee		       a9 08		      lda	#VineRoot
+    246  f5f0		       85 f4		      sta	V0
+    247  f5f2		       bd 1e f9 	      lda	RootRow,x
+    248  f5f5		       85 f5		      sta	V1
+    249  f5f7		       bd 1c f9 	      lda	InitDir,x
+    250  f5fa		       85 9b		      sta	Temp
+    251  f5fc		       95 c6		      sta	VineDir,x
+    252  f5fe		       4c 6e f6 	      jmp	GrowPlace
+    253  f601				   GrowFromTip
+    254  f601							; Bit 7 of VineRun flags a delayed perpendicular retry.
+    255  f601							; Only one direction candidate is checked per VBlank, so a blocked
+    256  f601							; tip cannot cause multiple expensive clearance passes in one frame.
+    257  f601		       b5 ca		      lda	VineRun,x
+    258  f603		       30 27		      bmi	GrowRetryDirection
+    259  f605		       20 02 f9 	      jsr	VineRand
+    260  f608		       b4 ca		      ldy	VineRun,x
+    261  f60a		       c0 02		      cpy	#2
+    262  f60c		       90 19		      bcc	GrowStraight
+    263  f60e		       c9 c0		      cmp	#192
+    264  f610		       90 15		      bcc	GrowStraight
+    265  f612							; Occasional 90-degree turn.
+    266  f612		       b5 c6		      lda	VineDir,x
+    267  f614		       c9 02		      cmp	#2
+    268  f616		       b0 08		      bcs	TurnHorizontal
+    269  f618		       a5 9f		      lda	Rand
+    270  f61a		       29 01		      and	#1
+    271  f61c		       09 02		      ora	#2
+    272  f61e		       d0 1f		      bne	GrowDirReady
+    273  f620				   TurnHorizontal
+    274  f620		       a5 9f		      lda	Rand
+    275  f622		       29 01		      and	#1
+    276  f624		       4c 3f f6 	      jmp	GrowDirReady
+    277  f627				   GrowStraight
+    278  f627		       b5 c6		      lda	VineDir,x
+    279  f629		       4c 3f f6 	      jmp	GrowDirReady
+    280  f62c				   GrowRetryDirection
+    281  f62c							; $80: first 90-degree alternative; $81: the other.
+    282  f62c							; VineDir holds the last successful direction until a new cell grows.
+    283  f62c		       b5 c6		      lda	VineDir,x
+    284  f62e		       c9 02		      cmp	#2
+    285  f630		       90 07		      bcc	RetryFromHorizontal
+    286  f632		       b5 ca		      lda	VineRun,x
+    287  f634		       29 01		      and	#1	; vertical -> horizontal 0/1
+    288  f636		       4c 3f f6 	      jmp	GrowDirReady
+    289  f639				   RetryFromHorizontal
+    290  f639		       b5 ca		      lda	VineRun,x
+    291  f63b		       29 01		      and	#1
+    292  f63d		       09 02		      ora	#2	; horizontal -> vertical 2/3
+    293  f63f				   GrowDirReady
+    294  f63f		       85 9b		      sta	Temp
+    295  f641		       a8		      tay
+    296  f642		       b5 c2		      lda	TipCol,x
+    297  f644		       18		      clc
+    298  f645		       79 10 f9 	      adc	DCol,y
+    299  f648		       85 f4		      sta	V0
+    300  f64a		       c9 0e		      cmp	#VineCols
+    301  f64c		       b0 55		      bcs	GrowFail
+    302  f64e		       b5 c4		      lda	TipRow,x
+    303  f650		       18		      clc
+    304  f651		       79 14 f9 	      adc	DRow,y
+    305  f654		       85 f5		      sta	V1
+    306  f656		       dd 20 f9 	      cmp	GrowMin,x
+    307  f659		       90 48		      bcc	GrowFail
+    308  f65b		       dd 22 f9 	      cmp	GrowEnd,x
+    309  f65e		       b0 43		      bcs	GrowFail
+    310  f660		       a5 f4		      lda	V0
+    311  f662		       a4 f5		      ldy	V1
+    312  f664		       20 9f f5 	      jsr	TestCell
+    313  f667		       d0 3a		      bne	GrowFail
+    314  f669		       20 be f6 	      jsr	Clearance
+    315  f66c		       d0 35		      bne	GrowFail
+    316  f66e				   GrowPlace
+    317  f66e		       20 15 f7 	      jsr	CellHitsMonster
+    318  f671		       d0 30		      bne	GrowFail
+    319  f673							; Clear retry state only after all cell/monster checks succeeded.
+    320  f673		       b5 ca		      lda	VineRun,x
+    321  f675		       10 04		      bpl	GrowPlaceNormal
+    322  f677		       a9 00		      lda	#0
+    323  f679		       95 ca		      sta	VineRun,x
+    324  f67b				   GrowPlaceNormal
+    325  f67b		       a5 f4		      lda	V0
+    326  f67d		       a4 f5		      ldy	V1
+    327  f67f		       20 d2 f5 	      jsr	SetCell
+    328  f682		       a5 9b		      lda	Temp
+    329  f684		       d5 c6		      cmp	VineDir,x
+    330  f686		       f0 06		      beq	GrowSameDir
+    331  f688		       95 c6		      sta	VineDir,x
+    332  f68a		       a9 00		      lda	#0
+    333  f68c		       95 ca		      sta	VineRun,x
+    334  f68e				   GrowSameDir
+    335  f68e		       f6 ca		      inc	VineRun,x
+    336  f690		       a5 f4		      lda	V0
+    337  f692		       95 c2		      sta	TipCol,x
+    338  f694		       a5 f5		      lda	V1
+    339  f696		       95 c4		      sta	TipRow,x
+    340  f698		       20 02 f9 	      jsr	VineRand
+    341  f69b		       29 3f		      and	#63
+    342  f69d		       18		      clc
+    343  f69e		       69 b4		      adc	#GrowDelay
+    344  f6a0		       95 c8		      sta	GrowTimer,x
+    345  f6a2		       60		      rts
+    346  f6a3				   GrowFail
+    347  f6a3							; On an obstacle, attempt each perpendicular direction on successive
+    348  f6a3							; growth events. If both fail, back off and reconsider without
+    349  f6a3							; forcing an immediate 180-degree turn or corrupting the path.
+    350  f6a3		       b5 ca		      lda	VineRun,x
+    351  f6a5		       c9 80		      cmp	#$80
+    352  f6a7		       f0 08		      beq	GrowFailAlternate
+    353  f6a9		       c9 81		      cmp	#$81
+    354  f6ab		       f0 08		      beq	GrowFailExhausted
+    355  f6ad		       a9 80		      lda	#$80
+    356  f6af		       d0 06		      bne	GrowFailStage
+    357  f6b1				   GrowFailAlternate
+    358  f6b1		       a9 81		      lda	#$81
+    359  f6b3		       d0 02		      bne	GrowFailStage
+    360  f6b5				   GrowFailExhausted
+    361  f6b5		       a9 02		      lda	#2
+    362  f6b7				   GrowFailStage
+    363  f6b7		       95 ca		      sta	VineRun,x
+    364  f6b9		       a9 06		      lda	#6
+    365  f6bb		       95 c8		      sta	GrowTimer,x
+    366  f6bd		       60		      rts
+    367  f6be				   Clearance
+    368  f6be							; Precomputed three-byte PF masks. V0,V1,Temp and X preserved.
+    369  f6be		       a4 9b		      ldy	Temp
+    370  f6c0		       b9 64 fb 	      lda	ClearStartRow,y
+    371  f6c3		       18		      clc
+    372  f6c4		       65 f5		      adc	V1
+    373  f6c6		       85 9c		      sta	Temp2
+    374  f6c8		       b9 68 fb 	      lda	ClearEndRow,y
+    375  f6cb		       18		      clc
+    376  f6cc		       65 f5		      adc	V1
+    377  f6ce		       85 f6		      sta	V2
+    378  f6d0		       b9 6c fb 	      lda	ClearMaskBase,y
+    379  f6d3		       18		      clc
+    380  f6d4		       65 f4		      adc	V0
+    381  f6d6		       85 f7		      sta	V3
+    382  f6d8				   ClearMaskRow
+    383  f6d8		       a4 9c		      ldy	Temp2
+    384  f6da		       c0 0a		      cpy	#10
+    385  f6dc		       b0 29		      bcs	ClearMaskNext
+    386  f6de		       b9 50 fb 	      lda	Row3,y
+    387  f6e1		       85 a0		      sta	Temp3
+    388  f6e3		       a4 f7		      ldy	V3
+    389  f6e5		       b9 70 fb 	      lda	ClearMask0,y
+    390  f6e8		       a4 a0		      ldy	Temp3
+    391  f6ea		       39 ce 00 	      and	VineMap,y
+    392  f6ed		       d0 23		      bne	ClearBlocked
+    393  f6ef		       a4 f7		      ldy	V3
+    394  f6f1		       b9 a8 fb 	      lda	ClearMask1,y
+    395  f6f4		       a4 a0		      ldy	Temp3
+    396  f6f6		       39 cf 00 	      and	VineMap+1,y
+    397  f6f9		       d0 17		      bne	ClearBlocked
+    398  f6fb		       a4 f7		      ldy	V3
+    399  f6fd		       b9 e0 fb 	      lda	ClearMask2,y
+    400  f700		       a4 a0		      ldy	Temp3
+    401  f702		       39 d0 00 	      and	VineMap+2,y
+    402  f705		       d0 0b		      bne	ClearBlocked
+    403  f707				   ClearMaskNext
+    404  f707		       e6 9c		      inc	Temp2
+    405  f709		       a5 9c		      lda	Temp2
+    406  f70b		       c5 f6		      cmp	V2
+    407  f70d		       d0 c9		      bne	ClearMaskRow
+    408  f70f				   ClearFree
+    409  f70f		       a9 00		      lda	#0
+    410  f711		       60		      rts
+    411  f712				   ClearBlocked
+    412  f712		       a9 01		      lda	#1
+    413  f714		       60		      rts
+    414  f715
+    415  f715				   CellHitsMonster
+    416  f715							; Candidate cell V0,V1 against both live monster boxes. A != 0 if blocked.
+    417  f715		       a5 f4		      lda	V0
+    418  f717		       0a		      asl
+    419  f718		       0a		      asl
+    420  f719		       69 30		      adc	#48
+    421  f71b		       85 9c		      sta	Temp2
+    422  f71d		       a4 f5		      ldy	V1
+    423  f71f		       b9 5a fb 	      lda	RowTopB2,y
+    424  f722		       85 a0		      sta	Temp3
+    425  f724		       a0 01		      ldy	#1
+    426  f726				   CellMonsterLoop
+    427  f726		       b9 a5 00 	      lda	HP,y
+    428  f729		       f0 1d		      beq	CellMonsterNext
+    429  f72b		       b9 a1 00 	      lda	MonsterX,y
+    430  f72e		       38		      sec
+    431  f72f		       e5 9c		      sbc	Temp2
+    432  f731		       18		      clc
+    433  f732		       69 08		      adc	#8
+    434  f734		       c9 0c		      cmp	#12
+    435  f736		       b0 10		      bcs	CellMonsterNext
+    436  f738		       b9 a3 00 	      lda	MonsterY,y
+    437  f73b		       38		      sec
+    438  f73c		       e5 a0		      sbc	Temp3
+    439  f73e		       18		      clc
+    440  f73f		       69 0c		      adc	#12
+    441  f741		       c9 14		      cmp	#20
+    442  f743		       b0 03		      bcs	CellMonsterNext
+    443  f745		       a9 01		      lda	#1
+    444  f747		       60		      rts
+    445  f748				   CellMonsterNext
+    446  f748		       88		      dey
+    447  f749		       10 db		      bpl	CellMonsterLoop
+    448  f74b		       a9 00		      lda	#0
+    449  f74d		       60		      rts
+    450  f74e
+    451  f74e							; ------------------------------------------------------------ cutting
+    452  f74e				   RetractStep
+    453  f74e							; Remove the tip cell; the new tip is its single remaining neighbour.
+    454  f74e		       b5 c4		      lda	TipRow,x
+    455  f750		       c9 ff		      cmp	#$FF
+    456  f752		       f0 51		      beq	RetractEmpty
+    457  f754		       b5 c2		      lda	TipCol,x
+    458  f756		       b4 c4		      ldy	TipRow,x
+    459  f758		       20 dc f5 	      jsr	ClearCell
+    460  f75b		       b5 c4		      lda	TipRow,x
+    461  f75d		       0a		      asl
+    462  f75e		       0a		      asl
+    463  f75f		       0a		      asl
+    464  f760		       0a		      asl
+    465  f761		       15 c2		      ora	TipCol,x
+    466  f763		       d5 cc		      cmp	CutCell,x
+    467  f765		       d0 0e		      bne	RetractFind
+    468  f767		       a9 ff		      lda	#$FF
+    469  f769		       95 cc		      sta	CutCell,x
+    470  f76b		       20 02 f9 	      jsr	VineRand
+    471  f76e		       29 3f		      and	#63
+    472  f770		       18		      clc
+    473  f771		       69 78		      adc	#120
+    474  f773		       95 c8		      sta	GrowTimer,x
+    475  f775				   RetractFind
+    476  f775		       20 b3 f7 	      jsr	FindNeighbour
+    477  f778		       30 27		      bmi	RetractNowEmpty
+    478  f77a		       a8		      tay
+    479  f77b		       b5 c2		      lda	TipCol,x
+    480  f77d		       18		      clc
+    481  f77e		       79 10 f9 	      adc	DCol,y
+    482  f781		       95 c2		      sta	TipCol,x
+    483  f783		       b5 c4		      lda	TipRow,x
+    484  f785		       18		      clc
+    485  f786		       79 14 f9 	      adc	DRow,y
+    486  f789		       95 c4		      sta	TipRow,x
+    487  f78b		       a9 01		      lda	#1
+    488  f78d		       95 ca		      sta	VineRun,x
+    489  f78f		       20 b3 f7 	      jsr	FindNeighbour
+    490  f792		       30 07		      bmi	RetractAtRoot
+    491  f794		       a8		      tay
+    492  f795		       b9 18 f9 	      lda	Opposite,y
+    493  f798		       95 c6		      sta	VineDir,x
+    494  f79a		       60		      rts
+    495  f79b				   RetractAtRoot
+    496  f79b		       bd 1c f9 	      lda	InitDir,x
+    497  f79e		       95 c6		      sta	VineDir,x
+    498  f7a0		       60		      rts
+    499  f7a1				   RetractNowEmpty
+    500  f7a1		       a9 ff		      lda	#$FF
+    501  f7a3		       95 c4		      sta	TipRow,x
+    502  f7a5				   RetractEmpty
+    503  f7a5		       a9 ff		      lda	#$FF
+    504  f7a7		       95 cc		      sta	CutCell,x
+    505  f7a9		       bd 1c f9 	      lda	InitDir,x
+    506  f7ac		       95 c6		      sta	VineDir,x
+    507  f7ae		       a9 00		      lda	#0
+    508  f7b0		       95 ca		      sta	VineRun,x
+    509  f7b2		       60		      rts
+    510  f7b3				   FindNeighbour
+    511  f7b3							; Direction (0..3) from the tip to an adjacent vine cell of this vine, or $FF.
+    512  f7b3		       a9 03		      lda	#3
+    513  f7b5		       85 9c		      sta	Temp2
+    514  f7b7				   FindLoop
+    515  f7b7		       a4 9c		      ldy	Temp2
+    516  f7b9		       b5 c4		      lda	TipRow,x
+    517  f7bb		       18		      clc
+    518  f7bc		       79 14 f9 	      adc	DRow,y
+    519  f7bf		       dd 24 f9 	      cmp	RegionLo,x
+    520  f7c2		       90 14		      bcc	FindNext
+    521  f7c4		       dd 26 f9 	      cmp	RegionEnd,x
+    522  f7c7		       b0 0f		      bcs	FindNext
+    523  f7c9		       85 a0		      sta	Temp3
+    524  f7cb		       b5 c2		      lda	TipCol,x
+    525  f7cd		       18		      clc
+    526  f7ce		       79 10 f9 	      adc	DCol,y
+    527  f7d1		       a4 a0		      ldy	Temp3
+    528  f7d3		       20 9f f5 	      jsr	TestCell
+    529  f7d6		       d0 04		      bne	FindDone
+    530  f7d8				   FindNext
+    531  f7d8		       c6 9c		      dec	Temp2
+    532  f7da		       10 db		      bpl	FindLoop
+    533  f7dc				   FindDone
+    534  f7dc		       a5 9c		      lda	Temp2
+    535  f7de		       60		      rts
+    536  f7df
+    537  f7df							; ------------------------------------------------------------ axe and capture
+    538  f7df
+    539  f7df				   AxeCutCheck
+    540  f7df							; A TIA frame can overrun VBlank if all six sample points invoke
+    541  f7df							; TestCell. First probe the exact set of six sample cells as three
+    542  f7df							; byte masks per row. If empty, return; if present, run the original
+    543  f7df							; first-hit sample loop ONLY on the row that contains a hit.
+    544  f7df							; All cut/hit semantics and sample priority remain unchanged.
+    545  f7df		       a5 91		      lda	Swing
+    546  f7e1		       d0 01		      bne	AxeCheckSwing
+    547  f7e3		       60		      rts
+    548  f7e4				   AxeCheckSwing
+    549  f7e4		       a5 93		      lda	SwingHit
+    550  f7e6		       f0 01		      beq	AxeCheckActive
+    551  f7e8		       60		      rts
+    552  f7e9				   AxeCheckActive
+    553  f7e9		       a5 9d		      lda	AxeX
+    554  f7eb		       38		      sec
+    555  f7ec		       e9 28		      sbc	#40	; mask table covers x=40..103
+    556  f7ee		       c9 40		      cmp	#64
+    557  f7f0		       90 01		      bcc	AxeCheckXValid
+    558  f7f2		       60		      rts		; no sample can overlap any vine column
+    559  f7f3				   AxeCheckXValid
+    560  f7f3		       aa		      tax		; presence-mask index; X not live after call
+    561  f7f4		       a5 9e		      lda	AxeY
+    562  f7f6		       a8		      tay
+    563  f7f7		       b9 94 fa 	      lda	RowOfY,y
+    564  f7fa		       c9 0a		      cmp	#10
+    565  f7fc		       b0 1d		      bcs	AxeProbeBottom
+    566  f7fe		       a8		      tay
+    567  f7ff		       b9 50 fb 	      lda	Row3,y
+    568  f802		       a8		      tay
+    569  f803		       b9 ce 00 	      lda	VineMap,y
+    570  f806		       3d 34 f9 	      and	AxePresence0,x
+    571  f809		       d0 3b		      bne	AxeProbeTopPositive
+    572  f80b		       b9 cf 00 	      lda	VineMap+1,y
+    573  f80e		       3d 74 f9 	      and	AxePresence1,x
+    574  f811		       d0 33		      bne	AxeProbeTopPositive
+    575  f813		       b9 d0 00 	      lda	VineMap+2,y
+    576  f816		       3d b4 f9 	      and	AxePresence2,x
+    577  f819		       d0 2b		      bne	AxeProbeTopPositive
+    578  f81b				   AxeProbeBottom
+    579  f81b		       a5 9e		      lda	AxeY
+    580  f81d		       18		      clc
+    581  f81e		       69 07		      adc	#7
+    582  f820		       a8		      tay
+    583  f821		       b9 94 fa 	      lda	RowOfY,y
+    584  f824		       c9 0a		      cmp	#10
+    585  f826		       b0 1d		      bcs	AxeCutDone
+    586  f828		       a8		      tay
+    587  f829		       b9 50 fb 	      lda	Row3,y
+    588  f82c		       a8		      tay
+    589  f82d		       b9 ce 00 	      lda	VineMap,y
+    590  f830		       3d 34 f9 	      and	AxePresence0,x
+    591  f833		       d0 15		      bne	AxeProbeBottomPositive
+    592  f835		       b9 cf 00 	      lda	VineMap+1,y
+    593  f838		       3d 74 f9 	      and	AxePresence1,x
+    594  f83b		       d0 0d		      bne	AxeProbeBottomPositive
+    595  f83d		       b9 d0 00 	      lda	VineMap+2,y
+    596  f840		       3d b4 f9 	      and	AxePresence2,x
+    597  f843		       d0 05		      bne	AxeProbeBottomPositive
+    598  f845				   AxeCutDone
+    599  f845		       60		      rts
+    600  f846				   AxeProbeTopPositive
+    601  f846		       a9 00		      lda	#0
+    602  f848		       f0 02		      beq	AxeCutStart
+    603  f84a				   AxeProbeBottomPositive
+    604  f84a		       a9 03		      lda	#3
+    605  f84c				   AxeCutStart
+    606  f84c		       85 9c		      sta	Temp2
+    607  f84e				   AxeCutLoop
+    608  f84e		       a4 9c		      ldy	Temp2
+    609  f850		       a5 9d		      lda	AxeX
+    610  f852		       18		      clc
+    611  f853		       79 28 f9 	      adc	AxeSampleX,y
+    612  f856		       a8		      tay
+    613  f857		       b9 f4 f9 	      lda	ColOfX,y
+    614  f85a		       85 f4		      sta	V0
+    615  f85c		       a4 9c		      ldy	Temp2
+    616  f85e		       a5 9e		      lda	AxeY
+    617  f860		       18		      clc
+    618  f861		       79 2e f9 	      adc	AxeSampleY,y
+    619  f864		       a8		      tay
+    620  f865		       b9 94 fa 	      lda	RowOfY,y
+    621  f868		       85 f5		      sta	V1
+    622  f86a		       a8		      tay
+    623  f86b		       a5 f4		      lda	V0
+    624  f86d		       20 9f f5 	      jsr	TestCell
+    625  f870		       d0 09		      bne	AxeCutHit
+    626  f872		       e6 9c		      inc	Temp2
+    627  f874		       a5 9c		      lda	Temp2
+    628  f876		       c9 06		      cmp	#6
+    629  f878		       90 d4		      bcc	AxeCutLoop
+    630  f87a		       60		      rts
+    631  f87b
+    632  f87b				   AxeCutHit
+    633  f87b		       a2 00		      ldx	#0
+    634  f87d		       a5 f5		      lda	V1
+    635  f87f		       c9 05		      cmp	#5
+    636  f881		       90 01		      bcc	AxeCutVine
+    637  f883		       e8		      inx
+    638  f884				   AxeCutVine
+    639  f884		       8a		      txa
+    640  f885		       18		      clc
+    641  f886		       69 01		      adc	#1
+    642  f888		       c5 ec		      cmp	Captured
+    643  f88a		       f0 b9		      beq	AxeCutDone
+    644  f88c		       a5 f5		      lda	V1
+    645  f88e		       0a		      asl
+    646  f88f		       0a		      asl
+    647  f890		       0a		      asl
+    648  f891		       0a		      asl
+    649  f892		       05 f4		      ora	V0
+    650  f894		       95 cc		      sta	CutCell,x
+    651  f896		       a9 01		      lda	#1
+    652  f898		       85 93		      sta	SwingHit
+    653  f89a		       a9 08		      lda	#8
+    654  f89c		       85 15		      sta	$15
+    655  f89e		       a9 0a		      lda	#10
+    656  f8a0		       85 17		      sta	$17
+    657  f8a2		       a9 06		      lda	#6
+    658  f8a4		       85 c0		      sta	SndA
+    659  f8a6		       60		      rts
+    660  f8a7				   CaptureCheck
+    661  f8a7		       a5 ee		      lda	Grace
+    662  f8a9		       f0 03		      beq	CaptureReady
+    663  f8ab		       c6 ee		      dec	Grace
+    664  f8ad		       60		      rts
+    665  f8ae				   CaptureReady
+    666  f8ae		       a5 ec		      lda	Captured
+    667  f8b0		       d0 4f		      bne	CaptureDone
+    668  f8b2		       a2 01		      ldx	#1
+    669  f8b4				   CaptureLoop
+    670  f8b4		       b5 c4		      lda	TipRow,x
+    671  f8b6		       c9 ff		      cmp	#$FF
+    672  f8b8		       f0 44		      beq	CaptureNext
+    673  f8ba		       b5 cc		      lda	CutCell,x
+    674  f8bc		       c9 ff		      cmp	#$FF
+    675  f8be		       d0 3e		      bne	CaptureNext
+    676  f8c0							; Girl box grown by one pixel against the tip cell.
+    677  f8c0		       b5 c2		      lda	TipCol,x
+    678  f8c2		       0a		      asl
+    679  f8c3		       0a		      asl
+    680  f8c4		       69 30		      adc	#48
+    681  f8c6		       85 9c		      sta	Temp2
+    682  f8c8		       a5 80		      lda	PlayerX
+    683  f8ca		       38		      sec
+    684  f8cb		       e5 9c		      sbc	Temp2
+    685  f8cd		       18		      clc
+    686  f8ce		       69 08		      adc	#8
+    687  f8d0		       c9 0d		      cmp	#13
+    688  f8d2		       b0 2a		      bcs	CaptureNext
+    689  f8d4		       b4 c4		      ldy	TipRow,x
+    690  f8d6		       a5 82		      lda	PlayerY
+    691  f8d8		       38		      sec
+    692  f8d9		       f9 5a fb 	      sbc	RowTopB2,y
+    693  f8dc		       18		      clc
+    694  f8dd		       69 0c		      adc	#12
+    695  f8df		       c9 15		      cmp	#21
+    696  f8e1		       b0 1b		      bcs	CaptureNext
+    697  f8e3		       8a		      txa
+    698  f8e4		       18		      clc
+    699  f8e5		       69 01		      adc	#1
+    700  f8e7		       85 ec		      sta	Captured
+    701  f8e9							; GirlBlock was computed earlier in this VBlank. Set it immediately:
+    702  f8e9							; the next InputLine must not permit one final movement after capture.
+    703  f8e9		       a9 0f		      lda	#$0F
+    704  f8eb		       85 f1		      sta	GirlBlock
+    705  f8ed		       a9 00		      lda	#0
+    706  f8ef		       85 ed		      sta	EscapeCount
+    707  f8f1		       a9 04		      lda	#4
+    708  f8f3		       85 16		      sta	$16
+    709  f8f5		       a9 14		      lda	#20
+    710  f8f7		       85 18		      sta	$18
+    711  f8f9		       a9 0a		      lda	#10
+    712  f8fb		       85 c1		      sta	SndB
+    713  f8fd		       60		      rts
+    714  f8fe				   CaptureNext
+    715  f8fe		       ca		      dex
+    716  f8ff		       10 b3		      bpl	CaptureLoop
+    717  f901				   CaptureDone
+    718  f901		       60		      rts
+    719  f902				   VineRand
+    720  f902		       a5 9f		      lda	Rand
+    721  f904		       4a		      lsr
+    722  f905		       90 02		      bcc	VineRandStore
+    723  f907		       49 b4		      eor	#$B4
+    724  f909				   VineRandStore
+    725  f909		       85 9f		      sta	Rand
+    726  f90b		       60		      rts
+    727  f90b		       00 0e	   VineCols   =	14
+    728  f90c				   DirBit
+    729  f90c		       08 04 02 01	      byte.b	8,4,2,1
+    730  f910				   DCol
+    731  f910		       01 ff 00 00	      byte.b	1,255,0,0
+    732  f914				   DRow
+    733  f914		       00 00 01 ff	      byte.b	0,0,1,255
+    734  f918				   Opposite
+    735  f918		       01 00 03 02	      byte.b	1,0,3,2
+    736  f91c				   InitDir
+    737  f91c		       02 03		      byte.b	2,3
+    738  f91e				   RootRow
+    739  f91e		       00 09		      byte.b	0,9
+    740  f920				   GrowMin
+    741  f920		       01 05		      byte.b	1,5
+    742  f922				   GrowEnd
+    743  f922		       05 09		      byte.b	5,9
+    744  f924				   RegionLo
+    745  f924		       00 05		      byte.b	0,5
+    746  f926				   RegionEnd
+    747  f926		       05 0a		      byte.b	5,10
+    748  f928				   AxeSampleX
+    749  f928		       00 04 07 00*	      byte.b	0,4,7,0,4,7
+    750  f92e				   AxeSampleY
+    751  f92e		       00 00 00 07*	      byte.b	0,0,0,7,7,7
+    752  f934
+    753  f934							; Exact presence OR for AxeSampleX={0,4,7}, ColOfX x=48..103.
+    754  f934				   AxePresence0
+    755  f934		       00 01 01 01*	      byte.b	$00,$01,$01,$01,$01,$03,$03,$03,$03,$07,$07,$07,$06,$0E,$0E,$0E
+    756  f944		       0c 1c 1c 1c*	      byte.b	$0C,$1C,$1C,$1C,$18,$38,$38,$38,$30,$70,$70,$70,$60,$E0,$E0,$E0
+    757  f954		       c0 c0 c0 c0*	      byte.b	$C0,$C0,$C0,$C0,$80,$80,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    758  f964		       00 00 00 00*	      byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    759  f974				   AxePresence1
+    760  f974		       00 00 00 00*	      byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    761  f984		       00 00 00 00*	      byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    762  f994		       00 10 10 10*	      byte.b	$00,$10,$10,$10,$10,$30,$30,$30,$30,$70,$70,$70,$60,$E0,$E0,$E0
+    763  f9a4		       c0 c0 c0 c0*	      byte.b	$C0,$C0,$C0,$C0,$80,$80,$80,$80,$00,$00,$00,$00,$00,$00,$00,$00
+    764  f9b4				   AxePresence2
+    765  f9b4		       00 00 00 00*	      byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    766  f9c4		       00 00 00 00*	      byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    767  f9d4		       00 00 00 00*	      byte.b	$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00,$00
+    768  f9e4		       00 80 80 80*	      byte.b	$00,$80,$80,$80,$80,$C0,$C0,$C0,$C0,$C0,$C0,$C0,$40,$40,$40,$40
+------- FILE vinetables.inc LEVEL 3 PASS 2
+      0  f9f4					      include	"vinetables.inc"
+      1  f9f4				   ColOfX
+      2  f9f4		       ff ff ff ff*	      byte.b	255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,6,6,6,6,7,7,7,7
+      3  fa44		       08 08 08 08*	      byte.b	8,8,8,8,9,9,9,9,10,10,10,10,11,11,11,11,12,12,12,12,13,13,13,13,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255
+      4  fa94				   RowOfY
+      5  fa94		       ff ff ff ff*	      byte.b	255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,4,4
+      6  fae4		       04 04 04 04*	      byte.b	4,4,4,4,4,4,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,255,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,8,8,8,8,8,8,8,8,9,9,9,9,9,9,9,9,255,255,255,255,255,255,255,255,255,255,255,255,255,255
+      7  fb34				   ColByte
+      8  fb34		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,1,1,1,1,2,2
+      9  fb42				   ColMask
+     10  fb42		       01 02 04 08*	      byte.b	1,2,4,8,16,32,64,128,16,32,64,128,128,64
+     11  fb50				   Row3
+     12  fb50		       00 03 06 09*	      byte.b	0,3,6,9,12,15,18,21,24,27
+     13  fb5a				   RowTopB2
+     14  fb5a		       2e 36 3e 46*	      byte.b	46,54,62,70,78,106,114,122,130,138
+     15  fb64				   ClearStartRow
+     16  fb64		       fe fe 00 fe	      byte.b	254,254,0,254
+     17  fb68				   ClearEndRow
+     18  fb68		       03 03 03 01	      byte.b	3,3,3,1
+     19  fb6c				   ClearMaskBase
+     20  fb6c		       00 0e 1c 2a	      byte.b	0,14,28,42
+     21  fb70				   ClearMask0
+     22  fb70		       0f 1e 3c 78*	      byte.b	15,30,60,120,240,224,192,128,0,0,0,0,0,0,1,3,7,15,30,60,120,240,224,192,128,0,0,0,15,31,63,127,254,252,248,240,224,192,128,0,0,0,15,31,63,127,254,252,248,240,224,192,128,0,0,0
+     23  fba8				   ClearMask1
+     24  fba8		       00 00 00 00*	      byte.b	0,0,0,0,0,16,48,112,240,224,192,128,0,0,0,0,0,0,0,0,0,0,16,48,112,240,224,192,0,0,0,0,0,16,48,112,240,240,240,240,224,192,0,0,0,0,0,16,48,112,240,240,240,240,224,192
+     25  fbe0				   ClearMask2
+     26  fbe0		       00 00 00 00*	      byte.b	0,0,0,0,0,0,0,0,0,128,192,192,192,64,0,0,0,0,0,0,0,0,0,0,0,0,128,192,0,0,0,0,0,0,0,0,0,128,192,192,192,192,0,0,0,0,0,0,0,0,0,128,192,192,192,192
+------- FILE vines.inc
+------- FILE edge.asm
+------- FILE hud.inc LEVEL 2 PASS 2
+      0  fc18					      include	"hud.inc"
+      1  fc18				   HudMin0
+      2  fc18		       77 27 77 77*	      byte.b	119,39,119,119,87,119,119,119,119,119,114,34,114,114,82,114,114,114,114,114,119,39,119,119,87,119,119,119,119,119,119,39,119,119,87,119,119,119,119,119,117,37,117,117,85,117,117,117,117,117,119,39,119,119,87,119,119,119,119,119,119,39,119,119,87,119,119,119,119,119,119,39,119,119,87,119,119,119,119,119,119,39,119,119,87,119,119,119,119,119,119,39,119,119,87,119,119,119,119,119
+      3  fc7c				   HudSec0
+      4  fc7c		       ee e4 ee ee*	      byte.b	238,228,238,238,234,238,238,238,238,238,78,68,78,78,74,78,78,78,78,78,238,228,238,238,234,238,238,238,238,238,238,228,238,238,234,238,238,238,238,238,174,164,174,174,170,174,174,174,174,174,238,228,238,238,234,238,238,238,238,238
+      5  fcb8				   HudMin1
+      6  fcb8		       55 35 45 45*	      byte.b	85,53,69,69,85,21,21,69,85,85,83,51,67,67,83,19,19,67,83,83,84,52,68,68,84,20,20,68,84,84,84,52,68,68,84,20,20,68,84,84,85,53,69,69,85,21,21,69,85,85,81,49,65,65,81,17,17,65,81,81,81,49,65,65,81,17,17,65,81,81,84,52,68,68,84,20,20,68,84,84,85,53,69,69,85,21,21,69,85,85,85,53,69,69,85,21,21,69,85,85
+      7  fd1c				   HudSec1
+      8  fd1c		       aa ac a2 a2*	      byte.b	170,172,162,162,170,168,168,162,170,170,202,204,194,194,202,200,200,194,202,202,42,44,34,34,42,40,40,34,42,42,42,44,34,34,42,40,40,34,42,42,170,172,162,162,170,168,168,162,170,170,138,140,130,130,138,136,136,130,138,138
+      9  fd58				   HudMin2
+     10  fd58		       55 25 75 75*	      byte.b	85,37,117,117,117,117,117,69,117,117,82,34,114,114,114,114,114,66,114,114,87,39,119,119,119,119,119,71,119,119,87,39,119,119,119,119,119,71,119,119,87,39,119,119,119,119,119,71,119,119,87,39,119,119,119,119,119,71,119,119,87,39,119,119,119,119,119,71,119,119,84,36,116,116,116,116,116,68,116,116,87,39,119,119,119,119,119,71,119,119,87,39,119,119,119,119,119,71,119,119
+     11  fdbc				   HudSec2
+     12  fdbc		       aa a4 ae ae*	      byte.b	170,164,174,174,174,174,174,162,174,174,74,68,78,78,78,78,78,66,78,78,234,228,238,238,238,238,238,226,238,238,234,228,238,238,238,238,238,226,238,238,234,228,238,238,238,238,238,226,238,238,234,228,238,238,238,238,238,226,238,238
+     13  fdf8				   HudMin3
+     14  fdf8		       55 25 15 45*	      byte.b	85,37,21,69,69,69,85,69,85,69,82,34,18,66,66,66,82,66,82,66,81,33,17,65,65,65,81,65,81,65,84,36,20,68,68,68,84,68,84,68,84,36,20,68,68,68,84,68,84,68,84,36,20,68,68,68,84,68,84,68,85,37,21,69,69,69,85,69,85,69,84,36,20,68,68,68,84,68,84,68,85,37,21,69,69,69,85,69,85,69,84,36,20,68,68,68,84,68,84,68
+     15  fe5c				   HudSec3
+     16  fe5c		       aa a4 a8 a2*	      byte.b	170,164,168,162,162,162,170,162,170,162,74,68,72,66,66,66,74,66,74,66,138,132,136,130,130,130,138,130,138,130,42,36,40,34,34,34,42,34,42,34,42,36,40,34,34,34,42,34,42,34,42,36,40,34,34,34,42,34,42,34
+     17  fe98				   HudMin4
+     18  fe98		       77 77 77 77*	      byte.b	119,119,119,119,71,119,119,71,119,119,119,119,119,119,71,119,119,71,119,119,119,119,119,119,71,119,119,71,119,119,119,119,119,119,71,119,119,71,119,119,116,116,116,116,68,116,116,68,116,116,119,119,119,119,71,119,119,71,119,119,119,119,119,119,71,119,119,71,119,119,116,116,116,116,68,116,116,68,116,116,119,119,119,119,71,119,119,71,119,119,119,119,119,119,71,119,119,71,119,119
+     19  fefc				   HudSec4
+     20  fefc		       ee ee ee ee*	      byte.b	238,238,238,238,226,238,238,226,238,238,238,238,238,238,226,238,238,226,238,238,238,238,238,238,226,238,238,226,238,238,238,238,238,238,226,238,238,226,238,238,46,46,46,46,34,46,46,34,46,46,238,238,238,238,226,238,238,226,238,238
+------- FILE edge.asm
+     11  ff38				   CodeEnd
+     12  ff38				  -	      if	* > $FF80
+     13  ff38				  -	      err
+     14  ff38					      endif
+------- FILE stubs.inc LEVEL 2 PASS 2
+      0  ff38					      include	"stubs.inc"
+      1  ff38							; F6 bank-switch stubs, identical addresses in all four banks.
+      2  ff38							; The hotspot read switches bank; the jmp is fetched from the new bank.
+      3  ff80					      org	$FF80
+      4  ff80				   ToB0Reset
+      5  ff80		       ad f6 ff 	      lda	$FFF6
+      6  ff83				  -	      ifconst	Reset
+      7  ff83				  -	      jmp	Reset
+      8  ff83					      else
+      9  ff83		       4c 00 f0 	      jmp	$F000
+     10  ff86					      endif
+     11  ff88					      org	$FF88
+     12  ff88				   ToB0Overscan
+     13  ff88		       ad f6 ff 	      lda	$FFF6
+     14  ff8b				  -	      ifconst	AfterRender
+     15  ff8b				  -	      jmp	AfterRender
+     16  ff8b					      else
+     17  ff8b		       4c 00 f0 	      jmp	$F000
+     18  ff8e					      endif
+     19  ff90					      org	$FF90
+     20  ff90				   ToB2Top
+     21  ff90		       ad f8 ff 	      lda	$FFF8
+     22  ff93					      ifconst	TopKernel
+     23  ff93		       4c 00 f0 	      jmp	TopKernel
+     24  ff96				  -	      else
+     25  ff96				  -	      jmp	$F000
+     26  ff96					      endif
+     27  ff98					      org	$FF98
+     28  ff98				   ToB2Bottom
+     29  ff98		       ad f8 ff 	      lda	$FFF8
+     30  ff9b					      ifconst	BottomKernel
+     31  ff9b		       4c 73 f3 	      jmp	BottomKernel
+     32  ff9e				  -	      else
+     33  ff9e				  -	      jmp	$F000
+     34  ff9e					      endif
+     35  ffa0					      org	$FFA0
+     36  ffa0				   ToB1Mid
+     37  ffa0		       ad f7 ff 	      lda	$FFF7
+     38  ffa3				  -	      ifconst	MidKernel
+     39  ffa3				  -	      jmp	MidKernel
+     40  ffa3					      else
+     41  ffa3		       4c 00 f0 	      jmp	$F000
+     42  ffa6					      endif
+     43  ffa8					      org	$FFA8
+     44  ffa8				   ToB3Mid
+     45  ffa8		       ad f9 ff 	      lda	$FFF9
+     46  ffab				  -	      ifconst	MidKernel
+     47  ffab				  -	      jmp	MidKernel
+     48  ffab					      else
+     49  ffab		       4c 00 f0 	      jmp	$F000
+     50  ffae					      endif
+     51  ffb0					      org	$FFB0
+     52  ffb0				   ToB2Vines
+     53  ffb0		       ad f8 ff 	      lda	$FFF8
+     54  ffb3					      ifconst	VineLogic
+     55  ffb3		       4c 60 f4 	      jmp	VineLogic
+     56  ffb6				  -	      else
+     57  ffb6				  -	      jmp	$F000
+     58  ffb6					      endif
+     59  ffb8					      org	$FFB8
+     60  ffb8				   ToB0Vines
+     61  ffb8		       ad f6 ff 	      lda	$FFF6
+     62  ffbb				  -	      ifconst	AfterVines
+     63  ffbb				  -	      jmp	AfterVines
+     64  ffbb					      else
+     65  ffbb		       4c 00 f0 	      jmp	$F000
+     66  ffbe					      endif
+     67  fffa					      org	$FFFA
+     68  fffa		       80 ff 80 ff*	      word.w	ToB0Reset,ToB0Reset,ToB0Reset
+------- FILE edge.asm

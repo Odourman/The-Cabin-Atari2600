@@ -1,0 +1,10 @@
+{
+  "type": "isolated diagnostic development delivery",
+  "branch": "experiment/t2-vine-cut-stella-20261112",
+  "base_commit": "d6bfb7c40a8bd0d11a538ad31a6934a3c770da38",
+  "rom_path": "build/TheCabin_VineCut_Diagnostic_NTSC_F6.bin",
+  "rom_sha256": "6811ced1b4f1ff140f61e6cb801117f00b3ba2a0bedb32e273330fe1d0322cc3",
+  "result": "BUILD / EMULATORTESTAD DIAGNOSTIK; full gameplay not qualified; long cuts TIMING FAIL",
+  "independent_verification": false,
+  "official_promotion": false
+}

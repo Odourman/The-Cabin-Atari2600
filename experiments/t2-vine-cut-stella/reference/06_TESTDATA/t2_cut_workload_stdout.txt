@@ -1,0 +1,208 @@
+{
+  "scope": "HOST operational workload only, not 6502 cycles or frame execution",
+  "source_sha256": "878e6b25394dbc248ac3dca1ce31b0b3a1c102bfb506a1d3b95f87b6fc4aeac0",
+  "grids": [
+    {
+      "name": "hybrid4x8",
+      "test_seed": 4,
+      "source_status": "longest observed in 100 G1-accepted host trajectories (NOT maximum)",
+      "per_vine_cells": [
+        26,
+        36
+      ],
+      "joint_cells": 62,
+      "per_vine_directions_payload_bytes": [
+        7,
+        9
+      ],
+      "per_vine_rle_payload_bytes": [
+        13,
+        12
+      ],
+      "full_union_bitmap_bytes": 43,
+      "full_owner_bitmap_bytes": 85,
+      "cuts_tested_every_cell": 62,
+      "max_cells_removed_in_cut": 36,
+      "max_union_bytes_dirtied": 15,
+      "max_owner_bytes_dirtied": 20,
+      "max_root_to_hit_steps_in_single_vine": 36,
+      "total_naive_path_scan_if_owner_unknown": 62,
+      "root_cut_details": [
+        {
+          "vine": 0,
+          "hit_index": 0,
+          "cell": [
+            13,
+            0
+          ],
+          "cells_removed": 26,
+          "changed_union_bytes": 15,
+          "changed_owner_bytes": 18,
+          "sequential_root_to_hit_candidates": 1,
+          "full_root_to_tip_checks_if_cut_not_found": 62,
+          "direction_payload_after_cut_bytes": 9,
+          "rle_payload_after_cut_bytes": 12,
+          "logical_tip_after_cut": null
+        },
+        {
+          "vine": 1,
+          "hit_index": 0,
+          "cell": [
+            13,
+            12
+          ],
+          "cells_removed": 36,
+          "changed_union_bytes": 15,
+          "changed_owner_bytes": 20,
+          "sequential_root_to_hit_candidates": 1,
+          "full_root_to_tip_checks_if_cut_not_found": 62,
+          "direction_payload_after_cut_bytes": 7,
+          "rle_payload_after_cut_bytes": 13,
+          "logical_tip_after_cut": null
+        }
+      ],
+      "last_cell_cut_details": [
+        {
+          "vine": 0,
+          "hit_index": 25,
+          "cell": [
+            17,
+            9
+          ],
+          "cells_removed": 1,
+          "changed_union_bytes": 1,
+          "changed_owner_bytes": 1,
+          "sequential_root_to_hit_candidates": 26,
+          "full_root_to_tip_checks_if_cut_not_found": 62,
+          "direction_payload_after_cut_bytes": 15,
+          "rle_payload_after_cut_bytes": 24,
+          "logical_tip_after_cut": [
+            17,
+            10
+          ]
+        },
+        {
+          "vine": 1,
+          "hit_index": 35,
+          "cell": [
+            13,
+            5
+          ],
+          "cells_removed": 1,
+          "changed_union_bytes": 1,
+          "changed_owner_bytes": 1,
+          "sequential_root_to_hit_candidates": 36,
+          "full_root_to_tip_checks_if_cut_not_found": 62,
+          "direction_payload_after_cut_bytes": 16,
+          "rle_payload_after_cut_bytes": 25,
+          "logical_tip_after_cut": [
+            12,
+            5
+          ]
+        }
+      ],
+      "all_cases_SHA256": "891c6ca904baebd6185c8d9faddda19f0db336df424cdf4a96ccfecd92116d08"
+    },
+    {
+      "name": "uniform4x4",
+      "test_seed": 93,
+      "source_status": "longest observed in 100 G1-accepted host trajectories (NOT maximum)",
+      "per_vine_cells": [
+        54,
+        35
+      ],
+      "joint_cells": 89,
+      "per_vine_directions_payload_bytes": [
+        14,
+        9
+      ],
+      "per_vine_rle_payload_bytes": [
+        26,
+        14
+      ],
+      "full_union_bitmap_bytes": 82,
+      "full_owner_bitmap_bytes": 163,
+      "cuts_tested_every_cell": 89,
+      "max_cells_removed_in_cut": 54,
+      "max_union_bytes_dirtied": 31,
+      "max_owner_bytes_dirtied": 36,
+      "max_root_to_hit_steps_in_single_vine": 54,
+      "total_naive_path_scan_if_owner_unknown": 89,
+      "root_cut_details": [
+        {
+          "vine": 0,
+          "hit_index": 0,
+          "cell": [
+            13,
+            0
+          ],
+          "cells_removed": 54,
+          "changed_union_bytes": 31,
+          "changed_owner_bytes": 36,
+          "sequential_root_to_hit_candidates": 1,
+          "full_root_to_tip_checks_if_cut_not_found": 89,
+          "direction_payload_after_cut_bytes": 9,
+          "rle_payload_after_cut_bytes": 14,
+          "logical_tip_after_cut": null
+        },
+        {
+          "vine": 1,
+          "hit_index": 0,
+          "cell": [
+            13,
+            24
+          ],
+          "cells_removed": 35,
+          "changed_union_bytes": 23,
+          "changed_owner_bytes": 24,
+          "sequential_root_to_hit_candidates": 1,
+          "full_root_to_tip_checks_if_cut_not_found": 89,
+          "direction_payload_after_cut_bytes": 14,
+          "rle_payload_after_cut_bytes": 26,
+          "logical_tip_after_cut": null
+        }
+      ],
+      "last_cell_cut_details": [
+        {
+          "vine": 0,
+          "hit_index": 53,
+          "cell": [
+            16,
+            10
+          ],
+          "cells_removed": 1,
+          "changed_union_bytes": 1,
+          "changed_owner_bytes": 1,
+          "sequential_root_to_hit_candidates": 54,
+          "full_root_to_tip_checks_if_cut_not_found": 89,
+          "direction_payload_after_cut_bytes": 22,
+          "rle_payload_after_cut_bytes": 39,
+          "logical_tip_after_cut": [
+            15,
+            10
+          ]
+        },
+        {
+          "vine": 1,
+          "hit_index": 34,
+          "cell": [
+            17,
+            4
+          ],
+          "cells_removed": 1,
+          "changed_union_bytes": 1,
+          "changed_owner_bytes": 1,
+          "sequential_root_to_hit_candidates": 35,
+          "full_root_to_tip_checks_if_cut_not_found": 89,
+          "direction_payload_after_cut_bytes": 23,
+          "rle_payload_after_cut_bytes": 39,
+          "logical_tip_after_cut": [
+            18,
+            4
+          ]
+        }
+      ],
+      "all_cases_SHA256": "c00a6d2cee903afc5f4b4b7b55f068f69f1f94fd36570fd6a99c759f9714e10d"
+    }
+  ]
+}

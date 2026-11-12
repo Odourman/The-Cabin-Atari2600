@@ -1,0 +1,97 @@
+{
+  "assessment": "FAIL: this example bitmap-only traversal routine is too slow for 1984-cycle VBlank quantum on tested long paths. No impossibility proof for bitmap-only approach or alternate schedule.",
+  "code_bytes": 165,
+  "code_sha256": "2d35e9b95fecd04eec70bf670b45157fe8725b98a017f2a91fc3c91c7b94634b",
+  "models": {
+    "hybrid4x8": {
+      "all_correct": true,
+      "bitmap_bytes": 23,
+      "eligible_cells": 184,
+      "fixture30_max_cycles": 2577,
+      "fixture30_over_1984_count": 30,
+      "max_cycles": 8361,
+      "min_cycles": 2620,
+      "not_full_vblank_or_RIOT_or_render_timing": true,
+      "over_1984_count": 67,
+      "root_cut_cases": [
+        {
+          "branch_page_crosses": 0,
+          "cycles": 8361,
+          "instructions": 2890,
+          "owner": 0,
+          "removed": 49,
+          "table_page_crosses": 0,
+          "target": [
+            13,
+            0
+          ],
+          "victim_len": 49
+        },
+        {
+          "branch_page_crosses": 0,
+          "cycles": 2994,
+          "instructions": 1034,
+          "owner": 1,
+          "removed": 18,
+          "table_page_crosses": 0,
+          "target": [
+            13,
+            12
+          ],
+          "victim_len": 18
+        }
+      ],
+      "tested_all_cut_cells": 67,
+      "tip_cut_cases": [
+        {
+          "branch_page_crosses": 0,
+          "cycles": 7305,
+          "instructions": 2554,
+          "owner": 0,
+          "removed": 1,
+          "table_page_crosses": 0,
+          "target": [
+            22,
+            3
+          ],
+          "victim_len": 49
+        },
+        {
+          "branch_page_crosses": 0,
+          "cycles": 2620,
+          "instructions": 915,
+          "owner": 1,
+          "removed": 1,
+          "table_page_crosses": 0,
+          "target": [
+            22,
+            6
+          ],
+          "victim_len": 18
+        }
+      ],
+      "witness_paths_cells": [
+        49,
+        18
+      ],
+      "worst": {
+        "branch_page_crosses": 0,
+        "cycles": 8361,
+        "instructions": 2890,
+        "owner": 0,
+        "removed": 49,
+        "table_page_crosses": 0,
+        "target": [
+          13,
+          0
+        ],
+        "victim_len": 49
+      }
+    }
+  },
+  "origin": "0xf000",
+  "preconditions": "known vine root, target occupied in that vine; host G1 preliminary geometry",
+  "tables_bytes": 1104,
+  "total_assembled_opcode_model_cut_tests": 97,
+  "type": "instruction-interpreter-model-not-real_dasm_or_stella"
+}

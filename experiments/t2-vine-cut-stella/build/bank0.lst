@@ -1,0 +1,659 @@
+------- FILE main.asm LEVEL 1 PASS 2
+      1  fffa					      processor	6502
+      2  10000 ????						; Bank 0: frame structure, input, movement, positioning and game logic.
+------- FILE diag_ram.inc LEVEL 2 PASS 2
+      0  10000 ????				       include	"diag_ram.inc"
+      1  10000 ????		00 80	    PlayerX    =	$80
+      2  10000 ????		00 81	    XFrac      =	$81
+      3  10000 ????		00 82	    PlayerY    =	$82
+      4  10000 ????		00 83	    YFrac      =	$83
+      5  10000 ????		00 84	    PrevX      =	$84
+      6  10000 ????		00 85	    PrevXFrac  =	$85
+      7  10000 ????		00 86	    PrevY      =	$86
+      8  10000 ????		00 87	    PrevYFrac  =	$87
+      9  10000 ????		00 88	    Facing     =	$88
+     10  10000 ????		00 89	    Direction  =	$89
+     11  10000 ????		00 8a	    GirlPtr    =	$8A
+     12  10000 ????		00 8c	    WalkTick   =	$8C
+     13  10000 ????		00 8d	    Dead       =	$8D
+     14  10000 ????		00 8e	    Tick       =	$8E
+     15  10000 ????		00 8f	    AttackDir  =	$8F
+     16  10000 ????		00 90	    Cooldown   =	$90
+     17  10000 ????		00 91	    Swing      =	$91
+     18  10000 ????		00 92	    PreviousFire =	$92
+     19  10000 ????		00 93	    SwingHit   =	$93
+     20  10000 ????		00 94	    ObjectPtr  =	$94
+     21  10000 ????		00 96	    ObjectX    =	$96
+     22  10000 ????		00 97	    ObjectOfs  =	$97
+     23  10000 ????		00 98	    RenderPhase =	$98
+     24  10000 ????		00 99	    KernelVec  =	$99
+     25  10000 ????		00 9b	    Temp       =	$9B
+     26  10000 ????		00 9c	    Temp2      =	$9C
+     27  10000 ????		00 9d	    AxeX       =	$9D
+     28  10000 ????		00 9e	    AxeY       =	$9E
+     29  10000 ????		00 9f	    Rand       =	$9F
+     30  10000 ????		00 a0	    Temp3      =	$A0
+     31  10000 ????		00 a1	    MonsterX   =	$A1
+     32  10000 ????		00 a3	    MonsterY   =	$A3
+     33  10000 ????		00 a5	    HP	       =	$A5
+     34  10000 ????		00 a7	    ChaseDir   =	$A7
+     35  10000 ????		00 a9	    DoorTimer  =	$A9
+     36  10000 ????		00 ab	    DoorOpen   =	$AB
+     37  10000 ????		00 ad	    Speed      =	$AD
+     38  10000 ????		00 af	    SpeedAcc   =	$AF
+     39  10000 ????		00 b1	    Stun       =	$B1
+     40  10000 ????		00 b3	    DoorPF     =	$B3
+     41  10000 ????		00 bc	    MinBin     =	$BC
+     42  10000 ????		00 bd	    SecBin     =	$BD
+     43  10000 ????		00 be	    FrameCnt   =	$BE
+     44  10000 ????		00 bf	    HudColor   =	$BF
+     45  10000 ????		00 c0	    SndA       =	$C0
+     46  10000 ????		00 c1	    SndB       =	$C1
+     47  10000 ????		00 c2	    TipCol     =	$C2
+     48  10000 ????		00 c4	    TipRow     =	$C4
+     49  10000 ????		00 c6	    VineDir    =	$C6
+     50  10000 ????		00 c8	    GrowTimer  =	$C8
+     51  10000 ????		00 ca	    VineRun    =	$CA
+     52  10000 ????		00 cc	    CutCell    =	$CC
+     53  10000 ????		00 ce	    VineMap    =	$CE
+     54  10000 ????		00 a9	    Captured   =	$A9
+     55  10000 ????		00 aa	    EscapeCount =	$AA
+     56  10000 ????		00 ab	    Grace      =	$AB
+     57  10000 ????		00 ad	    MonsterBlock =	$AD
+     58  10000 ????		00 af	    GirlBlock  =	$AF
+     59  10000 ????		00 ac	    KnockM     =	$AC
+     60  10000 ????		00 b0	    V0	       =	$B0
+     61  10000 ????		00 b1	    V1	       =	$B1
+     62  10000 ????		00 b2	    V2	       =	$B2
+     63  10000 ????		00 9d	    V3	       =	$9D
+     64  10000 ????		00 ec	    RamEnd     =	$EC
+     65  10000 ????
+     66  10000 ????						; DIAGNOSTIC ONLY: historical combat fields replaced, not a full-game overlay.
+     67  10000 ????		00 8f	    FixtureIndex =	AttackDir
+     68  10000 ????		00 90	    DiagCommand =	Cooldown
+     69  10000 ????		00 91	    PreviousSelect =	Swing
+     70  10000 ????		00 ca	    Length     =	VineRun
+     71  10000 ????						; $EC..$FF: 20 physical RIOT bytes reserved exclusively for stack.
+------- FILE main.asm
+------- FILE renderlabels.inc LEVEL 2 PASS 2
+      0  10000 ????				       include	"renderlabels.inc"
+      1  10000 ????		f8 00	    GirlPages  =	$f800
+      2  10000 ????		f0 00	    MidKernel  =	$f000
+      3  10000 ????		fd 00	    MonsterPair =	$fd00
+      4  10000 ????		fb 00	    AxePair1   =	$fb00
+      5  10000 ????		fd 00	    AxePair2   =	$fd00
+------- FILE main.asm
+      5  10000 ????		00 08	    WalkPoseFrames =	8
+      6  10000 ????		00 02	    MonsterCount =	2
+      7  10000 ????						; Door waits in 16-frame units (sandbox values from spec section 7, Normal).
+      8  10000 ????		00 16	    OpenWait   =	22
+      9  10000 ????		00 43	    ClosedWait =	67
+     10  10000 ????		00 2d	    CloseBonus =	45
+     11  f000					      org	$F000
+     12  f000				   Reset
+     13  f000		       78		      sei
+     14  f001		       d8		      cld
+     15  f002		       a2 ff		      ldx	#$FF
+     16  f004		       9a		      txs
+     17  f005		       a9 02		      lda	#2
+     18  f007		       85 01		      sta	$01
+     19  f009		       a9 00		      lda	#0
+     20  f00b		       85 00		      sta	$00
+     21  f00d		       a2 1f		      ldx	#ClearTiaEnd-ClearTiaList-1
+     22  f00f				   ClearTia
+     23  f00f		       bc 41 f9 	      ldy	ClearTiaList,x
+     24  f012		       99 00 00 	      sta	$00,y
+     25  f015		       ca		      dex
+     26  f016		       10 f7		      bpl	ClearTia
+     27  f018		       a9 2a		      lda	#$2A
+     28  f01a		       85 09		      sta	$09
+     29  f01c		       a9 1e		      lda	#$1E
+     30  f01e		       85 06		      sta	$06
+     31  f020		       a9 00		      lda	#0
+     32  f022		       85 81		      sta	XFrac
+     33  f024		       85 83		      sta	YFrac
+     34  f026		       85 88		      sta	Facing
+     35  f028		       85 8c		      sta	WalkTick
+     36  f02a		       a9 4c		      lda	#76
+     37  f02c		       85 80		      sta	PlayerX
+     38  f02e		       a9 5a		      lda	#90
+     39  f030		       85 82		      sta	PlayerY
+     40  f032		       20 4b f8 	      jsr	InitCombat
+     41  f035							; M1 static x near 80: green roots start inside both black windows.
+     42  f035							; The missile is enabled only in the two window-to-vine bands.
+     43  f035		       a9 20		      lda	#$20
+     44  f037		       85 05		      sta	$05	; NUSIZ1: width 4 missile; P1 copies unchanged
+     45  f039		       85 02		      sta	$02	; WSYNC, position M1 under VBLANK
+     46  f03b		       a2 08		      ldx	#8
+     47  f03d		       ea		      nop		; place M1 3 color clocks left, centered on VineRoot col 8
+     48  f03e		       ea		      nop
+     49  f03f				   RootM1Delay
+     50  f03f		       ca		      dex
+     51  f040		       d0 fd		      bne	RootM1Delay
+     52  f042		       85 13		      sta	$13	; RESM1 remains fixed while game objects move
+     53  f044				   Frame
+     54  f044		       a9 02		      lda	#2
+     55  f046		       85 02		      sta	$02
+     56  f048				   SyncOn
+     57  f048		       85 00		      sta	$00
+     58  f04a		       85 02		      sta	$02
+     59  f04c		       85 02		      sta	$02
+     60  f04e		       a9 00		      lda	#0
+     61  f050		       85 02		      sta	$02
+     62  f052				   SyncOff
+     63  f052		       85 00		      sta	$00
+     64  f054		       85 02		      sta	$02
+     65  f056				   InputLine
+     66  f056							; GAME RESET is handled during overscan to keep VSYNC frame length.
+     67  f056		       ad 80 02 	      lda	$0280
+     68  f059		       a6 8d		      ldx	Dead
+     69  f05b		       f0 02		      beq	JoyAlive
+     70  f05d		       a9 ff		      lda	#$FF
+     71  f05f				   JoyAlive
+     72  f05f		       4a		      lsr
+     73  f060		       4a		      lsr
+     74  f061		       4a		      lsr
+     75  f062		       4a		      lsr
+     76  f063		       aa		      tax
+     77  f064		       86 89		      stx	Direction
+     78  f066		       bd 40 fa 	      lda	FaceTable,x
+     79  f069		       30 05		      bmi	UpdateXLine
+     80  f06b		       85 88		      sta	Facing
+     81  f06d		       4c 70 f0 	      jmp	UpdateXLine
+     82  f070				   UpdateXLine
+     83  f070							; Movement ignores directions blocked by vines (aim still uses the raw joystick).
+     84  f070		       8a		      txa
+     85  f071							; Right difficulty B: free diagnostic cursor. A: actual vine blocking.
+     86  f071		       2c 82 02 	      bit	$0282
+     87  f074		       10 02		      bpl	DiagnosticFreeCursor
+     88  f076		       05 af		      ora	GirlBlock
+     89  f078				   DiagnosticFreeCursor
+     90  f078		       aa		      tax
+     91  f079		       85 02		      sta	$02
+     92  f07b		       a5 81		      lda	XFrac
+     93  f07d		       85 85		      sta	PrevXFrac
+     94  f07f		       a5 80		      lda	PlayerX
+     95  f081		       85 84		      sta	PrevX
+     96  f083		       a5 83		      lda	YFrac
+     97  f085		       85 87		      sta	PrevYFrac
+     98  f087		       a5 82		      lda	PlayerY
+     99  f089		       85 86		      sta	PrevY
+    100  f08b		       85 02		      sta	$02
+    101  f08d		       18		      clc
+    102  f08e		       a5 81		      lda	XFrac
+    103  f090		       7d 00 fa 	      adc	DXLow,x
+    104  f093		       85 81		      sta	XFrac
+    105  f095		       a5 80		      lda	PlayerX
+    106  f097		       7d 10 fa 	      adc	DXHigh,x
+    107  f09a		       c9 1c		      cmp	#28
+    108  f09c		       90 08		      bcc	XMin
+    109  f09e		       c9 7c		      cmp	#124
+    110  f0a0		       90 0a		      bcc	XStore
+    111  f0a2		       a9 7c		      lda	#124
+    112  f0a4		       d0 02		      bne	XClamp
+    113  f0a6				   XMin
+    114  f0a6		       a9 1c		      lda	#28
+    115  f0a8				   XClamp
+    116  f0a8		       a0 00		      ldy	#0
+    117  f0aa		       84 81		      sty	XFrac
+    118  f0ac				   XStore
+    119  f0ac		       85 80		      sta	PlayerX
+    120  f0ae		       85 02		      sta	$02
+    121  f0b0				   UpdateY
+    122  f0b0		       18		      clc
+    123  f0b1		       a5 83		      lda	YFrac
+    124  f0b3		       7d 20 fa 	      adc	DYLow,x
+    125  f0b6		       85 83		      sta	YFrac
+    126  f0b8		       a5 82		      lda	PlayerY
+    127  f0ba		       7d 30 fa 	      adc	DYHigh,x
+    128  f0bd		       c9 2e		      cmp	#46
+    129  f0bf		       90 08		      bcc	YMin
+    130  f0c1		       c9 86		      cmp	#134
+    131  f0c3		       90 0a		      bcc	YStore
+    132  f0c5		       a9 86		      lda	#134
+    133  f0c7		       d0 02		      bne	YClamp
+    134  f0c9				   YMin
+    135  f0c9		       a9 2e		      lda	#46
+    136  f0cb				   YClamp
+    137  f0cb		       a0 00		      ldy	#0
+    138  f0cd		       84 83		      sty	YFrac
+    139  f0cf				   YStore
+    140  f0cf		       85 82		      sta	PlayerY
+    141  f0d1		       a5 80		      lda	PlayerX
+    142  f0d3		       18		      clc
+    143  f0d4		       69 03		      adc	#3
+    144  f0d6		       85 02		      sta	$02
+    145  f0d8				   PositionP0
+    146  f0d8		       38		      sec
+    147  f0d9				   Coarse
+    148  f0d9		       e9 0f		      sbc	#15
+    149  f0db		       b0 fc		      bcs	Coarse
+    150  f0dd		       49 07		      eor	#7
+    151  f0df		       0a		      asl
+    152  f0e0		       0a		      asl
+    153  f0e1		       0a		      asl
+    154  f0e2		       0a		      asl
+    155  f0e3		       85 20		      sta	$20
+    156  f0e5		       85 10		      sta	$10
+    157  f0e7		       a5 96		      lda	ObjectX
+    158  f0e9		       18		      clc
+    159  f0ea		       69 03		      adc	#3
+    160  f0ec		       85 02		      sta	$02
+    161  f0ee		       38		      sec
+    162  f0ef				   OtherCoarse
+    163  f0ef		       e9 0f		      sbc	#15
+    164  f0f1		       b0 fc		      bcs	OtherCoarse
+    165  f0f3		       49 07		      eor	#7
+    166  f0f5		       0a		      asl
+    167  f0f6		       0a		      asl
+    168  f0f7		       0a		      asl
+    169  f0f8		       0a		      asl
+    170  f0f9		       85 21		      sta	$21
+    171  f0fb		       85 11		      sta	$11
+    172  f0fd		       85 02		      sta	$02
+    173  f0ff				   ApplyMotion
+    174  f0ff		       85 2a		      sta	$2A
+    175  f101		       a5 88		      lda	Facing
+    176  f103		       85 0b		      sta	$0B
+    177  f105		       a9 00		      lda	#0
+    178  f107		       38		      sec
+    179  f108		       e5 82		      sbc	PlayerY
+    180  f10a		       a8		      tay
+    181  f10b		       a5 82		      lda	PlayerY
+    182  f10d		       18		      clc
+    183  f10e		       65 97		      adc	ObjectOfs
+    184  f110		       85 94		      sta	ObjectPtr
+    185  f112		       85 02		      sta	$02
+    186  f114				   SelectPose
+    187  f114		       a5 8d		      lda	Dead
+    188  f116		       f0 09		      beq	AlivePose
+    189  f118							; Collapse: Death1 for the first frames, then lying Death2.
+    190  f118		       a2 03		      ldx	#3
+    191  f11a		       c9 0c		      cmp	#12
+    192  f11c		       90 3f		      bcc	PoseReady
+    193  f11e		       e8		      inx
+    194  f11f		       d0 3c		      bne	PoseReady
+    195  f121				   AlivePose
+    196  f121							; Compare accepted 8.8 coordinates after both clamps.
+    197  f121		       a5 80		      lda	PlayerX
+    198  f123		       c5 84		      cmp	PrevX
+    199  f125		       d0 19		      bne	Walking
+    200  f127		       a5 82		      lda	PlayerY
+    201  f129		       c5 86		      cmp	PrevY
+    202  f12b		       d0 13		      bne	Walking
+    203  f12d		       a5 81		      lda	XFrac
+    204  f12f		       c5 85		      cmp	PrevXFrac
+    205  f131		       d0 0d		      bne	Walking
+    206  f133		       a5 83		      lda	YFrac
+    207  f135		       c5 87		      cmp	PrevYFrac
+    208  f137		       d0 07		      bne	Walking
+    209  f139		       a9 00		      lda	#0
+    210  f13b		       85 8c		      sta	WalkTick
+    211  f13d		       aa		      tax
+    212  f13e		       f0 1d		      beq	PoseReady
+    213  f140				   Walking
+    214  f140							; Tick advances only on accepted movement. First moving frame is StepA.
+    215  f140		       a6 8c		      ldx	WalkTick
+    216  f142		       e8		      inx
+    217  f143		       e0 10		      cpx	#2*WalkPoseFrames
+    218  f145		       90 02		      bcc	SaveTick
+    219  f147		       a2 00		      ldx	#0
+    220  f149				   SaveTick
+    221  f149		       86 8c		      stx	WalkTick
+    222  f14b		       e0 09		      cpx	#WalkPoseFrames+1
+    223  f14d		       90 04		      bcc	CheckWrap
+    224  f14f		       a2 02		      ldx	#2
+    225  f151		       d0 0a		      bne	PoseReady
+    226  f153				   CheckWrap
+    227  f153		       e0 00		      cpx	#0
+    228  f155		       f0 04		      beq	WrapStepB
+    229  f157		       a2 01		      ldx	#1
+    230  f159		       d0 02		      bne	PoseReady
+    231  f15b				   WrapStepB
+    232  f15b		       a2 02		      ldx	#2
+    233  f15d				   PoseReady
+    234  f15d		       bd 5a fa 	      lda	PoseLo,x
+    235  f160		       85 8a		      sta	GirlPtr
+    236  f162		       bd 5f fa 	      lda	PoseHi,x
+    237  f165		       85 8b		      sta	GirlPtr+1
+    238  f167							; Diagnostic world was committed in previous overscan. Fixed remaining vblank.
+    239  f167		       85 02		      sta	$02
+    240  f169		       a9 0a		      lda	#VBlankTimer
+    241  f16b		       8d 96 02 	      sta	$0296
+    242  f16e				   VBlankTimerStarted
+    243  f16e		       4c 71 f1 	      jmp	PrepareRaster
+    244  f171				   PrepareRaster
+    245  f171							; The kernel needs Y = -PlayerY at row 0.
+    246  f171		       a9 00		      lda	#0
+    247  f173		       38		      sec
+    248  f174		       e5 82		      sbc	PlayerY
+    249  f176		       a8		      tay
+    250  f177							; Blank-phase scratch is dead; save the active P1 object color.
+    251  f177		       a5 98		      lda	RenderPhase
+    252  f179		       c9 04		      cmp	#4
+    253  f17b		       f0 0c		      beq	SaveAxeInk
+    254  f17d		       c9 02		      cmp	#2
+    255  f17f		       b0 04		      bcs	SaveTipInk
+    256  f181		       a9 66		      lda	#$66
+    257  f183		       d0 06		      bne	SaveP1Ink
+    258  f185				   SaveTipInk
+    259  f185		       a9 c6		      lda	#$C6
+    260  f187		       d0 02		      bne	SaveP1Ink
+    261  f189				   SaveAxeInk
+    262  f189		       a9 0c		      lda	#$0C
+    263  f18b				   SaveP1Ink
+    264  f18b		       85 9d		      sta	V3
+    265  f18d		       a9 c6		      lda	#$C6
+    266  f18f		       85 07		      sta	$07	; green root through the top black window
+    267  f191				   WaitVBlank
+    268  f191		       ad 85 02 	      lda	$0285
+    269  f194		       10 fb		      bpl	WaitVBlank
+    270  f196		       85 02		      sta	$02
+    271  f198		       4c 90 ff 	      jmp	ToB2Top
+    272  f198		       00 0a	   VBlankTimer =	10
+    273  f800					      org	$F800
+    274  f800				   AfterRender
+    275  f800		       85 02		      sta	$02
+    276  f802		       a9 37		      lda	#55
+    277  f804		       8d 96 02 	      sta	$0296
+    278  f807				   OverscanTimerStarted
+    279  f807		       a9 02		      lda	#2
+    280  f809		       85 01		      sta	$01
+    281  f80b		       a9 00		      lda	#0
+    282  f80d		       85 0d		      sta	$0D
+    283  f80f		       85 0e		      sta	$0E
+    284  f811		       85 0f		      sta	$0F
+    285  f813		       85 1b		      sta	$1B
+    286  f815		       85 1c		      sta	$1C
+    287  f817		       ad 82 02 	      lda	$0282
+    288  f81a		       29 01		      and	#1
+    289  f81c		       d0 1c		      bne	OverscanPlay
+    290  f81e							; Reset game state while the overscan timer is still running.
+    291  f81e							; Do not jump to the power-on Reset label: doing so truncates
+    292  f81e							; the current frame (31 scanlines while holding GAME RESET).
+    293  f81e		       a9 00		      lda	#0
+    294  f820		       85 81		      sta	XFrac
+    295  f822		       85 83		      sta	YFrac
+    296  f824		       85 88		      sta	Facing
+    297  f826		       85 8c		      sta	WalkTick
+    298  f828		       a9 4c		      lda	#76
+    299  f82a		       85 80		      sta	PlayerX
+    300  f82c		       a9 5a		      lda	#90
+    301  f82e		       85 82		      sta	PlayerY
+    302  f830		       20 4b f8 	      jsr	InitCombat
+    303  f833							; InitCombat clears NUSIZ1 ($05); restore 4px M1 roots after F2.
+    304  f833		       a9 20		      lda	#$20
+    305  f835		       85 05		      sta	$05
+    306  f837		       4c 3d f8 	      jmp	Overscan
+    307  f83a				   OverscanPlay
+    308  f83a		       20 73 f8 	      jsr	Combat
+    309  f83d				   Overscan
+    310  f83d		       ad 85 02 	      lda	$0285
+    311  f840		       10 fb		      bpl	Overscan
+    312  f842		       85 02		      sta	$02
+    313  f844		       4c 44 f0 	      jmp	Frame
+    314  f847				   AfterVines
+    315  f847		       20 e9 f8 	      jsr	RenderStart
+    316  f84a				   AfterDiagRender
+    317  f84a		       60		      rts
+------- FILE diagnostic.inc LEVEL 2 PASS 2
+      0  f84b					      include	"diagnostic.inc"
+      1  f84b							; Isolated diagnostic, not gameplay: no live combat/capture/door timers.
+      2  f84b				   InitCombat
+      3  f84b		       a9 00		      lda	#0
+      4  f84d		       a2 5e		      ldx	#RamEnd-Dead-1
+      5  f84f				   DiagClear
+      6  f84f		       95 8d		      sta	Dead,x
+      7  f851		       ca		      dex
+      8  f852		       10 fb		      bpl	DiagClear
+      9  f854		       a9 01		      lda	#1
+     10  f856		       85 90		      sta	DiagCommand
+     11  f858		       85 a5		      sta	HP
+     12  f85a		       85 a6		      sta	HP+1
+     13  f85c		       a9 00		      lda	#0
+     14  f85e		       85 8f		      sta	FixtureIndex
+     15  f860		       85 92		      sta	PreviousFire
+     16  f862		       85 91		      sta	PreviousSelect
+     17  f864		       20 b5 f8 	      jsr	PrepareDoors
+     18  f867		       20 35 f9 	      jsr	UseMonsterKernel
+     19  f86a		       a9 fd		      lda	#>MonsterPair
+     20  f86c		       85 95		      sta	ObjectPtr+1
+     21  f86e		       a9 10		      lda	#16
+     22  f870		       85 97		      sta	ObjectOfs
+     23  f872		       60		      rts
+     24  f873				   Combat
+     25  f873							; Read actual console SELECT and joystick FIRE. Commands resolved by ROM.
+     26  f873		       ad 82 02 	      lda	$0282
+     27  f876		       29 02		      and	#2
+     28  f878		       d0 18		      bne	DiagSelectReleased
+     29  f87a		       a5 91		      lda	PreviousSelect
+     30  f87c		       d0 18		      bne	DiagReadFire
+     31  f87e		       a9 01		      lda	#1
+     32  f880		       85 91		      sta	PreviousSelect
+     33  f882		       85 90		      sta	DiagCommand
+     34  f884		       e6 8f		      inc	FixtureIndex
+     35  f886		       a5 8f		      lda	FixtureIndex
+     36  f888		       c9 05		      cmp	#5
+     37  f88a		       90 0a		      bcc	DiagReadFire
+     38  f88c		       a9 00		      lda	#0
+     39  f88e		       85 8f		      sta	FixtureIndex
+     40  f890		       f0 04		      beq	DiagReadFire
+     41  f892				   DiagSelectReleased
+     42  f892		       a9 00		      lda	#0
+     43  f894		       85 91		      sta	PreviousSelect
+     44  f896				   DiagReadFire
+     45  f896		       a5 0c		      lda	$0C
+     46  f898		       29 80		      and	#$80
+     47  f89a		       d0 12		      bne	DiagFireReleased
+     48  f89c		       a5 92		      lda	PreviousFire
+     49  f89e		       d0 12		      bne	DiagDispatch
+     50  f8a0		       a9 01		      lda	#1
+     51  f8a2		       85 92		      sta	PreviousFire
+     52  f8a4		       a5 90		      lda	DiagCommand
+     53  f8a6		       d0 0a		      bne	DiagDispatch
+     54  f8a8		       a9 02		      lda	#2
+     55  f8aa		       85 90		      sta	DiagCommand
+     56  f8ac		       d0 04		      bne	DiagDispatch
+     57  f8ae				   DiagFireReleased
+     58  f8ae		       a9 00		      lda	#0
+     59  f8b0		       85 92		      sta	PreviousFire
+     60  f8b2				   DiagDispatch
+     61  f8b2		       4c b0 ff 	      jmp	ToB2Vines
+     62  f8b5				   PrepareDoors
+     63  f8b5							; Door state 0..3 = left open + 2 * right open, matching D00_CC..D03_OO.
+     64  f8b5		       a5 ac		      lda	DoorOpen+1
+     65  f8b7		       0a		      asl
+     66  f8b8		       05 ab		      ora	DoorOpen
+     67  f8ba		       a8		      tay
+     68  f8bb		       b9 64 fa 	      lda	DoorTable0,y
+     69  f8be		       85 b3		      sta	DoorPF
+     70  f8c0		       b9 68 fa 	      lda	DoorTable1,y
+     71  f8c3		       85 b4		      sta	DoorPF+1
+     72  f8c5		       b9 6c fa 	      lda	DoorTable2,y
+     73  f8c8		       85 b5		      sta	DoorPF+2
+     74  f8ca		       b9 70 fa 	      lda	DoorTable3,y
+     75  f8cd		       85 b6		      sta	DoorPF+3
+     76  f8cf		       b9 74 fa 	      lda	DoorTable4,y
+     77  f8d2		       85 b7		      sta	DoorPF+4
+     78  f8d4		       b9 78 fa 	      lda	DoorTable5,y
+     79  f8d7		       85 b8		      sta	DoorPF+5
+     80  f8d9		       b9 7c fa 	      lda	DoorTable6,y
+     81  f8dc		       85 b9		      sta	DoorPF+6
+     82  f8de		       b9 80 fa 	      lda	DoorTable7,y
+     83  f8e1		       85 ba		      sta	DoorPF+7
+     84  f8e3		       b9 84 fa 	      lda	DoorTable8,y
+     85  f8e6		       85 bb		      sta	DoorPF+8
+     86  f8e8		       60		      rts
+     87  f8e9				   RenderStart
+     88  f8e9		       20 b5 f8 	      jsr	PrepareDoors
+     89  f8ec							; Alternate two static P1 probes. Vine endpoints are stable PF terminal cells.
+     90  f8ec		       a0 02		      ldy	#2
+     91  f8ee				   NextPhase
+     92  f8ee		       a6 98		      ldx	RenderPhase
+     93  f8f0		       e8		      inx
+     94  f8f1		       e0 02		      cpx	#2
+     95  f8f3		       90 02		      bcc	PhaseInRange
+     96  f8f5		       a2 00		      ldx	#0
+     97  f8f7				   PhaseInRange
+     98  f8f7		       86 98		      stx	RenderPhase
+     99  f8f9		       20 3e f9 	      jsr	PhaseVisible
+    100  f8fc		       d0 1a		      bne	PhaseChosen
+    101  f8fe		       88		      dey
+    102  f8ff		       d0 ed		      bne	NextPhase
+    103  f901							; Nothing to show: use the single-sprite axe pair, offset so no row reaches it.
+    104  f901							; (Never happens after death: the monster that touched the girl is still drawn.)
+    105  f901		       a9 a8		      lda	#<ToB3Mid
+    106  f903		       85 99		      sta	KernelVec
+    107  f905		       a9 ff		      lda	#>ToB3Mid
+    108  f907		       85 9a		      sta	KernelVec+1
+    109  f909		       a9 00		      lda	#0
+    110  f90b		       85 0c		      sta	$0C
+    111  f90d		       a9 fd		      lda	#>AxePair2
+    112  f90f		       85 95		      sta	ObjectPtr+1
+    113  f911		       a9 10		      lda	#16
+    114  f913		       85 97		      sta	ObjectOfs
+    115  f915		       85 02		      sta	$02
+    116  f917		       60		      rts
+    117  f918				   PhaseChosen
+    118  f918		       20 35 f9 	      jsr	UseMonsterKernel
+    119  f91b		       a9 00		      lda	#0
+    120  f91d		       85 0c		      sta	$0C
+    121  f91f		       a9 66		      lda	#$66
+    122  f921		       85 07		      sta	$07
+    123  f923		       a9 fd		      lda	#>MonsterPair
+    124  f925		       85 95		      sta	ObjectPtr+1
+    125  f927		       b5 a1		      lda	MonsterX,x
+    126  f929		       85 96		      sta	ObjectX
+    127  f92b		       a9 00		      lda	#0
+    128  f92d		       38		      sec
+    129  f92e		       f5 a3		      sbc	MonsterY,x
+    130  f930		       85 97		      sta	ObjectOfs
+    131  f932		       85 02		      sta	$02
+    132  f934		       60		      rts
+    133  f935				   UseMonsterKernel
+    134  f935		       a9 a0		      lda	#<ToB1Mid
+    135  f937		       85 99		      sta	KernelVec
+    136  f939		       a9 ff		      lda	#>ToB1Mid
+    137  f93b		       85 9a		      sta	KernelVec+1
+    138  f93d		       60		      rts
+    139  f93e				   PhaseVisible
+    140  f93e		       b5 a5		      lda	HP,x
+    141  f940		       60		      rts
+------- FILE main.asm
+    319  f941				   ClearTiaList
+    320  f941		       04 05 07 08*	      byte.b	$04,$05,$07,$08,$0A,$0B,$0C,$0D,$0E,$0F,$15,$16,$17,$18,$19,$1A,$1B,$1C,$1D,$1E,$1F
+    321  f956		       20 21 22 23*	      byte.b	$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$2B
+    322  f961				   ClearTiaEnd
+    323  fa00		       00 00 00 00*	      align	256
+------- FILE tables.inc LEVEL 2 PASS 2
+      0  fa00					      include	"tables.inc"
+      1  fa00				   DXLow
+      2  fa00		       00 00 00 00*	      byte.b	0,0,0,0,0,181,181,0,0,75,75,0,0,0,0,0
+      3  fa10				   DXHigh
+      4  fa10		       00 00 00 00*	      byte.b	0,0,0,0,1,0,0,1,255,255,255,255,0,0,0,0
+      5  fa20				   DYLow
+      6  fa20		       00 00 00 00*	      byte.b	0,0,0,0,0,181,75,0,0,181,75,0,0,0,0,0
+      7  fa30				   DYHigh
+      8  fa30		       00 01 ff 00*	      byte.b	0,1,255,0,0,0,255,0,0,0,255,0,0,1,255,0
+      9  fa40				   FaceTable
+     10  fa40		       ff ff ff ff*	      byte.b	255,255,255,255,0,0,0,0,8,8,8,8,255,255,255,255
+     11  fa50				   RowTop
+     12  fa50		       2e 36 3e 46*	      byte.b	46,54,62,70,78,106,114,122,130,138
+     13  fa5a				   PoseLo
+     14  fa5a		       00 00 00 00*	      byte.b	0,0,0,0,0
+     15  fa5f				   PoseHi
+     16  fa5f		       f8 f9 fa fb*	      byte.b	>(GirlPages+0),>(GirlPages+256),>(GirlPages+512),>(GirlPages+768),>(GirlPages+1024)
+     17  fa64				   DoorTable0
+     18  fa64		       e0 20 e0 20	      byte.b	224,32,224,32
+     19  fa68				   DoorTable1
+     20  fa68		       00 00 07 07	      byte.b	0,0,7,7
+     21  fa6c				   DoorTable2
+     22  fa6c		       1e 1e 13 13	      byte.b	30,30,19,19
+     23  fa70				   DoorTable3
+     24  fa70		       e0 20 e0 20	      byte.b	224,32,224,32
+     25  fa74				   DoorTable4
+     26  fa74		       00 00 00 00	      byte.b	0,0,0,0
+     27  fa78				   DoorTable5
+     28  fa78		       1e 1e 12 12	      byte.b	30,30,18,18
+     29  fa7c				   DoorTable6
+     30  fa7c		       e0 3e e0 3e	      byte.b	224,62,224,62
+     31  fa80				   DoorTable7
+     32  fa80		       00 00 00 00	      byte.b	0,0,0,0
+     33  fa84				   DoorTable8
+     34  fa84		       1e 1e 12 12	      byte.b	30,30,18,18
+------- FILE main.asm
+    325  fa88				   CodeEnd
+    326  fa88				  -	      if	* > $FF80
+    327  fa88				  -	      err
+    328  fa88					      endif
+------- FILE stubs.inc LEVEL 2 PASS 2
+      0  fa88					      include	"stubs.inc"
+      1  fa88							; F6 bank-switch stubs, identical addresses in all four banks.
+      2  fa88							; The hotspot read switches bank; the jmp is fetched from the new bank.
+      3  ff80					      org	$FF80
+      4  ff80				   ToB0Reset
+      5  ff80		       ad f6 ff 	      lda	$FFF6
+      6  ff83					      ifconst	Reset
+      7  ff83		       4c 00 f0 	      jmp	Reset
+      8  ff86				  -	      else
+      9  ff86				  -	      jmp	$F000
+     10  ff86					      endif
+     11  ff88					      org	$FF88
+     12  ff88				   ToB0Overscan
+     13  ff88		       ad f6 ff 	      lda	$FFF6
+     14  ff8b					      ifconst	AfterRender
+     15  ff8b		       4c 00 f8 	      jmp	AfterRender
+     16  ff8e				  -	      else
+     17  ff8e				  -	      jmp	$F000
+     18  ff8e					      endif
+     19  ff90					      org	$FF90
+     20  ff90				   ToB2Top
+     21  ff90		       ad f8 ff 	      lda	$FFF8
+     22  ff93				  -	      ifconst	TopKernel
+     23  ff93				  -	      jmp	TopKernel
+     24  ff93					      else
+     25  ff93		       4c 00 f0 	      jmp	$F000
+     26  ff96					      endif
+     27  ff98					      org	$FF98
+     28  ff98				   ToB2Bottom
+     29  ff98		       ad f8 ff 	      lda	$FFF8
+     30  ff9b				  -	      ifconst	BottomKernel
+     31  ff9b				  -	      jmp	BottomKernel
+     32  ff9b					      else
+     33  ff9b		       4c 00 f0 	      jmp	$F000
+     34  ff9e					      endif
+     35  ffa0					      org	$FFA0
+     36  ffa0				   ToB1Mid
+     37  ffa0		       ad f7 ff 	      lda	$FFF7
+     38  ffa3					      ifconst	MidKernel
+     39  ffa3		       4c 00 f0 	      jmp	MidKernel
+     40  ffa6				  -	      else
+     41  ffa6				  -	      jmp	$F000
+     42  ffa6					      endif
+     43  ffa8					      org	$FFA8
+     44  ffa8				   ToB3Mid
+     45  ffa8		       ad f9 ff 	      lda	$FFF9
+     46  ffab					      ifconst	MidKernel
+     47  ffab		       4c 00 f0 	      jmp	MidKernel
+     48  ffae				  -	      else
+     49  ffae				  -	      jmp	$F000
+     50  ffae					      endif
+     51  ffb0					      org	$FFB0
+     52  ffb0				   ToB2Vines
+     53  ffb0		       ad f8 ff 	      lda	$FFF8
+     54  ffb3				  -	      ifconst	VineLogic
+     55  ffb3				  -	      jmp	VineLogic
+     56  ffb3					      else
+     57  ffb3		       4c 00 f0 	      jmp	$F000
+     58  ffb6					      endif
+     59  ffb8					      org	$FFB8
+     60  ffb8				   ToB0Vines
+     61  ffb8		       ad f6 ff 	      lda	$FFF6
+     62  ffbb					      ifconst	AfterVines
+     63  ffbb		       4c 47 f8 	      jmp	AfterVines
+     64  ffbe				  -	      else
+     65  ffbe				  -	      jmp	$F000
+     66  ffbe					      endif
+     67  fffa					      org	$FFFA
+     68  fffa		       80 ff 80 ff*	      word.w	ToB0Reset,ToB0Reset,ToB0Reset
+------- FILE main.asm

@@ -1,0 +1,2277 @@
+{
+  "rows": [
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 0,
+      "affected_bytes": 10,
+      "commit": 47,
+      "cache": 844,
+      "total": 891,
+      "headroom": 1093
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 1,
+      "affected_bytes": 10,
+      "commit": 52,
+      "cache": 991,
+      "total": 1043,
+      "headroom": 941
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 2,
+      "affected_bytes": 9,
+      "commit": 44,
+      "cache": 1037,
+      "total": 1081,
+      "headroom": 903
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 3,
+      "affected_bytes": 9,
+      "commit": 49,
+      "cache": 935,
+      "total": 984,
+      "headroom": 1000
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 4,
+      "affected_bytes": 9,
+      "commit": 49,
+      "cache": 1031,
+      "total": 1080,
+      "headroom": 904
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 5,
+      "affected_bytes": 9,
+      "commit": 49,
+      "cache": 1015,
+      "total": 1064,
+      "headroom": 920
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 6,
+      "affected_bytes": 9,
+      "commit": 49,
+      "cache": 1037,
+      "total": 1086,
+      "headroom": 898
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 7,
+      "affected_bytes": 8,
+      "commit": 41,
+      "cache": 1053,
+      "total": 1094,
+      "headroom": 890
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 8,
+      "affected_bytes": 7,
+      "commit": 38,
+      "cache": 1106,
+      "total": 1144,
+      "headroom": 840
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 9,
+      "affected_bytes": 6,
+      "commit": 35,
+      "cache": 1159,
+      "total": 1194,
+      "headroom": 790
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 10,
+      "affected_bytes": 5,
+      "commit": 32,
+      "cache": 1173,
+      "total": 1205,
+      "headroom": 779
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 11,
+      "affected_bytes": 4,
+      "commit": 29,
+      "cache": 1053,
+      "total": 1082,
+      "headroom": 902
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 12,
+      "affected_bytes": 3,
+      "commit": 26,
+      "cache": 1106,
+      "total": 1132,
+      "headroom": 852
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 13,
+      "affected_bytes": 2,
+      "commit": 23,
+      "cache": 1159,
+      "total": 1182,
+      "headroom": 802
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 14,
+      "affected_bytes": 1,
+      "commit": 20,
+      "cache": 869,
+      "total": 889,
+      "headroom": 1095
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 0,
+      "affected_bytes": 10,
+      "commit": 47,
+      "cache": 676,
+      "total": 723,
+      "headroom": 1261
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 1,
+      "affected_bytes": 10,
+      "commit": 52,
+      "cache": 896,
+      "total": 948,
+      "headroom": 1036
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 2,
+      "affected_bytes": 10,
+      "commit": 52,
+      "cache": 906,
+      "total": 958,
+      "headroom": 1026
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 3,
+      "affected_bytes": 10,
+      "commit": 57,
+      "cache": 941,
+      "total": 998,
+      "headroom": 986
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 4,
+      "affected_bytes": 10,
+      "commit": 57,
+      "cache": 986,
+      "total": 1043,
+      "headroom": 941
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 5,
+      "affected_bytes": 10,
+      "commit": 57,
+      "cache": 890,
+      "total": 947,
+      "headroom": 1037
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 6,
+      "affected_bytes": 9,
+      "commit": 49,
+      "cache": 805,
+      "total": 854,
+      "headroom": 1130
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 7,
+      "affected_bytes": 8,
+      "commit": 41,
+      "cache": 1061,
+      "total": 1102,
+      "headroom": 882
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 8,
+      "affected_bytes": 7,
+      "commit": 38,
+      "cache": 1102,
+      "total": 1140,
+      "headroom": 844
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 9,
+      "affected_bytes": 6,
+      "commit": 35,
+      "cache": 1230,
+      "total": 1265,
+      "headroom": 719
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 10,
+      "affected_bytes": 5,
+      "commit": 32,
+      "cache": 1177,
+      "total": 1209,
+      "headroom": 775
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 11,
+      "affected_bytes": 4,
+      "commit": 29,
+      "cache": 1051,
+      "total": 1080,
+      "headroom": 904
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 12,
+      "affected_bytes": 3,
+      "commit": 26,
+      "cache": 1102,
+      "total": 1128,
+      "headroom": 856
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 13,
+      "affected_bytes": 2,
+      "commit": 23,
+      "cache": 1163,
+      "total": 1186,
+      "headroom": 798
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 14,
+      "affected_bytes": 1,
+      "commit": 20,
+      "cache": 1045,
+      "total": 1065,
+      "headroom": 919
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 0,
+      "affected_bytes": 18,
+      "commit": 71,
+      "cache": 844,
+      "total": 915,
+      "headroom": 1069
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 1,
+      "affected_bytes": 18,
+      "commit": 76,
+      "cache": 991,
+      "total": 1067,
+      "headroom": 917
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 2,
+      "affected_bytes": 18,
+      "commit": 76,
+      "cache": 1037,
+      "total": 1113,
+      "headroom": 871
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 3,
+      "affected_bytes": 18,
+      "commit": 81,
+      "cache": 935,
+      "total": 1016,
+      "headroom": 968
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 4,
+      "affected_bytes": 18,
+      "commit": 81,
+      "cache": 1031,
+      "total": 1112,
+      "headroom": 872
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 5,
+      "affected_bytes": 18,
+      "commit": 81,
+      "cache": 1015,
+      "total": 1096,
+      "headroom": 888
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 6,
+      "affected_bytes": 18,
+      "commit": 81,
+      "cache": 1037,
+      "total": 1118,
+      "headroom": 866
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 7,
+      "affected_bytes": 17,
+      "commit": 73,
+      "cache": 915,
+      "total": 988,
+      "headroom": 996
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 8,
+      "affected_bytes": 17,
+      "commit": 73,
+      "cache": 1031,
+      "total": 1104,
+      "headroom": 880
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 9,
+      "affected_bytes": 17,
+      "commit": 73,
+      "cache": 1035,
+      "total": 1108,
+      "headroom": 876
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 10,
+      "affected_bytes": 17,
+      "commit": 73,
+      "cache": 888,
+      "total": 961,
+      "headroom": 1023
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 11,
+      "affected_bytes": 17,
+      "commit": 73,
+      "cache": 786,
+      "total": 859,
+      "headroom": 1125
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 12,
+      "affected_bytes": 16,
+      "commit": 65,
+      "cache": 977,
+      "total": 1042,
+      "headroom": 942
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 13,
+      "affected_bytes": 16,
+      "commit": 70,
+      "cache": 861,
+      "total": 931,
+      "headroom": 1053
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 14,
+      "affected_bytes": 16,
+      "commit": 75,
+      "cache": 550,
+      "total": 625,
+      "headroom": 1359
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 15,
+      "affected_bytes": 16,
+      "commit": 75,
+      "cache": 646,
+      "total": 721,
+      "headroom": 1263
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 16,
+      "affected_bytes": 16,
+      "commit": 80,
+      "cache": 785,
+      "total": 865,
+      "headroom": 1119
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 17,
+      "affected_bytes": 15,
+      "commit": 77,
+      "cache": 756,
+      "total": 833,
+      "headroom": 1151
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 18,
+      "affected_bytes": 14,
+      "commit": 74,
+      "cache": 550,
+      "total": 624,
+      "headroom": 1360
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 19,
+      "affected_bytes": 13,
+      "commit": 71,
+      "cache": 646,
+      "total": 717,
+      "headroom": 1267
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 20,
+      "affected_bytes": 13,
+      "commit": 76,
+      "cache": 983,
+      "total": 1059,
+      "headroom": 925
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 21,
+      "affected_bytes": 12,
+      "commit": 68,
+      "cache": 732,
+      "total": 800,
+      "headroom": 1184
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 22,
+      "affected_bytes": 12,
+      "commit": 73,
+      "cache": 717,
+      "total": 790,
+      "headroom": 1194
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 23,
+      "affected_bytes": 12,
+      "commit": 73,
+      "cache": 849,
+      "total": 922,
+      "headroom": 1062
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 24,
+      "affected_bytes": 12,
+      "commit": 73,
+      "cache": 908,
+      "total": 981,
+      "headroom": 1003
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 25,
+      "affected_bytes": 12,
+      "commit": 73,
+      "cache": 886,
+      "total": 959,
+      "headroom": 1025
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 26,
+      "affected_bytes": 11,
+      "commit": 65,
+      "cache": 797,
+      "total": 862,
+      "headroom": 1122
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 27,
+      "affected_bytes": 10,
+      "commit": 62,
+      "cache": 1061,
+      "total": 1123,
+      "headroom": 861
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 28,
+      "affected_bytes": 9,
+      "commit": 59,
+      "cache": 1102,
+      "total": 1161,
+      "headroom": 823
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 29,
+      "affected_bytes": 8,
+      "commit": 56,
+      "cache": 1230,
+      "total": 1286,
+      "headroom": 698
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 30,
+      "affected_bytes": 8,
+      "commit": 61,
+      "cache": 1051,
+      "total": 1112,
+      "headroom": 872
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 31,
+      "affected_bytes": 7,
+      "commit": 53,
+      "cache": 1088,
+      "total": 1141,
+      "headroom": 843
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 32,
+      "affected_bytes": 6,
+      "commit": 50,
+      "cache": 1142,
+      "total": 1192,
+      "headroom": 792
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 33,
+      "affected_bytes": 6,
+      "commit": 55,
+      "cache": 1165,
+      "total": 1220,
+      "headroom": 764
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 34,
+      "affected_bytes": 6,
+      "commit": 55,
+      "cache": 1031,
+      "total": 1086,
+      "headroom": 898
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 35,
+      "affected_bytes": 5,
+      "commit": 47,
+      "cache": 990,
+      "total": 1037,
+      "headroom": 947
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 36,
+      "affected_bytes": 5,
+      "commit": 52,
+      "cache": 1043,
+      "total": 1095,
+      "headroom": 889
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 37,
+      "affected_bytes": 5,
+      "commit": 52,
+      "cache": 1021,
+      "total": 1073,
+      "headroom": 911
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 38,
+      "affected_bytes": 5,
+      "commit": 52,
+      "cache": 968,
+      "total": 1020,
+      "headroom": 964
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 39,
+      "affected_bytes": 5,
+      "commit": 52,
+      "cache": 990,
+      "total": 1042,
+      "headroom": 942
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 40,
+      "affected_bytes": 4,
+      "commit": 44,
+      "cache": 1112,
+      "total": 1156,
+      "headroom": 828
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 41,
+      "affected_bytes": 3,
+      "commit": 36,
+      "cache": 1163,
+      "total": 1199,
+      "headroom": 785
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 42,
+      "affected_bytes": 2,
+      "commit": 33,
+      "cache": 1045,
+      "total": 1078,
+      "headroom": 906
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 43,
+      "affected_bytes": 2,
+      "commit": 33,
+      "cache": 929,
+      "total": 962,
+      "headroom": 1022
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 44,
+      "affected_bytes": 2,
+      "commit": 33,
+      "cache": 1047,
+      "total": 1080,
+      "headroom": 904
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 45,
+      "affected_bytes": 2,
+      "commit": 33,
+      "cache": 956,
+      "total": 989,
+      "headroom": 995
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 46,
+      "affected_bytes": 2,
+      "commit": 33,
+      "cache": 903,
+      "total": 936,
+      "headroom": 1048
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 47,
+      "affected_bytes": 1,
+      "commit": 25,
+      "cache": 1053,
+      "total": 1078,
+      "headroom": 906
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 48,
+      "affected_bytes": 1,
+      "commit": 25,
+      "cache": 1112,
+      "total": 1137,
+      "headroom": 847
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 0,
+      "affected_bytes": 7,
+      "commit": 38,
+      "cache": 676,
+      "total": 714,
+      "headroom": 1270
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 1,
+      "affected_bytes": 7,
+      "commit": 43,
+      "cache": 896,
+      "total": 939,
+      "headroom": 1045
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 2,
+      "affected_bytes": 7,
+      "commit": 43,
+      "cache": 906,
+      "total": 949,
+      "headroom": 1035
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 3,
+      "affected_bytes": 7,
+      "commit": 48,
+      "cache": 941,
+      "total": 989,
+      "headroom": 995
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 4,
+      "affected_bytes": 6,
+      "commit": 40,
+      "cache": 1108,
+      "total": 1148,
+      "headroom": 836
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 5,
+      "affected_bytes": 6,
+      "commit": 45,
+      "cache": 1165,
+      "total": 1210,
+      "headroom": 774
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 6,
+      "affected_bytes": 6,
+      "commit": 45,
+      "cache": 1035,
+      "total": 1080,
+      "headroom": 904
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 7,
+      "affected_bytes": 6,
+      "commit": 45,
+      "cache": 990,
+      "total": 1035,
+      "headroom": 949
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 8,
+      "affected_bytes": 6,
+      "commit": 45,
+      "cache": 1083,
+      "total": 1128,
+      "headroom": 856
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 9,
+      "affected_bytes": 5,
+      "commit": 37,
+      "cache": 968,
+      "total": 1005,
+      "headroom": 979
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 10,
+      "affected_bytes": 5,
+      "commit": 37,
+      "cache": 841,
+      "total": 878,
+      "headroom": 1106
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 11,
+      "affected_bytes": 5,
+      "commit": 37,
+      "cache": 857,
+      "total": 894,
+      "headroom": 1090
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 12,
+      "affected_bytes": 5,
+      "commit": 37,
+      "cache": 912,
+      "total": 949,
+      "headroom": 1035
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 13,
+      "affected_bytes": 5,
+      "commit": 37,
+      "cache": 794,
+      "total": 831,
+      "headroom": 1153
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 14,
+      "affected_bytes": 4,
+      "commit": 29,
+      "cache": 1106,
+      "total": 1135,
+      "headroom": 849
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 15,
+      "affected_bytes": 3,
+      "commit": 26,
+      "cache": 1111,
+      "total": 1137,
+      "headroom": 847
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 16,
+      "affected_bytes": 2,
+      "commit": 23,
+      "cache": 1122,
+      "total": 1145,
+      "headroom": 839
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 17,
+      "affected_bytes": 1,
+      "commit": 20,
+      "cache": 1034,
+      "total": 1054,
+      "headroom": 930
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 0,
+      "affected_bytes": 22,
+      "commit": 83,
+      "cache": 844,
+      "total": 927,
+      "headroom": 1057
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 1,
+      "affected_bytes": 22,
+      "commit": 88,
+      "cache": 991,
+      "total": 1079,
+      "headroom": 905
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 2,
+      "affected_bytes": 22,
+      "commit": 88,
+      "cache": 1037,
+      "total": 1125,
+      "headroom": 859
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 3,
+      "affected_bytes": 22,
+      "commit": 93,
+      "cache": 1019,
+      "total": 1112,
+      "headroom": 872
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 4,
+      "affected_bytes": 22,
+      "commit": 93,
+      "cache": 1085,
+      "total": 1178,
+      "headroom": 806
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 5,
+      "affected_bytes": 22,
+      "commit": 93,
+      "cache": 956,
+      "total": 1049,
+      "headroom": 935
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 6,
+      "affected_bytes": 22,
+      "commit": 93,
+      "cache": 1112,
+      "total": 1205,
+      "headroom": 779
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 7,
+      "affected_bytes": 22,
+      "commit": 98,
+      "cache": 1053,
+      "total": 1151,
+      "headroom": 833
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 8,
+      "affected_bytes": 22,
+      "commit": 98,
+      "cache": 1132,
+      "total": 1230,
+      "headroom": 754
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 9,
+      "affected_bytes": 22,
+      "commit": 98,
+      "cache": 1021,
+      "total": 1119,
+      "headroom": 865
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 10,
+      "affected_bytes": 21,
+      "commit": 90,
+      "cache": 1112,
+      "total": 1202,
+      "headroom": 782
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 11,
+      "affected_bytes": 21,
+      "commit": 95,
+      "cache": 1053,
+      "total": 1148,
+      "headroom": 836
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 12,
+      "affected_bytes": 21,
+      "commit": 100,
+      "cache": 1132,
+      "total": 1232,
+      "headroom": 752
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 13,
+      "affected_bytes": 20,
+      "commit": 92,
+      "cache": 1232,
+      "total": 1324,
+      "headroom": 660
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 14,
+      "affected_bytes": 20,
+      "commit": 97,
+      "cache": 1037,
+      "total": 1134,
+      "headroom": 850
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 15,
+      "affected_bytes": 20,
+      "commit": 97,
+      "cache": 1053,
+      "total": 1150,
+      "headroom": 834
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 16,
+      "affected_bytes": 20,
+      "commit": 97,
+      "cache": 1132,
+      "total": 1229,
+      "headroom": 755
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 17,
+      "affected_bytes": 20,
+      "commit": 102,
+      "cache": 1050,
+      "total": 1152,
+      "headroom": 832
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 18,
+      "affected_bytes": 19,
+      "commit": 99,
+      "cache": 1106,
+      "total": 1205,
+      "headroom": 779
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 19,
+      "affected_bytes": 19,
+      "commit": 104,
+      "cache": 897,
+      "total": 1001,
+      "headroom": 983
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 20,
+      "affected_bytes": 19,
+      "commit": 109,
+      "cache": 936,
+      "total": 1045,
+      "headroom": 939
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 21,
+      "affected_bytes": 19,
+      "commit": 109,
+      "cache": 920,
+      "total": 1029,
+      "headroom": 955
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 22,
+      "affected_bytes": 19,
+      "commit": 109,
+      "cache": 877,
+      "total": 986,
+      "headroom": 998
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 23,
+      "affected_bytes": 19,
+      "commit": 109,
+      "cache": 857,
+      "total": 966,
+      "headroom": 1018
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 24,
+      "affected_bytes": 19,
+      "commit": 109,
+      "cache": 936,
+      "total": 1045,
+      "headroom": 939
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 25,
+      "affected_bytes": 18,
+      "commit": 101,
+      "cache": 986,
+      "total": 1087,
+      "headroom": 897
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 26,
+      "affected_bytes": 18,
+      "commit": 106,
+      "cache": 943,
+      "total": 1049,
+      "headroom": 935
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 27,
+      "affected_bytes": 18,
+      "commit": 106,
+      "cache": 1051,
+      "total": 1157,
+      "headroom": 827
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 28,
+      "affected_bytes": 18,
+      "commit": 111,
+      "cache": 1100,
+      "total": 1211,
+      "headroom": 773
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 29,
+      "affected_bytes": 17,
+      "commit": 103,
+      "cache": 1203,
+      "total": 1306,
+      "headroom": 678
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 30,
+      "affected_bytes": 16,
+      "commit": 100,
+      "cache": 1217,
+      "total": 1317,
+      "headroom": 667
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 31,
+      "affected_bytes": 16,
+      "commit": 105,
+      "cache": 1047,
+      "total": 1152,
+      "headroom": 832
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 32,
+      "affected_bytes": 15,
+      "commit": 97,
+      "cache": 1102,
+      "total": 1199,
+      "headroom": 785
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 33,
+      "affected_bytes": 15,
+      "commit": 102,
+      "cache": 1151,
+      "total": 1253,
+      "headroom": 731
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 34,
+      "affected_bytes": 14,
+      "commit": 94,
+      "cache": 1110,
+      "total": 1204,
+      "headroom": 780
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 35,
+      "affected_bytes": 14,
+      "commit": 99,
+      "cache": 1047,
+      "total": 1146,
+      "headroom": 838
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 36,
+      "affected_bytes": 14,
+      "commit": 99,
+      "cache": 1140,
+      "total": 1239,
+      "headroom": 745
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 37,
+      "affected_bytes": 14,
+      "commit": 99,
+      "cache": 1084,
+      "total": 1183,
+      "headroom": 801
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 38,
+      "affected_bytes": 13,
+      "commit": 91,
+      "cache": 1110,
+      "total": 1201,
+      "headroom": 783
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 39,
+      "affected_bytes": 12,
+      "commit": 88,
+      "cache": 1051,
+      "total": 1139,
+      "headroom": 845
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 40,
+      "affected_bytes": 12,
+      "commit": 93,
+      "cache": 1033,
+      "total": 1126,
+      "headroom": 858
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 41,
+      "affected_bytes": 11,
+      "commit": 85,
+      "cache": 1090,
+      "total": 1175,
+      "headroom": 809
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 42,
+      "affected_bytes": 11,
+      "commit": 85,
+      "cache": 1037,
+      "total": 1122,
+      "headroom": 862
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 43,
+      "affected_bytes": 11,
+      "commit": 85,
+      "cache": 935,
+      "total": 1020,
+      "headroom": 964
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 44,
+      "affected_bytes": 11,
+      "commit": 85,
+      "cache": 882,
+      "total": 967,
+      "headroom": 1017
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 45,
+      "affected_bytes": 10,
+      "commit": 77,
+      "cache": 861,
+      "total": 938,
+      "headroom": 1046
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 46,
+      "affected_bytes": 9,
+      "commit": 69,
+      "cache": 957,
+      "total": 1026,
+      "headroom": 958
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 47,
+      "affected_bytes": 8,
+      "commit": 66,
+      "cache": 924,
+      "total": 990,
+      "headroom": 994
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 48,
+      "affected_bytes": 8,
+      "commit": 71,
+      "cache": 779,
+      "total": 850,
+      "headroom": 1134
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 49,
+      "affected_bytes": 7,
+      "commit": 63,
+      "cache": 689,
+      "total": 752,
+      "headroom": 1232
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 50,
+      "affected_bytes": 6,
+      "commit": 55,
+      "cache": 550,
+      "total": 605,
+      "headroom": 1379
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 51,
+      "affected_bytes": 5,
+      "commit": 52,
+      "cache": 646,
+      "total": 698,
+      "headroom": 1286
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 52,
+      "affected_bytes": 5,
+      "commit": 52,
+      "cache": 983,
+      "total": 1035,
+      "headroom": 949
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 53,
+      "affected_bytes": 4,
+      "commit": 44,
+      "cache": 867,
+      "total": 911,
+      "headroom": 1073
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 54,
+      "affected_bytes": 4,
+      "commit": 44,
+      "cache": 888,
+      "total": 932,
+      "headroom": 1052
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 55,
+      "affected_bytes": 3,
+      "commit": 36,
+      "cache": 904,
+      "total": 940,
+      "headroom": 1044
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 56,
+      "affected_bytes": 2,
+      "commit": 33,
+      "cache": 822,
+      "total": 855,
+      "headroom": 1129
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 57,
+      "affected_bytes": 2,
+      "commit": 33,
+      "cache": 989,
+      "total": 1022,
+      "headroom": 962
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 58,
+      "affected_bytes": 2,
+      "commit": 33,
+      "cache": 833,
+      "total": 866,
+      "headroom": 1118
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 59,
+      "affected_bytes": 2,
+      "commit": 33,
+      "cache": 819,
+      "total": 852,
+      "headroom": 1132
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 60,
+      "affected_bytes": 1,
+      "commit": 25,
+      "cache": 908,
+      "total": 933,
+      "headroom": 1051
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 61,
+      "affected_bytes": 1,
+      "commit": 25,
+      "cache": 886,
+      "total": 911,
+      "headroom": 1073
+    }
+  ],
+  "index_audit": [
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "variants": [
+        {
+          "block_size": 4,
+          "ranks": [
+            {
+              "checkpoints": 3,
+              "sparse_mask_bytes": 22,
+              "max_bytes_per_block": 4
+            },
+            {
+              "checkpoints": 3,
+              "sparse_mask_bytes": 24,
+              "max_bytes_per_block": 4
+            }
+          ]
+        },
+        {
+          "block_size": 8,
+          "ranks": [
+            {
+              "checkpoints": 1,
+              "sparse_mask_bytes": 20,
+              "max_bytes_per_block": 7
+            },
+            {
+              "checkpoints": 1,
+              "sparse_mask_bytes": 20,
+              "max_bytes_per_block": 7
+            }
+          ]
+        },
+        {
+          "block_size": 12,
+          "ranks": [
+            {
+              "checkpoints": 1,
+              "sparse_mask_bytes": 20,
+              "max_bytes_per_block": 7
+            },
+            {
+              "checkpoints": 1,
+              "sparse_mask_bytes": 20,
+              "max_bytes_per_block": 7
+            }
+          ]
+        },
+        {
+          "block_size": 16,
+          "ranks": [
+            {
+              "checkpoints": 0,
+              "sparse_mask_bytes": 20,
+              "max_bytes_per_block": 10
+            },
+            {
+              "checkpoints": 0,
+              "sparse_mask_bytes": 20,
+              "max_bytes_per_block": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "variants": [
+        {
+          "block_size": 4,
+          "ranks": [
+            {
+              "checkpoints": 12,
+              "sparse_mask_bytes": 58,
+              "max_bytes_per_block": 4
+            },
+            {
+              "checkpoints": 4,
+              "sparse_mask_bytes": 20,
+              "max_bytes_per_block": 3
+            }
+          ]
+        },
+        {
+          "block_size": 8,
+          "ranks": [
+            {
+              "checkpoints": 6,
+              "sparse_mask_bytes": 48,
+              "max_bytes_per_block": 6
+            },
+            {
+              "checkpoints": 2,
+              "sparse_mask_bytes": 18,
+              "max_bytes_per_block": 4
+            }
+          ]
+        },
+        {
+          "block_size": 12,
+          "ranks": [
+            {
+              "checkpoints": 4,
+              "sparse_mask_bytes": 48,
+              "max_bytes_per_block": 8
+            },
+            {
+              "checkpoints": 1,
+              "sparse_mask_bytes": 16,
+              "max_bytes_per_block": 5
+            }
+          ]
+        },
+        {
+          "block_size": 16,
+          "ranks": [
+            {
+              "checkpoints": 3,
+              "sparse_mask_bytes": 44,
+              "max_bytes_per_block": 10
+            },
+            {
+              "checkpoints": 1,
+              "sparse_mask_bytes": 14,
+              "max_bytes_per_block": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "variants": [
+        {
+          "block_size": 4,
+          "ranks": [
+            {
+              "checkpoints": 15,
+              "sparse_mask_bytes": 80,
+              "max_bytes_per_block": 4
+            },
+            {
+              "checkpoints": 0,
+              "sparse_mask_bytes": 0,
+              "max_bytes_per_block": 0
+            }
+          ]
+        },
+        {
+          "block_size": 8,
+          "ranks": [
+            {
+              "checkpoints": 7,
+              "sparse_mask_bytes": 66,
+              "max_bytes_per_block": 6
+            },
+            {
+              "checkpoints": 0,
+              "sparse_mask_bytes": 0,
+              "max_bytes_per_block": 0
+            }
+          ]
+        },
+        {
+          "block_size": 12,
+          "ranks": [
+            {
+              "checkpoints": 5,
+              "sparse_mask_bytes": 66,
+              "max_bytes_per_block": 7
+            },
+            {
+              "checkpoints": 0,
+              "sparse_mask_bytes": 0,
+              "max_bytes_per_block": 0
+            }
+          ]
+        },
+        {
+          "block_size": 16,
+          "ranks": [
+            {
+              "checkpoints": 3,
+              "sparse_mask_bytes": 60,
+              "max_bytes_per_block": 8
+            },
+            {
+              "checkpoints": 0,
+              "sparse_mask_bytes": 0,
+              "max_bytes_per_block": 0
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

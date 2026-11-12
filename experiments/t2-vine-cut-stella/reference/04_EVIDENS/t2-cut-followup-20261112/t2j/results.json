@@ -1,0 +1,1802 @@
+{
+  "anchor_queries": 0,
+  "cut_bytes": 322,
+  "cache_bytes": 309,
+  "cut_sha256": "1ea41e53c1490b896e415257a41fbd324760aaad5747cbc72d1e139bfc85d08d",
+  "cache_sha256": "0d1eef24c03fb2642b1344e143865e06b359de7f70f12e43b7b9b2ccf9570557",
+  "misses": 865,
+  "window_branches": 6,
+  "rows": [
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 0,
+      "update": 342,
+      "cache": 834,
+      "total": 1176
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 1,
+      "update": 401,
+      "cache": 967,
+      "total": 1368
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 2,
+      "update": 453,
+      "cache": 995,
+      "total": 1448
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 3,
+      "update": 505,
+      "cache": 896,
+      "total": 1401
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 4,
+      "update": 1868,
+      "cache": 986,
+      "total": 2854
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 5,
+      "update": 1779,
+      "cache": 986,
+      "total": 2765
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 6,
+      "update": 1690,
+      "cache": 995,
+      "total": 2685
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 7,
+      "update": 1601,
+      "cache": 989,
+      "total": 2590
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 8,
+      "update": 1411,
+      "cache": 1050,
+      "total": 2461
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 9,
+      "update": 1221,
+      "cache": 1115,
+      "total": 2336
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 10,
+      "update": 1031,
+      "cache": 1116,
+      "total": 2147
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 11,
+      "update": 841,
+      "cache": 987,
+      "total": 1828
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 12,
+      "update": 651,
+      "cache": 1050,
+      "total": 1701
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 13,
+      "update": 461,
+      "cache": 1115,
+      "total": 1576
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 0,
+      "depth": 14,
+      "update": 271,
+      "cache": 848,
+      "total": 1119
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 0,
+      "update": 355,
+      "cache": 670,
+      "total": 1025
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 1,
+      "update": 414,
+      "cache": 878,
+      "total": 1292
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 2,
+      "update": 466,
+      "cache": 883,
+      "total": 1349
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 3,
+      "update": 527,
+      "cache": 903,
+      "total": 1430
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 4,
+      "update": 1736,
+      "cache": 949,
+      "total": 2685
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 5,
+      "update": 1613,
+      "cache": 867,
+      "total": 2480
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 6,
+      "update": 1490,
+      "cache": 784,
+      "total": 2274
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 7,
+      "update": 1367,
+      "cache": 989,
+      "total": 2356
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 8,
+      "update": 1211,
+      "cache": 1046,
+      "total": 2257
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 9,
+      "update": 1055,
+      "cache": 1183,
+      "total": 2238
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 10,
+      "update": 899,
+      "cache": 1120,
+      "total": 2019
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 11,
+      "update": 743,
+      "cache": 983,
+      "total": 1726
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 12,
+      "update": 587,
+      "cache": 1046,
+      "total": 1633
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 13,
+      "update": 431,
+      "cache": 1119,
+      "total": 1550
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "owner": 1,
+      "depth": 14,
+      "update": 275,
+      "cache": 1003,
+      "total": 1278
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 0,
+      "update": 342,
+      "cache": 834,
+      "total": 1176
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 1,
+      "update": 401,
+      "cache": 967,
+      "total": 1368
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 2,
+      "update": 453,
+      "cache": 995,
+      "total": 1448
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 3,
+      "update": 505,
+      "cache": 896,
+      "total": 1401
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 4,
+      "update": 6027,
+      "cache": 986,
+      "total": 7013
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 5,
+      "update": 5938,
+      "cache": 986,
+      "total": 6924
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 6,
+      "update": 5849,
+      "cache": 995,
+      "total": 6844
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 7,
+      "update": 5760,
+      "cache": 877,
+      "total": 6637
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 8,
+      "update": 5671,
+      "cache": 986,
+      "total": 6657
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 9,
+      "update": 5582,
+      "cache": 1005,
+      "total": 6587
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 10,
+      "update": 5493,
+      "cache": 850,
+      "total": 6343
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 11,
+      "update": 5404,
+      "cache": 751,
+      "total": 6155
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 12,
+      "update": 5315,
+      "cache": 925,
+      "total": 6240
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 13,
+      "update": 5125,
+      "cache": 823,
+      "total": 5948
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 14,
+      "update": 4935,
+      "cache": 546,
+      "total": 5481
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 15,
+      "update": 4846,
+      "cache": 628,
+      "total": 5474
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 16,
+      "update": 4681,
+      "cache": 763,
+      "total": 5444
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 17,
+      "update": 4516,
+      "cache": 746,
+      "total": 5262
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 18,
+      "update": 4351,
+      "cache": 546,
+      "total": 4897
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 19,
+      "update": 4186,
+      "cache": 628,
+      "total": 4814
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 20,
+      "update": 4021,
+      "cache": 927,
+      "total": 4948
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 21,
+      "update": 3898,
+      "cache": 712,
+      "total": 4610
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 22,
+      "update": 3733,
+      "cache": 697,
+      "total": 4430
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 23,
+      "update": 3610,
+      "cache": 813,
+      "total": 4423
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 24,
+      "update": 3487,
+      "cache": 873,
+      "total": 4360
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 25,
+      "update": 3364,
+      "cache": 863,
+      "total": 4227
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 26,
+      "update": 3241,
+      "cache": 776,
+      "total": 4017
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 27,
+      "update": 3118,
+      "cache": 989,
+      "total": 4107
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 28,
+      "update": 2962,
+      "cache": 1046,
+      "total": 4008
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 29,
+      "update": 2806,
+      "cache": 1183,
+      "total": 3989
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 30,
+      "update": 2650,
+      "cache": 994,
+      "total": 3644
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 31,
+      "update": 2527,
+      "cache": 1021,
+      "total": 3548
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 32,
+      "update": 2371,
+      "cache": 1085,
+      "total": 3456
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 33,
+      "update": 2215,
+      "cache": 1117,
+      "total": 3332
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 34,
+      "update": 2092,
+      "cache": 971,
+      "total": 3063
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 35,
+      "update": 1969,
+      "cache": 928,
+      "total": 2897
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 36,
+      "update": 1846,
+      "cache": 990,
+      "total": 2836
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 37,
+      "update": 1723,
+      "cache": 981,
+      "total": 2704
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 38,
+      "update": 1600,
+      "cache": 918,
+      "total": 2518
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 39,
+      "update": 1477,
+      "cache": 928,
+      "total": 2405
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 40,
+      "update": 1354,
+      "cache": 1055,
+      "total": 2409
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 41,
+      "update": 1198,
+      "cache": 1119,
+      "total": 2317
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 42,
+      "update": 1042,
+      "cache": 1003,
+      "total": 2045
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 43,
+      "update": 886,
+      "cache": 890,
+      "total": 1776
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 44,
+      "update": 763,
+      "cache": 1005,
+      "total": 1768
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 45,
+      "update": 640,
+      "cache": 929,
+      "total": 1569
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 46,
+      "update": 517,
+      "cache": 865,
+      "total": 1382
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 47,
+      "update": 394,
+      "cache": 981,
+      "total": 1375
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 0,
+      "depth": 48,
+      "update": 204,
+      "cache": 1054,
+      "total": 1258
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 0,
+      "update": 355,
+      "cache": 670,
+      "total": 1025
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 1,
+      "update": 414,
+      "cache": 878,
+      "total": 1292
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 2,
+      "update": 466,
+      "cache": 883,
+      "total": 1349
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 3,
+      "update": 527,
+      "cache": 903,
+      "total": 1430
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 4,
+      "update": 1923,
+      "cache": 1049,
+      "total": 2972
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 5,
+      "update": 1767,
+      "cache": 1117,
+      "total": 2884
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 6,
+      "update": 1644,
+      "cache": 975,
+      "total": 2619
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 7,
+      "update": 1521,
+      "cache": 928,
+      "total": 2449
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 8,
+      "update": 1398,
+      "cache": 1028,
+      "total": 2426
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 9,
+      "update": 1275,
+      "cache": 944,
+      "total": 2219
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 10,
+      "update": 1110,
+      "cache": 819,
+      "total": 1929
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 11,
+      "update": 987,
+      "cache": 821,
+      "total": 1808
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 12,
+      "update": 864,
+      "cache": 877,
+      "total": 1741
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 13,
+      "update": 741,
+      "cache": 773,
+      "total": 1514
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 14,
+      "update": 643,
+      "cache": 1044,
+      "total": 1687
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 15,
+      "update": 512,
+      "cache": 1043,
+      "total": 1555
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 16,
+      "update": 381,
+      "cache": 1067,
+      "total": 1448
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "owner": 1,
+      "depth": 17,
+      "update": 250,
+      "cache": 993,
+      "total": 1243
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 0,
+      "update": 342,
+      "cache": 834,
+      "total": 1176
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 1,
+      "update": 401,
+      "cache": 967,
+      "total": 1368
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 2,
+      "update": 453,
+      "cache": 995,
+      "total": 1448
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 3,
+      "update": 514,
+      "cache": 976,
+      "total": 1490
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 4,
+      "update": 7680,
+      "cache": 1042,
+      "total": 8722
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 5,
+      "update": 7557,
+      "cache": 929,
+      "total": 8486
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 6,
+      "update": 7434,
+      "cache": 1054,
+      "total": 8488
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 7,
+      "update": 7244,
+      "cache": 981,
+      "total": 8225
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 8,
+      "update": 7121,
+      "cache": 1072,
+      "total": 8193
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 9,
+      "update": 6998,
+      "cache": 981,
+      "total": 7979
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 10,
+      "update": 6875,
+      "cache": 1054,
+      "total": 7929
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 11,
+      "update": 6685,
+      "cache": 989,
+      "total": 7674
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 12,
+      "update": 6495,
+      "cache": 1073,
+      "total": 7568
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 13,
+      "update": 6372,
+      "cache": 1184,
+      "total": 7556
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 14,
+      "update": 6182,
+      "cache": 983,
+      "total": 7165
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 15,
+      "update": 6059,
+      "cache": 987,
+      "total": 7046
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 16,
+      "update": 5961,
+      "cache": 1073,
+      "total": 7034
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 17,
+      "update": 5796,
+      "cache": 1008,
+      "total": 6804
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 18,
+      "update": 5631,
+      "cache": 1052,
+      "total": 6683
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 19,
+      "update": 5466,
+      "cache": 863,
+      "total": 6329
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 20,
+      "update": 5326,
+      "cache": 897,
+      "total": 6223
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 21,
+      "update": 5237,
+      "cache": 897,
+      "total": 6134
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 22,
+      "update": 5148,
+      "cache": 856,
+      "total": 6004
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 23,
+      "update": 5059,
+      "cache": 823,
+      "total": 5882
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 24,
+      "update": 4970,
+      "cache": 897,
+      "total": 5867
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 25,
+      "update": 4881,
+      "cache": 959,
+      "total": 5840
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 26,
+      "update": 4792,
+      "cache": 918,
+      "total": 5710
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 27,
+      "update": 4703,
+      "cache": 983,
+      "total": 5686
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 28,
+      "update": 4547,
+      "cache": 1044,
+      "total": 5591
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 29,
+      "update": 4458,
+      "cache": 1155,
+      "total": 5613
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 30,
+      "update": 4302,
+      "cache": 1157,
+      "total": 5459
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 31,
+      "update": 4146,
+      "cache": 980,
+      "total": 5126
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 32,
+      "update": 4057,
+      "cache": 1047,
+      "total": 5104
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 33,
+      "update": 3901,
+      "cache": 1106,
+      "total": 5007
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 34,
+      "update": 3812,
+      "cache": 1056,
+      "total": 4868
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 35,
+      "update": 3656,
+      "cache": 979,
+      "total": 4635
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 36,
+      "update": 3567,
+      "cache": 1082,
+      "total": 4649
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 37,
+      "update": 3478,
+      "cache": 1042,
+      "total": 4520
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 38,
+      "update": 3389,
+      "cache": 1053,
+      "total": 4442
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 39,
+      "update": 3233,
+      "cache": 983,
+      "total": 4216
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 40,
+      "update": 3077,
+      "cache": 992,
+      "total": 4069
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 41,
+      "update": 2921,
+      "cache": 1059,
+      "total": 3980
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 42,
+      "update": 2832,
+      "cache": 995,
+      "total": 3827
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 43,
+      "update": 2743,
+      "cache": 896,
+      "total": 3639
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 44,
+      "update": 2654,
+      "cache": 841,
+      "total": 3495
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 45,
+      "update": 2565,
+      "cache": 825,
+      "total": 3390
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 46,
+      "update": 2375,
+      "cache": 907,
+      "total": 3282
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 47,
+      "update": 2286,
+      "cache": 859,
+      "total": 3145
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 48,
+      "update": 2096,
+      "cache": 753,
+      "total": 2849
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 49,
+      "update": 2007,
+      "cache": 681,
+      "total": 2688
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 50,
+      "update": 1842,
+      "cache": 546,
+      "total": 2388
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 51,
+      "update": 1677,
+      "cache": 627,
+      "total": 2304
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 52,
+      "update": 1512,
+      "cache": 926,
+      "total": 2438
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 53,
+      "update": 1389,
+      "cache": 828,
+      "total": 2217
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 54,
+      "update": 1199,
+      "cache": 836,
+      "total": 2035
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 55,
+      "update": 1076,
+      "cache": 836,
+      "total": 1912
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 56,
+      "update": 886,
+      "cache": 789,
+      "total": 1675
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 57,
+      "update": 721,
+      "cache": 965,
+      "total": 1686
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 58,
+      "update": 598,
+      "cache": 811,
+      "total": 1409
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 59,
+      "update": 475,
+      "cache": 785,
+      "total": 1260
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 60,
+      "update": 352,
+      "cache": 873,
+      "total": 1225
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "owner": 0,
+      "depth": 61,
+      "update": 229,
+      "cache": 863,
+      "total": 1092
+    }
+  ],
+  "doubles": [
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "first": 0,
+      "update": 697,
+      "cache": 769,
+      "total": 1466
+    },
+    {
+      "lengths": [
+        15,
+        15
+      ],
+      "first": 1,
+      "update": 697,
+      "cache": 769,
+      "total": 1466
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "first": 0,
+      "update": 697,
+      "cache": 769,
+      "total": 1466
+    },
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "first": 1,
+      "update": 697,
+      "cache": 769,
+      "total": 1466
+    }
+  ]
+}

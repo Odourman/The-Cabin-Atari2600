@@ -1,0 +1,166 @@
+--- Symbol List (sorted by symbol)
+AfterDiagRender          f84a                  
+AfterRender              f800              (R )
+AfterVines               f847              (R )
+AlivePose                f121              (R )
+ApplyMotion              f0ff                  
+AttackDir                008f              (R )
+AxePair1                 fb00                  
+AxePair2                 fd00              (R )
+AxeX                     009d                  
+AxeY                     009e                  
+BottomKernel             0000 ????         (R )
+Captured                 00a9                  
+ChaseDir                 00a7                  
+CheckWrap                f153              (R )
+ClearTia                 f00f              (R )
+ClearTiaEnd              f961              (R )
+ClearTiaList             f941              (R )
+CloseBonus               002d                  
+ClosedWait               0043                  
+Coarse                   f0d9              (R )
+CodeEnd                  fa88                  
+Combat                   f873              (R )
+Cooldown                 0090              (R )
+CutCell                  00cc                  
+Dead                     008d              (R )
+DiagClear                f84f              (R )
+DiagCommand              0090              (R )
+DiagDispatch             f8b2              (R )
+DiagFireReleased         f8ae              (R )
+DiagnosticFreeCursor     f078              (R )
+DiagReadFire             f896              (R )
+DiagSelectReleased       f892              (R )
+Direction                0089              (R )
+DoorOpen                 00ab              (R )
+DoorPF                   00b3              (R )
+DoorTable0               fa64              (R )
+DoorTable1               fa68              (R )
+DoorTable2               fa6c              (R )
+DoorTable3               fa70              (R )
+DoorTable4               fa74              (R )
+DoorTable5               fa78              (R )
+DoorTable6               fa7c              (R )
+DoorTable7               fa80              (R )
+DoorTable8               fa84              (R )
+DoorTimer                00a9                  
+DXHigh                   fa10              (R )
+DXLow                    fa00              (R )
+DYHigh                   fa30              (R )
+DYLow                    fa20              (R )
+EscapeCount              00aa                  
+FaceTable                fa40              (R )
+Facing                   0088              (R )
+FixtureIndex             008f              (R )
+Frame                    f044              (R )
+FrameCnt                 00be                  
+GirlBlock                00af              (R )
+GirlPages                f800              (R )
+GirlPtr                  008a              (R )
+Grace                    00ab                  
+GrowTimer                00c8                  
+HP                       00a5              (R )
+HudColor                 00bf                  
+InitCombat               f84b              (R )
+InputLine                f056                  
+JoyAlive                 f05f              (R )
+KernelVec                0099              (R )
+KnockM                   00ac                  
+Length                   00ca                  
+MidKernel                f000              (R )
+MinBin                   00bc                  
+MonsterBlock             00ad                  
+MonsterCount             0002                  
+MonsterPair              fd00              (R )
+MonsterX                 00a1              (R )
+MonsterY                 00a3              (R )
+NextPhase                f8ee              (R )
+ObjectOfs                0097              (R )
+ObjectPtr                0094              (R )
+ObjectX                  0096              (R )
+OpenWait                 0016                  
+OtherCoarse              f0ef              (R )
+Overscan                 f83d              (R )
+OverscanPlay             f83a              (R )
+OverscanTimerStarted     f807                  
+PhaseChosen              f918              (R )
+PhaseInRange             f8f7              (R )
+PhaseVisible             f93e              (R )
+PlayerX                  0080              (R )
+PlayerY                  0082              (R )
+PoseHi                   fa5f              (R )
+PoseLo                   fa5a              (R )
+PoseReady                f15d              (R )
+PositionP0               f0d8                  
+PrepareDoors             f8b5              (R )
+PrepareRaster            f171              (R )
+PreviousFire             0092              (R )
+PreviousSelect           0091              (R )
+PrevX                    0084              (R )
+PrevXFrac                0085              (R )
+PrevY                    0086              (R )
+PrevYFrac                0087              (R )
+RamEnd                   00ec              (R )
+Rand                     009f                  
+RenderPhase              0098              (R )
+RenderStart              f8e9              (R )
+Reset                    f000              (R )
+RootM1Delay              f03f              (R )
+RowTop                   fa50                  
+SaveAxeInk               f189              (R )
+SaveP1Ink                f18b              (R )
+SaveTick                 f149              (R )
+SaveTipInk               f185              (R )
+SecBin                   00bd                  
+SelectPose               f114                  
+SndA                     00c0                  
+SndB                     00c1                  
+Speed                    00ad                  
+SpeedAcc                 00af                  
+Stun                     00b1                  
+Swing                    0091              (R )
+SwingHit                 0093                  
+SyncOff                  f052                  
+SyncOn                   f048                  
+Temp                     009b                  
+Temp2                    009c                  
+Temp3                    00a0                  
+Tick                     008e                  
+TipCol                   00c2                  
+TipRow                   00c4                  
+ToB0Overscan             ff88                  
+ToB0Reset                ff80              (R )
+ToB0Vines                ffb8                  
+ToB1Mid                  ffa0              (R )
+ToB2Bottom               ff98                  
+ToB2Top                  ff90              (R )
+ToB2Vines                ffb0              (R )
+ToB3Mid                  ffa8              (R )
+TopKernel                0000 ????         (R )
+UpdateXLine              f070              (R )
+UpdateY                  f0b0                  
+UseMonsterKernel         f935              (R )
+V0                       00b0                  
+V1                       00b1                  
+V2                       00b2                  
+V3                       009d              (R )
+VBlankTimer              000a                  
+VBlankTimerStarted       f16e                  
+VineDir                  00c6                  
+VineLogic                0000 ????         (R )
+VineMap                  00ce                  
+VineRun                  00ca              (R )
+WaitVBlank               f191              (R )
+Walking                  f140              (R )
+WalkPoseFrames           0008              (R )
+WalkTick                 008c              (R )
+WrapStepB                f15b              (R )
+XClamp                   f0a8              (R )
+XFrac                    0081              (R )
+XMin                     f0a6              (R )
+XStore                   f0ac              (R )
+YClamp                   f0cb              (R )
+YFrac                    0083              (R )
+YMin                     f0c9              (R )
+YStore                   f0cf              (R )
+--- End of Symbol List.

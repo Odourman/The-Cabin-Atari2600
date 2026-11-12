@@ -1,0 +1,35 @@
+{
+  "rom_sha256": "6811ced1b4f1ff140f61e6cb801117f00b3ba2a0bedb32e273330fe1d0322cc3",
+  "all_world_and_cache_checks_passed": true,
+  "checked_world_snapshots": 2790,
+  "stella_runs": 26,
+  "max_observed_native_stack_bytes": 10,
+  "scope": "Patched Stella 6.7.1 real F6/6507/TIA/RIOT; deterministic controller and console input only; fixtures loaded/replayed by diagnostic ROM. Not full gameplay, not independent Verification.",
+  "overscan_timer_quantum_cycles": 3520,
+  "vblank_timer_quantum_cycles": 640
+}
+f0-v0-root [(2907, 3268, True)]
+f0-v0-middle [(2273, 2584, True)]
+f0-v0-tip [(1873, 2204, True)]
+f0-v1-root [(3075, 3420, True)]
+f0-v1-middle [(2331, 2660, True)]
+f0-v1-tip [(1975, 2280, True)]
+f1-v0-root [(6365, 6688, False)]
+f1-v0-middle [(4206, 4560, False)]
+f1-v0-tip [(1476, 1824, True)]
+f1-v1-root [(5645, 6004, False)]
+f1-v1-middle [(3477, 3800, False)]
+f1-v1-tip [(1344, 1672, True)]
+f2-v0-root [(19251, 19608, False)]
+f2-v0-middle [(10638, 10944, False)]
+f2-v0-tip [(1512, 1824, True)]
+f2-v1-root [(19516, 19836, False)]
+f2-v1-middle [(10837, 11172, False)]
+f2-v1-tip [(1507, 1824, True)]
+f4-v0-root [(2142, 2432, True)]
+f4-v1-root [(2152, 2508, True)]
+miss [(828, None, None)]
+two-cuts [(2273, None, None), (2476, None, None)]
+collision [(2273, None, None)]
+hold-fire [(2273, None, None)]
+game-reset [(2273, None, None)]

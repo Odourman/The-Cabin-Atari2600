@@ -1,0 +1,10 @@
+{
+  "byte_identical": true,
+  "rom_bytes": 16384,
+  "sha256": "6811ced1b4f1ff140f61e6cb801117f00b3ba2a0bedb32e273330fe1d0322cc3",
+  "command": [
+    "sh",
+    "/workspace/cabin-cut-20261112/fresh-rebuild/build.sh"
+  ],
+  "notes": "Separate source copy, initially without any build outputs."
+}

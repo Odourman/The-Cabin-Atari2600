@@ -1,0 +1,185 @@
+--- Symbol List (sorted by symbol)
+AdvanceGrowth            f4f3              (R )
+AfterRender              0000 ????         (R )
+AfterVines               0000 ????         (R )
+AtomicCut                f52f              (R )
+AttackDir                008f              (R )
+AxeX                     009d                  
+AxeY                     009e                  
+BottomKernel             f373              (R )
+Captured                 00a9                  
+CellAddress              f6b3              (R )
+ChaseDir                 00a7              (R )
+ClearCell                f6d0              (R )
+ClearEndRow              f898                  
+ClearMask0               f8a0                  
+ClearMask1               f8d8                  
+ClearMask2               f910                  
+ClearMaskBase            f89c                  
+ClearStartRow            f894                  
+CodeEnd                  fd05                  
+ColByte                  f864              (R )
+ColMask                  f872              (R )
+ColOfX                   f724              (R )
+Cooldown                 0090              (R )
+CutCell                  00cc              (R )
+DCol                     f70c              (R )
+Dead                     008d                  
+DiagClearMap             f594              (R )
+DiagCommand              0090              (R )
+DiagCutDone              f55c              (R )
+DiagEmpty                f558              (R )
+DiagGirlFree             f4cd              (R )
+DiagGirlMask             f4c0              (R )
+DiagGrowLoop             f4f5              (R )
+DiagGrowNext             f52b              (R )
+DiagGrowReady            f4fe              (R )
+DiagHitRemoved           f54d              (R )
+DiagLoadCell             f5b4              (R )
+DiagLoadNext             f5d9              (R )
+DiagLoadOwner            f59c              (R )
+DiagMasks                f4b2              (R )
+DiagMonsterMask          f4dc              (R )
+DiagnosticTransaction    f466              (R )
+DiagNotLoad              f472              (R )
+DiagOwner                f4a2              (R )
+DirBit                   f708              (R )
+Direction                0089                  
+DirLeft                  f605              (R )
+DirStrip                 f5f5              (R )
+DirUp                    f617              (R )
+DirVertical              f60d              (R )
+DoorOpen                 00ab                  
+DoorPF                   00b3                  
+DoorTimer                00a9                  
+DRow                     f710              (R )
+EscapeCount              00aa                  
+Facing                   0088                  
+FindDone                 f705              (R )
+FindLoop                 f6e0              (R )
+FindNeighbour            f6dc              (R )
+FindNext                 f701              (R )
+Fixture0_0               f970              (R )
+Fixture0_1               f974              (R )
+Fixture1_0               f978              (R )
+Fixture1_1               f983              (R )
+Fixture2_0               f98d              (R )
+Fixture2_1               f9b4              (R )
+Fixture3_0               f9db              (R )
+Fixture3_1               f9df              (R )
+Fixture4_0               f9e3              (R )
+Fixture4_1               f9e4              (R )
+FixtureIndex             008f              (R )
+FixtureInitialLengths    f966              (R )
+FixtureLengths           f95c              (R )
+FixturePath              f577              (R )
+FixturePathHi            f952              (R )
+FixturePathLo            f948              (R )
+FrameCnt                 00be                  
+GirlBlock                00af              (R )
+GirlPtr                  008a              (R )
+Grace                    00ab                  
+GrowEnd                  f71e                  
+GrowMin                  f71c                  
+GrowTimer                00c8              (R )
+HP                       00a5                  
+HStrip                   f65b              (R )
+HudColor                 00bf              (R )
+HudMin0                  f9e5              (R )
+HudMin1                  fa85              (R )
+HudMin2                  fb25              (R )
+HudMin3                  fbc5              (R )
+HudMin4                  fc65              (R )
+HudSec0                  fa49              (R )
+HudSec1                  fae9              (R )
+HudSec2                  fb89              (R )
+HudSec3                  fc29              (R )
+HudSec4                  fcc9              (R )
+InitDir                  f718                  
+KernelVec                0099              (R )
+KnockM                   00ac                  
+Length                   00ca              (R )
+LoadFixture              f58a              (R )
+MidKernel                0000 ????         (R )
+MinBin                   00bc              (R )
+MonsterBlock             00ad              (R )
+MonsterX                 00a1              (R )
+MonsterY                 00a3              (R )
+ObjectOfs                0097                  
+ObjectPtr                0094                  
+ObjectX                  0096                  
+Opposite                 f714                  
+PlayerX                  0080              (R )
+PlayerY                  0082              (R )
+PreviousFire             0092                  
+PreviousSelect           0091                  
+PrevX                    0084                  
+PrevXFrac                0085                  
+PrevY                    0086                  
+PrevYFrac                0087                  
+RamEnd                   00ec                  
+Rand                     009f                  
+RegionEnd                f722              (R )
+RegionLo                 f720              (R )
+RenderPhase              0098                  
+Reset                    0000 ????         (R )
+RootRow                  f71a                  
+Row0                     f002              (R )
+Row16                    f288              (R )
+Row17                    f2b5              (R )
+Row18                    f2e6              (R )
+Row19                    f318              (R )
+Row20                    f345              (R )
+Row3                     f880              (R )
+Row57                    f375              (R )
+Row58                    f3a2              (R )
+Row59                    f3d4              (R )
+Row60                    f405              (R )
+Row61                    f432              (R )
+RowOfY                   f7c4              (R )
+RowTopB2                 f88a                  
+SecBin                   00bd              (R )
+SetCell                  f6c6              (R )
+SndA                     00c0                  
+SndB                     00c1                  
+Speed                    00ad                  
+SpeedAcc                 00af                  
+StepToNeighbour          f565              (R )
+StripHit                 f652              (R )
+StripNone                f64f              (R )
+Stun                     00b1                  
+Swing                    0091              (R )
+SwingHit                 0093                  
+Temp                     009b              (R )
+Temp2                    009c              (R )
+Temp3                    00a0              (R )
+TestCell                 f693              (R )
+TestColRow               f655              (R )
+TestMiss                 f6b0              (R )
+Tick                     008e                  
+TipCol                   00c2              (R )
+TipRow                   00c4              (R )
+ToB0Overscan             ff88              (R )
+ToB0Reset                ff80              (R )
+ToB0Vines                ffb8              (R )
+ToB1Mid                  ffa0                  
+ToB2Bottom               ff98                  
+ToB2Top                  ff90                  
+ToB2Vines                ffb0                  
+ToB3Mid                  ffa8                  
+TopKernel                f000              (R )
+V0                       00b0              (R )
+V1                       00b1              (R )
+V2                       00b2              (R )
+V3                       009d              (R )
+VineCols                 000e                  
+VineDir                  00c6                  
+VineLogic                f460              (R )
+VineMap                  00ce              (R )
+VineRoot                 0008                  
+VineRun                  00ca              (R )
+VStrip                   f61f              (R )
+WalkTick                 008c                  
+XFrac                    0081                  
+YFrac                    0083                  
+--- End of Symbol List.

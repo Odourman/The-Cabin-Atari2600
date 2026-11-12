@@ -1,0 +1,17 @@
+{
+  "DASM": "2.20.14.1",
+  "Python": "3.12.14",
+  "Pillow": "12.3.0",
+  "py65": "1.2.0",
+  "Stella": "6.7.1",
+  "Stella_base_commit": "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94",
+  "Stella_observer_sha256": "a053290c81902e2c3474d63b414121ced59ff033195e3beb8a154afc8d6dc5d6",
+  "base_commit": "d6bfb7c40a8bd0d11a538ad31a6934a3c770da38",
+  "input_zip_sha256": "6f717442850483be8c81392f3d5751f5cc81cf4d348b09867ebf5c1588b80d52",
+  "input_zip_bytes": 17828710,
+  "input_manifest_files_verified": 180,
+  "source_access": "All eight numbered authority copies readable; these originals date Nov4 with later MAIN X Nov11 decisions. Live Project Sources Nov12 and 00_LAS_FORST.md not exposed; no claim to have read them. Isolated diagnostic follows explicit attached prompt and latest chat authorization.",
+  "github_main_at_check": "d960f90e19856afa6fabea21fd90f397ac63194d",
+  "analysis_branch_at_check": "acab1c3fab7bb0a83baa579a31a02be866c62210",
+  "Drive": "No Drive tools available; no upload claimed."
+}

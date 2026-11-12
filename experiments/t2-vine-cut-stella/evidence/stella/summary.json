@@ -1,0 +1,3154 @@
+{
+  "rom_sha256": "6811ced1b4f1ff140f61e6cb801117f00b3ba2a0bedb32e273330fe1d0322cc3",
+  "all_world_and_cache_checks_passed": true,
+  "checked_world_snapshots": 2790,
+  "stella_runs": 26,
+  "max_observed_native_stack_bytes": 10,
+  "scope": "Patched Stella 6.7.1 real F6/6507/TIA/RIOT; deterministic controller and console input only; fixtures loaded/replayed by diagnostic ROM. Not full gameplay, not independent Verification.",
+  "overscan_timer_quantum_cycles": 3520,
+  "vblank_timer_quantum_cycles": 640,
+  "runs": [
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 284
+      },
+      "name": "f0-v0-root",
+      "frames": 286,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 285
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 64,
+          "transaction_plus_return_bridge_cycles": 2907,
+          "transaction_entry_cycles": 1272495,
+          "command": 2,
+          "lengths_after": [
+            0,
+            4
+          ],
+          "girl_block_after": 0,
+          "observed_complete_frame_scanlines_near_cut": {
+            "64": 262,
+            "65": 262,
+            "66": 262,
+            "67": 262,
+            "68": 262
+          },
+          "world_before": {
+            "lengths": [
+              4,
+              4
+            ],
+            "tips": [
+              [
+                8,
+                3
+              ],
+              [
+                8,
+                6
+              ]
+            ],
+            "girl_block": 2,
+            "monster_block": [
+              1,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              0,
+              4
+            ],
+            "tips": [
+              [
+                8,
+                255
+              ],
+              [
+                8,
+                6
+              ]
+            ],
+            "girl_block": 0,
+            "monster_block": [
+              0,
+              0
+            ],
+            "bitmap": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1256055,
+            "end_cycles": 1275967,
+            "cpu_cycles": 19912,
+            "line_equivalent_from_cycles": 262.0
+          },
+          "work_cycles_to_render_descriptors_ready": 3268,
+          "cut_and_next_visible_frame_262": true
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 3268
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 56
+      },
+      "name": "f0-v0-middle",
+      "frames": 58,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 57
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 48,
+          "transaction_plus_return_bridge_cycles": 2273,
+          "transaction_entry_cycles": 953903,
+          "command": 2,
+          "lengths_after": [
+            2,
+            4
+          ],
+          "girl_block_after": 1,
+          "observed_complete_frame_scanlines_near_cut": {
+            "48": 262,
+            "49": 262,
+            "50": 262,
+            "51": 262,
+            "52": 262
+          },
+          "world_before": {
+            "lengths": [
+              4,
+              4
+            ],
+            "tips": [
+              [
+                8,
+                3
+              ],
+              [
+                8,
+                6
+              ]
+            ],
+            "girl_block": 3,
+            "monster_block": [
+              1,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              2,
+              4
+            ],
+            "tips": [
+              [
+                8,
+                1
+              ],
+              [
+                8,
+                6
+              ]
+            ],
+            "girl_block": 1,
+            "monster_block": [
+              0,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 937463,
+            "end_cycles": 957375,
+            "cpu_cycles": 19912,
+            "line_equivalent_from_cycles": 262.0
+          },
+          "work_cycles_to_render_descriptors_ready": 2584,
+          "cut_and_next_visible_frame_262": true
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 2736
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 48
+      },
+      "name": "f0-v0-tip",
+      "frames": 50,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 49
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 40,
+          "transaction_plus_return_bridge_cycles": 1873,
+          "transaction_entry_cycles": 794607,
+          "command": 2,
+          "lengths_after": [
+            3,
+            4
+          ],
+          "girl_block_after": 1,
+          "observed_complete_frame_scanlines_near_cut": {
+            "40": 262,
+            "41": 262,
+            "42": 262,
+            "43": 262,
+            "44": 262
+          },
+          "world_before": {
+            "lengths": [
+              4,
+              4
+            ],
+            "tips": [
+              [
+                8,
+                3
+              ],
+              [
+                8,
+                6
+              ]
+            ],
+            "girl_block": 1,
+            "monster_block": [
+              1,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              3,
+              4
+            ],
+            "tips": [
+              [
+                8,
+                2
+              ],
+              [
+                8,
+                6
+              ]
+            ],
+            "girl_block": 1,
+            "monster_block": [
+              1,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 778167,
+            "end_cycles": 798079,
+            "cpu_cycles": 19912,
+            "line_equivalent_from_cycles": 262.0
+          },
+          "work_cycles_to_render_descriptors_ready": 2204,
+          "cut_and_next_visible_frame_262": true
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 2736
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 288
+      },
+      "name": "f0-v1-root",
+      "frames": 290,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 289
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 68,
+          "transaction_plus_return_bridge_cycles": 3075,
+          "transaction_entry_cycles": 1352143,
+          "command": 2,
+          "lengths_after": [
+            4,
+            0
+          ],
+          "girl_block_after": 0,
+          "observed_complete_frame_scanlines_near_cut": {
+            "68": 262,
+            "69": 262,
+            "70": 262,
+            "71": 262,
+            "72": 262
+          },
+          "world_before": {
+            "lengths": [
+              4,
+              4
+            ],
+            "tips": [
+              [
+                8,
+                3
+              ],
+              [
+                8,
+                6
+              ]
+            ],
+            "girl_block": 1,
+            "monster_block": [
+              1,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              4,
+              0
+            ],
+            "tips": [
+              [
+                8,
+                3
+              ],
+              [
+                8,
+                255
+              ]
+            ],
+            "girl_block": 0,
+            "monster_block": [
+              1,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1335703,
+            "end_cycles": 1355615,
+            "cpu_cycles": 19912,
+            "line_equivalent_from_cycles": 262.0
+          },
+          "work_cycles_to_render_descriptors_ready": 3420,
+          "cut_and_next_visible_frame_262": true
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 3420
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 60
+      },
+      "name": "f0-v1-middle",
+      "frames": 62,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 61
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 52,
+          "transaction_plus_return_bridge_cycles": 2331,
+          "transaction_entry_cycles": 1033551,
+          "command": 2,
+          "lengths_after": [
+            4,
+            2
+          ],
+          "girl_block_after": 2,
+          "observed_complete_frame_scanlines_near_cut": {
+            "52": 262,
+            "53": 262,
+            "54": 262,
+            "55": 262,
+            "56": 262
+          },
+          "world_before": {
+            "lengths": [
+              4,
+              4
+            ],
+            "tips": [
+              [
+                8,
+                3
+              ],
+              [
+                8,
+                6
+              ]
+            ],
+            "girl_block": 3,
+            "monster_block": [
+              1,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              4,
+              2
+            ],
+            "tips": [
+              [
+                8,
+                3
+              ],
+              [
+                8,
+                8
+              ]
+            ],
+            "girl_block": 2,
+            "monster_block": [
+              1,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1017111,
+            "end_cycles": 1037023,
+            "cpu_cycles": 19912,
+            "line_equivalent_from_cycles": 262.0
+          },
+          "work_cycles_to_render_descriptors_ready": 2660,
+          "cut_and_next_visible_frame_262": true
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 2736
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 52
+      },
+      "name": "f0-v1-tip",
+      "frames": 54,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 53
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 44,
+          "transaction_plus_return_bridge_cycles": 1975,
+          "transaction_entry_cycles": 874255,
+          "command": 2,
+          "lengths_after": [
+            4,
+            3
+          ],
+          "girl_block_after": 2,
+          "observed_complete_frame_scanlines_near_cut": {
+            "44": 262,
+            "45": 262,
+            "46": 262,
+            "47": 262,
+            "48": 262
+          },
+          "world_before": {
+            "lengths": [
+              4,
+              4
+            ],
+            "tips": [
+              [
+                8,
+                3
+              ],
+              [
+                8,
+                6
+              ]
+            ],
+            "girl_block": 2,
+            "monster_block": [
+              1,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              4,
+              3
+            ],
+            "tips": [
+              [
+                8,
+                3
+              ],
+              [
+                8,
+                7
+              ]
+            ],
+            "girl_block": 2,
+            "monster_block": [
+              1,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 857815,
+            "end_cycles": 877727,
+            "cpu_cycles": 19912,
+            "line_equivalent_from_cycles": 262.0
+          },
+          "work_cycles_to_render_descriptors_ready": 2280,
+          "cut_and_next_visible_frame_262": true
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 2736
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 74,
+        "20596": 1,
+        "23104": 1
+      },
+      "name": "f1-v0-root",
+      "frames": 78,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 75,
+        "271": 1,
+        "304": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 68,
+          "transaction_plus_return_bridge_cycles": 6365,
+          "transaction_entry_cycles": 1352827,
+          "command": 2,
+          "lengths_after": [
+            0,
+            10
+          ],
+          "girl_block_after": 0,
+          "observed_complete_frame_scanlines_near_cut": {
+            "68": 262,
+            "69": 304,
+            "70": 262,
+            "71": 262,
+            "72": 262
+          },
+          "world_before": {
+            "lengths": [
+              11,
+              10
+            ],
+            "tips": [
+              [
+                2,
+                4
+              ],
+              [
+                13,
+                5
+              ]
+            ],
+            "girl_block": 2,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              252,
+              16,
+              0,
+              4,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              64,
+              0,
+              0,
+              64,
+              0,
+              240,
+              192,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              0,
+              10
+            ],
+            "tips": [
+              [
+                8,
+                255
+              ],
+              [
+                13,
+                5
+              ]
+            ],
+            "girl_block": 0,
+            "monster_block": [
+              0,
+              1
+            ],
+            "bitmap": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64,
+              0,
+              0,
+              64,
+              0,
+              240,
+              192,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1336387,
+            "end_cycles": 1359491,
+            "cpu_cycles": 23104,
+            "line_equivalent_from_cycles": 304.0
+          },
+          "work_cycles_to_render_descriptors_ready": 6688,
+          "cut_and_next_visible_frame_262": false
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 6688
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 62,
+        "20596": 1,
+        "20976": 1
+      },
+      "name": "f1-v0-middle",
+      "frames": 66,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 63,
+        "271": 1,
+        "276": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 56,
+          "transaction_plus_return_bridge_cycles": 4206,
+          "transaction_entry_cycles": 1113883,
+          "command": 2,
+          "lengths_after": [
+            5,
+            10
+          ],
+          "girl_block_after": 8,
+          "observed_complete_frame_scanlines_near_cut": {
+            "56": 262,
+            "57": 276,
+            "58": 262,
+            "59": 262,
+            "60": 262
+          },
+          "world_before": {
+            "lengths": [
+              11,
+              10
+            ],
+            "tips": [
+              [
+                2,
+                4
+              ],
+              [
+                13,
+                5
+              ]
+            ],
+            "girl_block": 12,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              252,
+              16,
+              0,
+              4,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              64,
+              0,
+              0,
+              64,
+              0,
+              240,
+              192,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              5,
+              10
+            ],
+            "tips": [
+              [
+                6,
+                2
+              ],
+              [
+                13,
+                5
+              ]
+            ],
+            "girl_block": 8,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              192,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64,
+              0,
+              0,
+              64,
+              0,
+              240,
+              192,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1097443,
+            "end_cycles": 1118419,
+            "cpu_cycles": 20976,
+            "line_equivalent_from_cycles": 276.0
+          },
+          "work_cycles_to_render_descriptors_ready": 4560,
+          "cut_and_next_visible_frame_262": false
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 4560
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 59,
+        "20596": 1
+      },
+      "name": "f1-v0-tip",
+      "frames": 62,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 60,
+        "271": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 52,
+          "transaction_plus_return_bridge_cycles": 1476,
+          "transaction_entry_cycles": 1034235,
+          "command": 2,
+          "lengths_after": [
+            10,
+            10
+          ],
+          "girl_block_after": 1,
+          "observed_complete_frame_scanlines_near_cut": {
+            "52": 262,
+            "53": 262,
+            "54": 262,
+            "55": 262,
+            "56": 262
+          },
+          "world_before": {
+            "lengths": [
+              11,
+              10
+            ],
+            "tips": [
+              [
+                2,
+                4
+              ],
+              [
+                13,
+                5
+              ]
+            ],
+            "girl_block": 1,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              252,
+              16,
+              0,
+              4,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              64,
+              0,
+              0,
+              64,
+              0,
+              240,
+              192,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              10,
+              10
+            ],
+            "tips": [
+              [
+                2,
+                3
+              ],
+              [
+                13,
+                5
+              ]
+            ],
+            "girl_block": 1,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              252,
+              16,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64,
+              0,
+              0,
+              64,
+              0,
+              240,
+              192,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1017795,
+            "end_cycles": 1037707,
+            "cpu_cycles": 19912,
+            "line_equivalent_from_cycles": 262.0
+          },
+          "work_cycles_to_render_descriptors_ready": 1824,
+          "cut_and_next_visible_frame_262": true
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 4180
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 78,
+        "20596": 1,
+        "22420": 1
+      },
+      "name": "f1-v1-root",
+      "frames": 82,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 79,
+        "271": 1,
+        "295": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 72,
+          "transaction_plus_return_bridge_cycles": 5645,
+          "transaction_entry_cycles": 1432475,
+          "command": 2,
+          "lengths_after": [
+            11,
+            0
+          ],
+          "girl_block_after": 0,
+          "observed_complete_frame_scanlines_near_cut": {
+            "72": 262,
+            "73": 295,
+            "74": 262,
+            "75": 262,
+            "76": 262
+          },
+          "world_before": {
+            "lengths": [
+              11,
+              10
+            ],
+            "tips": [
+              [
+                2,
+                4
+              ],
+              [
+                13,
+                5
+              ]
+            ],
+            "girl_block": 1,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              252,
+              16,
+              0,
+              4,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              64,
+              0,
+              0,
+              64,
+              0,
+              240,
+              192,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              11,
+              0
+            ],
+            "tips": [
+              [
+                2,
+                4
+              ],
+              [
+                8,
+                255
+              ]
+            ],
+            "girl_block": 0,
+            "monster_block": [
+              1,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              252,
+              16,
+              0,
+              4,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1416035,
+            "end_cycles": 1438455,
+            "cpu_cycles": 22420,
+            "line_equivalent_from_cycles": 295.0
+          },
+          "work_cycles_to_render_descriptors_ready": 6004,
+          "cut_and_next_visible_frame_262": false
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 6004
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 74,
+        "20596": 1,
+        "20216": 1
+      },
+      "name": "f1-v1-middle",
+      "frames": 78,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 75,
+        "271": 1,
+        "266": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 68,
+          "transaction_plus_return_bridge_cycles": 3477,
+          "transaction_entry_cycles": 1352827,
+          "command": 2,
+          "lengths_after": [
+            11,
+            5
+          ],
+          "girl_block_after": 4,
+          "observed_complete_frame_scanlines_near_cut": {
+            "68": 262,
+            "69": 266,
+            "70": 262,
+            "71": 262,
+            "72": 262
+          },
+          "world_before": {
+            "lengths": [
+              11,
+              10
+            ],
+            "tips": [
+              [
+                2,
+                4
+              ],
+              [
+                13,
+                5
+              ]
+            ],
+            "girl_block": 12,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              252,
+              16,
+              0,
+              4,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              64,
+              0,
+              0,
+              64,
+              0,
+              240,
+              192,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              11,
+              5
+            ],
+            "tips": [
+              [
+                2,
+                4
+              ],
+              [
+                10,
+                7
+              ]
+            ],
+            "girl_block": 4,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              252,
+              16,
+              0,
+              4,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              112,
+              0,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1336387,
+            "end_cycles": 1356603,
+            "cpu_cycles": 20216,
+            "line_equivalent_from_cycles": 266.0
+          },
+          "work_cycles_to_render_descriptors_ready": 3800,
+          "cut_and_next_visible_frame_262": false
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 4180
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 67,
+        "20596": 1
+      },
+      "name": "f1-v1-tip",
+      "frames": 70,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 68,
+        "271": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 60,
+          "transaction_plus_return_bridge_cycles": 1344,
+          "transaction_entry_cycles": 1193531,
+          "command": 2,
+          "lengths_after": [
+            11,
+            9
+          ],
+          "girl_block_after": 2,
+          "observed_complete_frame_scanlines_near_cut": {
+            "60": 262,
+            "61": 262,
+            "62": 262,
+            "63": 262,
+            "64": 262
+          },
+          "world_before": {
+            "lengths": [
+              11,
+              10
+            ],
+            "tips": [
+              [
+                2,
+                4
+              ],
+              [
+                13,
+                5
+              ]
+            ],
+            "girl_block": 2,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              252,
+              16,
+              0,
+              4,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              64,
+              0,
+              0,
+              64,
+              0,
+              240,
+              192,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              11,
+              9
+            ],
+            "tips": [
+              [
+                2,
+                4
+              ],
+              [
+                13,
+                6
+              ]
+            ],
+            "girl_block": 2,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              16,
+              0,
+              252,
+              16,
+              0,
+              4,
+              0,
+              0,
+              4,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              64,
+              0,
+              240,
+              192,
+              0,
+              16,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1177091,
+            "end_cycles": 1197003,
+            "cpu_cycles": 19912,
+            "line_equivalent_from_cycles": 262.0
+          },
+          "work_cycles_to_render_descriptors_ready": 1672,
+          "cut_and_next_visible_frame_262": true
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 4180
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 75,
+        "20596": 1,
+        "27436": 1,
+        "36024": 1
+      },
+      "name": "f2-v0-root",
+      "frames": 82,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 76,
+        "271": 1,
+        "310": 2,
+        "51": 1,
+        "164": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 72,
+          "transaction_plus_return_bridge_cycles": 19251,
+          "transaction_entry_cycles": 1420087,
+          "command": 2,
+          "lengths_after": [
+            0,
+            39
+          ],
+          "girl_block_after": 0,
+          "observed_complete_frame_scanlines_near_cut": {
+            "72": 262,
+            "73": 310,
+            "74": 164,
+            "75": 262,
+            "76": 262
+          },
+          "world_before": {
+            "lengths": [
+              39,
+              39
+            ],
+            "tips": [
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                5
+              ]
+            ],
+            "girl_block": 4,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              255,
+              16,
+              0,
+              1,
+              0,
+              0,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              1,
+              0,
+              0,
+              255,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              0,
+              39
+            ],
+            "tips": [
+              [
+                8,
+                255
+              ],
+              [
+                0,
+                5
+              ]
+            ],
+            "girl_block": 0,
+            "monster_block": [
+              0,
+              1
+            ],
+            "bitmap": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              1,
+              0,
+              0,
+              255,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1403647,
+            "end_cycles": 1439671,
+            "cpu_cycles": 36024,
+            "line_equivalent_from_cycles": 474.0
+          },
+          "work_cycles_to_render_descriptors_ready": 19608,
+          "cut_and_next_visible_frame_262": false
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 19608
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 63,
+        "20596": 1,
+        "27436": 1,
+        "27360": 1
+      },
+      "name": "f2-v0-middle",
+      "frames": 70,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 64,
+        "271": 1,
+        "310": 2,
+        "51": 1,
+        "50": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 60,
+          "transaction_plus_return_bridge_cycles": 10638,
+          "transaction_entry_cycles": 1181143,
+          "command": 2,
+          "lengths_after": [
+            19,
+            39
+          ],
+          "girl_block_after": 4,
+          "observed_complete_frame_scanlines_near_cut": {
+            "60": 262,
+            "61": 310,
+            "62": 50,
+            "63": 262,
+            "64": 262
+          },
+          "world_before": {
+            "lengths": [
+              39,
+              39
+            ],
+            "tips": [
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                5
+              ]
+            ],
+            "girl_block": 12,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              255,
+              16,
+              0,
+              1,
+              0,
+              0,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              1,
+              0,
+              0,
+              255,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              19,
+              39
+            ],
+            "tips": [
+              [
+                8,
+                2
+              ],
+              [
+                0,
+                5
+              ]
+            ],
+            "girl_block": 4,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              255,
+              16,
+              0,
+              1,
+              0,
+              0,
+              255,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              1,
+              0,
+              0,
+              255,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1164703,
+            "end_cycles": 1192063,
+            "cpu_cycles": 27360,
+            "line_equivalent_from_cycles": 360.0
+          },
+          "work_cycles_to_render_descriptors_ready": 10944,
+          "cut_and_next_visible_frame_262": false
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 11020
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 69,
+        "20596": 1,
+        "27436": 1
+      },
+      "name": "f2-v0-tip",
+      "frames": 74,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 70,
+        "271": 1,
+        "310": 1,
+        "51": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 64,
+          "transaction_plus_return_bridge_cycles": 1512,
+          "transaction_entry_cycles": 1260791,
+          "command": 2,
+          "lengths_after": [
+            38,
+            39
+          ],
+          "girl_block_after": 8,
+          "observed_complete_frame_scanlines_near_cut": {
+            "64": 262,
+            "65": 262,
+            "66": 262,
+            "67": 262,
+            "68": 262
+          },
+          "world_before": {
+            "lengths": [
+              39,
+              39
+            ],
+            "tips": [
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                5
+              ]
+            ],
+            "girl_block": 8,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              255,
+              16,
+              0,
+              1,
+              0,
+              0,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              1,
+              0,
+              0,
+              255,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              38,
+              39
+            ],
+            "tips": [
+              [
+                1,
+                4
+              ],
+              [
+                0,
+                5
+              ]
+            ],
+            "girl_block": 8,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              255,
+              16,
+              0,
+              1,
+              0,
+              0,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              254,
+              240,
+              192,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              1,
+              0,
+              0,
+              255,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1244351,
+            "end_cycles": 1264263,
+            "cpu_cycles": 19912,
+            "line_equivalent_from_cycles": 262.0
+          },
+          "work_cycles_to_render_descriptors_ready": 1824,
+          "cut_and_next_visible_frame_262": true
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 11020
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 79,
+        "20596": 1,
+        "27436": 1,
+        "36252": 1
+      },
+      "name": "f2-v1-root",
+      "frames": 86,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 80,
+        "271": 1,
+        "310": 2,
+        "51": 1,
+        "167": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 76,
+          "transaction_plus_return_bridge_cycles": 19516,
+          "transaction_entry_cycles": 1499735,
+          "command": 2,
+          "lengths_after": [
+            39,
+            0
+          ],
+          "girl_block_after": 0,
+          "observed_complete_frame_scanlines_near_cut": {
+            "76": 262,
+            "77": 310,
+            "78": 167,
+            "79": 262,
+            "80": 262
+          },
+          "world_before": {
+            "lengths": [
+              39,
+              39
+            ],
+            "tips": [
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                5
+              ]
+            ],
+            "girl_block": 4,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              255,
+              16,
+              0,
+              1,
+              0,
+              0,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              1,
+              0,
+              0,
+              255,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              39,
+              0
+            ],
+            "tips": [
+              [
+                0,
+                4
+              ],
+              [
+                8,
+                255
+              ]
+            ],
+            "girl_block": 0,
+            "monster_block": [
+              1,
+              0
+            ],
+            "bitmap": [
+              255,
+              16,
+              0,
+              1,
+              0,
+              0,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1483295,
+            "end_cycles": 1519547,
+            "cpu_cycles": 36252,
+            "line_equivalent_from_cycles": 477.0
+          },
+          "work_cycles_to_render_descriptors_ready": 19836,
+          "cut_and_next_visible_frame_262": false
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 19836
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 67,
+        "20596": 1,
+        "27436": 1,
+        "27588": 1
+      },
+      "name": "f2-v1-middle",
+      "frames": 74,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 68,
+        "271": 1,
+        "310": 2,
+        "51": 1,
+        "53": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 64,
+          "transaction_plus_return_bridge_cycles": 10837,
+          "transaction_entry_cycles": 1260791,
+          "command": 2,
+          "lengths_after": [
+            39,
+            19
+          ],
+          "girl_block_after": 4,
+          "observed_complete_frame_scanlines_near_cut": {
+            "64": 262,
+            "65": 310,
+            "66": 53,
+            "67": 262,
+            "68": 262
+          },
+          "world_before": {
+            "lengths": [
+              39,
+              39
+            ],
+            "tips": [
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                5
+              ]
+            ],
+            "girl_block": 12,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              255,
+              16,
+              0,
+              1,
+              0,
+              0,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              1,
+              0,
+              0,
+              255,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              39,
+              19
+            ],
+            "tips": [
+              [
+                0,
+                4
+              ],
+              [
+                8,
+                7
+              ]
+            ],
+            "girl_block": 4,
+            "monster_block": [
+              1,
+              0
+            ],
+            "bitmap": [
+              255,
+              16,
+              0,
+              1,
+              0,
+              0,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              255,
+              16,
+              0,
+              1,
+              0,
+              0,
+              255,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1244351,
+            "end_cycles": 1271939,
+            "cpu_cycles": 27588,
+            "line_equivalent_from_cycles": 363.0
+          },
+          "work_cycles_to_render_descriptors_ready": 11172,
+          "cut_and_next_visible_frame_262": false
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 11172
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 73,
+        "20596": 1,
+        "27436": 1
+      },
+      "name": "f2-v1-tip",
+      "frames": 78,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 74,
+        "271": 1,
+        "310": 1,
+        "51": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 68,
+          "transaction_plus_return_bridge_cycles": 1507,
+          "transaction_entry_cycles": 1340439,
+          "command": 2,
+          "lengths_after": [
+            39,
+            38
+          ],
+          "girl_block_after": 8,
+          "observed_complete_frame_scanlines_near_cut": {
+            "68": 262,
+            "69": 262,
+            "70": 262,
+            "71": 262,
+            "72": 262
+          },
+          "world_before": {
+            "lengths": [
+              39,
+              39
+            ],
+            "tips": [
+              [
+                0,
+                4
+              ],
+              [
+                0,
+                5
+              ]
+            ],
+            "girl_block": 8,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              255,
+              16,
+              0,
+              1,
+              0,
+              0,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              1,
+              0,
+              0,
+              255,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              39,
+              38
+            ],
+            "tips": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                5
+              ]
+            ],
+            "girl_block": 8,
+            "monster_block": [
+              1,
+              1
+            ],
+            "bitmap": [
+              255,
+              16,
+              0,
+              1,
+              0,
+              0,
+              255,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              254,
+              240,
+              192,
+              0,
+              0,
+              64,
+              255,
+              240,
+              192,
+              1,
+              0,
+              0,
+              255,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1323999,
+            "end_cycles": 1343911,
+            "cpu_cycles": 19912,
+            "line_equivalent_from_cycles": 262.0
+          },
+          "work_cycles_to_render_descriptors_ready": 1824,
+          "cut_and_next_visible_frame_262": true
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 11020
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 85,
+        "20596": 1,
+        "27436": 1
+      },
+      "name": "f4-v0-root",
+      "frames": 90,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 86,
+        "271": 1,
+        "310": 1,
+        "51": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 80,
+          "transaction_plus_return_bridge_cycles": 2142,
+          "transaction_entry_cycles": 1579383,
+          "command": 2,
+          "lengths_after": [
+            0,
+            1
+          ],
+          "girl_block_after": 0,
+          "observed_complete_frame_scanlines_near_cut": {
+            "80": 262,
+            "81": 262,
+            "82": 262,
+            "83": 262,
+            "84": 262
+          },
+          "world_before": {
+            "lengths": [
+              1,
+              1
+            ],
+            "tips": [
+              [
+                8,
+                0
+              ],
+              [
+                8,
+                9
+              ]
+            ],
+            "girl_block": 0,
+            "monster_block": [
+              0,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              0,
+              1
+            ],
+            "tips": [
+              [
+                8,
+                255
+              ],
+              [
+                8,
+                9
+              ]
+            ],
+            "girl_block": 0,
+            "monster_block": [
+              0,
+              0
+            ],
+            "bitmap": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1562943,
+            "end_cycles": 1582855,
+            "cpu_cycles": 19912,
+            "line_equivalent_from_cycles": 262.0
+          },
+          "work_cycles_to_render_descriptors_ready": 2432,
+          "cut_and_next_visible_frame_262": true
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 11020
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 89,
+        "20596": 1,
+        "27436": 1
+      },
+      "name": "f4-v1-root",
+      "frames": 94,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 90,
+        "271": 1,
+        "310": 1,
+        "51": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 84,
+          "transaction_plus_return_bridge_cycles": 2152,
+          "transaction_entry_cycles": 1659031,
+          "command": 2,
+          "lengths_after": [
+            1,
+            0
+          ],
+          "girl_block_after": 0,
+          "observed_complete_frame_scanlines_near_cut": {
+            "84": 262,
+            "85": 262,
+            "86": 262,
+            "87": 262,
+            "88": 262
+          },
+          "world_before": {
+            "lengths": [
+              1,
+              1
+            ],
+            "tips": [
+              [
+                8,
+                0
+              ],
+              [
+                8,
+                9
+              ]
+            ],
+            "girl_block": 0,
+            "monster_block": [
+              0,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              16,
+              0
+            ]
+          },
+          "world_after": {
+            "lengths": [
+              1,
+              0
+            ],
+            "tips": [
+              [
+                8,
+                0
+              ],
+              [
+                8,
+                255
+              ]
+            ],
+            "girl_block": 0,
+            "monster_block": [
+              0,
+              0
+            ],
+            "bitmap": [
+              0,
+              16,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "rom_loop_period_containing_cut": {
+            "start_cycles": 1642591,
+            "end_cycles": 1662503,
+            "cpu_cycles": 19912,
+            "line_equivalent_from_cycles": 262.0
+          },
+          "work_cycles_to_render_descriptors_ready": 2508,
+          "cut_and_next_visible_frame_262": true
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 11020
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 72
+      },
+      "name": "miss",
+      "frames": 74,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 73
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 64,
+          "transaction_plus_return_bridge_cycles": 828,
+          "transaction_entry_cycles": 1272495,
+          "command": 2,
+          "lengths_after": [
+            4,
+            4
+          ],
+          "girl_block_after": 0
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 2736
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 294
+      },
+      "name": "two-cuts",
+      "frames": 296,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 295
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 48,
+          "transaction_plus_return_bridge_cycles": 2273,
+          "transaction_entry_cycles": 953903,
+          "command": 2,
+          "lengths_after": [
+            2,
+            4
+          ],
+          "girl_block_after": 1
+        },
+        {
+          "input_frame": 114,
+          "transaction_plus_return_bridge_cycles": 2476,
+          "transaction_entry_cycles": 2268095,
+          "command": 2,
+          "lengths_after": [
+            2,
+            2
+          ],
+          "girl_block_after": 2
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 2812
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 116
+      },
+      "name": "collision",
+      "frames": 118,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 117
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 80,
+          "transaction_plus_return_bridge_cycles": 2273,
+          "transaction_entry_cycles": 1591087,
+          "command": 2,
+          "lengths_after": [
+            2,
+            4
+          ],
+          "girl_block_after": 1
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 2736
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 72
+      },
+      "name": "hold-fire",
+      "frames": 74,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 73
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 48,
+          "transaction_plus_return_bridge_cycles": 2273,
+          "transaction_entry_cycles": 953903,
+          "command": 2,
+          "lengths_after": [
+            2,
+            4
+          ],
+          "girl_block_after": 1
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 2736
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 74
+      },
+      "name": "game-reset",
+      "frames": 76,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 75
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [
+        {
+          "input_frame": 48,
+          "transaction_plus_return_bridge_cycles": 2273,
+          "transaction_entry_cycles": 953903,
+          "command": 2,
+          "lengths_after": [
+            2,
+            4
+          ],
+          "girl_block_after": 1
+        }
+      ],
+      "max_work_cycles_to_descriptors_ready": 2736
+    },
+    {
+      "rom_loop_period_cycles_histogram_excluding_first_interval": {
+        "19912": 291,
+        "20596": 1,
+        "27436": 1
+      },
+      "name": "empty-regrow",
+      "frames": 296,
+      "complete_frame_scanline_histogram_excluding_power_on_fragment": {
+        "262": 292,
+        "271": 1,
+        "310": 1,
+        "51": 1
+      },
+      "max_native_stack_bytes": 10,
+      "input_events": [],
+      "max_work_cycles_to_descriptors_ready": 11020
+    }
+  ]
+}

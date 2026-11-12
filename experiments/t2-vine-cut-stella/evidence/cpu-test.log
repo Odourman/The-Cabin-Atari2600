@@ -1,0 +1,9 @@
+{
+  "rom_sha256": "6811ced1b4f1ff140f61e6cb801117f00b3ba2a0bedb32e273330fe1d0322cc3",
+  "scope": "Actual bank2 assembler, mirrored stack; py65 has no TIA/timer model. Fixtures injected by ROM loader; no game-reachability claim.",
+  "all_cases_passed": true,
+  "cut_cases": 109,
+  "max_transaction_cycles": 19454,
+  "max_observed_stack_bytes_including_outer_caller": 8,
+  "stack_reserved_bytes": 20
+}

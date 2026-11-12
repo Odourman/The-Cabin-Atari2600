@@ -1,0 +1,68 @@
+{
+  "command": [
+    "/workspace/cabin-cut-20261112/stella-observer/stella",
+    "-basedir",
+    "/workspace/cabin-cut-20261112/delivery/experiments/t2-vine-cut-stella/evidence/stella-sdl-normal/config",
+    "-video",
+    "software",
+    "-turbo",
+    "0",
+    "-speed",
+    "100",
+    "-vsync",
+    "0",
+    "-autopause",
+    "0",
+    "-fullscreen",
+    "0",
+    "-plr.ramrandom",
+    "0",
+    "-dev.settings",
+    "0",
+    "-bs",
+    "F6",
+    "-format",
+    "NTSC",
+    "-vcenter",
+    "8",
+    "-audio.enabled",
+    "0",
+    "/workspace/cabin-cut-20261112/delivery/experiments/t2-vine-cut-stella/build/TheCabin_NTSC_F6.bin"
+  ],
+  "exit_code": 0,
+  "rom_sha256": "6811ced1b4f1ff140f61e6cb801117f00b3ba2a0bedb32e273330fe1d0322cc3",
+  "stella_sha256": "a053290c81902e2c3474d63b414121ced59ff033195e3beb8a154afc8d6dc5d6",
+  "env": {
+    "SDL_VIDEODRIVER": "dummy",
+    "SDL_AUDIODRIVER": "dummy",
+    "LD_LIBRARY_PATH": "/workspace/toolchain/root/usr/lib/x86_64-linux-gnu",
+    "CABINCUT_INPUT": "/workspace/cabin-cut-20261112/delivery/experiments/t2-vine-cut-stella/evidence/stella-sdl-normal/inputs.txt",
+    "CABINCUT_PIXELS": "/workspace/cabin-cut-20261112/delivery/experiments/t2-vine-cut-stella/evidence/stella-sdl-normal/pixels",
+    "CABINCUT_SURFACE": "/workspace/cabin-cut-20261112/delivery/experiments/t2-vine-cut-stella/evidence/stella-sdl-normal/pixels",
+    "CABINCUT_STOP": "258",
+    "CABINCUT_TRACE": "/workspace/cabin-cut-20261112/delivery/experiments/t2-vine-cut-stella/evidence/stella/trace-points.txt"
+  },
+  "correlations": [
+    {
+      "render_call_frame": 101,
+      "source_completed_frame": 100,
+      "requested_frame": 148,
+      "tia_source_sha256": "c46f362ce3af4903d98c86a13fc745be2e92ce431f20dfe69d98dae7237da426",
+      "submitted_texture_source_sha256": "c46f362ce3af4903d98c86a13fc745be2e92ce431f20dfe69d98dae7237da426",
+      "source_bytes_identical": true,
+      "surface_ppm_sha256": "dff90871bf8619ed3fb82a234f0f0f15f59e6b15d616a37125db217893c0c872",
+      "note": "Pixel identity chooses source frame; render counter is not assumed equal to completed-frame counter."
+    },
+    {
+      "render_call_frame": 151,
+      "source_completed_frame": 150,
+      "requested_frame": 152,
+      "tia_source_sha256": "762a72c0dd2c1d17ba42aae3c2a12c639b7e58a0d0035018f325a683ceb5a20a",
+      "submitted_texture_source_sha256": "762a72c0dd2c1d17ba42aae3c2a12c639b7e58a0d0035018f325a683ceb5a20a",
+      "source_bytes_identical": true,
+      "surface_ppm_sha256": "5920d1c1b7fffa69e3173ba70bf3b9da1f1c9f18d5b99b77332ca9486ace0203",
+      "note": "Pixel identity chooses source frame; render counter is not assumed equal to completed-frame counter."
+    }
+  ],
+  "scope": "Normal speed SDL software rendering, dummy video backend. Copies of submitted surface, not a desktop screenshot."
+}

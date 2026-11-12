@@ -1,0 +1,40 @@
+{
+  "command": [
+    "/workspace/cabin-cut-20261112/stella-observer/stella",
+    "-basedir",
+    "/workspace/cabin-cut-20261112/delivery/experiments/t2-vine-cut-stella/evidence/historical-stella/config",
+    "-video",
+    "software",
+    "-turbo",
+    "1",
+    "-vsync",
+    "0",
+    "-autopause",
+    "0",
+    "-plr.ramrandom",
+    "0",
+    "-dev.settings",
+    "0",
+    "-bs",
+    "F6",
+    "-format",
+    "NTSC",
+    "-audio.enabled",
+    "0",
+    "/workspace/cabin-cut-20261112/delivery/experiments/t2-vine-cut-stella/build/TheCabin_Historical_Reference_NTSC_F6.bin"
+  ],
+  "declared_env": {
+    "SDL_VIDEODRIVER": "dummy",
+    "SDL_AUDIODRIVER": "dummy",
+    "LD_LIBRARY_PATH": "/workspace/toolchain/root/usr/lib/x86_64-linux-gnu",
+    "CABINCUT_INPUT": "/workspace/cabin-cut-20261112/delivery/experiments/t2-vine-cut-stella/evidence/historical-stella/inputs.txt",
+    "CABINCUT_STOP": "60"
+  },
+  "exit_code": 0,
+  "scope": "60-frame neutral-input historical ROM smoke, not comprehensive gameplay test.",
+  "rom_sha256": "23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5",
+  "scanline_histogram": {
+    "31": 1,
+    "262": 59
+  }
+}

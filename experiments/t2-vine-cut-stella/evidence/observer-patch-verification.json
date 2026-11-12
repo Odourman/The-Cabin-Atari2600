@@ -1,0 +1,30 @@
+{
+  "base": "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94",
+  "clean_application_and_exact_source_comparison": true,
+  "files": [
+    {
+      "path": "src/emucore/Control.cxx",
+      "patched_sha256": "021f29f9c8edea8e55d4047305d39f59384aa9d89fc73aa4472c8226149352e6"
+    },
+    {
+      "path": "src/emucore/M6502.cxx",
+      "patched_sha256": "651c73033c25a6ef5c6281530d2249a453152fa0577755c2ed2af58b5cde045e"
+    },
+    {
+      "path": "src/emucore/Switches.cxx",
+      "patched_sha256": "7d87fa635f3508358f5ebaf1fb8b78ae8fa9a94b8abd04b3dcd48765c0af7aba"
+    },
+    {
+      "path": "src/emucore/Switches.hxx",
+      "patched_sha256": "a0ba2b15789d0ac4fe4e6b5f4083675fdb3e153304e44a2cbc15d6764e24b3e2"
+    },
+    {
+      "path": "src/emucore/tia/TIA.cxx",
+      "patched_sha256": "1f5bb36bfcdb431d87d109eae4fbb770d8a551275ce702256cb357fe09b018f3"
+    },
+    {
+      "path": "src/emucore/TIASurface.cxx",
+      "patched_sha256": "f724d4a880e8dd51507bfc3b36dbd43c2265b820ac636fb40afa1a281ea770c4"
+    }
+  ]
+}

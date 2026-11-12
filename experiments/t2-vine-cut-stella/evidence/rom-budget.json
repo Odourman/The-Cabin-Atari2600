@@ -1,0 +1,22 @@
+[
+  {
+    "bank": 0,
+    "code_end": 64136,
+    "tail_bytes_before_FF80": 1272
+  },
+  {
+    "bank": 1,
+    "code_end": 65280,
+    "tail_bytes_before_FF80": 128
+  },
+  {
+    "bank": 2,
+    "code_end": 64773,
+    "tail_bytes_before_FF80": 635
+  },
+  {
+    "bank": 3,
+    "code_end": 65280,
+    "tail_bytes_before_FF80": 128
+  }
+]
