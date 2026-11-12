@@ -1,0 +1,287 @@
+{
+  "code_bytes": 83,
+  "results": [
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "cases": 67,
+      "options": [
+        {
+          "size": 8,
+          "form": "sparse",
+          "stored_bytes": 78,
+          "checkpoints": 8,
+          "blocks": 10,
+          "max_cycles": 1937,
+          "within": 67,
+          "min_headroom": 47
+        },
+        {
+          "size": 8,
+          "form": "min_bytes",
+          "stored_bytes": 70,
+          "checkpoints": 8,
+          "blocks": 10,
+          "max_cycles": 4022,
+          "within": 35,
+          "min_headroom": -2038
+        },
+        {
+          "size": 16,
+          "form": "sparse",
+          "stored_bytes": 66,
+          "checkpoints": 4,
+          "blocks": 6,
+          "max_cycles": 1822,
+          "within": 67,
+          "min_headroom": 162
+        },
+        {
+          "size": 16,
+          "form": "min_bytes",
+          "stored_bytes": 52,
+          "checkpoints": 4,
+          "blocks": 6,
+          "max_cycles": 3271,
+          "within": 37,
+          "min_headroom": -1287
+        },
+        {
+          "size": 24,
+          "form": "sparse",
+          "stored_bytes": 66,
+          "checkpoints": 2,
+          "blocks": 4,
+          "max_cycles": 1837,
+          "within": 67,
+          "min_headroom": 147
+        },
+        {
+          "size": 24,
+          "form": "min_bytes",
+          "stored_bytes": 46,
+          "checkpoints": 2,
+          "blocks": 4,
+          "max_cycles": 2667,
+          "within": 48,
+          "min_headroom": -683
+        },
+        {
+          "size": 32,
+          "form": "sparse",
+          "stored_bytes": 61,
+          "checkpoints": 1,
+          "blocks": 3,
+          "max_cycles": 1756,
+          "within": 67,
+          "min_headroom": 228
+        },
+        {
+          "size": 32,
+          "form": "min_bytes",
+          "stored_bytes": 42,
+          "checkpoints": 1,
+          "blocks": 3,
+          "max_cycles": 2603,
+          "within": 38,
+          "min_headroom": -619
+        },
+        {
+          "form": "merged",
+          "max_cycles": 1643,
+          "within": 67
+        }
+      ]
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "cases": 62,
+      "options": [
+        {
+          "size": 8,
+          "form": "sparse",
+          "stored_bytes": 76,
+          "checkpoints": 7,
+          "blocks": 8,
+          "max_cycles": 2258,
+          "within": 44,
+          "min_headroom": -274
+        },
+        {
+          "size": 8,
+          "form": "min_bytes",
+          "stored_bytes": 66,
+          "checkpoints": 7,
+          "blocks": 8,
+          "max_cycles": 5394,
+          "within": 17,
+          "min_headroom": -3410
+        },
+        {
+          "size": 16,
+          "form": "sparse",
+          "stored_bytes": 66,
+          "checkpoints": 3,
+          "blocks": 4,
+          "max_cycles": 2113,
+          "within": 51,
+          "min_headroom": -129
+        },
+        {
+          "size": 16,
+          "form": "min_bytes",
+          "stored_bytes": 48,
+          "checkpoints": 3,
+          "blocks": 4,
+          "max_cycles": 4041,
+          "within": 17,
+          "min_headroom": -2057
+        },
+        {
+          "size": 24,
+          "form": "sparse",
+          "stored_bytes": 67,
+          "checkpoints": 2,
+          "blocks": 3,
+          "max_cycles": 2128,
+          "within": 50,
+          "min_headroom": -144
+        },
+        {
+          "size": 24,
+          "form": "min_bytes",
+          "stored_bytes": 45,
+          "checkpoints": 2,
+          "blocks": 3,
+          "max_cycles": 3492,
+          "within": 17,
+          "min_headroom": -1508
+        },
+        {
+          "size": 32,
+          "form": "sparse",
+          "stored_bytes": 62,
+          "checkpoints": 1,
+          "blocks": 2,
+          "max_cycles": 2047,
+          "within": 57,
+          "min_headroom": -63
+        },
+        {
+          "size": 32,
+          "form": "min_bytes",
+          "stored_bytes": 39,
+          "checkpoints": 1,
+          "blocks": 2,
+          "max_cycles": 2843,
+          "within": 30,
+          "min_headroom": -859
+        },
+        {
+          "form": "merged",
+          "max_cycles": 1902,
+          "within": 62
+        }
+      ]
+    },
+    {
+      "lengths": [
+        28,
+        35
+      ],
+      "cases": 63,
+      "options": [
+        {
+          "size": 8,
+          "form": "sparse",
+          "stored_bytes": 83,
+          "checkpoints": 7,
+          "blocks": 9,
+          "max_cycles": 1845,
+          "within": 63,
+          "min_headroom": 139
+        },
+        {
+          "size": 8,
+          "form": "min_bytes",
+          "stored_bytes": 71,
+          "checkpoints": 7,
+          "blocks": 9,
+          "max_cycles": 3198,
+          "within": 37,
+          "min_headroom": -1214
+        },
+        {
+          "size": 16,
+          "form": "sparse",
+          "stored_bytes": 77,
+          "checkpoints": 3,
+          "blocks": 5,
+          "max_cycles": 1811,
+          "within": 63,
+          "min_headroom": 173
+        },
+        {
+          "size": 16,
+          "form": "min_bytes",
+          "stored_bytes": 55,
+          "checkpoints": 3,
+          "blocks": 5,
+          "max_cycles": 2743,
+          "within": 40,
+          "min_headroom": -759
+        },
+        {
+          "size": 24,
+          "form": "sparse",
+          "stored_bytes": 74,
+          "checkpoints": 2,
+          "blocks": 4,
+          "max_cycles": 1794,
+          "within": 63,
+          "min_headroom": 190
+        },
+        {
+          "size": 24,
+          "form": "min_bytes",
+          "stored_bytes": 51,
+          "checkpoints": 2,
+          "blocks": 4,
+          "max_cycles": 2709,
+          "within": 45,
+          "min_headroom": -725
+        },
+        {
+          "size": 32,
+          "form": "sparse",
+          "stored_bytes": 71,
+          "checkpoints": 1,
+          "blocks": 3,
+          "max_cycles": 1762,
+          "within": 63,
+          "min_headroom": 222
+        },
+        {
+          "size": 32,
+          "form": "min_bytes",
+          "stored_bytes": 45,
+          "checkpoints": 1,
+          "blocks": 3,
+          "max_cycles": 2109,
+          "within": 55,
+          "min_headroom": -125
+        },
+        {
+          "form": "merged",
+          "max_cycles": 1745,
+          "within": 63
+        }
+      ]
+    }
+  ]
+}
