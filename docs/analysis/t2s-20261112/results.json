@@ -1,0 +1,1760 @@
+{
+  "code_bytes": {
+    "prefix": 270,
+    "suffix": 223
+  },
+  "results": [
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "rows": [
+        {
+          "owner": 0,
+          "depth": 0,
+          "cache": 844,
+          "prefix": 1152,
+          "suffix": 3222,
+          "best": 1152,
+          "distance_choice": 1152
+        },
+        {
+          "owner": 0,
+          "depth": 1,
+          "cache": 991,
+          "prefix": 1451,
+          "suffix": 3251,
+          "best": 1451,
+          "distance_choice": 1451
+        },
+        {
+          "owner": 0,
+          "depth": 2,
+          "cache": 1037,
+          "prefix": 1553,
+          "suffix": 3271,
+          "best": 1553,
+          "distance_choice": 1553
+        },
+        {
+          "owner": 0,
+          "depth": 3,
+          "cache": 935,
+          "prefix": 1537,
+          "suffix": 3060,
+          "best": 1537,
+          "distance_choice": 1537
+        },
+        {
+          "owner": 0,
+          "depth": 4,
+          "cache": 1031,
+          "prefix": 1729,
+          "suffix": 3158,
+          "best": 1729,
+          "distance_choice": 1729
+        },
+        {
+          "owner": 0,
+          "depth": 5,
+          "cache": 1015,
+          "prefix": 1713,
+          "suffix": 3142,
+          "best": 1713,
+          "distance_choice": 1713
+        },
+        {
+          "owner": 0,
+          "depth": 6,
+          "cache": 1037,
+          "prefix": 1734,
+          "suffix": 3164,
+          "best": 1734,
+          "distance_choice": 1734
+        },
+        {
+          "owner": 0,
+          "depth": 7,
+          "cache": 915,
+          "prefix": 1612,
+          "suffix": 3020,
+          "best": 1612,
+          "distance_choice": 1612
+        },
+        {
+          "owner": 0,
+          "depth": 8,
+          "cache": 1031,
+          "prefix": 1749,
+          "suffix": 3136,
+          "best": 1749,
+          "distance_choice": 1749
+        },
+        {
+          "owner": 0,
+          "depth": 9,
+          "cache": 1035,
+          "prefix": 1753,
+          "suffix": 3140,
+          "best": 1753,
+          "distance_choice": 1753
+        },
+        {
+          "owner": 0,
+          "depth": 10,
+          "cache": 888,
+          "prefix": 1606,
+          "suffix": 2993,
+          "best": 1606,
+          "distance_choice": 1606
+        },
+        {
+          "owner": 0,
+          "depth": 11,
+          "cache": 786,
+          "prefix": 1504,
+          "suffix": 2891,
+          "best": 1504,
+          "distance_choice": 1504
+        },
+        {
+          "owner": 0,
+          "depth": 12,
+          "cache": 977,
+          "prefix": 1731,
+          "suffix": 2996,
+          "best": 1731,
+          "distance_choice": 1731
+        },
+        {
+          "owner": 0,
+          "depth": 13,
+          "cache": 861,
+          "prefix": 1671,
+          "suffix": 2870,
+          "best": 1671,
+          "distance_choice": 1671
+        },
+        {
+          "owner": 0,
+          "depth": 14,
+          "cache": 550,
+          "prefix": 1446,
+          "suffix": 2450,
+          "best": 1446,
+          "distance_choice": 1446
+        },
+        {
+          "owner": 0,
+          "depth": 15,
+          "cache": 646,
+          "prefix": 1674,
+          "suffix": 2406,
+          "best": 1674,
+          "distance_choice": 1674
+        },
+        {
+          "owner": 0,
+          "depth": 16,
+          "cache": 785,
+          "prefix": 1871,
+          "suffix": 2549,
+          "best": 1871,
+          "distance_choice": 1871
+        },
+        {
+          "owner": 0,
+          "depth": 17,
+          "cache": 756,
+          "prefix": 1876,
+          "suffix": 2468,
+          "best": 1876,
+          "distance_choice": 1876
+        },
+        {
+          "owner": 0,
+          "depth": 18,
+          "cache": 550,
+          "prefix": 1704,
+          "suffix": 2266,
+          "best": 1704,
+          "distance_choice": 1704
+        },
+        {
+          "owner": 0,
+          "depth": 19,
+          "cache": 646,
+          "prefix": 1832,
+          "suffix": 2328,
+          "best": 1832,
+          "distance_choice": 1832
+        },
+        {
+          "owner": 0,
+          "depth": 20,
+          "cache": 983,
+          "prefix": 2234,
+          "suffix": 2562,
+          "best": 2234,
+          "distance_choice": 2234
+        },
+        {
+          "owner": 0,
+          "depth": 21,
+          "cache": 732,
+          "prefix": 2134,
+          "suffix": 2171,
+          "best": 2134,
+          "distance_choice": 2134
+        },
+        {
+          "owner": 0,
+          "depth": 22,
+          "cache": 717,
+          "prefix": 2210,
+          "suffix": 2055,
+          "best": 2055,
+          "distance_choice": 2210
+        },
+        {
+          "owner": 0,
+          "depth": 23,
+          "cache": 849,
+          "prefix": 2436,
+          "suffix": 2187,
+          "best": 2187,
+          "distance_choice": 2436
+        },
+        {
+          "owner": 0,
+          "depth": 24,
+          "cache": 908,
+          "prefix": 2495,
+          "suffix": 2246,
+          "best": 2246,
+          "distance_choice": 2495
+        },
+        {
+          "owner": 0,
+          "depth": 25,
+          "cache": 886,
+          "prefix": 2473,
+          "suffix": 2224,
+          "best": 2224,
+          "distance_choice": 2473
+        },
+        {
+          "owner": 0,
+          "depth": 26,
+          "cache": 797,
+          "prefix": 2382,
+          "suffix": 2111,
+          "best": 2111,
+          "distance_choice": 2382
+        },
+        {
+          "owner": 0,
+          "depth": 27,
+          "cache": 1061,
+          "prefix": 2708,
+          "suffix": 2249,
+          "best": 2249,
+          "distance_choice": 2708
+        },
+        {
+          "owner": 0,
+          "depth": 28,
+          "cache": 1102,
+          "prefix": 2821,
+          "suffix": 2260,
+          "best": 2260,
+          "distance_choice": 2821
+        },
+        {
+          "owner": 0,
+          "depth": 29,
+          "cache": 1230,
+          "prefix": 2983,
+          "suffix": 2348,
+          "best": 2348,
+          "distance_choice": 2983
+        },
+        {
+          "owner": 0,
+          "depth": 30,
+          "cache": 1051,
+          "prefix": 2886,
+          "suffix": 2062,
+          "best": 2062,
+          "distance_choice": 2886
+        },
+        {
+          "owner": 0,
+          "depth": 31,
+          "cache": 1088,
+          "prefix": 3039,
+          "suffix": 1973,
+          "best": 1973,
+          "distance_choice": 3039
+        },
+        {
+          "owner": 0,
+          "depth": 32,
+          "cache": 1142,
+          "prefix": 3153,
+          "suffix": 1989,
+          "best": 1989,
+          "distance_choice": 3153
+        },
+        {
+          "owner": 0,
+          "depth": 33,
+          "cache": 1165,
+          "prefix": 3260,
+          "suffix": 1907,
+          "best": 1907,
+          "distance_choice": 3260
+        },
+        {
+          "owner": 0,
+          "depth": 34,
+          "cache": 1031,
+          "prefix": 3220,
+          "suffix": 1773,
+          "best": 1773,
+          "distance_choice": 3220
+        },
+        {
+          "owner": 0,
+          "depth": 35,
+          "cache": 990,
+          "prefix": 3179,
+          "suffix": 1710,
+          "best": 1710,
+          "distance_choice": 3179
+        },
+        {
+          "owner": 0,
+          "depth": 36,
+          "cache": 1043,
+          "prefix": 3252,
+          "suffix": 1763,
+          "best": 1763,
+          "distance_choice": 3252
+        },
+        {
+          "owner": 0,
+          "depth": 37,
+          "cache": 1021,
+          "prefix": 3230,
+          "suffix": 1741,
+          "best": 1741,
+          "distance_choice": 3230
+        },
+        {
+          "owner": 0,
+          "depth": 38,
+          "cache": 968,
+          "prefix": 3177,
+          "suffix": 1688,
+          "best": 1688,
+          "distance_choice": 1688
+        },
+        {
+          "owner": 0,
+          "depth": 39,
+          "cache": 990,
+          "prefix": 3197,
+          "suffix": 1708,
+          "best": 1708,
+          "distance_choice": 1708
+        },
+        {
+          "owner": 0,
+          "depth": 40,
+          "cache": 1112,
+          "prefix": 3313,
+          "suffix": 1704,
+          "best": 1704,
+          "distance_choice": 1704
+        },
+        {
+          "owner": 0,
+          "depth": 41,
+          "cache": 1163,
+          "prefix": 3436,
+          "suffix": 1709,
+          "best": 1709,
+          "distance_choice": 1709
+        },
+        {
+          "owner": 0,
+          "depth": 42,
+          "cache": 1045,
+          "prefix": 3324,
+          "suffix": 1551,
+          "best": 1551,
+          "distance_choice": 1551
+        },
+        {
+          "owner": 0,
+          "depth": 43,
+          "cache": 929,
+          "prefix": 3292,
+          "suffix": 1330,
+          "best": 1330,
+          "distance_choice": 1330
+        },
+        {
+          "owner": 0,
+          "depth": 44,
+          "cache": 1047,
+          "prefix": 3503,
+          "suffix": 1448,
+          "best": 1448,
+          "distance_choice": 1448
+        },
+        {
+          "owner": 0,
+          "depth": 45,
+          "cache": 956,
+          "prefix": 3412,
+          "suffix": 1357,
+          "best": 1357,
+          "distance_choice": 1357
+        },
+        {
+          "owner": 0,
+          "depth": 46,
+          "cache": 903,
+          "prefix": 3357,
+          "suffix": 1302,
+          "best": 1302,
+          "distance_choice": 1302
+        },
+        {
+          "owner": 0,
+          "depth": 47,
+          "cache": 1053,
+          "prefix": 3592,
+          "suffix": 1332,
+          "best": 1332,
+          "distance_choice": 1332
+        },
+        {
+          "owner": 0,
+          "depth": 48,
+          "cache": 1112,
+          "prefix": 3740,
+          "suffix": 1288,
+          "best": 1288,
+          "distance_choice": 1288
+        },
+        {
+          "owner": 1,
+          "depth": 0,
+          "cache": 676,
+          "prefix": 984,
+          "suffix": 1796,
+          "best": 984,
+          "distance_choice": 984
+        },
+        {
+          "owner": 1,
+          "depth": 1,
+          "cache": 896,
+          "prefix": 1348,
+          "suffix": 1890,
+          "best": 1348,
+          "distance_choice": 1348
+        },
+        {
+          "owner": 1,
+          "depth": 2,
+          "cache": 906,
+          "prefix": 1418,
+          "suffix": 1846,
+          "best": 1418,
+          "distance_choice": 1418
+        },
+        {
+          "owner": 1,
+          "depth": 3,
+          "cache": 941,
+          "prefix": 1535,
+          "suffix": 1774,
+          "best": 1535,
+          "distance_choice": 1535
+        },
+        {
+          "owner": 1,
+          "depth": 4,
+          "cache": 1108,
+          "prefix": 1818,
+          "suffix": 1827,
+          "best": 1818,
+          "distance_choice": 1818
+        },
+        {
+          "owner": 1,
+          "depth": 5,
+          "cache": 1165,
+          "prefix": 1965,
+          "suffix": 1781,
+          "best": 1781,
+          "distance_choice": 1965
+        },
+        {
+          "owner": 1,
+          "depth": 6,
+          "cache": 1035,
+          "prefix": 1929,
+          "suffix": 1651,
+          "best": 1651,
+          "distance_choice": 1929
+        },
+        {
+          "owner": 1,
+          "depth": 7,
+          "cache": 990,
+          "prefix": 1884,
+          "suffix": 1606,
+          "best": 1606,
+          "distance_choice": 1884
+        },
+        {
+          "owner": 1,
+          "depth": 8,
+          "cache": 1083,
+          "prefix": 1975,
+          "suffix": 1697,
+          "best": 1697,
+          "distance_choice": 1697
+        },
+        {
+          "owner": 1,
+          "depth": 9,
+          "cache": 968,
+          "prefix": 1953,
+          "suffix": 1442,
+          "best": 1442,
+          "distance_choice": 1953
+        },
+        {
+          "owner": 1,
+          "depth": 10,
+          "cache": 841,
+          "prefix": 1917,
+          "suffix": 1214,
+          "best": 1214,
+          "distance_choice": 1214
+        },
+        {
+          "owner": 1,
+          "depth": 11,
+          "cache": 857,
+          "prefix": 2027,
+          "suffix": 1230,
+          "best": 1230,
+          "distance_choice": 1230
+        },
+        {
+          "owner": 1,
+          "depth": 12,
+          "cache": 912,
+          "prefix": 2082,
+          "suffix": 1285,
+          "best": 1285,
+          "distance_choice": 1285
+        },
+        {
+          "owner": 1,
+          "depth": 13,
+          "cache": 794,
+          "prefix": 1962,
+          "suffix": 1165,
+          "best": 1165,
+          "distance_choice": 1165
+        },
+        {
+          "owner": 1,
+          "depth": 14,
+          "cache": 1106,
+          "prefix": 2280,
+          "suffix": 1351,
+          "best": 1351,
+          "distance_choice": 1351
+        },
+        {
+          "owner": 1,
+          "depth": 15,
+          "cache": 1111,
+          "prefix": 2329,
+          "suffix": 1326,
+          "best": 1326,
+          "distance_choice": 1326
+        },
+        {
+          "owner": 1,
+          "depth": 16,
+          "cache": 1122,
+          "prefix": 2374,
+          "suffix": 1305,
+          "best": 1305,
+          "distance_choice": 1305
+        },
+        {
+          "owner": 1,
+          "depth": 17,
+          "cache": 1034,
+          "prefix": 2320,
+          "suffix": 1185,
+          "best": 1185,
+          "distance_choice": 1185
+        }
+      ]
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "rows": [
+        {
+          "owner": 0,
+          "depth": 0,
+          "cache": 844,
+          "prefix": 1152,
+          "suffix": 4761,
+          "best": 1152,
+          "distance_choice": 1152
+        },
+        {
+          "owner": 0,
+          "depth": 1,
+          "cache": 991,
+          "prefix": 1451,
+          "suffix": 4790,
+          "best": 1451,
+          "distance_choice": 1451
+        },
+        {
+          "owner": 0,
+          "depth": 2,
+          "cache": 1037,
+          "prefix": 1553,
+          "suffix": 4838,
+          "best": 1553,
+          "distance_choice": 1553
+        },
+        {
+          "owner": 0,
+          "depth": 3,
+          "cache": 1019,
+          "prefix": 1602,
+          "suffix": 4719,
+          "best": 1602,
+          "distance_choice": 1602
+        },
+        {
+          "owner": 0,
+          "depth": 4,
+          "cache": 1085,
+          "prefix": 1762,
+          "suffix": 4785,
+          "best": 1762,
+          "distance_choice": 1762
+        },
+        {
+          "owner": 0,
+          "depth": 5,
+          "cache": 956,
+          "prefix": 1631,
+          "suffix": 4654,
+          "best": 1631,
+          "distance_choice": 1631
+        },
+        {
+          "owner": 0,
+          "depth": 6,
+          "cache": 1112,
+          "prefix": 1844,
+          "suffix": 4706,
+          "best": 1844,
+          "distance_choice": 1844
+        },
+        {
+          "owner": 0,
+          "depth": 7,
+          "cache": 1053,
+          "prefix": 1876,
+          "suffix": 4546,
+          "best": 1876,
+          "distance_choice": 1876
+        },
+        {
+          "owner": 0,
+          "depth": 8,
+          "cache": 1132,
+          "prefix": 2049,
+          "suffix": 4625,
+          "best": 2049,
+          "distance_choice": 2049
+        },
+        {
+          "owner": 0,
+          "depth": 9,
+          "cache": 1021,
+          "prefix": 1936,
+          "suffix": 4512,
+          "best": 1936,
+          "distance_choice": 1936
+        },
+        {
+          "owner": 0,
+          "depth": 10,
+          "cache": 1112,
+          "prefix": 2086,
+          "suffix": 4481,
+          "best": 2086,
+          "distance_choice": 2086
+        },
+        {
+          "owner": 0,
+          "depth": 11,
+          "cache": 1053,
+          "prefix": 2083,
+          "suffix": 4432,
+          "best": 2083,
+          "distance_choice": 2083
+        },
+        {
+          "owner": 0,
+          "depth": 12,
+          "cache": 1132,
+          "prefix": 2227,
+          "suffix": 4408,
+          "best": 2227,
+          "distance_choice": 2227
+        },
+        {
+          "owner": 0,
+          "depth": 13,
+          "cache": 1232,
+          "prefix": 2478,
+          "suffix": 4404,
+          "best": 2478,
+          "distance_choice": 2478
+        },
+        {
+          "owner": 0,
+          "depth": 14,
+          "cache": 1037,
+          "prefix": 2374,
+          "suffix": 4108,
+          "best": 2374,
+          "distance_choice": 2374
+        },
+        {
+          "owner": 0,
+          "depth": 15,
+          "cache": 1053,
+          "prefix": 2482,
+          "suffix": 4122,
+          "best": 2482,
+          "distance_choice": 2482
+        },
+        {
+          "owner": 0,
+          "depth": 16,
+          "cache": 1132,
+          "prefix": 2620,
+          "suffix": 4107,
+          "best": 2620,
+          "distance_choice": 4107
+        },
+        {
+          "owner": 0,
+          "depth": 17,
+          "cache": 1050,
+          "prefix": 2596,
+          "suffix": 3989,
+          "best": 2596,
+          "distance_choice": 3989
+        },
+        {
+          "owner": 0,
+          "depth": 18,
+          "cache": 1106,
+          "prefix": 2686,
+          "suffix": 4057,
+          "best": 2686,
+          "distance_choice": 4057
+        },
+        {
+          "owner": 0,
+          "depth": 19,
+          "cache": 897,
+          "prefix": 2509,
+          "suffix": 3810,
+          "best": 2509,
+          "distance_choice": 3810
+        },
+        {
+          "owner": 0,
+          "depth": 20,
+          "cache": 936,
+          "prefix": 2634,
+          "suffix": 3740,
+          "best": 2634,
+          "distance_choice": 3740
+        },
+        {
+          "owner": 0,
+          "depth": 21,
+          "cache": 920,
+          "prefix": 2714,
+          "suffix": 3726,
+          "best": 2714,
+          "distance_choice": 3726
+        },
+        {
+          "owner": 0,
+          "depth": 22,
+          "cache": 877,
+          "prefix": 2671,
+          "suffix": 3683,
+          "best": 2671,
+          "distance_choice": 3683
+        },
+        {
+          "owner": 0,
+          "depth": 23,
+          "cache": 857,
+          "prefix": 2651,
+          "suffix": 3663,
+          "best": 2651,
+          "distance_choice": 3663
+        },
+        {
+          "owner": 0,
+          "depth": 24,
+          "cache": 936,
+          "prefix": 2729,
+          "suffix": 3742,
+          "best": 2729,
+          "distance_choice": 3742
+        },
+        {
+          "owner": 0,
+          "depth": 25,
+          "cache": 986,
+          "prefix": 2779,
+          "suffix": 3770,
+          "best": 2779,
+          "distance_choice": 3770
+        },
+        {
+          "owner": 0,
+          "depth": 26,
+          "cache": 943,
+          "prefix": 2757,
+          "suffix": 3727,
+          "best": 2757,
+          "distance_choice": 3727
+        },
+        {
+          "owner": 0,
+          "depth": 27,
+          "cache": 1051,
+          "prefix": 2912,
+          "suffix": 3717,
+          "best": 2912,
+          "distance_choice": 3717
+        },
+        {
+          "owner": 0,
+          "depth": 28,
+          "cache": 1100,
+          "prefix": 3042,
+          "suffix": 3655,
+          "best": 3042,
+          "distance_choice": 3655
+        },
+        {
+          "owner": 0,
+          "depth": 29,
+          "cache": 1203,
+          "prefix": 3287,
+          "suffix": 3602,
+          "best": 3287,
+          "distance_choice": 3602
+        },
+        {
+          "owner": 0,
+          "depth": 30,
+          "cache": 1217,
+          "prefix": 3333,
+          "suffix": 3570,
+          "best": 3333,
+          "distance_choice": 3570
+        },
+        {
+          "owner": 0,
+          "depth": 31,
+          "cache": 1047,
+          "prefix": 3218,
+          "suffix": 3287,
+          "best": 3218,
+          "distance_choice": 3287
+        },
+        {
+          "owner": 0,
+          "depth": 32,
+          "cache": 1102,
+          "prefix": 3399,
+          "suffix": 3226,
+          "best": 3226,
+          "distance_choice": 3399
+        },
+        {
+          "owner": 0,
+          "depth": 33,
+          "cache": 1151,
+          "prefix": 3529,
+          "suffix": 3164,
+          "best": 3164,
+          "distance_choice": 3164
+        },
+        {
+          "owner": 0,
+          "depth": 34,
+          "cache": 1110,
+          "prefix": 3643,
+          "suffix": 2995,
+          "best": 2995,
+          "distance_choice": 3643
+        },
+        {
+          "owner": 0,
+          "depth": 35,
+          "cache": 1047,
+          "prefix": 3661,
+          "suffix": 2821,
+          "best": 2821,
+          "distance_choice": 2821
+        },
+        {
+          "owner": 0,
+          "depth": 36,
+          "cache": 1140,
+          "prefix": 3850,
+          "suffix": 2916,
+          "best": 2916,
+          "distance_choice": 2916
+        },
+        {
+          "owner": 0,
+          "depth": 37,
+          "cache": 1084,
+          "prefix": 3794,
+          "suffix": 2860,
+          "best": 2860,
+          "distance_choice": 2860
+        },
+        {
+          "owner": 0,
+          "depth": 38,
+          "cache": 1110,
+          "prefix": 3839,
+          "suffix": 2728,
+          "best": 2728,
+          "distance_choice": 2728
+        },
+        {
+          "owner": 0,
+          "depth": 39,
+          "cache": 1051,
+          "prefix": 3824,
+          "suffix": 2623,
+          "best": 2623,
+          "distance_choice": 3824
+        },
+        {
+          "owner": 0,
+          "depth": 40,
+          "cache": 1033,
+          "prefix": 3852,
+          "suffix": 2557,
+          "best": 2557,
+          "distance_choice": 3852
+        },
+        {
+          "owner": 0,
+          "depth": 41,
+          "cache": 1090,
+          "prefix": 3964,
+          "suffix": 2501,
+          "best": 2501,
+          "distance_choice": 3964
+        },
+        {
+          "owner": 0,
+          "depth": 42,
+          "cache": 1037,
+          "prefix": 4007,
+          "suffix": 2450,
+          "best": 2450,
+          "distance_choice": 4007
+        },
+        {
+          "owner": 0,
+          "depth": 43,
+          "cache": 935,
+          "prefix": 3905,
+          "suffix": 2348,
+          "best": 2348,
+          "distance_choice": 3905
+        },
+        {
+          "owner": 0,
+          "depth": 44,
+          "cache": 882,
+          "prefix": 3852,
+          "suffix": 2295,
+          "best": 2295,
+          "distance_choice": 3852
+        },
+        {
+          "owner": 0,
+          "depth": 45,
+          "cache": 861,
+          "prefix": 3901,
+          "suffix": 2158,
+          "best": 2158,
+          "distance_choice": 3901
+        },
+        {
+          "owner": 0,
+          "depth": 46,
+          "cache": 957,
+          "prefix": 4079,
+          "suffix": 2145,
+          "best": 2145,
+          "distance_choice": 4079
+        },
+        {
+          "owner": 0,
+          "depth": 47,
+          "cache": 924,
+          "prefix": 4220,
+          "suffix": 1998,
+          "best": 1998,
+          "distance_choice": 1998
+        },
+        {
+          "owner": 0,
+          "depth": 48,
+          "cache": 779,
+          "prefix": 4157,
+          "suffix": 1744,
+          "best": 1744,
+          "distance_choice": 1744
+        },
+        {
+          "owner": 0,
+          "depth": 49,
+          "cache": 689,
+          "prefix": 4235,
+          "suffix": 1534,
+          "best": 1534,
+          "distance_choice": 1534
+        },
+        {
+          "owner": 0,
+          "depth": 50,
+          "cache": 550,
+          "prefix": 4158,
+          "suffix": 1363,
+          "best": 1363,
+          "distance_choice": 1363
+        },
+        {
+          "owner": 0,
+          "depth": 51,
+          "cache": 646,
+          "prefix": 4318,
+          "suffix": 1425,
+          "best": 1425,
+          "distance_choice": 1425
+        },
+        {
+          "owner": 0,
+          "depth": 52,
+          "cache": 983,
+          "prefix": 4720,
+          "suffix": 1659,
+          "best": 1659,
+          "distance_choice": 1659
+        },
+        {
+          "owner": 0,
+          "depth": 53,
+          "cache": 867,
+          "prefix": 4819,
+          "suffix": 1423,
+          "best": 1423,
+          "distance_choice": 1423
+        },
+        {
+          "owner": 0,
+          "depth": 54,
+          "cache": 888,
+          "prefix": 4929,
+          "suffix": 1341,
+          "best": 1341,
+          "distance_choice": 1341
+        },
+        {
+          "owner": 0,
+          "depth": 55,
+          "cache": 904,
+          "prefix": 5078,
+          "suffix": 1239,
+          "best": 1239,
+          "distance_choice": 1239
+        },
+        {
+          "owner": 0,
+          "depth": 56,
+          "cache": 822,
+          "prefix": 5068,
+          "suffix": 1123,
+          "best": 1123,
+          "distance_choice": 1123
+        },
+        {
+          "owner": 0,
+          "depth": 57,
+          "cache": 989,
+          "prefix": 5302,
+          "suffix": 1189,
+          "best": 1189,
+          "distance_choice": 1189
+        },
+        {
+          "owner": 0,
+          "depth": 58,
+          "cache": 833,
+          "prefix": 5240,
+          "suffix": 1033,
+          "best": 1033,
+          "distance_choice": 1033
+        },
+        {
+          "owner": 0,
+          "depth": 59,
+          "cache": 819,
+          "prefix": 5226,
+          "suffix": 1019,
+          "best": 1019,
+          "distance_choice": 1019
+        },
+        {
+          "owner": 0,
+          "depth": 60,
+          "cache": 908,
+          "prefix": 5315,
+          "suffix": 1086,
+          "best": 1086,
+          "distance_choice": 1086
+        },
+        {
+          "owner": 0,
+          "depth": 61,
+          "cache": 886,
+          "prefix": 5311,
+          "suffix": 1062,
+          "best": 1062,
+          "distance_choice": 1062
+        }
+      ]
+    },
+    {
+      "lengths": [
+        28,
+        35
+      ],
+      "rows": [
+        {
+          "owner": 0,
+          "depth": 0,
+          "cache": 844,
+          "prefix": 1152,
+          "suffix": 2636,
+          "best": 1152,
+          "distance_choice": 1152
+        },
+        {
+          "owner": 0,
+          "depth": 1,
+          "cache": 991,
+          "prefix": 1451,
+          "suffix": 2665,
+          "best": 1451,
+          "distance_choice": 1451
+        },
+        {
+          "owner": 0,
+          "depth": 2,
+          "cache": 1037,
+          "prefix": 1553,
+          "suffix": 2677,
+          "best": 1553,
+          "distance_choice": 1553
+        },
+        {
+          "owner": 0,
+          "depth": 3,
+          "cache": 1019,
+          "prefix": 1600,
+          "suffix": 2556,
+          "best": 1600,
+          "distance_choice": 1600
+        },
+        {
+          "owner": 0,
+          "depth": 4,
+          "cache": 1112,
+          "prefix": 1846,
+          "suffix": 2567,
+          "best": 1846,
+          "distance_choice": 1846
+        },
+        {
+          "owner": 0,
+          "depth": 5,
+          "cache": 1199,
+          "prefix": 1989,
+          "suffix": 2628,
+          "best": 1989,
+          "distance_choice": 1989
+        },
+        {
+          "owner": 0,
+          "depth": 6,
+          "cache": 1037,
+          "prefix": 1894,
+          "suffix": 2365,
+          "best": 1894,
+          "distance_choice": 1894
+        },
+        {
+          "owner": 0,
+          "depth": 7,
+          "cache": 1053,
+          "prefix": 2004,
+          "suffix": 2381,
+          "best": 2004,
+          "distance_choice": 2004
+        },
+        {
+          "owner": 0,
+          "depth": 8,
+          "cache": 1043,
+          "prefix": 1994,
+          "suffix": 2349,
+          "best": 1994,
+          "distance_choice": 2349
+        },
+        {
+          "owner": 0,
+          "depth": 9,
+          "cache": 1021,
+          "prefix": 1990,
+          "suffix": 2325,
+          "best": 1990,
+          "distance_choice": 2325
+        },
+        {
+          "owner": 0,
+          "depth": 10,
+          "cache": 1126,
+          "prefix": 2165,
+          "suffix": 2276,
+          "best": 2165,
+          "distance_choice": 2276
+        },
+        {
+          "owner": 0,
+          "depth": 11,
+          "cache": 921,
+          "prefix": 1992,
+          "suffix": 2033,
+          "best": 1992,
+          "distance_choice": 1992
+        },
+        {
+          "owner": 0,
+          "depth": 12,
+          "cache": 1047,
+          "prefix": 2202,
+          "suffix": 2054,
+          "best": 2054,
+          "distance_choice": 2202
+        },
+        {
+          "owner": 0,
+          "depth": 13,
+          "cache": 1100,
+          "prefix": 2349,
+          "suffix": 2107,
+          "best": 2107,
+          "distance_choice": 2349
+        },
+        {
+          "owner": 0,
+          "depth": 14,
+          "cache": 903,
+          "prefix": 2152,
+          "suffix": 1910,
+          "best": 1910,
+          "distance_choice": 2152
+        },
+        {
+          "owner": 0,
+          "depth": 15,
+          "cache": 880,
+          "prefix": 2127,
+          "suffix": 1885,
+          "best": 1885,
+          "distance_choice": 2127
+        },
+        {
+          "owner": 0,
+          "depth": 16,
+          "cache": 1112,
+          "prefix": 2426,
+          "suffix": 1999,
+          "best": 1999,
+          "distance_choice": 1999
+        },
+        {
+          "owner": 0,
+          "depth": 17,
+          "cache": 1050,
+          "prefix": 2410,
+          "suffix": 1905,
+          "best": 1905,
+          "distance_choice": 1905
+        },
+        {
+          "owner": 0,
+          "depth": 18,
+          "cache": 1106,
+          "prefix": 2500,
+          "suffix": 1929,
+          "best": 1929,
+          "distance_choice": 1929
+        },
+        {
+          "owner": 0,
+          "depth": 19,
+          "cache": 1093,
+          "prefix": 2521,
+          "suffix": 1884,
+          "best": 1884,
+          "distance_choice": 1884
+        },
+        {
+          "owner": 0,
+          "depth": 20,
+          "cache": 1126,
+          "prefix": 2586,
+          "suffix": 1891,
+          "best": 1891,
+          "distance_choice": 1891
+        },
+        {
+          "owner": 0,
+          "depth": 21,
+          "cache": 1010,
+          "prefix": 2556,
+          "suffix": 1666,
+          "best": 1666,
+          "distance_choice": 1666
+        },
+        {
+          "owner": 0,
+          "depth": 22,
+          "cache": 1106,
+          "prefix": 2783,
+          "suffix": 1642,
+          "best": 1642,
+          "distance_choice": 1642
+        },
+        {
+          "owner": 0,
+          "depth": 23,
+          "cache": 1053,
+          "prefix": 2786,
+          "suffix": 1563,
+          "best": 1563,
+          "distance_choice": 1563
+        },
+        {
+          "owner": 0,
+          "depth": 24,
+          "cache": 1125,
+          "prefix": 2944,
+          "suffix": 1526,
+          "best": 1526,
+          "distance_choice": 1526
+        },
+        {
+          "owner": 0,
+          "depth": 25,
+          "cache": 962,
+          "prefix": 2911,
+          "suffix": 1249,
+          "best": 1249,
+          "distance_choice": 1249
+        },
+        {
+          "owner": 0,
+          "depth": 26,
+          "cache": 877,
+          "prefix": 2908,
+          "suffix": 1055,
+          "best": 1055,
+          "distance_choice": 1055
+        },
+        {
+          "owner": 0,
+          "depth": 27,
+          "cache": 857,
+          "prefix": 2984,
+          "suffix": 1037,
+          "best": 1037,
+          "distance_choice": 1037
+        },
+        {
+          "owner": 1,
+          "depth": 0,
+          "cache": 676,
+          "prefix": 984,
+          "suffix": 3313,
+          "best": 984,
+          "distance_choice": 984
+        },
+        {
+          "owner": 1,
+          "depth": 1,
+          "cache": 896,
+          "prefix": 1348,
+          "suffix": 3407,
+          "best": 1348,
+          "distance_choice": 1348
+        },
+        {
+          "owner": 1,
+          "depth": 2,
+          "cache": 906,
+          "prefix": 1418,
+          "suffix": 3379,
+          "best": 1418,
+          "distance_choice": 1418
+        },
+        {
+          "owner": 1,
+          "depth": 3,
+          "cache": 941,
+          "prefix": 1535,
+          "suffix": 3307,
+          "best": 1535,
+          "distance_choice": 1535
+        },
+        {
+          "owner": 1,
+          "depth": 4,
+          "cache": 1108,
+          "prefix": 1818,
+          "suffix": 3360,
+          "best": 1818,
+          "distance_choice": 1818
+        },
+        {
+          "owner": 1,
+          "depth": 5,
+          "cache": 1203,
+          "prefix": 1973,
+          "suffix": 3397,
+          "best": 1973,
+          "distance_choice": 1973
+        },
+        {
+          "owner": 1,
+          "depth": 6,
+          "cache": 1217,
+          "prefix": 2021,
+          "suffix": 3391,
+          "best": 2021,
+          "distance_choice": 2021
+        },
+        {
+          "owner": 1,
+          "depth": 7,
+          "cache": 1047,
+          "prefix": 1906,
+          "suffix": 3108,
+          "best": 1906,
+          "distance_choice": 1906
+        },
+        {
+          "owner": 1,
+          "depth": 8,
+          "cache": 1125,
+          "prefix": 2079,
+          "suffix": 3166,
+          "best": 2079,
+          "distance_choice": 2079
+        },
+        {
+          "owner": 1,
+          "depth": 9,
+          "cache": 1084,
+          "prefix": 2059,
+          "suffix": 3125,
+          "best": 2059,
+          "distance_choice": 3125
+        },
+        {
+          "owner": 1,
+          "depth": 10,
+          "cache": 1193,
+          "prefix": 2168,
+          "suffix": 3234,
+          "best": 2168,
+          "distance_choice": 3234
+        },
+        {
+          "owner": 1,
+          "depth": 11,
+          "cache": 1077,
+          "prefix": 2099,
+          "suffix": 2960,
+          "best": 2099,
+          "distance_choice": 2960
+        },
+        {
+          "owner": 1,
+          "depth": 12,
+          "cache": 1142,
+          "prefix": 2224,
+          "suffix": 3007,
+          "best": 2224,
+          "distance_choice": 3007
+        },
+        {
+          "owner": 1,
+          "depth": 13,
+          "cache": 1159,
+          "prefix": 2296,
+          "suffix": 2911,
+          "best": 2296,
+          "distance_choice": 2911
+        },
+        {
+          "owner": 1,
+          "depth": 14,
+          "cache": 1110,
+          "prefix": 2390,
+          "suffix": 2734,
+          "best": 2390,
+          "distance_choice": 2734
+        },
+        {
+          "owner": 1,
+          "depth": 15,
+          "cache": 1047,
+          "prefix": 2408,
+          "suffix": 2560,
+          "best": 2408,
+          "distance_choice": 2560
+        },
+        {
+          "owner": 1,
+          "depth": 16,
+          "cache": 1102,
+          "prefix": 2606,
+          "suffix": 2487,
+          "best": 2487,
+          "distance_choice": 2487
+        },
+        {
+          "owner": 1,
+          "depth": 17,
+          "cache": 1151,
+          "prefix": 2736,
+          "suffix": 2425,
+          "best": 2425,
+          "distance_choice": 2425
+        },
+        {
+          "owner": 1,
+          "depth": 18,
+          "cache": 1041,
+          "prefix": 2769,
+          "suffix": 2159,
+          "best": 2159,
+          "distance_choice": 2159
+        },
+        {
+          "owner": 1,
+          "depth": 19,
+          "cache": 929,
+          "prefix": 2738,
+          "suffix": 1936,
+          "best": 1936,
+          "distance_choice": 1936
+        },
+        {
+          "owner": 1,
+          "depth": 20,
+          "cache": 882,
+          "prefix": 2787,
+          "suffix": 1891,
+          "best": 1891,
+          "distance_choice": 1891
+        },
+        {
+          "owner": 1,
+          "depth": 21,
+          "cache": 717,
+          "prefix": 2622,
+          "suffix": 1726,
+          "best": 1726,
+          "distance_choice": 1726
+        },
+        {
+          "owner": 1,
+          "depth": 22,
+          "cache": 550,
+          "prefix": 2455,
+          "suffix": 1559,
+          "best": 1559,
+          "distance_choice": 1559
+        },
+        {
+          "owner": 1,
+          "depth": 23,
+          "cache": 646,
+          "prefix": 2615,
+          "suffix": 1533,
+          "best": 1533,
+          "distance_choice": 1533
+        },
+        {
+          "owner": 1,
+          "depth": 24,
+          "cache": 785,
+          "prefix": 2828,
+          "suffix": 1640,
+          "best": 1640,
+          "distance_choice": 1640
+        },
+        {
+          "owner": 1,
+          "depth": 25,
+          "cache": 689,
+          "prefix": 2782,
+          "suffix": 1512,
+          "best": 1512,
+          "distance_choice": 1512
+        },
+        {
+          "owner": 1,
+          "depth": 26,
+          "cache": 550,
+          "prefix": 2711,
+          "suffix": 1339,
+          "best": 1339,
+          "distance_choice": 1339
+        },
+        {
+          "owner": 1,
+          "depth": 27,
+          "cache": 904,
+          "prefix": 3130,
+          "suffix": 1590,
+          "best": 1590,
+          "distance_choice": 1590
+        },
+        {
+          "owner": 1,
+          "depth": 28,
+          "cache": 983,
+          "prefix": 3342,
+          "suffix": 1551,
+          "best": 1551,
+          "distance_choice": 1551
+        },
+        {
+          "owner": 1,
+          "depth": 29,
+          "cache": 861,
+          "prefix": 3312,
+          "suffix": 1395,
+          "best": 1395,
+          "distance_choice": 1395
+        },
+        {
+          "owner": 1,
+          "depth": 30,
+          "cache": 888,
+          "prefix": 3404,
+          "suffix": 1319,
+          "best": 1319,
+          "distance_choice": 1319
+        },
+        {
+          "owner": 1,
+          "depth": 31,
+          "cache": 904,
+          "prefix": 3573,
+          "suffix": 1217,
+          "best": 1217,
+          "distance_choice": 1217
+        },
+        {
+          "owner": 1,
+          "depth": 32,
+          "cache": 822,
+          "prefix": 3527,
+          "suffix": 1101,
+          "best": 1101,
+          "distance_choice": 1101
+        },
+        {
+          "owner": 1,
+          "depth": 33,
+          "cache": 989,
+          "prefix": 3761,
+          "suffix": 1167,
+          "best": 1167,
+          "distance_choice": 1167
+        },
+        {
+          "owner": 1,
+          "depth": 34,
+          "cache": 833,
+          "prefix": 3697,
+          "suffix": 1009,
+          "best": 1009,
+          "distance_choice": 1009
+        }
+      ]
+    }
+  ]
+}
