@@ -1,0 +1,1754 @@
+[
+  {
+    "lengths": [
+      49,
+      18
+    ],
+    "rows": [
+      {
+        "cell": [
+          13,
+          0
+        ],
+        "route": "direct",
+        "total": 3193,
+        "forced_fallback": 3050
+      },
+      {
+        "cell": [
+          13,
+          1
+        ],
+        "route": "direct",
+        "total": 3196,
+        "forced_fallback": 3128
+      },
+      {
+        "cell": [
+          13,
+          2
+        ],
+        "route": "direct",
+        "total": 3177,
+        "forced_fallback": 3101
+      },
+      {
+        "cell": [
+          12,
+          2
+        ],
+        "route": "direct",
+        "total": 2978,
+        "forced_fallback": 3005
+      },
+      {
+        "cell": [
+          11,
+          2
+        ],
+        "route": "direct",
+        "total": 3062,
+        "forced_fallback": 3089
+      },
+      {
+        "cell": [
+          10,
+          2
+        ],
+        "route": "direct",
+        "total": 3062,
+        "forced_fallback": 3089
+      },
+      {
+        "cell": [
+          9,
+          2
+        ],
+        "route": "direct",
+        "total": 3070,
+        "forced_fallback": 3097
+      },
+      {
+        "cell": [
+          8,
+          2
+        ],
+        "route": "direct",
+        "total": 2948,
+        "forced_fallback": 2975
+      },
+      {
+        "cell": [
+          7,
+          2
+        ],
+        "route": "direct",
+        "total": 3040,
+        "forced_fallback": 3067
+      },
+      {
+        "cell": [
+          6,
+          2
+        ],
+        "route": "direct",
+        "total": 3050,
+        "forced_fallback": 3077
+      },
+      {
+        "cell": [
+          5,
+          2
+        ],
+        "route": "direct",
+        "total": 2923,
+        "forced_fallback": 2950
+      },
+      {
+        "cell": [
+          4,
+          2
+        ],
+        "route": "direct",
+        "total": 2833,
+        "forced_fallback": 2860
+      },
+      {
+        "cell": [
+          4,
+          3
+        ],
+        "route": "direct",
+        "total": 2894,
+        "forced_fallback": 2940
+      },
+      {
+        "cell": [
+          4,
+          4
+        ],
+        "route": "direct",
+        "total": 2802,
+        "forced_fallback": 2824
+      },
+      {
+        "cell": [
+          3,
+          4
+        ],
+        "route": "direct",
+        "total": 2458,
+        "forced_fallback": 2583
+      },
+      {
+        "cell": [
+          3,
+          5
+        ],
+        "route": "direct",
+        "total": 2389,
+        "forced_fallback": 2589
+      },
+      {
+        "cell": [
+          3,
+          6
+        ],
+        "route": "direct",
+        "total": 2508,
+        "forced_fallback": 2672
+      },
+      {
+        "cell": [
+          3,
+          7
+        ],
+        "route": "direct",
+        "total": 2440,
+        "forced_fallback": 2624
+      },
+      {
+        "cell": [
+          3,
+          8
+        ],
+        "route": "direct",
+        "total": 2274,
+        "forced_fallback": 2422
+      },
+      {
+        "cell": [
+          3,
+          9
+        ],
+        "route": "direct",
+        "total": 2311,
+        "forced_fallback": 2459
+      },
+      {
+        "cell": [
+          4,
+          9
+        ],
+        "route": "direct",
+        "total": 2457,
+        "forced_fallback": 2680
+      },
+      {
+        "cell": [
+          4,
+          10
+        ],
+        "route": "direct",
+        "total": 2151,
+        "forced_fallback": 2469
+      },
+      {
+        "cell": [
+          5,
+          10
+        ],
+        "route": "direct",
+        "total": 2033,
+        "forced_fallback": 2426
+      },
+      {
+        "cell": [
+          6,
+          10
+        ],
+        "route": "direct",
+        "total": 2139,
+        "forced_fallback": 2532
+      },
+      {
+        "cell": [
+          7,
+          10
+        ],
+        "route": "direct",
+        "total": 2189,
+        "forced_fallback": 2582
+      },
+      {
+        "cell": [
+          8,
+          10
+        ],
+        "route": "direct",
+        "total": 2180,
+        "forced_fallback": 2573
+      },
+      {
+        "cell": [
+          9,
+          10
+        ],
+        "route": "direct",
+        "total": 2077,
+        "forced_fallback": 2470
+      },
+      {
+        "cell": [
+          9,
+          9
+        ],
+        "route": "direct",
+        "total": 2127,
+        "forced_fallback": 2587
+      },
+      {
+        "cell": [
+          9,
+          8
+        ],
+        "route": "direct",
+        "total": 2143,
+        "forced_fallback": 2615
+      },
+      {
+        "cell": [
+          9,
+          7
+        ],
+        "route": "direct",
+        "total": 2221,
+        "forced_fallback": 2701
+      },
+      {
+        "cell": [
+          10,
+          7
+        ],
+        "route": "direct",
+        "total": 1947,
+        "forced_fallback": 2522
+      },
+      {
+        "cell": [
+          10,
+          6
+        ],
+        "route": "direct",
+        "total": 1844,
+        "forced_fallback": 2466
+      },
+      {
+        "cell": [
+          10,
+          5
+        ],
+        "route": "direct",
+        "total": 1853,
+        "forced_fallback": 2483
+      },
+      {
+        "cell": [
+          11,
+          5
+        ],
+        "route": "direct",
+        "total": 1790,
+        "forced_fallback": 2515
+      },
+      {
+        "cell": [
+          12,
+          5
+        ],
+        "route": "direct",
+        "total": 1664,
+        "forced_fallback": 2389
+      },
+      {
+        "cell": [
+          13,
+          5
+        ],
+        "route": "direct",
+        "total": 1606,
+        "forced_fallback": 2331
+      },
+      {
+        "cell": [
+          14,
+          5
+        ],
+        "route": "direct",
+        "total": 1659,
+        "forced_fallback": 2384
+      },
+      {
+        "cell": [
+          15,
+          5
+        ],
+        "route": "direct",
+        "total": 1651,
+        "forced_fallback": 2376
+      },
+      {
+        "cell": [
+          16,
+          5
+        ],
+        "route": "direct",
+        "total": 1597,
+        "forced_fallback": 2322
+      },
+      {
+        "cell": [
+          17,
+          5
+        ],
+        "route": "direct",
+        "total": 1604,
+        "forced_fallback": 2329
+      },
+      {
+        "cell": [
+          17,
+          4
+        ],
+        "route": "direct",
+        "total": 1587,
+        "forced_fallback": 2331
+      },
+      {
+        "cell": [
+          17,
+          3
+        ],
+        "route": "direct",
+        "total": 1595,
+        "forced_fallback": 2367
+      },
+      {
+        "cell": [
+          17,
+          2
+        ],
+        "route": "direct",
+        "total": 1457,
+        "forced_fallback": 2209
+      },
+      {
+        "cell": [
+          18,
+          2
+        ],
+        "route": "direct",
+        "total": 1258,
+        "forced_fallback": 2105
+      },
+      {
+        "cell": [
+          19,
+          2
+        ],
+        "route": "direct",
+        "total": 1355,
+        "forced_fallback": 2202
+      },
+      {
+        "cell": [
+          20,
+          2
+        ],
+        "route": "direct",
+        "total": 1289,
+        "forced_fallback": 2136
+      },
+      {
+        "cell": [
+          21,
+          2
+        ],
+        "route": "direct",
+        "total": 1232,
+        "forced_fallback": 2079
+      },
+      {
+        "cell": [
+          21,
+          3
+        ],
+        "route": "direct",
+        "total": 1210,
+        "forced_fallback": 2160
+      },
+      {
+        "cell": [
+          22,
+          3
+        ],
+        "route": "direct",
+        "total": 1170,
+        "forced_fallback": 2195
+      },
+      {
+        "cell": [
+          13,
+          12
+        ],
+        "route": "direct",
+        "total": 1792,
+        "forced_fallback": 2816
+      },
+      {
+        "cell": [
+          13,
+          11
+        ],
+        "route": "direct",
+        "total": 1872,
+        "forced_fallback": 2971
+      },
+      {
+        "cell": [
+          13,
+          10
+        ],
+        "route": "direct",
+        "total": 1801,
+        "forced_fallback": 2924
+      },
+      {
+        "cell": [
+          14,
+          10
+        ],
+        "route": "direct",
+        "total": 1698,
+        "forced_fallback": 2916
+      },
+      {
+        "cell": [
+          14,
+          9
+        ],
+        "route": "direct",
+        "total": 1709,
+        "forced_fallback": 2946
+      },
+      {
+        "cell": [
+          15,
+          9
+        ],
+        "route": "direct",
+        "total": 1665,
+        "forced_fallback": 2977
+      },
+      {
+        "cell": [
+          16,
+          9
+        ],
+        "route": "direct",
+        "total": 1543,
+        "forced_fallback": 2855
+      },
+      {
+        "cell": [
+          17,
+          9
+        ],
+        "route": "direct",
+        "total": 1503,
+        "forced_fallback": 2815
+      },
+      {
+        "cell": [
+          18,
+          9
+        ],
+        "route": "direct",
+        "total": 1574,
+        "forced_fallback": 2886
+      },
+      {
+        "cell": [
+          18,
+          10
+        ],
+        "route": "direct",
+        "total": 1399,
+        "forced_fallback": 2858
+      },
+      {
+        "cell": [
+          19,
+          10
+        ],
+        "route": "direct",
+        "total": 1181,
+        "forced_fallback": 2715
+      },
+      {
+        "cell": [
+          20,
+          10
+        ],
+        "route": "direct",
+        "total": 1183,
+        "forced_fallback": 2717
+      },
+      {
+        "cell": [
+          21,
+          10
+        ],
+        "route": "direct",
+        "total": 1229,
+        "forced_fallback": 2763
+      },
+      {
+        "cell": [
+          22,
+          10
+        ],
+        "route": "direct",
+        "total": 1125,
+        "forced_fallback": 2659
+      },
+      {
+        "cell": [
+          22,
+          9
+        ],
+        "route": "direct",
+        "total": 1231,
+        "forced_fallback": 2780
+      },
+      {
+        "cell": [
+          22,
+          8
+        ],
+        "route": "direct",
+        "total": 1181,
+        "forced_fallback": 2746
+      },
+      {
+        "cell": [
+          22,
+          7
+        ],
+        "route": "direct",
+        "total": 1181,
+        "forced_fallback": 2746
+      },
+      {
+        "cell": [
+          22,
+          6
+        ],
+        "route": "direct",
+        "total": 1086,
+        "forced_fallback": 2615
+      }
+    ]
+  },
+  {
+    "lengths": [
+      62,
+      0
+    ],
+    "rows": [
+      {
+        "cell": [
+          13,
+          0
+        ],
+        "route": "direct",
+        "total": 4732,
+        "forced_fallback": 4449
+      },
+      {
+        "cell": [
+          13,
+          1
+        ],
+        "route": "direct",
+        "total": 4735,
+        "forced_fallback": 4527
+      },
+      {
+        "cell": [
+          13,
+          2
+        ],
+        "route": "direct",
+        "total": 4744,
+        "forced_fallback": 4500
+      },
+      {
+        "cell": [
+          14,
+          2
+        ],
+        "route": "direct",
+        "total": 4619,
+        "forced_fallback": 4450
+      },
+      {
+        "cell": [
+          15,
+          2
+        ],
+        "route": "direct",
+        "total": 4683,
+        "forced_fallback": 4514
+      },
+      {
+        "cell": [
+          16,
+          2
+        ],
+        "route": "direct",
+        "total": 4586,
+        "forced_fallback": 4417
+      },
+      {
+        "cell": [
+          16,
+          3
+        ],
+        "route": "direct",
+        "total": 4588,
+        "forced_fallback": 4478
+      },
+      {
+        "cell": [
+          17,
+          3
+        ],
+        "route": "direct",
+        "total": 4424,
+        "forced_fallback": 4389
+      },
+      {
+        "cell": [
+          18,
+          3
+        ],
+        "route": "direct",
+        "total": 4496,
+        "forced_fallback": 4461
+      },
+      {
+        "cell": [
+          19,
+          3
+        ],
+        "route": "direct",
+        "total": 4422,
+        "forced_fallback": 4387
+      },
+      {
+        "cell": [
+          19,
+          4
+        ],
+        "route": "direct",
+        "total": 4363,
+        "forced_fallback": 4407
+      },
+      {
+        "cell": [
+          19,
+          5
+        ],
+        "route": "direct",
+        "total": 4316,
+        "forced_fallback": 4316
+      },
+      {
+        "cell": [
+          20,
+          5
+        ],
+        "route": "direct",
+        "total": 4280,
+        "forced_fallback": 4355
+      },
+      {
+        "cell": [
+          20,
+          6
+        ],
+        "route": "direct",
+        "total": 4277,
+        "forced_fallback": 4411
+      },
+      {
+        "cell": [
+          21,
+          6
+        ],
+        "route": "direct",
+        "total": 4004,
+        "forced_fallback": 4213
+      },
+      {
+        "cell": [
+          22,
+          6
+        ],
+        "route": "direct",
+        "total": 4006,
+        "forced_fallback": 4215
+      },
+      {
+        "cell": [
+          22,
+          7
+        ],
+        "route": "direct",
+        "total": 3979,
+        "forced_fallback": 4239
+      },
+      {
+        "cell": [
+          22,
+          8
+        ],
+        "route": "direct",
+        "total": 3879,
+        "forced_fallback": 4143
+      },
+      {
+        "cell": [
+          22,
+          9
+        ],
+        "route": "direct",
+        "total": 3942,
+        "forced_fallback": 4162
+      },
+      {
+        "cell": [
+          22,
+          10
+        ],
+        "route": "direct",
+        "total": 3744,
+        "forced_fallback": 3968
+      },
+      {
+        "cell": [
+          21,
+          10
+        ],
+        "route": "direct",
+        "total": 3680,
+        "forced_fallback": 4007
+      },
+      {
+        "cell": [
+          20,
+          10
+        ],
+        "route": "direct",
+        "total": 3682,
+        "forced_fallback": 4009
+      },
+      {
+        "cell": [
+          19,
+          10
+        ],
+        "route": "direct",
+        "total": 3649,
+        "forced_fallback": 3976
+      },
+      {
+        "cell": [
+          18,
+          10
+        ],
+        "route": "direct",
+        "total": 3615,
+        "forced_fallback": 3942
+      },
+      {
+        "cell": [
+          17,
+          10
+        ],
+        "route": "direct",
+        "total": 3682,
+        "forced_fallback": 4009
+      },
+      {
+        "cell": [
+          16,
+          10
+        ],
+        "route": "direct",
+        "total": 3702,
+        "forced_fallback": 4029
+      },
+      {
+        "cell": [
+          15,
+          10
+        ],
+        "route": "direct",
+        "total": 3675,
+        "forced_fallback": 4002
+      },
+      {
+        "cell": [
+          15,
+          9
+        ],
+        "route": "direct",
+        "total": 3598,
+        "forced_fallback": 3988
+      },
+      {
+        "cell": [
+          14,
+          9
+        ],
+        "route": "direct",
+        "total": 3539,
+        "forced_fallback": 4004
+      },
+      {
+        "cell": [
+          14,
+          8
+        ],
+        "route": "direct",
+        "total": 3466,
+        "forced_fallback": 4034
+      },
+      {
+        "cell": [
+          14,
+          7
+        ],
+        "route": "direct",
+        "total": 3421,
+        "forced_fallback": 3977
+      },
+      {
+        "cell": [
+          13,
+          7
+        ],
+        "route": "direct",
+        "total": 3169,
+        "forced_fallback": 3800
+      },
+      {
+        "cell": [
+          13,
+          6
+        ],
+        "route": "direct",
+        "total": 3110,
+        "forced_fallback": 3788
+      },
+      {
+        "cell": [
+          12,
+          6
+        ],
+        "route": "direct",
+        "total": 3049,
+        "forced_fallback": 3802
+      },
+      {
+        "cell": [
+          12,
+          5
+        ],
+        "route": "direct",
+        "total": 2880,
+        "forced_fallback": 3720
+      },
+      {
+        "cell": [
+          11,
+          5
+        ],
+        "route": "direct",
+        "total": 2702,
+        "forced_fallback": 3617
+      },
+      {
+        "cell": [
+          10,
+          5
+        ],
+        "route": "direct",
+        "total": 2780,
+        "forced_fallback": 3695
+      },
+      {
+        "cell": [
+          9,
+          5
+        ],
+        "route": "direct",
+        "total": 2758,
+        "forced_fallback": 3673
+      },
+      {
+        "cell": [
+          9,
+          4
+        ],
+        "route": "direct",
+        "total": 2610,
+        "forced_fallback": 3600
+      },
+      {
+        "cell": [
+          9,
+          3
+        ],
+        "route": "direct",
+        "total": 2504,
+        "forced_fallback": 3494
+      },
+      {
+        "cell": [
+          9,
+          2
+        ],
+        "route": "direct",
+        "total": 2464,
+        "forced_fallback": 3482
+      },
+      {
+        "cell": [
+          8,
+          2
+        ],
+        "route": "direct",
+        "total": 2409,
+        "forced_fallback": 3502
+      },
+      {
+        "cell": [
+          7,
+          2
+        ],
+        "route": "direct",
+        "total": 2356,
+        "forced_fallback": 3449
+      },
+      {
+        "cell": [
+          6,
+          2
+        ],
+        "route": "direct",
+        "total": 2266,
+        "forced_fallback": 3359
+      },
+      {
+        "cell": [
+          5,
+          2
+        ],
+        "route": "direct",
+        "total": 2223,
+        "forced_fallback": 3316
+      },
+      {
+        "cell": [
+          5,
+          3
+        ],
+        "route": "direct",
+        "total": 2092,
+        "forced_fallback": 3268
+      },
+      {
+        "cell": [
+          4,
+          3
+        ],
+        "route": "direct",
+        "total": 2054,
+        "forced_fallback": 3305
+      },
+      {
+        "cell": [
+          4,
+          4
+        ],
+        "route": "direct",
+        "total": 1892,
+        "forced_fallback": 3234
+      },
+      {
+        "cell": [
+          3,
+          4
+        ],
+        "route": "direct",
+        "total": 1700,
+        "forced_fallback": 3117
+      },
+      {
+        "cell": [
+          3,
+          5
+        ],
+        "route": "direct",
+        "total": 1518,
+        "forced_fallback": 3026
+      },
+      {
+        "cell": [
+          3,
+          6
+        ],
+        "route": "direct",
+        "total": 1371,
+        "forced_fallback": 2883
+      },
+      {
+        "cell": [
+          3,
+          7
+        ],
+        "route": "direct",
+        "total": 1407,
+        "forced_fallback": 2951
+      },
+      {
+        "cell": [
+          4,
+          7
+        ],
+        "route": "direct",
+        "total": 1553,
+        "forced_fallback": 3172
+      },
+      {
+        "cell": [
+          4,
+          8
+        ],
+        "route": "direct",
+        "total": 1355,
+        "forced_fallback": 3113
+      },
+      {
+        "cell": [
+          5,
+          8
+        ],
+        "route": "direct",
+        "total": 1259,
+        "forced_fallback": 3092
+      },
+      {
+        "cell": [
+          5,
+          9
+        ],
+        "route": "direct",
+        "total": 1141,
+        "forced_fallback": 3029
+      },
+      {
+        "cell": [
+          5,
+          10
+        ],
+        "route": "direct",
+        "total": 1078,
+        "forced_fallback": 2982
+      },
+      {
+        "cell": [
+          6,
+          10
+        ],
+        "route": "direct",
+        "total": 1134,
+        "forced_fallback": 3113
+      },
+      {
+        "cell": [
+          7,
+          10
+        ],
+        "route": "direct",
+        "total": 999,
+        "forced_fallback": 2978
+      },
+      {
+        "cell": [
+          8,
+          10
+        ],
+        "route": "direct",
+        "total": 971,
+        "forced_fallback": 2950
+      },
+      {
+        "cell": [
+          9,
+          10
+        ],
+        "route": "direct",
+        "total": 1029,
+        "forced_fallback": 3008
+      },
+      {
+        "cell": [
+          10,
+          10
+        ],
+        "route": "direct",
+        "total": 1018,
+        "forced_fallback": 2997
+      }
+    ]
+  },
+  {
+    "lengths": [
+      28,
+      35
+    ],
+    "rows": [
+      {
+        "cell": [
+          13,
+          0
+        ],
+        "route": "direct",
+        "total": 2607,
+        "forced_fallback": 2504
+      },
+      {
+        "cell": [
+          13,
+          1
+        ],
+        "route": "direct",
+        "total": 2610,
+        "forced_fallback": 2582
+      },
+      {
+        "cell": [
+          13,
+          2
+        ],
+        "route": "direct",
+        "total": 2583,
+        "forced_fallback": 2555
+      },
+      {
+        "cell": [
+          14,
+          2
+        ],
+        "route": "direct",
+        "total": 2456,
+        "forced_fallback": 2503
+      },
+      {
+        "cell": [
+          14,
+          3
+        ],
+        "route": "fallback",
+        "total": 2534,
+        "forced_fallback": 2534
+      },
+      {
+        "cell": [
+          14,
+          4
+        ],
+        "route": "fallback",
+        "total": 2570,
+        "forced_fallback": 2570
+      },
+      {
+        "cell": [
+          15,
+          4
+        ],
+        "route": "fallback",
+        "total": 2412,
+        "forced_fallback": 2412
+      },
+      {
+        "cell": [
+          16,
+          4
+        ],
+        "route": "fallback",
+        "total": 2414,
+        "forced_fallback": 2414
+      },
+      {
+        "cell": [
+          17,
+          4
+        ],
+        "route": "direct",
+        "total": 2244,
+        "forced_fallback": 2397
+      },
+      {
+        "cell": [
+          18,
+          4
+        ],
+        "route": "direct",
+        "total": 2233,
+        "forced_fallback": 2386
+      },
+      {
+        "cell": [
+          18,
+          3
+        ],
+        "route": "direct",
+        "total": 2145,
+        "forced_fallback": 2421
+      },
+      {
+        "cell": [
+          18,
+          2
+        ],
+        "route": "direct",
+        "total": 1961,
+        "forced_fallback": 2217
+      },
+      {
+        "cell": [
+          19,
+          2
+        ],
+        "route": "direct",
+        "total": 1961,
+        "forced_fallback": 2312
+      },
+      {
+        "cell": [
+          20,
+          2
+        ],
+        "route": "direct",
+        "total": 2015,
+        "forced_fallback": 2366
+      },
+      {
+        "cell": [
+          21,
+          2
+        ],
+        "route": "direct",
+        "total": 1840,
+        "forced_fallback": 2191
+      },
+      {
+        "cell": [
+          22,
+          2
+        ],
+        "route": "direct",
+        "total": 1817,
+        "forced_fallback": 2168
+      },
+      {
+        "cell": [
+          22,
+          3
+        ],
+        "route": "direct",
+        "total": 1881,
+        "forced_fallback": 2315
+      },
+      {
+        "cell": [
+          22,
+          4
+        ],
+        "route": "direct",
+        "total": 1795,
+        "forced_fallback": 2217
+      },
+      {
+        "cell": [
+          22,
+          5
+        ],
+        "route": "direct",
+        "total": 1814,
+        "forced_fallback": 2236
+      },
+      {
+        "cell": [
+          22,
+          6
+        ],
+        "route": "direct",
+        "total": 1748,
+        "forced_fallback": 2170
+      },
+      {
+        "cell": [
+          22,
+          7
+        ],
+        "route": "direct",
+        "total": 1766,
+        "forced_fallback": 2180
+      },
+      {
+        "cell": [
+          21,
+          7
+        ],
+        "route": "direct",
+        "total": 1575,
+        "forced_fallback": 2092
+      },
+      {
+        "cell": [
+          21,
+          8
+        ],
+        "route": "direct",
+        "total": 1524,
+        "forced_fallback": 2096
+      },
+      {
+        "cell": [
+          21,
+          9
+        ],
+        "route": "direct",
+        "total": 1447,
+        "forced_fallback": 2011
+      },
+      {
+        "cell": [
+          20,
+          9
+        ],
+        "route": "direct",
+        "total": 1400,
+        "forced_fallback": 2067
+      },
+      {
+        "cell": [
+          20,
+          10
+        ],
+        "route": "direct",
+        "total": 1205,
+        "forced_fallback": 1919
+      },
+      {
+        "cell": [
+          19,
+          10
+        ],
+        "route": "direct",
+        "total": 1021,
+        "forced_fallback": 1810
+      },
+      {
+        "cell": [
+          18,
+          10
+        ],
+        "route": "direct",
+        "total": 989,
+        "forced_fallback": 1778
+      },
+      {
+        "cell": [
+          13,
+          12
+        ],
+        "route": "direct",
+        "total": 3309,
+        "forced_fallback": 3875
+      },
+      {
+        "cell": [
+          13,
+          11
+        ],
+        "route": "direct",
+        "total": 3389,
+        "forced_fallback": 4030
+      },
+      {
+        "cell": [
+          13,
+          10
+        ],
+        "route": "direct",
+        "total": 3334,
+        "forced_fallback": 3967
+      },
+      {
+        "cell": [
+          14,
+          10
+        ],
+        "route": "direct",
+        "total": 3231,
+        "forced_fallback": 3959
+      },
+      {
+        "cell": [
+          14,
+          9
+        ],
+        "route": "direct",
+        "total": 3242,
+        "forced_fallback": 4017
+      },
+      {
+        "cell": [
+          14,
+          8
+        ],
+        "route": "direct",
+        "total": 3262,
+        "forced_fallback": 4037
+      },
+      {
+        "cell": [
+          14,
+          7
+        ],
+        "route": "direct",
+        "total": 3243,
+        "forced_fallback": 4018
+      },
+      {
+        "cell": [
+          13,
+          7
+        ],
+        "route": "direct",
+        "total": 2991,
+        "forced_fallback": 3841
+      },
+      {
+        "cell": [
+          12,
+          7
+        ],
+        "route": "direct",
+        "total": 3039,
+        "forced_fallback": 3889
+      },
+      {
+        "cell": [
+          11,
+          7
+        ],
+        "route": "direct",
+        "total": 3023,
+        "forced_fallback": 3873
+      },
+      {
+        "cell": [
+          10,
+          7
+        ],
+        "route": "direct",
+        "total": 3096,
+        "forced_fallback": 3946
+      },
+      {
+        "cell": [
+          10,
+          6
+        ],
+        "route": "direct",
+        "total": 2833,
+        "forced_fallback": 3786
+      },
+      {
+        "cell": [
+          10,
+          5
+        ],
+        "route": "fallback",
+        "total": 3813,
+        "forced_fallback": 3813
+      },
+      {
+        "cell": [
+          9,
+          5
+        ],
+        "route": "direct",
+        "total": 2798,
+        "forced_fallback": 3814
+      },
+      {
+        "cell": [
+          9,
+          4
+        ],
+        "route": "direct",
+        "total": 2617,
+        "forced_fallback": 3720
+      },
+      {
+        "cell": [
+          8,
+          4
+        ],
+        "route": "direct",
+        "total": 2441,
+        "forced_fallback": 3619
+      },
+      {
+        "cell": [
+          8,
+          3
+        ],
+        "route": "direct",
+        "total": 2372,
+        "forced_fallback": 3589
+      },
+      {
+        "cell": [
+          7,
+          3
+        ],
+        "route": "direct",
+        "total": 2312,
+        "forced_fallback": 3604
+      },
+      {
+        "cell": [
+          7,
+          2
+        ],
+        "route": "direct",
+        "total": 2066,
+        "forced_fallback": 3437
+      },
+      {
+        "cell": [
+          6,
+          2
+        ],
+        "route": "direct",
+        "total": 1855,
+        "forced_fallback": 3301
+      },
+      {
+        "cell": [
+          5,
+          2
+        ],
+        "route": "direct",
+        "total": 1820,
+        "forced_fallback": 3266
+      },
+      {
+        "cell": [
+          4,
+          2
+        ],
+        "route": "direct",
+        "total": 1695,
+        "forced_fallback": 3141
+      },
+      {
+        "cell": [
+          3,
+          2
+        ],
+        "route": "direct",
+        "total": 1568,
+        "forced_fallback": 3014
+      },
+      {
+        "cell": [
+          3,
+          3
+        ],
+        "route": "direct",
+        "total": 1517,
+        "forced_fallback": 3070
+      },
+      {
+        "cell": [
+          3,
+          4
+        ],
+        "route": "direct",
+        "total": 1600,
+        "forced_fallback": 3205
+      },
+      {
+        "cell": [
+          3,
+          5
+        ],
+        "route": "direct",
+        "total": 1497,
+        "forced_fallback": 3106
+      },
+      {
+        "cell": [
+          3,
+          6
+        ],
+        "route": "direct",
+        "total": 1348,
+        "forced_fallback": 2993
+      },
+      {
+        "cell": [
+          4,
+          6
+        ],
+        "route": "direct",
+        "total": 1497,
+        "forced_fallback": 3217
+      },
+      {
+        "cell": [
+          4,
+          7
+        ],
+        "route": "direct",
+        "total": 1446,
+        "forced_fallback": 3221
+      },
+      {
+        "cell": [
+          4,
+          8
+        ],
+        "route": "direct",
+        "total": 1328,
+        "forced_fallback": 3127
+      },
+      {
+        "cell": [
+          5,
+          8
+        ],
+        "route": "direct",
+        "total": 1238,
+        "forced_fallback": 3112
+      },
+      {
+        "cell": [
+          5,
+          9
+        ],
+        "route": "direct",
+        "total": 1120,
+        "forced_fallback": 3097
+      },
+      {
+        "cell": [
+          5,
+          10
+        ],
+        "route": "direct",
+        "total": 1057,
+        "forced_fallback": 3002
+      },
+      {
+        "cell": [
+          6,
+          10
+        ],
+        "route": "direct",
+        "total": 1113,
+        "forced_fallback": 3133
+      },
+      {
+        "cell": [
+          7,
+          10
+        ],
+        "route": "direct",
+        "total": 976,
+        "forced_fallback": 2996
+      }
+    ]
+  }
+]
