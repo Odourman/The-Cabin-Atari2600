@@ -1,0 +1,338 @@
+{
+  "references": {
+    "PrevX": [
+      {
+        "file": "main.asm",
+        "line": 91,
+        "code": "sta PrevX"
+      },
+      {
+        "file": "main.asm",
+        "line": 194,
+        "code": "cmp PrevX"
+      }
+    ],
+    "PrevXFrac": [
+      {
+        "file": "main.asm",
+        "line": 89,
+        "code": "sta PrevXFrac"
+      },
+      {
+        "file": "main.asm",
+        "line": 200,
+        "code": "cmp PrevXFrac"
+      }
+    ],
+    "PrevY": [
+      {
+        "file": "main.asm",
+        "line": 95,
+        "code": "sta PrevY"
+      },
+      {
+        "file": "main.asm",
+        "line": 197,
+        "code": "cmp PrevY"
+      }
+    ],
+    "PrevYFrac": [
+      {
+        "file": "main.asm",
+        "line": 93,
+        "code": "sta PrevYFrac"
+      },
+      {
+        "file": "main.asm",
+        "line": 203,
+        "code": "cmp PrevYFrac"
+      }
+    ],
+    "V0": [
+      {
+        "file": "vines.inc",
+        "line": 22,
+        "code": "sta V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 50,
+        "code": "sta V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 111,
+        "code": "lda V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 116,
+        "code": "lda V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 173,
+        "code": "ldy V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 178,
+        "code": "lda V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 186,
+        "code": "lda V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 246,
+        "code": "sta V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 299,
+        "code": "sta V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 310,
+        "code": "lda V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 325,
+        "code": "lda V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 336,
+        "code": "lda V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 380,
+        "code": "adc V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 417,
+        "code": "lda V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 614,
+        "code": "sta V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 623,
+        "code": "lda V0"
+      },
+      {
+        "file": "vines.inc",
+        "line": 649,
+        "code": "ora V0"
+      }
+    ],
+    "V1": [
+      {
+        "file": "vines.inc",
+        "line": 24,
+        "code": "sta V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 52,
+        "code": "sta V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 122,
+        "code": "lda V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 127,
+        "code": "lda V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 138,
+        "code": "ldy V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 142,
+        "code": "lda V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 149,
+        "code": "lda V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 248,
+        "code": "sta V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 305,
+        "code": "sta V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 311,
+        "code": "ldy V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 326,
+        "code": "ldy V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 338,
+        "code": "lda V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 372,
+        "code": "adc V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 376,
+        "code": "adc V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 422,
+        "code": "ldy V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 621,
+        "code": "sta V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 634,
+        "code": "lda V1"
+      },
+      {
+        "file": "vines.inc",
+        "line": 644,
+        "code": "lda V1"
+      }
+    ],
+    "V2": [
+      {
+        "file": "vines.inc",
+        "line": 223,
+        "code": "sta V2"
+      },
+      {
+        "file": "vines.inc",
+        "line": 225,
+        "code": "ldy V2"
+      },
+      {
+        "file": "vines.inc",
+        "line": 377,
+        "code": "sta V2"
+      },
+      {
+        "file": "vines.inc",
+        "line": 406,
+        "code": "cmp V2"
+      }
+    ],
+    "V3": [
+      {
+        "file": "main.asm",
+        "line": 259,
+        "code": "sta V3"
+      },
+      {
+        "file": "raster_mid.inc",
+        "line": 75,
+        "code": "lda V3"
+      },
+      {
+        "file": "vines.inc",
+        "line": 203,
+        "code": "sta V3"
+      },
+      {
+        "file": "vines.inc",
+        "line": 205,
+        "code": "ldy V3"
+      },
+      {
+        "file": "vines.inc",
+        "line": 210,
+        "code": "ldy V3"
+      },
+      {
+        "file": "vines.inc",
+        "line": 218,
+        "code": "sta V3"
+      },
+      {
+        "file": "vines.inc",
+        "line": 220,
+        "code": "ldy V3"
+      },
+      {
+        "file": "vines.inc",
+        "line": 381,
+        "code": "sta V3"
+      },
+      {
+        "file": "vines.inc",
+        "line": 388,
+        "code": "ldy V3"
+      },
+      {
+        "file": "vines.inc",
+        "line": 393,
+        "code": "ldy V3"
+      },
+      {
+        "file": "vines.inc",
+        "line": 398,
+        "code": "ldy V3"
+      }
+    ]
+  },
+  "aliases": [
+    [
+      "PrevX",
+      "V0"
+    ],
+    [
+      "PrevXFrac",
+      "V1"
+    ],
+    [
+      "PrevY",
+      "V2"
+    ],
+    [
+      "PrevYFrac",
+      "V3"
+    ]
+  ],
+  "without_overlay": {
+    "dual": 138,
+    "union": 115
+  },
+  "if_overlay_proven": {
+    "dual": 134,
+    "union": 111,
+    "union_filter": 115
+  },
+  "status": "lexical phase audit; read-before-write and runtime integration open"
+}
