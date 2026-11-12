@@ -1,0 +1,22 @@
+{
+  "code_bytes": 58,
+  "lookup_cases": 736,
+  "growth_cases": 368,
+  "lookup_cycles": {
+    "255": [
+      34
+    ],
+    "1": [
+      33
+    ],
+    "0": [
+      32
+    ],
+    "2": [
+      33
+    ]
+  },
+  "growth_cycles": [
+    22
+  ]
+}

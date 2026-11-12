@@ -1,0 +1,41 @@
+{
+  "histories": 128,
+  "events": 128000,
+  "summaries": {
+    "rows": {
+      "riots_bytes": 4,
+      "cuts": 9912,
+      "direct_lazy": 2376,
+      "direct_exact": 5421,
+      "growth_changed_summary": 8233
+    },
+    "columns": {
+      "riots_bytes": 6,
+      "cuts": 9912,
+      "direct_lazy": 3691,
+      "direct_exact": 6456,
+      "growth_changed_summary": 11190
+    },
+    "tile_4x4": {
+      "riots_bytes": 4,
+      "cuts": 9912,
+      "direct_lazy": 6132,
+      "direct_exact": 9557,
+      "growth_changed_summary": 8001
+    },
+    "tile_3x5": {
+      "riots_bytes": 4,
+      "cuts": 9912,
+      "direct_lazy": 7253,
+      "direct_exact": 9739,
+      "growth_changed_summary": 6290
+    },
+    "tile_5x3": {
+      "riots_bytes": 4,
+      "cuts": 9912,
+      "direct_lazy": 7142,
+      "direct_exact": 9674,
+      "growth_changed_summary": 7137
+    }
+  }
+}
