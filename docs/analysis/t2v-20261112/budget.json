@@ -1,0 +1,38 @@
+{
+  "rom_sha256": "23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5",
+  "original_ram": 120,
+  "stack": 8,
+  "retained_ram": 80,
+  "removed": [
+    "CutCell",
+    "TipCol",
+    "TipRow",
+    "VineDir",
+    "VineMap",
+    "VineRun"
+  ],
+  "dual_bitmap_minimum": 138,
+  "union_plus_owner_filter": 119,
+  "banks": [
+    {
+      "bank": 0,
+      "code_end": "0xfe88",
+      "contiguous_tail_before_stubs": 248
+    },
+    {
+      "bank": 1,
+      "code_end": "0xff00",
+      "contiguous_tail_before_stubs": 128
+    },
+    {
+      "bank": 2,
+      "code_end": "0xff38",
+      "contiguous_tail_before_stubs": 72
+    },
+    {
+      "bank": 3,
+      "code_end": "0xff00",
+      "contiguous_tail_before_stubs": 128
+    }
+  ]
+}

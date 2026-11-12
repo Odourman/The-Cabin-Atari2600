@@ -1,0 +1,2724 @@
+{
+  "wrapper_bytes": 74,
+  "fixtures": [
+    {
+      "lengths": [
+        49,
+        18
+      ],
+      "rows": [
+        {
+          "owner": 0,
+          "depth": 0,
+          "cut": 7330,
+          "regrowth_count": 49,
+          "regrowth_max": 1066,
+          "same_call_pair": 8048
+        },
+        {
+          "owner": 0,
+          "depth": 1,
+          "cut": 12287,
+          "regrowth_count": 48,
+          "regrowth_max": 1066,
+          "same_call_pair": 13190
+        },
+        {
+          "owner": 0,
+          "depth": 2,
+          "cut": 12056,
+          "regrowth_count": 47,
+          "regrowth_max": 1066,
+          "same_call_pair": 12966
+        },
+        {
+          "owner": 0,
+          "depth": 3,
+          "cut": 7342,
+          "regrowth_count": 46,
+          "regrowth_max": 1066,
+          "same_call_pair": 8162
+        },
+        {
+          "owner": 0,
+          "depth": 4,
+          "cut": 7413,
+          "regrowth_count": 45,
+          "regrowth_max": 1066,
+          "same_call_pair": 8252
+        },
+        {
+          "owner": 0,
+          "depth": 5,
+          "cut": 7402,
+          "regrowth_count": 44,
+          "regrowth_max": 1066,
+          "same_call_pair": 8304
+        },
+        {
+          "owner": 0,
+          "depth": 6,
+          "cut": 7399,
+          "regrowth_count": 43,
+          "regrowth_max": 1066,
+          "same_call_pair": 8309
+        },
+        {
+          "owner": 0,
+          "depth": 7,
+          "cut": 7288,
+          "regrowth_count": 42,
+          "regrowth_max": 1066,
+          "same_call_pair": 8098
+        },
+        {
+          "owner": 0,
+          "depth": 8,
+          "cut": 7369,
+          "regrowth_count": 41,
+          "regrowth_max": 1066,
+          "same_call_pair": 8208
+        },
+        {
+          "owner": 0,
+          "depth": 9,
+          "cut": 7368,
+          "regrowth_count": 40,
+          "regrowth_max": 1066,
+          "same_call_pair": 8280
+        },
+        {
+          "owner": 0,
+          "depth": 10,
+          "cut": 7230,
+          "regrowth_count": 39,
+          "regrowth_max": 1066,
+          "same_call_pair": 8015
+        },
+        {
+          "owner": 0,
+          "depth": 11,
+          "cut": 7129,
+          "regrowth_count": 38,
+          "regrowth_max": 1066,
+          "same_call_pair": 7824
+        },
+        {
+          "owner": 0,
+          "depth": 12,
+          "cut": 10052,
+          "regrowth_count": 37,
+          "regrowth_max": 1066,
+          "same_call_pair": 10815
+        },
+        {
+          "owner": 0,
+          "depth": 13,
+          "cut": 9627,
+          "regrowth_count": 36,
+          "regrowth_max": 1066,
+          "same_call_pair": 10387
+        },
+        {
+          "owner": 0,
+          "depth": 14,
+          "cut": 6882,
+          "regrowth_count": 35,
+          "regrowth_max": 1066,
+          "same_call_pair": 7407
+        },
+        {
+          "owner": 0,
+          "depth": 15,
+          "cut": 8970,
+          "regrowth_count": 34,
+          "regrowth_max": 1066,
+          "same_call_pair": 9566
+        },
+        {
+          "owner": 0,
+          "depth": 16,
+          "cut": 8796,
+          "regrowth_count": 33,
+          "regrowth_max": 1066,
+          "same_call_pair": 9435
+        },
+        {
+          "owner": 0,
+          "depth": 17,
+          "cut": 8491,
+          "regrowth_count": 32,
+          "regrowth_max": 1066,
+          "same_call_pair": 9186
+        },
+        {
+          "owner": 0,
+          "depth": 18,
+          "cut": 8032,
+          "regrowth_count": 31,
+          "regrowth_max": 1066,
+          "same_call_pair": 8557
+        },
+        {
+          "owner": 0,
+          "depth": 19,
+          "cut": 7814,
+          "regrowth_count": 30,
+          "regrowth_max": 1066,
+          "same_call_pair": 8410
+        },
+        {
+          "owner": 0,
+          "depth": 20,
+          "cut": 7062,
+          "regrowth_count": 29,
+          "regrowth_max": 1066,
+          "same_call_pair": 7828
+        },
+        {
+          "owner": 0,
+          "depth": 21,
+          "cut": 7404,
+          "regrowth_count": 28,
+          "regrowth_max": 1066,
+          "same_call_pair": 8104
+        },
+        {
+          "owner": 0,
+          "depth": 22,
+          "cut": 7143,
+          "regrowth_count": 27,
+          "regrowth_max": 1066,
+          "same_call_pair": 7826
+        },
+        {
+          "owner": 0,
+          "depth": 23,
+          "cut": 7050,
+          "regrowth_count": 26,
+          "regrowth_max": 1066,
+          "same_call_pair": 7839
+        },
+        {
+          "owner": 0,
+          "depth": 24,
+          "cut": 6901,
+          "regrowth_count": 25,
+          "regrowth_max": 1066,
+          "same_call_pair": 7689
+        },
+        {
+          "owner": 0,
+          "depth": 25,
+          "cut": 6693,
+          "regrowth_count": 24,
+          "regrowth_max": 1066,
+          "same_call_pair": 7523
+        },
+        {
+          "owner": 0,
+          "depth": 26,
+          "cut": 6771,
+          "regrowth_count": 23,
+          "regrowth_max": 1066,
+          "same_call_pair": 7522
+        },
+        {
+          "owner": 0,
+          "depth": 27,
+          "cut": 6972,
+          "regrowth_count": 22,
+          "regrowth_max": 1066,
+          "same_call_pair": 7874
+        },
+        {
+          "owner": 0,
+          "depth": 28,
+          "cut": 7007,
+          "regrowth_count": 21,
+          "regrowth_max": 1066,
+          "same_call_pair": 7891
+        },
+        {
+          "owner": 0,
+          "depth": 29,
+          "cut": 5855,
+          "regrowth_count": 20,
+          "regrowth_max": 1066,
+          "same_call_pair": 6921
+        },
+        {
+          "owner": 0,
+          "depth": 30,
+          "cut": 6878,
+          "regrowth_count": 19,
+          "regrowth_max": 1015,
+          "same_call_pair": 7781
+        },
+        {
+          "owner": 0,
+          "depth": 31,
+          "cut": 6926,
+          "regrowth_count": 18,
+          "regrowth_max": 1015,
+          "same_call_pair": 7848
+        },
+        {
+          "owner": 0,
+          "depth": 32,
+          "cut": 4917,
+          "regrowth_count": 17,
+          "regrowth_max": 1015,
+          "same_call_pair": 5825
+        },
+        {
+          "owner": 0,
+          "depth": 33,
+          "cut": 4724,
+          "regrowth_count": 16,
+          "regrowth_max": 1015,
+          "same_call_pair": 5739
+        },
+        {
+          "owner": 0,
+          "depth": 34,
+          "cut": 4399,
+          "regrowth_count": 15,
+          "regrowth_max": 1012,
+          "same_call_pair": 5288
+        },
+        {
+          "owner": 0,
+          "depth": 35,
+          "cut": 4164,
+          "regrowth_count": 14,
+          "regrowth_max": 1012,
+          "same_call_pair": 5017
+        },
+        {
+          "owner": 0,
+          "depth": 36,
+          "cut": 4018,
+          "regrowth_count": 13,
+          "regrowth_max": 1012,
+          "same_call_pair": 4855
+        },
+        {
+          "owner": 0,
+          "depth": 37,
+          "cut": 3811,
+          "regrowth_count": 12,
+          "regrowth_max": 1012,
+          "same_call_pair": 4709
+        },
+        {
+          "owner": 0,
+          "depth": 38,
+          "cut": 3558,
+          "regrowth_count": 11,
+          "regrowth_max": 1012,
+          "same_call_pair": 4402
+        },
+        {
+          "owner": 0,
+          "depth": 39,
+          "cut": 6575,
+          "regrowth_count": 10,
+          "regrowth_max": 1012,
+          "same_call_pair": 7428
+        },
+        {
+          "owner": 0,
+          "depth": 40,
+          "cut": 6709,
+          "regrowth_count": 9,
+          "regrowth_max": 1012,
+          "same_call_pair": 7603
+        },
+        {
+          "owner": 0,
+          "depth": 41,
+          "cut": 6752,
+          "regrowth_count": 8,
+          "regrowth_max": 1012,
+          "same_call_pair": 7764
+        },
+        {
+          "owner": 0,
+          "depth": 42,
+          "cut": 2506,
+          "regrowth_count": 7,
+          "regrowth_max": 914,
+          "same_call_pair": 3420
+        },
+        {
+          "owner": 0,
+          "depth": 43,
+          "cut": 2177,
+          "regrowth_count": 6,
+          "regrowth_max": 898,
+          "same_call_pair": 3001
+        },
+        {
+          "owner": 0,
+          "depth": 44,
+          "cut": 2075,
+          "regrowth_count": 5,
+          "regrowth_max": 898,
+          "same_call_pair": 2924
+        },
+        {
+          "owner": 0,
+          "depth": 45,
+          "cut": 1810,
+          "regrowth_count": 4,
+          "regrowth_max": 898,
+          "same_call_pair": 2665
+        },
+        {
+          "owner": 0,
+          "depth": 46,
+          "cut": 6357,
+          "regrowth_count": 3,
+          "regrowth_max": 898,
+          "same_call_pair": 7157
+        },
+        {
+          "owner": 0,
+          "depth": 47,
+          "cut": 1405,
+          "regrowth_count": 2,
+          "regrowth_max": 898,
+          "same_call_pair": 2303
+        },
+        {
+          "owner": 0,
+          "depth": 48,
+          "cut": 1197,
+          "regrowth_count": 1,
+          "regrowth_max": 892,
+          "same_call_pair": 2089
+        },
+        {
+          "owner": 1,
+          "depth": 0,
+          "cut": 3005,
+          "regrowth_count": 18,
+          "regrowth_max": 1015,
+          "same_call_pair": 3689
+        },
+        {
+          "owner": 1,
+          "depth": 1,
+          "cut": 3272,
+          "regrowth_count": 17,
+          "regrowth_max": 1015,
+          "same_call_pair": 4112
+        },
+        {
+          "owner": 1,
+          "depth": 2,
+          "cut": 4521,
+          "regrowth_count": 16,
+          "regrowth_max": 1015,
+          "same_call_pair": 5344
+        },
+        {
+          "owner": 1,
+          "depth": 3,
+          "cut": 3230,
+          "regrowth_count": 15,
+          "regrowth_max": 1015,
+          "same_call_pair": 4082
+        },
+        {
+          "owner": 1,
+          "depth": 4,
+          "cut": 4157,
+          "regrowth_count": 14,
+          "regrowth_max": 1015,
+          "same_call_pair": 5048
+        },
+        {
+          "owner": 1,
+          "depth": 5,
+          "cut": 3981,
+          "regrowth_count": 13,
+          "regrowth_max": 1015,
+          "same_call_pair": 4996
+        },
+        {
+          "owner": 1,
+          "depth": 6,
+          "cut": 3660,
+          "regrowth_count": 12,
+          "regrowth_max": 948,
+          "same_call_pair": 4553
+        },
+        {
+          "owner": 1,
+          "depth": 7,
+          "cut": 3421,
+          "regrowth_count": 11,
+          "regrowth_max": 948,
+          "same_call_pair": 4274
+        },
+        {
+          "owner": 1,
+          "depth": 8,
+          "cut": 3182,
+          "regrowth_count": 10,
+          "regrowth_max": 948,
+          "same_call_pair": 4039
+        },
+        {
+          "owner": 1,
+          "depth": 9,
+          "cut": 3011,
+          "regrowth_count": 9,
+          "regrowth_max": 948,
+          "same_call_pair": 3923
+        },
+        {
+          "owner": 1,
+          "depth": 10,
+          "cut": 2650,
+          "regrowth_count": 8,
+          "regrowth_max": 948,
+          "same_call_pair": 3445
+        },
+        {
+          "owner": 1,
+          "depth": 11,
+          "cut": 2453,
+          "regrowth_count": 7,
+          "regrowth_max": 948,
+          "same_call_pair": 3250
+        },
+        {
+          "owner": 1,
+          "depth": 12,
+          "cut": 2300,
+          "regrowth_count": 6,
+          "regrowth_max": 948,
+          "same_call_pair": 3092
+        },
+        {
+          "owner": 1,
+          "depth": 13,
+          "cut": 2806,
+          "regrowth_count": 5,
+          "regrowth_max": 948,
+          "same_call_pair": 3547
+        },
+        {
+          "owner": 1,
+          "depth": 14,
+          "cut": 3063,
+          "regrowth_count": 4,
+          "regrowth_max": 948,
+          "same_call_pair": 4011
+        },
+        {
+          "owner": 1,
+          "depth": 15,
+          "cut": 3032,
+          "regrowth_count": 3,
+          "regrowth_max": 928,
+          "same_call_pair": 3960
+        },
+        {
+          "owner": 1,
+          "depth": 16,
+          "cut": 3053,
+          "regrowth_count": 2,
+          "regrowth_max": 899,
+          "same_call_pair": 3952
+        },
+        {
+          "owner": 1,
+          "depth": 17,
+          "cut": 1175,
+          "regrowth_count": 1,
+          "regrowth_max": 897,
+          "same_call_pair": 2072
+        }
+      ],
+      "double_root": [
+        {
+          "first": 0,
+          "calls": [
+            7330,
+            3005
+          ]
+        },
+        {
+          "first": 1,
+          "calls": [
+            3005,
+            7330
+          ]
+        }
+      ]
+    },
+    {
+      "lengths": [
+        62,
+        0
+      ],
+      "rows": [
+        {
+          "owner": 0,
+          "depth": 0,
+          "cut": 9028,
+          "regrowth_count": 62,
+          "regrowth_max": 1072,
+          "same_call_pair": 9746
+        },
+        {
+          "owner": 0,
+          "depth": 1,
+          "cut": 15544,
+          "regrowth_count": 61,
+          "regrowth_max": 1072,
+          "same_call_pair": 16447
+        },
+        {
+          "owner": 0,
+          "depth": 2,
+          "cut": 15313,
+          "regrowth_count": 60,
+          "regrowth_max": 1072,
+          "same_call_pair": 16223
+        },
+        {
+          "owner": 0,
+          "depth": 3,
+          "cut": 15018,
+          "regrowth_count": 59,
+          "regrowth_max": 1072,
+          "same_call_pair": 15904
+        },
+        {
+          "owner": 0,
+          "depth": 4,
+          "cut": 14883,
+          "regrowth_count": 58,
+          "regrowth_max": 1072,
+          "same_call_pair": 15761
+        },
+        {
+          "owner": 0,
+          "depth": 5,
+          "cut": 9045,
+          "regrowth_count": 57,
+          "regrowth_max": 1072,
+          "same_call_pair": 9900
+        },
+        {
+          "owner": 0,
+          "depth": 6,
+          "cut": 14446,
+          "regrowth_count": 56,
+          "regrowth_max": 1072,
+          "same_call_pair": 15407
+        },
+        {
+          "owner": 0,
+          "depth": 7,
+          "cut": 14112,
+          "regrowth_count": 55,
+          "regrowth_max": 1072,
+          "same_call_pair": 15010
+        },
+        {
+          "owner": 0,
+          "depth": 8,
+          "cut": 13985,
+          "regrowth_count": 54,
+          "regrowth_max": 1072,
+          "same_call_pair": 14886
+        },
+        {
+          "owner": 0,
+          "depth": 9,
+          "cut": 8978,
+          "regrowth_count": 53,
+          "regrowth_max": 1072,
+          "same_call_pair": 9876
+        },
+        {
+          "owner": 0,
+          "depth": 10,
+          "cut": 13528,
+          "regrowth_count": 52,
+          "regrowth_max": 1072,
+          "same_call_pair": 14489
+        },
+        {
+          "owner": 0,
+          "depth": 11,
+          "cut": 13128,
+          "regrowth_count": 51,
+          "regrowth_max": 1072,
+          "same_call_pair": 14032
+        },
+        {
+          "owner": 0,
+          "depth": 12,
+          "cut": 8974,
+          "regrowth_count": 50,
+          "regrowth_max": 1072,
+          "same_call_pair": 9866
+        },
+        {
+          "owner": 0,
+          "depth": 13,
+          "cut": 12776,
+          "regrowth_count": 49,
+          "regrowth_max": 1072,
+          "same_call_pair": 13848
+        },
+        {
+          "owner": 0,
+          "depth": 14,
+          "cut": 12333,
+          "regrowth_count": 48,
+          "regrowth_max": 1031,
+          "same_call_pair": 13233
+        },
+        {
+          "owner": 0,
+          "depth": 15,
+          "cut": 8803,
+          "regrowth_count": 47,
+          "regrowth_max": 1031,
+          "same_call_pair": 9707
+        },
+        {
+          "owner": 0,
+          "depth": 16,
+          "cut": 12010,
+          "regrowth_count": 46,
+          "regrowth_max": 1031,
+          "same_call_pair": 12912
+        },
+        {
+          "owner": 0,
+          "depth": 17,
+          "cut": 11657,
+          "regrowth_count": 45,
+          "regrowth_max": 1031,
+          "same_call_pair": 12564
+        },
+        {
+          "owner": 0,
+          "depth": 18,
+          "cut": 11419,
+          "regrowth_count": 44,
+          "regrowth_max": 1031,
+          "same_call_pair": 12377
+        },
+        {
+          "owner": 0,
+          "depth": 19,
+          "cut": 10970,
+          "regrowth_count": 43,
+          "regrowth_max": 1031,
+          "same_call_pair": 11789
+        },
+        {
+          "owner": 0,
+          "depth": 20,
+          "cut": 8590,
+          "regrowth_count": 42,
+          "regrowth_max": 1031,
+          "same_call_pair": 9412
+        },
+        {
+          "owner": 0,
+          "depth": 21,
+          "cut": 8579,
+          "regrowth_count": 41,
+          "regrowth_max": 1031,
+          "same_call_pair": 9443
+        },
+        {
+          "owner": 0,
+          "depth": 22,
+          "cut": 8535,
+          "regrowth_count": 40,
+          "regrowth_max": 1031,
+          "same_call_pair": 9366
+        },
+        {
+          "owner": 0,
+          "depth": 23,
+          "cut": 8490,
+          "regrowth_count": 39,
+          "regrowth_max": 1031,
+          "same_call_pair": 9287
+        },
+        {
+          "owner": 0,
+          "depth": 24,
+          "cut": 8546,
+          "regrowth_count": 38,
+          "regrowth_max": 1031,
+          "same_call_pair": 9368
+        },
+        {
+          "owner": 0,
+          "depth": 25,
+          "cut": 8577,
+          "regrowth_count": 37,
+          "regrowth_max": 1031,
+          "same_call_pair": 9483
+        },
+        {
+          "owner": 0,
+          "depth": 26,
+          "cut": 8539,
+          "regrowth_count": 36,
+          "regrowth_max": 1031,
+          "same_call_pair": 9418
+        },
+        {
+          "owner": 0,
+          "depth": 27,
+          "cut": 9561,
+          "regrowth_count": 35,
+          "regrowth_max": 1031,
+          "same_call_pair": 10456
+        },
+        {
+          "owner": 0,
+          "depth": 28,
+          "cut": 8588,
+          "regrowth_count": 34,
+          "regrowth_max": 1031,
+          "same_call_pair": 9476
+        },
+        {
+          "owner": 0,
+          "depth": 29,
+          "cut": 8732,
+          "regrowth_count": 33,
+          "regrowth_max": 1031,
+          "same_call_pair": 9762
+        },
+        {
+          "owner": 0,
+          "depth": 30,
+          "cut": 8856,
+          "regrowth_count": 32,
+          "regrowth_max": 1031,
+          "same_call_pair": 9887
+        },
+        {
+          "owner": 0,
+          "depth": 31,
+          "cut": 8478,
+          "regrowth_count": 31,
+          "regrowth_max": 1003,
+          "same_call_pair": 9374
+        },
+        {
+          "owner": 0,
+          "depth": 32,
+          "cut": 8254,
+          "regrowth_count": 30,
+          "regrowth_max": 1003,
+          "same_call_pair": 9139
+        },
+        {
+          "owner": 0,
+          "depth": 33,
+          "cut": 8541,
+          "regrowth_count": 29,
+          "regrowth_max": 1003,
+          "same_call_pair": 9544
+        },
+        {
+          "owner": 0,
+          "depth": 34,
+          "cut": 7743,
+          "regrowth_count": 28,
+          "regrowth_max": 965,
+          "same_call_pair": 8701
+        },
+        {
+          "owner": 0,
+          "depth": 35,
+          "cut": 8389,
+          "regrowth_count": 27,
+          "regrowth_max": 965,
+          "same_call_pair": 9284
+        },
+        {
+          "owner": 0,
+          "depth": 36,
+          "cut": 8454,
+          "regrowth_count": 26,
+          "regrowth_max": 965,
+          "same_call_pair": 9362
+        },
+        {
+          "owner": 0,
+          "depth": 37,
+          "cut": 8421,
+          "regrowth_count": 25,
+          "regrowth_max": 965,
+          "same_call_pair": 9370
+        },
+        {
+          "owner": 0,
+          "depth": 38,
+          "cut": 8492,
+          "regrowth_count": 24,
+          "regrowth_max": 965,
+          "same_call_pair": 9447
+        },
+        {
+          "owner": 0,
+          "depth": 39,
+          "cut": 8421,
+          "regrowth_count": 23,
+          "regrowth_max": 965,
+          "same_call_pair": 9316
+        },
+        {
+          "owner": 0,
+          "depth": 40,
+          "cut": 6172,
+          "regrowth_count": 22,
+          "regrowth_max": 965,
+          "same_call_pair": 7011
+        },
+        {
+          "owner": 0,
+          "depth": 41,
+          "cut": 8371,
+          "regrowth_count": 21,
+          "regrowth_max": 965,
+          "same_call_pair": 9336
+        },
+        {
+          "owner": 0,
+          "depth": 42,
+          "cut": 8305,
+          "regrowth_count": 20,
+          "regrowth_max": 922,
+          "same_call_pair": 9215
+        },
+        {
+          "owner": 0,
+          "depth": 43,
+          "cut": 8204,
+          "regrowth_count": 19,
+          "regrowth_max": 922,
+          "same_call_pair": 9024
+        },
+        {
+          "owner": 0,
+          "depth": 44,
+          "cut": 8150,
+          "regrowth_count": 18,
+          "regrowth_max": 922,
+          "same_call_pair": 8864
+        },
+        {
+          "owner": 0,
+          "depth": 45,
+          "cut": 5012,
+          "regrowth_count": 17,
+          "regrowth_max": 922,
+          "same_call_pair": 5774
+        },
+        {
+          "owner": 0,
+          "depth": 46,
+          "cut": 8162,
+          "regrowth_count": 16,
+          "regrowth_max": 922,
+          "same_call_pair": 8995
+        },
+        {
+          "owner": 0,
+          "depth": 47,
+          "cut": 4515,
+          "regrowth_count": 15,
+          "regrowth_max": 922,
+          "same_call_pair": 5300
+        },
+        {
+          "owner": 0,
+          "depth": 48,
+          "cut": 7987,
+          "regrowth_count": 14,
+          "regrowth_max": 922,
+          "same_call_pair": 8626
+        },
+        {
+          "owner": 0,
+          "depth": 49,
+          "cut": 3877,
+          "regrowth_count": 13,
+          "regrowth_max": 922,
+          "same_call_pair": 4517
+        },
+        {
+          "owner": 0,
+          "depth": 50,
+          "cut": 3473,
+          "regrowth_count": 12,
+          "regrowth_max": 922,
+          "same_call_pair": 3998
+        },
+        {
+          "owner": 0,
+          "depth": 51,
+          "cut": 3254,
+          "regrowth_count": 11,
+          "regrowth_max": 922,
+          "same_call_pair": 3849
+        },
+        {
+          "owner": 0,
+          "depth": 52,
+          "cut": 8055,
+          "regrowth_count": 10,
+          "regrowth_max": 922,
+          "same_call_pair": 8820
+        },
+        {
+          "owner": 0,
+          "depth": 53,
+          "cut": 2932,
+          "regrowth_count": 9,
+          "regrowth_max": 922,
+          "same_call_pair": 3698
+        },
+        {
+          "owner": 0,
+          "depth": 54,
+          "cut": 7940,
+          "regrowth_count": 8,
+          "regrowth_max": 922,
+          "same_call_pair": 8713
+        },
+        {
+          "owner": 0,
+          "depth": 55,
+          "cut": 2419,
+          "regrowth_count": 7,
+          "regrowth_max": 922,
+          "same_call_pair": 3192
+        },
+        {
+          "owner": 0,
+          "depth": 56,
+          "cut": 2047,
+          "regrowth_count": 6,
+          "regrowth_max": 922,
+          "same_call_pair": 2761
+        },
+        {
+          "owner": 0,
+          "depth": 57,
+          "cut": 1960,
+          "regrowth_count": 5,
+          "regrowth_max": 922,
+          "same_call_pair": 2882
+        },
+        {
+          "owner": 0,
+          "depth": 58,
+          "cut": 1626,
+          "regrowth_count": 4,
+          "regrowth_max": 830,
+          "same_call_pair": 2413
+        },
+        {
+          "owner": 0,
+          "depth": 59,
+          "cut": 1399,
+          "regrowth_count": 3,
+          "regrowth_max": 830,
+          "same_call_pair": 2158
+        },
+        {
+          "owner": 0,
+          "depth": 60,
+          "cut": 1280,
+          "regrowth_count": 2,
+          "regrowth_max": 830,
+          "same_call_pair": 2068
+        },
+        {
+          "owner": 0,
+          "depth": 61,
+          "cut": 1072,
+          "regrowth_count": 1,
+          "regrowth_max": 830,
+          "same_call_pair": 1902
+        }
+      ],
+      "double_root": []
+    },
+    {
+      "lengths": [
+        66,
+        0
+      ],
+      "rows": [
+        {
+          "owner": 0,
+          "depth": 0,
+          "cut": 9025,
+          "regrowth_count": 66,
+          "regrowth_max": 1072,
+          "same_call_pair": 9743
+        },
+        {
+          "owner": 0,
+          "depth": 1,
+          "cut": 15601,
+          "regrowth_count": 65,
+          "regrowth_max": 1072,
+          "same_call_pair": 16504
+        },
+        {
+          "owner": 0,
+          "depth": 2,
+          "cut": 15370,
+          "regrowth_count": 64,
+          "regrowth_max": 1072,
+          "same_call_pair": 16280
+        },
+        {
+          "owner": 0,
+          "depth": 3,
+          "cut": 9037,
+          "regrowth_count": 63,
+          "regrowth_max": 1072,
+          "same_call_pair": 9857
+        },
+        {
+          "owner": 0,
+          "depth": 4,
+          "cut": 9108,
+          "regrowth_count": 62,
+          "regrowth_max": 1072,
+          "same_call_pair": 9947
+        },
+        {
+          "owner": 0,
+          "depth": 5,
+          "cut": 9097,
+          "regrowth_count": 61,
+          "regrowth_max": 1072,
+          "same_call_pair": 9999
+        },
+        {
+          "owner": 0,
+          "depth": 6,
+          "cut": 9094,
+          "regrowth_count": 60,
+          "regrowth_max": 1072,
+          "same_call_pair": 10004
+        },
+        {
+          "owner": 0,
+          "depth": 7,
+          "cut": 8983,
+          "regrowth_count": 59,
+          "regrowth_max": 1072,
+          "same_call_pair": 9793
+        },
+        {
+          "owner": 0,
+          "depth": 8,
+          "cut": 9064,
+          "regrowth_count": 58,
+          "regrowth_max": 1072,
+          "same_call_pair": 9903
+        },
+        {
+          "owner": 0,
+          "depth": 9,
+          "cut": 9063,
+          "regrowth_count": 57,
+          "regrowth_max": 1072,
+          "same_call_pair": 9975
+        },
+        {
+          "owner": 0,
+          "depth": 10,
+          "cut": 8925,
+          "regrowth_count": 56,
+          "regrowth_max": 1072,
+          "same_call_pair": 9710
+        },
+        {
+          "owner": 0,
+          "depth": 11,
+          "cut": 13480,
+          "regrowth_count": 55,
+          "regrowth_max": 1072,
+          "same_call_pair": 14259
+        },
+        {
+          "owner": 0,
+          "depth": 12,
+          "cut": 13189,
+          "regrowth_count": 54,
+          "regrowth_max": 1072,
+          "same_call_pair": 13948
+        },
+        {
+          "owner": 0,
+          "depth": 13,
+          "cut": 12777,
+          "regrowth_count": 53,
+          "regrowth_max": 1072,
+          "same_call_pair": 13539
+        },
+        {
+          "owner": 0,
+          "depth": 14,
+          "cut": 12642,
+          "regrowth_count": 52,
+          "regrowth_max": 1072,
+          "same_call_pair": 13540
+        },
+        {
+          "owner": 0,
+          "depth": 15,
+          "cut": 12443,
+          "regrowth_count": 51,
+          "regrowth_max": 1072,
+          "same_call_pair": 13341
+        },
+        {
+          "owner": 0,
+          "depth": 16,
+          "cut": 12252,
+          "regrowth_count": 50,
+          "regrowth_max": 1072,
+          "same_call_pair": 13089
+        },
+        {
+          "owner": 0,
+          "depth": 17,
+          "cut": 8865,
+          "regrowth_count": 49,
+          "regrowth_max": 1072,
+          "same_call_pair": 9763
+        },
+        {
+          "owner": 0,
+          "depth": 18,
+          "cut": 11916,
+          "regrowth_count": 48,
+          "regrowth_max": 1072,
+          "same_call_pair": 12934
+        },
+        {
+          "owner": 0,
+          "depth": 19,
+          "cut": 11457,
+          "regrowth_count": 47,
+          "regrowth_max": 1072,
+          "same_call_pair": 12359
+        },
+        {
+          "owner": 0,
+          "depth": 20,
+          "cut": 11260,
+          "regrowth_count": 46,
+          "regrowth_max": 1072,
+          "same_call_pair": 12167
+        },
+        {
+          "owner": 0,
+          "depth": 21,
+          "cut": 11154,
+          "regrowth_count": 45,
+          "regrowth_max": 1072,
+          "same_call_pair": 12223
+        },
+        {
+          "owner": 0,
+          "depth": 22,
+          "cut": 10728,
+          "regrowth_count": 44,
+          "regrowth_max": 1072,
+          "same_call_pair": 11570
+        },
+        {
+          "owner": 0,
+          "depth": 23,
+          "cut": 8642,
+          "regrowth_count": 43,
+          "regrowth_max": 1072,
+          "same_call_pair": 9493
+        },
+        {
+          "owner": 0,
+          "depth": 24,
+          "cut": 10359,
+          "regrowth_count": 42,
+          "regrowth_max": 1072,
+          "same_call_pair": 11248
+        },
+        {
+          "owner": 0,
+          "depth": 25,
+          "cut": 8819,
+          "regrowth_count": 41,
+          "regrowth_max": 1072,
+          "same_call_pair": 9891
+        },
+        {
+          "owner": 0,
+          "depth": 26,
+          "cut": 9830,
+          "regrowth_count": 40,
+          "regrowth_max": 1036,
+          "same_call_pair": 10774
+        },
+        {
+          "owner": 0,
+          "depth": 27,
+          "cut": 9554,
+          "regrowth_count": 39,
+          "regrowth_max": 1036,
+          "same_call_pair": 10461
+        },
+        {
+          "owner": 0,
+          "depth": 28,
+          "cut": 9412,
+          "regrowth_count": 38,
+          "regrowth_max": 1036,
+          "same_call_pair": 10307
+        },
+        {
+          "owner": 0,
+          "depth": 29,
+          "cut": 8535,
+          "regrowth_count": 37,
+          "regrowth_max": 1036,
+          "same_call_pair": 9433
+        },
+        {
+          "owner": 0,
+          "depth": 30,
+          "cut": 8617,
+          "regrowth_count": 36,
+          "regrowth_max": 1036,
+          "same_call_pair": 9568
+        },
+        {
+          "owner": 0,
+          "depth": 31,
+          "cut": 8550,
+          "regrowth_count": 35,
+          "regrowth_max": 1036,
+          "same_call_pair": 9445
+        },
+        {
+          "owner": 0,
+          "depth": 32,
+          "cut": 8233,
+          "regrowth_count": 34,
+          "regrowth_max": 1036,
+          "same_call_pair": 9076
+        },
+        {
+          "owner": 0,
+          "depth": 33,
+          "cut": 8062,
+          "regrowth_count": 33,
+          "regrowth_max": 1036,
+          "same_call_pair": 9037
+        },
+        {
+          "owner": 0,
+          "depth": 34,
+          "cut": 7739,
+          "regrowth_count": 32,
+          "regrowth_max": 1036,
+          "same_call_pair": 8590
+        },
+        {
+          "owner": 0,
+          "depth": 35,
+          "cut": 7467,
+          "regrowth_count": 31,
+          "regrowth_max": 1036,
+          "same_call_pair": 8245
+        },
+        {
+          "owner": 0,
+          "depth": 36,
+          "cut": 8336,
+          "regrowth_count": 30,
+          "regrowth_max": 1036,
+          "same_call_pair": 9128
+        },
+        {
+          "owner": 0,
+          "depth": 37,
+          "cut": 7131,
+          "regrowth_count": 29,
+          "regrowth_max": 1036,
+          "same_call_pair": 8021
+        },
+        {
+          "owner": 0,
+          "depth": 38,
+          "cut": 6853,
+          "regrowth_count": 28,
+          "regrowth_max": 1036,
+          "same_call_pair": 7808
+        },
+        {
+          "owner": 0,
+          "depth": 39,
+          "cut": 6459,
+          "regrowth_count": 27,
+          "regrowth_max": 1036,
+          "same_call_pair": 7363
+        },
+        {
+          "owner": 0,
+          "depth": 40,
+          "cut": 6169,
+          "regrowth_count": 26,
+          "regrowth_max": 1036,
+          "same_call_pair": 7054
+        },
+        {
+          "owner": 0,
+          "depth": 41,
+          "cut": 8209,
+          "regrowth_count": 25,
+          "regrowth_max": 1036,
+          "same_call_pair": 9116
+        },
+        {
+          "owner": 0,
+          "depth": 42,
+          "cut": 5782,
+          "regrowth_count": 24,
+          "regrowth_max": 1036,
+          "same_call_pair": 6818
+        },
+        {
+          "owner": 0,
+          "depth": 43,
+          "cut": 5391,
+          "regrowth_count": 23,
+          "regrowth_max": 934,
+          "same_call_pair": 6325
+        },
+        {
+          "owner": 0,
+          "depth": 44,
+          "cut": 5126,
+          "regrowth_count": 22,
+          "regrowth_max": 898,
+          "same_call_pair": 6015
+        },
+        {
+          "owner": 0,
+          "depth": 45,
+          "cut": 4671,
+          "regrowth_count": 21,
+          "regrowth_max": 898,
+          "same_call_pair": 5484
+        },
+        {
+          "owner": 0,
+          "depth": 46,
+          "cut": 7960,
+          "regrowth_count": 20,
+          "regrowth_max": 898,
+          "same_call_pair": 8791
+        },
+        {
+          "owner": 0,
+          "depth": 47,
+          "cut": 7915,
+          "regrowth_count": 19,
+          "regrowth_max": 898,
+          "same_call_pair": 8712
+        },
+        {
+          "owner": 0,
+          "depth": 48,
+          "cut": 7971,
+          "regrowth_count": 18,
+          "regrowth_max": 898,
+          "same_call_pair": 8793
+        },
+        {
+          "owner": 0,
+          "depth": 49,
+          "cut": 7960,
+          "regrowth_count": 17,
+          "regrowth_max": 898,
+          "same_call_pair": 8824
+        },
+        {
+          "owner": 0,
+          "depth": 50,
+          "cut": 7916,
+          "regrowth_count": 16,
+          "regrowth_max": 898,
+          "same_call_pair": 8747
+        },
+        {
+          "owner": 0,
+          "depth": 51,
+          "cut": 7892,
+          "regrowth_count": 15,
+          "regrowth_max": 898,
+          "same_call_pair": 8710
+        },
+        {
+          "owner": 0,
+          "depth": 52,
+          "cut": 7951,
+          "regrowth_count": 14,
+          "regrowth_max": 898,
+          "same_call_pair": 8797
+        },
+        {
+          "owner": 0,
+          "depth": 53,
+          "cut": 7950,
+          "regrowth_count": 13,
+          "regrowth_max": 898,
+          "same_call_pair": 8848
+        },
+        {
+          "owner": 0,
+          "depth": 54,
+          "cut": 7885,
+          "regrowth_count": 12,
+          "regrowth_max": 870,
+          "same_call_pair": 8708
+        },
+        {
+          "owner": 0,
+          "depth": 55,
+          "cut": 7847,
+          "regrowth_count": 11,
+          "regrowth_max": 870,
+          "same_call_pair": 8664
+        },
+        {
+          "owner": 0,
+          "depth": 56,
+          "cut": 7879,
+          "regrowth_count": 10,
+          "regrowth_max": 870,
+          "same_call_pair": 8697
+        },
+        {
+          "owner": 0,
+          "depth": 57,
+          "cut": 7868,
+          "regrowth_count": 9,
+          "regrowth_max": 870,
+          "same_call_pair": 8728
+        },
+        {
+          "owner": 0,
+          "depth": 58,
+          "cut": 7820,
+          "regrowth_count": 8,
+          "regrowth_max": 870,
+          "same_call_pair": 8643
+        },
+        {
+          "owner": 0,
+          "depth": 59,
+          "cut": 7775,
+          "regrowth_count": 7,
+          "regrowth_max": 870,
+          "same_call_pair": 8564
+        },
+        {
+          "owner": 0,
+          "depth": 60,
+          "cut": 7835,
+          "regrowth_count": 6,
+          "regrowth_max": 870,
+          "same_call_pair": 8653
+        },
+        {
+          "owner": 0,
+          "depth": 61,
+          "cut": 7834,
+          "regrowth_count": 5,
+          "regrowth_max": 870,
+          "same_call_pair": 8704
+        },
+        {
+          "owner": 0,
+          "depth": 62,
+          "cut": 7672,
+          "regrowth_count": 4,
+          "regrowth_max": 719,
+          "same_call_pair": 8391
+        },
+        {
+          "owner": 0,
+          "depth": 63,
+          "cut": 7627,
+          "regrowth_count": 3,
+          "regrowth_max": 685,
+          "same_call_pair": 8312
+        },
+        {
+          "owner": 0,
+          "depth": 64,
+          "cut": 7612,
+          "regrowth_count": 2,
+          "regrowth_max": 639,
+          "same_call_pair": 8251
+        },
+        {
+          "owner": 0,
+          "depth": 65,
+          "cut": 908,
+          "regrowth_count": 1,
+          "regrowth_max": 632,
+          "same_call_pair": 1540
+        }
+      ],
+      "double_root": []
+    },
+    {
+      "lengths": [
+        66,
+        1
+      ],
+      "rows": [
+        {
+          "owner": 0,
+          "depth": 0,
+          "cut": 9466,
+          "regrowth_count": 66,
+          "regrowth_max": 1033,
+          "same_call_pair": 10184
+        },
+        {
+          "owner": 0,
+          "depth": 1,
+          "cut": 16210,
+          "regrowth_count": 65,
+          "regrowth_max": 1033,
+          "same_call_pair": 17113
+        },
+        {
+          "owner": 0,
+          "depth": 2,
+          "cut": 15979,
+          "regrowth_count": 64,
+          "regrowth_max": 1033,
+          "same_call_pair": 16889
+        },
+        {
+          "owner": 0,
+          "depth": 3,
+          "cut": 15684,
+          "regrowth_count": 63,
+          "regrowth_max": 1033,
+          "same_call_pair": 16570
+        },
+        {
+          "owner": 0,
+          "depth": 4,
+          "cut": 9611,
+          "regrowth_count": 62,
+          "regrowth_max": 1033,
+          "same_call_pair": 10489
+        },
+        {
+          "owner": 0,
+          "depth": 5,
+          "cut": 15365,
+          "regrowth_count": 61,
+          "regrowth_max": 1033,
+          "same_call_pair": 16380
+        },
+        {
+          "owner": 0,
+          "depth": 6,
+          "cut": 14962,
+          "regrowth_count": 60,
+          "regrowth_max": 1033,
+          "same_call_pair": 15917
+        },
+        {
+          "owner": 0,
+          "depth": 7,
+          "cut": 14568,
+          "regrowth_count": 59,
+          "regrowth_max": 1033,
+          "same_call_pair": 15472
+        },
+        {
+          "owner": 0,
+          "depth": 8,
+          "cut": 9466,
+          "regrowth_count": 58,
+          "regrowth_max": 1033,
+          "same_call_pair": 10354
+        },
+        {
+          "owner": 0,
+          "depth": 9,
+          "cut": 9453,
+          "regrowth_count": 57,
+          "regrowth_max": 1033,
+          "same_call_pair": 10402
+        },
+        {
+          "owner": 0,
+          "depth": 10,
+          "cut": 9451,
+          "regrowth_count": 56,
+          "regrowth_max": 1033,
+          "same_call_pair": 10409
+        },
+        {
+          "owner": 0,
+          "depth": 11,
+          "cut": 9386,
+          "regrowth_count": 55,
+          "regrowth_max": 1033,
+          "same_call_pair": 10290
+        },
+        {
+          "owner": 0,
+          "depth": 12,
+          "cut": 9442,
+          "regrowth_count": 54,
+          "regrowth_max": 1033,
+          "same_call_pair": 10350
+        },
+        {
+          "owner": 0,
+          "depth": 13,
+          "cut": 9409,
+          "regrowth_count": 53,
+          "regrowth_max": 1033,
+          "same_call_pair": 10358
+        },
+        {
+          "owner": 0,
+          "depth": 14,
+          "cut": 9407,
+          "regrowth_count": 52,
+          "regrowth_max": 1033,
+          "same_call_pair": 10365
+        },
+        {
+          "owner": 0,
+          "depth": 15,
+          "cut": 9408,
+          "regrowth_count": 51,
+          "regrowth_max": 1033,
+          "same_call_pair": 10302
+        },
+        {
+          "owner": 0,
+          "depth": 16,
+          "cut": 9452,
+          "regrowth_count": 50,
+          "regrowth_max": 1033,
+          "same_call_pair": 10340
+        },
+        {
+          "owner": 0,
+          "depth": 17,
+          "cut": 12373,
+          "regrowth_count": 49,
+          "regrowth_max": 1033,
+          "same_call_pair": 13338
+        },
+        {
+          "owner": 0,
+          "depth": 18,
+          "cut": 9293,
+          "regrowth_count": 48,
+          "regrowth_max": 1033,
+          "same_call_pair": 10203
+        },
+        {
+          "owner": 0,
+          "depth": 19,
+          "cut": 9192,
+          "regrowth_count": 47,
+          "regrowth_max": 1033,
+          "same_call_pair": 10012
+        },
+        {
+          "owner": 0,
+          "depth": 20,
+          "cut": 9138,
+          "regrowth_count": 46,
+          "regrowth_max": 1033,
+          "same_call_pair": 9852
+        },
+        {
+          "owner": 0,
+          "depth": 21,
+          "cut": 9002,
+          "regrowth_count": 45,
+          "regrowth_max": 1033,
+          "same_call_pair": 9654
+        },
+        {
+          "owner": 0,
+          "depth": 22,
+          "cut": 11222,
+          "regrowth_count": 44,
+          "regrowth_max": 1033,
+          "same_call_pair": 12055
+        },
+        {
+          "owner": 0,
+          "depth": 23,
+          "cut": 8902,
+          "regrowth_count": 43,
+          "regrowth_max": 1033,
+          "same_call_pair": 9498
+        },
+        {
+          "owner": 0,
+          "depth": 24,
+          "cut": 10607,
+          "regrowth_count": 42,
+          "regrowth_max": 1033,
+          "same_call_pair": 11246
+        },
+        {
+          "owner": 0,
+          "depth": 25,
+          "cut": 10247,
+          "regrowth_count": 41,
+          "regrowth_max": 1033,
+          "same_call_pair": 10887
+        },
+        {
+          "owner": 0,
+          "depth": 26,
+          "cut": 9843,
+          "regrowth_count": 40,
+          "regrowth_max": 1033,
+          "same_call_pair": 10368
+        },
+        {
+          "owner": 0,
+          "depth": 27,
+          "cut": 9009,
+          "regrowth_count": 39,
+          "regrowth_max": 1033,
+          "same_call_pair": 9786
+        },
+        {
+          "owner": 0,
+          "depth": 28,
+          "cut": 9669,
+          "regrowth_count": 38,
+          "regrowth_max": 1033,
+          "same_call_pair": 10434
+        },
+        {
+          "owner": 0,
+          "depth": 29,
+          "cut": 9242,
+          "regrowth_count": 37,
+          "regrowth_max": 1033,
+          "same_call_pair": 10002
+        },
+        {
+          "owner": 0,
+          "depth": 30,
+          "cut": 8972,
+          "regrowth_count": 36,
+          "regrowth_max": 1033,
+          "same_call_pair": 9805
+        },
+        {
+          "owner": 0,
+          "depth": 31,
+          "cut": 8895,
+          "regrowth_count": 35,
+          "regrowth_max": 1033,
+          "same_call_pair": 9668
+        },
+        {
+          "owner": 0,
+          "depth": 32,
+          "cut": 8369,
+          "regrowth_count": 34,
+          "regrowth_max": 1033,
+          "same_call_pair": 9089
+        },
+        {
+          "owner": 0,
+          "depth": 33,
+          "cut": 8262,
+          "regrowth_count": 33,
+          "regrowth_max": 1033,
+          "same_call_pair": 9170
+        },
+        {
+          "owner": 0,
+          "depth": 34,
+          "cut": 7942,
+          "regrowth_count": 32,
+          "regrowth_max": 1033,
+          "same_call_pair": 8729
+        },
+        {
+          "owner": 0,
+          "depth": 35,
+          "cut": 7715,
+          "regrowth_count": 31,
+          "regrowth_max": 1033,
+          "same_call_pair": 8474
+        },
+        {
+          "owner": 0,
+          "depth": 36,
+          "cut": 8797,
+          "regrowth_count": 30,
+          "regrowth_max": 1033,
+          "same_call_pair": 9585
+        },
+        {
+          "owner": 0,
+          "depth": 37,
+          "cut": 7535,
+          "regrowth_count": 29,
+          "regrowth_max": 1033,
+          "same_call_pair": 8546
+        },
+        {
+          "owner": 0,
+          "depth": 38,
+          "cut": 7188,
+          "regrowth_count": 28,
+          "regrowth_max": 1033,
+          "same_call_pair": 8091
+        },
+        {
+          "owner": 0,
+          "depth": 39,
+          "cut": 6997,
+          "regrowth_count": 27,
+          "regrowth_max": 1033,
+          "same_call_pair": 7908
+        },
+        {
+          "owner": 0,
+          "depth": 40,
+          "cut": 6803,
+          "regrowth_count": 26,
+          "regrowth_max": 1033,
+          "same_call_pair": 7640
+        },
+        {
+          "owner": 0,
+          "depth": 41,
+          "cut": 6586,
+          "regrowth_count": 25,
+          "regrowth_max": 1033,
+          "same_call_pair": 7484
+        },
+        {
+          "owner": 0,
+          "depth": 42,
+          "cut": 6333,
+          "regrowth_count": 24,
+          "regrowth_max": 1033,
+          "same_call_pair": 7177
+        },
+        {
+          "owner": 0,
+          "depth": 43,
+          "cut": 6143,
+          "regrowth_count": 23,
+          "regrowth_max": 1033,
+          "same_call_pair": 6996
+        },
+        {
+          "owner": 0,
+          "depth": 44,
+          "cut": 5997,
+          "regrowth_count": 22,
+          "regrowth_max": 1033,
+          "same_call_pair": 6834
+        },
+        {
+          "owner": 0,
+          "depth": 45,
+          "cut": 5790,
+          "regrowth_count": 21,
+          "regrowth_max": 1033,
+          "same_call_pair": 6688
+        },
+        {
+          "owner": 0,
+          "depth": 46,
+          "cut": 8545,
+          "regrowth_count": 20,
+          "regrowth_max": 1033,
+          "same_call_pair": 9419
+        },
+        {
+          "owner": 0,
+          "depth": 47,
+          "cut": 5220,
+          "regrowth_count": 19,
+          "regrowth_max": 1033,
+          "same_call_pair": 6017
+        },
+        {
+          "owner": 0,
+          "depth": 48,
+          "cut": 5058,
+          "regrowth_count": 18,
+          "regrowth_max": 1033,
+          "same_call_pair": 5886
+        },
+        {
+          "owner": 0,
+          "depth": 49,
+          "cut": 4892,
+          "regrowth_count": 17,
+          "regrowth_max": 1033,
+          "same_call_pair": 5804
+        },
+        {
+          "owner": 0,
+          "depth": 50,
+          "cut": 4540,
+          "regrowth_count": 16,
+          "regrowth_max": 1033,
+          "same_call_pair": 5299
+        },
+        {
+          "owner": 0,
+          "depth": 51,
+          "cut": 8269,
+          "regrowth_count": 15,
+          "regrowth_max": 1033,
+          "same_call_pair": 9058
+        },
+        {
+          "owner": 0,
+          "depth": 52,
+          "cut": 8487,
+          "regrowth_count": 14,
+          "regrowth_max": 1033,
+          "same_call_pair": 9383
+        },
+        {
+          "owner": 0,
+          "depth": 53,
+          "cut": 8426,
+          "regrowth_count": 13,
+          "regrowth_max": 1033,
+          "same_call_pair": 9333
+        },
+        {
+          "owner": 0,
+          "depth": 54,
+          "cut": 8541,
+          "regrowth_count": 12,
+          "regrowth_max": 1033,
+          "same_call_pair": 9574
+        },
+        {
+          "owner": 0,
+          "depth": 55,
+          "cut": 8412,
+          "regrowth_count": 11,
+          "regrowth_max": 1012,
+          "same_call_pair": 9327
+        },
+        {
+          "owner": 0,
+          "depth": 56,
+          "cut": 3285,
+          "regrowth_count": 10,
+          "regrowth_max": 1012,
+          "same_call_pair": 4174
+        },
+        {
+          "owner": 0,
+          "depth": 57,
+          "cut": 8291,
+          "regrowth_count": 9,
+          "regrowth_max": 1012,
+          "same_call_pair": 9178
+        },
+        {
+          "owner": 0,
+          "depth": 58,
+          "cut": 8351,
+          "regrowth_count": 8,
+          "regrowth_max": 1012,
+          "same_call_pair": 9309
+        },
+        {
+          "owner": 0,
+          "depth": 59,
+          "cut": 8286,
+          "regrowth_count": 7,
+          "regrowth_max": 1012,
+          "same_call_pair": 9190
+        },
+        {
+          "owner": 0,
+          "depth": 60,
+          "cut": 8395,
+          "regrowth_count": 6,
+          "regrowth_max": 1012,
+          "same_call_pair": 9279
+        },
+        {
+          "owner": 0,
+          "depth": 61,
+          "cut": 8448,
+          "regrowth_count": 5,
+          "regrowth_max": 1012,
+          "same_call_pair": 9460
+        },
+        {
+          "owner": 0,
+          "depth": 62,
+          "cut": 1787,
+          "regrowth_count": 4,
+          "regrowth_max": 914,
+          "same_call_pair": 2701
+        },
+        {
+          "owner": 0,
+          "depth": 63,
+          "cut": 1469,
+          "regrowth_count": 3,
+          "regrowth_max": 849,
+          "same_call_pair": 2304
+        },
+        {
+          "owner": 0,
+          "depth": 64,
+          "cut": 1356,
+          "regrowth_count": 2,
+          "regrowth_max": 849,
+          "same_call_pair": 2205
+        },
+        {
+          "owner": 0,
+          "depth": 65,
+          "cut": 977,
+          "regrowth_count": 1,
+          "regrowth_max": 741,
+          "same_call_pair": 1718
+        },
+        {
+          "owner": 1,
+          "depth": 0,
+          "cut": 806,
+          "regrowth_count": 1,
+          "regrowth_max": 684,
+          "same_call_pair": 1490
+        }
+      ],
+      "double_root": [
+        {
+          "first": 0,
+          "calls": [
+            9466,
+            806
+          ]
+        },
+        {
+          "first": 1,
+          "calls": [
+            806,
+            9466
+          ]
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33,
+        32
+      ],
+      "rows": [
+        {
+          "owner": 0,
+          "depth": 0,
+          "cut": 5497,
+          "regrowth_count": 33,
+          "regrowth_max": 1072,
+          "same_call_pair": 6215
+        },
+        {
+          "owner": 0,
+          "depth": 1,
+          "cut": 9002,
+          "regrowth_count": 32,
+          "regrowth_max": 1072,
+          "same_call_pair": 9905
+        },
+        {
+          "owner": 0,
+          "depth": 2,
+          "cut": 8771,
+          "regrowth_count": 31,
+          "regrowth_max": 1072,
+          "same_call_pair": 9681
+        },
+        {
+          "owner": 0,
+          "depth": 3,
+          "cut": 5611,
+          "regrowth_count": 30,
+          "regrowth_max": 1072,
+          "same_call_pair": 6497
+        },
+        {
+          "owner": 0,
+          "depth": 4,
+          "cut": 8301,
+          "regrowth_count": 29,
+          "regrowth_max": 1072,
+          "same_call_pair": 9192
+        },
+        {
+          "owner": 0,
+          "depth": 5,
+          "cut": 8028,
+          "regrowth_count": 28,
+          "regrowth_max": 1072,
+          "same_call_pair": 9058
+        },
+        {
+          "owner": 0,
+          "depth": 6,
+          "cut": 7613,
+          "regrowth_count": 27,
+          "regrowth_max": 1072,
+          "same_call_pair": 8571
+        },
+        {
+          "owner": 0,
+          "depth": 7,
+          "cut": 7234,
+          "regrowth_count": 26,
+          "regrowth_max": 1072,
+          "same_call_pair": 8156
+        },
+        {
+          "owner": 0,
+          "depth": 8,
+          "cut": 7004,
+          "regrowth_count": 25,
+          "regrowth_max": 1072,
+          "same_call_pair": 7895
+        },
+        {
+          "owner": 0,
+          "depth": 9,
+          "cut": 5621,
+          "regrowth_count": 24,
+          "regrowth_max": 1072,
+          "same_call_pair": 6693
+        },
+        {
+          "owner": 0,
+          "depth": 10,
+          "cut": 6607,
+          "regrowth_count": 23,
+          "regrowth_max": 1033,
+          "same_call_pair": 7621
+        },
+        {
+          "owner": 0,
+          "depth": 11,
+          "cut": 5401,
+          "regrowth_count": 22,
+          "regrowth_max": 1033,
+          "same_call_pair": 6297
+        },
+        {
+          "owner": 0,
+          "depth": 12,
+          "cut": 6035,
+          "regrowth_count": 21,
+          "regrowth_max": 1033,
+          "same_call_pair": 6925
+        },
+        {
+          "owner": 0,
+          "depth": 13,
+          "cut": 5742,
+          "regrowth_count": 20,
+          "regrowth_max": 1033,
+          "same_call_pair": 6754
+        },
+        {
+          "owner": 0,
+          "depth": 14,
+          "cut": 5363,
+          "regrowth_count": 19,
+          "regrowth_max": 1033,
+          "same_call_pair": 6298
+        },
+        {
+          "owner": 0,
+          "depth": 15,
+          "cut": 4986,
+          "regrowth_count": 18,
+          "regrowth_max": 1033,
+          "same_call_pair": 5783
+        },
+        {
+          "owner": 0,
+          "depth": 16,
+          "cut": 4824,
+          "regrowth_count": 17,
+          "regrowth_max": 1033,
+          "same_call_pair": 5652
+        },
+        {
+          "owner": 0,
+          "depth": 17,
+          "cut": 4658,
+          "regrowth_count": 16,
+          "regrowth_max": 1033,
+          "same_call_pair": 5570
+        },
+        {
+          "owner": 0,
+          "depth": 18,
+          "cut": 4306,
+          "regrowth_count": 15,
+          "regrowth_max": 1033,
+          "same_call_pair": 5065
+        },
+        {
+          "owner": 0,
+          "depth": 19,
+          "cut": 5026,
+          "regrowth_count": 14,
+          "regrowth_max": 1033,
+          "same_call_pair": 5815
+        },
+        {
+          "owner": 0,
+          "depth": 20,
+          "cut": 5244,
+          "regrowth_count": 13,
+          "regrowth_max": 1033,
+          "same_call_pair": 6140
+        },
+        {
+          "owner": 0,
+          "depth": 21,
+          "cut": 5183,
+          "regrowth_count": 12,
+          "regrowth_max": 1033,
+          "same_call_pair": 6090
+        },
+        {
+          "owner": 0,
+          "depth": 22,
+          "cut": 5298,
+          "regrowth_count": 11,
+          "regrowth_max": 1033,
+          "same_call_pair": 6331
+        },
+        {
+          "owner": 0,
+          "depth": 23,
+          "cut": 5169,
+          "regrowth_count": 10,
+          "regrowth_max": 958,
+          "same_call_pair": 6084
+        },
+        {
+          "owner": 0,
+          "depth": 24,
+          "cut": 5193,
+          "regrowth_count": 9,
+          "regrowth_max": 958,
+          "same_call_pair": 6082
+        },
+        {
+          "owner": 0,
+          "depth": 25,
+          "cut": 5139,
+          "regrowth_count": 8,
+          "regrowth_max": 958,
+          "same_call_pair": 6046
+        },
+        {
+          "owner": 0,
+          "depth": 26,
+          "cut": 5179,
+          "regrowth_count": 7,
+          "regrowth_max": 958,
+          "same_call_pair": 6137
+        },
+        {
+          "owner": 0,
+          "depth": 27,
+          "cut": 2124,
+          "regrowth_count": 6,
+          "regrowth_max": 914,
+          "same_call_pair": 2948
+        },
+        {
+          "owner": 0,
+          "depth": 28,
+          "cut": 5034,
+          "regrowth_count": 5,
+          "regrowth_max": 914,
+          "same_call_pair": 5877
+        },
+        {
+          "owner": 0,
+          "depth": 29,
+          "cut": 5023,
+          "regrowth_count": 4,
+          "regrowth_max": 914,
+          "same_call_pair": 5929
+        },
+        {
+          "owner": 0,
+          "depth": 30,
+          "cut": 5020,
+          "regrowth_count": 3,
+          "regrowth_max": 914,
+          "same_call_pair": 5934
+        },
+        {
+          "owner": 0,
+          "depth": 31,
+          "cut": 4913,
+          "regrowth_count": 2,
+          "regrowth_max": 908,
+          "same_call_pair": 5731
+        },
+        {
+          "owner": 0,
+          "depth": 32,
+          "cut": 1312,
+          "regrowth_count": 1,
+          "regrowth_max": 908,
+          "same_call_pair": 2220
+        },
+        {
+          "owner": 1,
+          "depth": 0,
+          "cut": 4898,
+          "regrowth_count": 32,
+          "regrowth_max": 1076,
+          "same_call_pair": 5582
+        },
+        {
+          "owner": 1,
+          "depth": 1,
+          "cut": 5165,
+          "regrowth_count": 31,
+          "regrowth_max": 1076,
+          "same_call_pair": 6005
+        },
+        {
+          "owner": 1,
+          "depth": 2,
+          "cut": 8365,
+          "regrowth_count": 30,
+          "regrowth_max": 1076,
+          "same_call_pair": 9188
+        },
+        {
+          "owner": 1,
+          "depth": 3,
+          "cut": 5051,
+          "regrowth_count": 29,
+          "regrowth_max": 1076,
+          "same_call_pair": 5867
+        },
+        {
+          "owner": 1,
+          "depth": 4,
+          "cut": 5084,
+          "regrowth_count": 28,
+          "regrowth_max": 1076,
+          "same_call_pair": 5902
+        },
+        {
+          "owner": 1,
+          "depth": 5,
+          "cut": 5073,
+          "regrowth_count": 27,
+          "regrowth_max": 1076,
+          "same_call_pair": 5933
+        },
+        {
+          "owner": 1,
+          "depth": 6,
+          "cut": 5287,
+          "regrowth_count": 26,
+          "regrowth_max": 1076,
+          "same_call_pair": 6275
+        },
+        {
+          "owner": 1,
+          "depth": 7,
+          "cut": 5182,
+          "regrowth_count": 25,
+          "regrowth_max": 1076,
+          "same_call_pair": 6076
+        },
+        {
+          "owner": 1,
+          "depth": 8,
+          "cut": 5235,
+          "regrowth_count": 24,
+          "regrowth_max": 1076,
+          "same_call_pair": 6132
+        },
+        {
+          "owner": 1,
+          "depth": 9,
+          "cut": 6808,
+          "regrowth_count": 23,
+          "regrowth_max": 1076,
+          "same_call_pair": 7884
+        },
+        {
+          "owner": 1,
+          "depth": 10,
+          "cut": 5169,
+          "regrowth_count": 22,
+          "regrowth_max": 1012,
+          "same_call_pair": 6181
+        },
+        {
+          "owner": 1,
+          "depth": 11,
+          "cut": 5058,
+          "regrowth_count": 21,
+          "regrowth_max": 1004,
+          "same_call_pair": 5970
+        },
+        {
+          "owner": 1,
+          "depth": 12,
+          "cut": 5083,
+          "regrowth_count": 20,
+          "regrowth_max": 1004,
+          "same_call_pair": 5968
+        },
+        {
+          "owner": 1,
+          "depth": 13,
+          "cut": 5204,
+          "regrowth_count": 19,
+          "regrowth_max": 1004,
+          "same_call_pair": 6208
+        },
+        {
+          "owner": 1,
+          "depth": 14,
+          "cut": 5144,
+          "regrowth_count": 18,
+          "regrowth_max": 975,
+          "same_call_pair": 6099
+        },
+        {
+          "owner": 1,
+          "depth": 15,
+          "cut": 5073,
+          "regrowth_count": 17,
+          "regrowth_max": 975,
+          "same_call_pair": 5968
+        },
+        {
+          "owner": 1,
+          "depth": 16,
+          "cut": 4798,
+          "regrowth_count": 16,
+          "regrowth_max": 975,
+          "same_call_pair": 5637
+        },
+        {
+          "owner": 1,
+          "depth": 17,
+          "cut": 5033,
+          "regrowth_count": 15,
+          "regrowth_max": 975,
+          "same_call_pair": 6008
+        },
+        {
+          "owner": 1,
+          "depth": 18,
+          "cut": 4832,
+          "regrowth_count": 14,
+          "regrowth_max": 785,
+          "same_call_pair": 5617
+        },
+        {
+          "owner": 1,
+          "depth": 19,
+          "cut": 4731,
+          "regrowth_count": 13,
+          "regrowth_max": 779,
+          "same_call_pair": 5426
+        },
+        {
+          "owner": 1,
+          "depth": 20,
+          "cut": 4727,
+          "regrowth_count": 12,
+          "regrowth_max": 779,
+          "same_call_pair": 5366
+        },
+        {
+          "owner": 1,
+          "depth": 21,
+          "cut": 3543,
+          "regrowth_count": 11,
+          "regrowth_max": 779,
+          "same_call_pair": 4183
+        },
+        {
+          "owner": 1,
+          "depth": 22,
+          "cut": 3139,
+          "regrowth_count": 10,
+          "regrowth_max": 779,
+          "same_call_pair": 3664
+        },
+        {
+          "owner": 1,
+          "depth": 23,
+          "cut": 2921,
+          "regrowth_count": 9,
+          "regrowth_max": 779,
+          "same_call_pair": 3517
+        },
+        {
+          "owner": 1,
+          "depth": 24,
+          "cut": 2747,
+          "regrowth_count": 8,
+          "regrowth_max": 779,
+          "same_call_pair": 3386
+        },
+        {
+          "owner": 1,
+          "depth": 25,
+          "cut": 2442,
+          "regrowth_count": 7,
+          "regrowth_max": 779,
+          "same_call_pair": 3137
+        },
+        {
+          "owner": 1,
+          "depth": 26,
+          "cut": 1983,
+          "regrowth_count": 6,
+          "regrowth_max": 779,
+          "same_call_pair": 2508
+        },
+        {
+          "owner": 1,
+          "depth": 27,
+          "cut": 1765,
+          "regrowth_count": 5,
+          "regrowth_max": 779,
+          "same_call_pair": 2361
+        },
+        {
+          "owner": 1,
+          "depth": 28,
+          "cut": 1549,
+          "regrowth_count": 4,
+          "regrowth_max": 779,
+          "same_call_pair": 2188
+        },
+        {
+          "owner": 1,
+          "depth": 29,
+          "cut": 1342,
+          "regrowth_count": 3,
+          "regrowth_max": 779,
+          "same_call_pair": 2042
+        },
+        {
+          "owner": 1,
+          "depth": 30,
+          "cut": 1126,
+          "regrowth_count": 2,
+          "regrowth_max": 779,
+          "same_call_pair": 1809
+        },
+        {
+          "owner": 1,
+          "depth": 31,
+          "cut": 1023,
+          "regrowth_count": 1,
+          "regrowth_max": 779,
+          "same_call_pair": 1802
+        }
+      ],
+      "double_root": [
+        {
+          "first": 0,
+          "calls": [
+            5497,
+            4898
+          ]
+        },
+        {
+          "first": 1,
+          "calls": [
+            4898,
+            5497
+          ]
+        }
+      ]
+    }
+  ],
+  "stress": {
+    "grow": {
+      "cases": 7352,
+      "max_cycles": 1079,
+      "within": 7352
+    },
+    "cut": {
+      "cases": 601,
+      "max_cycles": 13235,
+      "within": 120
+    }
+  },
+  "pixel_cases": 65536
+}
