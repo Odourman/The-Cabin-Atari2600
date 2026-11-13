@@ -30,6 +30,8 @@ for i in $(seq 1 100); do
 done
 test -n "$WIN" || { echo "Stella window missing"; exit 4; }
 xdotool windowactivate "$WIN" >/dev/null 2>&1 || true
+# Verify RESET really works before starting an uncut 300s screen recording.
+python3 "$ROOT/ci/mainvi_five_min_reset_preflight.py" "$OUT/tia-state.log" "$OUT/reset-preflight.txt"
 # Leave FFmpeg running even if the player dies or the controller has to reset.
 python3 "$ROOT/ci/mainvi_five_min_player.py" "$OUT/tia-state.log" "$WIN" "$OUT/actual-input-events.csv" \
  > "$OUT/autoplayer.log" 2>&1 &
