@@ -9,7 +9,7 @@ assert s.count(needle)==1
 logger=r'''    // 5-min recording: observe door state, rank cuts and rank roots only.
     // All addresses are offsets into the M6532 RIOT 128-byte RAM.
     std::fprintf(stderr,
-        "THECABIN_ACTION_STATE,%llu,%u,%u,%u,%u,%u,%u\\n",
+        "THECABIN_ACTION_STATE,%llu,%u,%u,%u,%u,%u,%u\n",
         frame,
         static_cast<unsigned>(mem[0x2B]), static_cast<unsigned>(mem[0x2C]),
         static_cast<unsigned>(mem[0x4C]), static_cast<unsigned>(mem[0x4D]),
