@@ -1,0 +1,67 @@
+name: THE CABIN - Genuine 5-minute Stella gameplay recording
+on:
+  pull_request:
+    branches:
+      - "experiment/mainvi-monster-start-1s-5to10s-20261108"
+    paths:
+      - ".github/workflows/mainvi-real-five-min.yml"
+      - "ci/mainvi_five_min_*.py"
+      - "ci/mainvi_five_min_run.sh"
+permissions:
+  contents: read
+jobs:
+  real-300-second-play:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout exact experimental reference ROM sources
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install Stella build, ROM toolchain, X11 control, H264 recording
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq git g++ make pkg-config dasm xvfb xauth xdotool imagemagick ffmpeg libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev
+          python3 -m pip install --disable-pip-version-check "py65==1.2.0" "Pillow==12.3.0"
+      - name: Rebuild identical F6 ROM without changing gameplay code
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          sh build.sh
+          test "$(wc -c < build/TheCabin_NTSC_F6.bin)" -eq 16384
+          echo "23b8d6f886ce451ff822b497440c7180672feda189e8aa094676101e9222e1c5  build/TheCabin_NTSC_F6.bin" | sha256sum -c
+      - name: Build genuine Stella 6.7.1 with read-only frame/event logging
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci/mainvi-five-min
+          STELLA_SRC="$RUNNER_TEMP/stella-mainvi-5min"
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$STELLA_SRC"
+          test "$(git -C "$STELLA_SRC" rev-parse HEAD)" = "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94"
+          python3 ci/mainv_native_state_patch.py "$STELLA_SRC"
+          python3 ci/mainvi_monster_start_native_patch.py "$STELLA_SRC"
+          python3 ci/mainvi_five_min_native_patch.py "$STELLA_SRC"
+          git -C "$STELLA_SRC" diff > ci/mainvi-five-min/stella-readonly-patch.diff
+          (cd "$STELLA_SRC" && ./configure > "$GITHUB_WORKSPACE/ci/mainvi-five-min/stella-configure.log" 2>&1)
+          (cd "$STELLA_SRC" && make -j 5 > "$GITHUB_WORKSPACE/ci/mainvi-five-min/stella-compile.log" 2>&1)
+          test -x "$STELLA_SRC/stella"
+          echo "STELLA_INSTRUMENTED=$STELLA_SRC/stella" >> "$GITHUB_ENV"
+      - name: Record uninterrupted REAL game, try combat doors vines, reset on death
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 425s xvfb-run -a -s "-screen 0 960x720x24" bash ci/mainvi_five_min_run.sh
+      - name: Keep video and exact telemetry even on recording failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TheCabin-5min-real-Stella-60fps-20261113
+          path: |
+            experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin
+            ci/mainvi-five-min/
+          if-no-files-found: warn
+          retention-days: 14
