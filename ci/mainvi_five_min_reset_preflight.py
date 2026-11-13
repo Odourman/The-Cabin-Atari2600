@@ -36,7 +36,10 @@ for attempt in range(1,4):
     notes.extend(["attempt="+str(attempt),"frame_after="+str(after[0]),"tick_after="+str(after[2]),"dead_after="+str(after[1])])
     # 16-bit TIA frame index must continue, while the ROM game Tick returns to
     # near zero, and original player start position is restored.
-    if after[0]>before[0] and after[2]<72 and after[5]==76 and after[6]==90 and after[1]==0:
+    expected_tick=(before[2]+after[0]-before[0])%256
+    tick_jump=(after[2]-expected_tick)%256
+    tick_jump=min(tick_jump,256-tick_jump)
+    if after[0]>before[0] and after[2]<72 and tick_jump>30 and after[5]==76 and after[6]==90 and after[1]==0:
         notes.append("PASS: Stella F2 reset confirmed by actual emulated RAM")
         out.write_text("\n".join(notes)+"\n")
         print("\n".join(notes),flush=True)
