@@ -16,6 +16,8 @@ win = sys.argv[2]
 out = Path(sys.argv[3])
 t0 = time.monotonic()
 round_frame = 0
+round_index = 0
+dead_seen = False
 last_frame = -1
 last_reset = -10000
 direction = None
@@ -81,18 +83,27 @@ try:
             time.sleep(.05); continue
         last_frame=frame
         if dead:
-            if frame-last_reset>22:
+            dead_seen = True
+            if frame-last_reset>40:
                 send(None,False,frame,px,py,hp0,hp1,"death:release controls")
-                key("key","F2")
-                writer.writerow([round(time.monotonic()-t0,3),frame,"RESET_F2",px,py,hp0,hp1,"Dead=1, game reset by real Stella key"])
+                # F2 must be held across several actual emulation frames.
+                # A brief xdotool key pulse was often missed in the first run.
+                key("keydown","F2")
+                time.sleep(.45)
+                key("keyup","F2")
+                writer.writerow([round(time.monotonic()-t0,3),frame,"RESET_F2_HELD",px,py,hp0,hp1,"Dead>0, actual F2 held 450ms"])
                 last_reset=frame
-                round_frame=frame
             time.sleep(.05)
             continue
+        if dead_seen:
+            round_index += 1
+            round_frame = frame
+            dead_seen = False
+            writer.writerow([round(time.monotonic()-t0,3),frame,"RESET_CONFIRMED",px,py,hp0,hp1,"Actual emulated Dead returned to zero"])
         since=frame-round_frame
         # Plan a continuous loop that explicitly attempts BOTH doors, BOTH
         # rank regions and combat. Monster pursuit takes priority while active.
-        mode=(since//180)%8
+        mode=((since//180)+round_index*2)%8
         planned=[
           (28,90,"left-door"), (80,56,"upper-vine"), (124,90,"right-door"),
           (80,126,"lower-vine"), (28,90,"left-door"), (124,90,"right-door"),
