@@ -509,7 +509,8 @@ AttackNext
         sec
         sbc #1
         sta HitIndex
-        jsr ToCut
+        lda #1
+        sta SkipGrow
 Escape
         lda #0
         sta Captured
@@ -520,7 +521,8 @@ Escape
 AttackVine
         jsr ToRect
         bcc FireDone
-        jsr ToCut
+        lda #1
+        sta SkipGrow
         lda #6
         jsr PlaySfx
         rts

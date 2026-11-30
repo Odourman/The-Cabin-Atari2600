@@ -8,7 +8,8 @@ Logic
         beq GrowPhase
         lda #0
         sta SkipGrow
-        beq LogicDone
+        jsr Cut
+        jmp LogicDone
 GrowPhase
         lda Tick
         and #1
