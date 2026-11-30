@@ -359,24 +359,22 @@ StoreA1
         ora Mask3,x
         sta N0+3
         sta $02
-        lda #0
-        sta $0D
-        lda WallIndex
-        and #15
-        tax
-        lda TipRows,x
-        tax
-        lda $00,x
-        sta $0E
-        lda #$C6
+        lda #$24
         sta $08
-        lda $01,x
-        sta $0F
-        lda $02,x
+        lda #$F0
         sta $0D
-        lda $03,x
+        ldx WallIndex
+        lda WallLeft,x
         sta $0E
+        lda (GirlPtr),y
+        sta $1B
         lda #0
+        sta $0F
+        sta $0D
+        nop
+        sta $0E
+        nop
+        lda WallRight,x
         sta $0F
         iny
         inc RowIdx
@@ -565,24 +563,22 @@ StoreB1
         ora Mask3,x
         sta M0+3
         sta $02
-        lda #0
-        sta $0D
-        lda WallIndex
-        and #15
-        tax
-        lda TipRows,x
-        tax
-        lda $00,x
-        sta $0E
-        lda #$C6
+        lda #$24
         sta $08
-        lda $01,x
-        sta $0F
-        lda $02,x
+        lda #$F0
         sta $0D
-        lda $03,x
+        ldx WallIndex
+        lda WallLeft,x
         sta $0E
+        lda (GirlPtr),y
+        sta $1B
         lda #0
+        sta $0F
+        sta $0D
+        nop
+        sta $0E
+        nop
+        lda WallRight,x
         sta $0F
         iny
         inc RowIdx
@@ -654,24 +650,22 @@ LastFour
         sta $0F
         iny
         sta $02
-        lda #0
-        sta $0D
-        lda WallIndex
-        and #15
-        tax
-        lda TipLast
-        tax
-        lda $00,x
-        sta $0E
-        lda #$C6
+        lda #$24
         sta $08
-        lda $01,x
-        sta $0F
-        lda $02,x
+        lda #$F0
         sta $0D
-        lda $03,x
+        ldx WallIndex
+        lda WallLeft,x
         sta $0E
+        lda (GirlPtr),y
+        sta $1B
         lda #0
+        sta $0F
+        sta $0D
+        nop
+        sta $0E
+        nop
+        lda WallRight,x
         sta $0F
         iny
         sta $02

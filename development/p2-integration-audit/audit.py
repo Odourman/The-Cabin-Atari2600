@@ -60,14 +60,11 @@ def raster(m):
     for k,a in [('GirlPtr',S[0]['Sprite0']-m.get('GirlY')),('MonsterPtr',S[0]['Sprite5']-m.get('ObjectY'))]:
         m.set(k,a&255);m.set(k,a>>8,1)
     doors=m.get('DoorOpen')+2*m.get('DoorOpen',1);m.set('WallIndex',doors*16)
-    m.phase('TipPrep',2,'TipPrepEnd',2)
-    m.bank=0
-    tips=[q[-1] for q in [path(m,0),path(m,1)] if q]
     p=path(m,0)+path(m,1);c=MPU(memory=m,pc=S[0]['RowA']);c.y=0
     last=None;writes=[];lines=0;colors=[]
-    def expect(row,points):
+    def expect(row):
         bits=[0]*40
-        for x,y in points:
+        for x,y in p:
             if row==y:bits[x+7]=1
         z=[]
         for off in (0,20):
@@ -75,9 +72,8 @@ def raster(m):
         return z
     def check():
         nonlocal lines
-        if lines%2 or lines%8==6 or lines==98:
-            points=tips if lines%2==0 else p
-            assert [x[1] for x in writes]==expect(lines//8,points),(lines,writes,expect(lines//8,points))
+        if lines%2:
+            assert [x[1] for x in writes]==expect(lines//8),(lines,writes,expect(lines//8))
             assert colors==[0xc6],(lines,colors)
         else:
             w=doors*16+lines//8
