@@ -228,6 +228,10 @@ WrapStepB
         ldx #2
 PoseReady
         lda PoseLo,x
+        sta PosePhase
+        eor ObjectPtr
+        sta ObjectPtr
+        lda #0
         sta GirlPtr
         lda PoseHi,x
         sta GirlPtr+1
@@ -242,6 +246,7 @@ AfterVines
         lda #0
         sec
         sbc PlayerY
+        eor PosePhase
         tay
         ; Vine logic has finished using V3; save the active P1 object color.
         lda RenderPhase

@@ -8,7 +8,7 @@ src=root/'src'
 
 # ---------------------------------------------------------------- RAM map (single source for all banks)
 RAM=[('PlayerX',1),('XFrac',1),('PlayerY',1),('YFrac',1),
-     ('Facing',1),('Direction',1),('GirlPtr',2),('WalkTick',1),
+     ('Facing',1),('Direction',1),('GirlPtr',2),('WalkTick',1),('PosePhase',1),
      ('Dead',1),('Tick',1),('AttackDir',1),('Cooldown',1),('Swing',1),('PreviousFire',1),('SwingHit',1),
      ('ObjectPtr',2),('ObjectX',1),('ObjectOfs',1),('RenderPhase',1),('KernelVec',2),
      ('Temp',1),('Temp2',1),('AxeX',1),('AxeY',1),('Rand',1),('Temp3',1),
@@ -238,8 +238,16 @@ def page(at0,at128=None):
 # One girl pose per page at offset 0: (GirlPtr),y then never crosses a page, which the
 # fully packed vine rows rely on (no spare cycle for a page-crossing penalty).
 POSE_NAMES=['Idle','StepA','StepB','Death1','Death2']
-girl_pages=[page(girl[n]) for n in POSE_NAMES]
-POSES=[(n,i,0) for i,n in enumerate(POSE_NAMES)]
+# 118-line visible actor band: relative Y range -97..108. The other pose
+# at +128 or -128 cannot be sampled by any legal PlayerY (46..134).
+# Keep GirlPtr low=0, toggle Y phase; adjust ObjectPtr low by the same XOR.
+girl_pages=[page(girl['Idle'],girl['StepA']),page(girl['StepB'],girl['Death1']),page(girl['Death2'])]
+POSES=[(n,i//2,128*(i%2)) for i,n in enumerate(POSE_NAMES)]
+for py in range(46,135):
+    for i,n in enumerate(POSE_NAMES):
+        for y in range(37,155):
+            expected=girl[n][y-py] if 0<=y-py<12 else 0
+            assert girl_pages[i//2][((y-py)+128*(i%2))&255]==expected,(py,n,y)
 def emit_pages(name,pages):
     l=['        align 256',name]
     for p in pages:
@@ -252,7 +260,7 @@ data=['        if AXEBANK == 0']
 data+=emit_pages('GirlPages',girl_pages)
 data+=emit_pages('MonsterPair',[page(SPRITES['Monster'],SPRITES['Tip'])]*2)
 data+=['        else']
-data+=emit_pages('GirlPages',girl_pages[:3])
+data+=emit_pages('GirlPages',girl_pages[:2])
 data+=emit_pages('AxePair1',[page(SPRITES['AxeH'],SPRITES['AxeUp'])]*2)+emit_pages('AxePair2',[page(SPRITES['AxeDown'])]*2)
 data+=['        endif']
 (src/'sprites.inc').write_text('\n'.join(data)+'\n')
