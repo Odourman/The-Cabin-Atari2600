@@ -218,8 +218,11 @@ TestRoot
         cmp #10
         bne TestMiss
         lda RootMask,y
-        ldy RowBase,y
-        and VineMap,y
+        sta V3
+        lda RowBase,y
+        tay
+        lda VineMap,y
+        and V3
         rts
 TestMiss
         lda #0
@@ -409,8 +412,11 @@ ClearRow
         beq ClearNext
         ldy Temp2
         lda RootMask,y
-        ldy RowBase,y
-        and VineMap,y
+        sta Temp3
+        lda RowBase,y
+        tay
+        lda VineMap,y
+        and Temp3
         bne ClearBlocked
         beq ClearNext
 ClearRegular
