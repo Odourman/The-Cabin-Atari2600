@@ -67,8 +67,30 @@ RectRow
         sty Dir
         ldx #1
 RectOwner
-        jsr GetRow
+        lda Length,x
         beq RectNextOwner
+        tya
+        clc
+        adc Base,x
+        cmp Limit,x
+        beq RectPartial
+        cpx #0
+        bne RectBottomOwner
+        cmp Limit,x
+        bcs RectNextOwner
+        bcc RectFull
+RectBottomOwner
+        cmp Limit,x
+        bcc RectNextOwner
+RectFull
+        tay
+        lda FullRows,y
+        bne RectCode
+        beq RectNextOwner
+RectPartial
+        lda Partial,x
+        beq RectNextOwner
+RectCode
         tay
         lda SpanLo,y
         cmp RectHi
@@ -113,7 +135,7 @@ RectTipCheck
 RectTipUse
         sta QX
 RectFound
-        jsr HitCell
+        jsr HitFound
         jmp ToGameReturn
 RectNextOwner
         ldy Dir
@@ -279,6 +301,8 @@ SyncStart
         lda Length,x
         bne SyncLive
         sta Partial,x
+        lda #255
+        sta TipCol,x
         rts
 SyncLive
         lda Base,x
@@ -321,6 +345,17 @@ SyncAccept
         sta Limit,x
         jmp SyncRow
 SyncEnd
+        ldy Limit,x
+        lda Starts,y
+        bmi SyncTipLeft
+        ldy Partial,x
+        lda SpanHi,y
+        jmp SyncTipStore
+SyncTipLeft
+        ldy Partial,x
+        lda SpanLo,y
+SyncTipStore
+        sta TipCol,x
         rts
 Grow
         ldx Owner

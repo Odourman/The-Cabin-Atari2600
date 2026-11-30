@@ -43,6 +43,8 @@ GameSwing
 GameEnd
         jmp SelectRender
 InitGame
+        lda Rand
+        pha
         lda #0
         ldx #RamEnd-$80-1
 InitLoop
@@ -51,18 +53,23 @@ InitLoop
         bpl InitLoop
         lda #1
         sta InitFlag
-        lda $0284
+        pla
+        eor $0284
         eor #$A7
         bne Seed
         lda #$A7
 Seed
         sta Rand
+        jsr NextRand
         lda #48
         sta GirlX
         lda #44
         sta GirlY
         lda #1
         sta Aim
+        lda #255
+        sta TipCol
+        sta TipCol+1
         lda #0
         sta $19
         sta $1A
@@ -420,6 +427,9 @@ DoorAbs
         lda DoorTimer,x
         clc
         adc #28
+        bcc BonusOK
+        lda #255
+BonusOK
         sta DoorTimer,x
 DoorNext
         dex
@@ -480,7 +490,7 @@ AttackMonster
         beq AttackNext
         dec HP,x
         beq AttackKill
-        lda #8
+        lda #6
         sta Stun,x
         lda Aim
         sta Knock,x
@@ -711,10 +721,14 @@ ObjectSelect
 TryAxe
         lda Swing
         bne ShowAxe
-        ldx #0
+        lda MonDir
+        and #1
+        tax
         lda HP,x
         bne ShowMonster
-        inx
+        txa
+        eor #1
+        tax
         lda HP,x
         bne ShowMonster
         lda #255
