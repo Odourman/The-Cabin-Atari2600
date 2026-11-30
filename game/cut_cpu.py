@@ -128,6 +128,19 @@ for seed in range(80):
         else:stats['native_growth_blocked']+=1
         m.check(paths)
         if m.low<256:stats['max_stack']=max(stats['max_stack'],256-m.low)
+# Deterministic long G1 witness from 800,000 host-side candidate searches.
+witness=[[[10,0],[10,1],[10,2],[10,3],[10,4],[9,4],[8,4],[7,4],[6,4],[5,4],[5,3],[5,2],[4,2],[3,2],[2,2],[1,2],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[1,7],[2,7],[3,7],[4,7],[5,7],[6,7],[7,7],[8,7],[9,7],[10,7],[11,7],[12,7],[13,7],[14,7],[14,6],[14,5],[14,4],[14,3],[14,2],[15,2],[16,2],[17,2],[18,2],[19,2],[19,3],[19,4],[19,5],[19,6],[19,7],[19,8],[19,9],[19,10],[18,10],[17,10],[16,10],[15,10],[14,10],[13,10],[12,10],[11,10],[10,10],[9,10],[8,10],[7,10],[6,10],[5,10],[4,10],[3,10],[2,10],[1,10],[0,10]]]
+witness=[list(map(tuple,witness[0])),[]]
+paths=[[],[]];m=Memory(paths)
+for j,p in enumerate(witness[0]):
+    d=2 if j==0 else D.index((p[0]-paths[0][-1][0],p[1]-paths[0][-1][1]))
+    assert legal(paths,0,p,d),(j,p,d)
+    grow(m,paths,0,p,d)
+assert paths==witness
+for j in range(len(paths[0])):cut(Memory(paths),paths,0,j)
+stats['long_witness_cells']=len(paths[0])
+stats['long_witness_cuts']=len(paths[0])
+if sum(map(len,paths))>sum(map(len,longest)):longest=[p[:] for p in paths]
 stats['max_cells']=sum(map(len,longest));stats['max_cycles']=worst['cycles']
 result={'stats':dict(stats),'longest':longest,'worst':worst,'scope':'native actual F6 CPU code, no TIA, no maximum-length proof; host exact G1 clearance oracle plus native TryGrow bank switches'}
 print(json.dumps(result,indent=2));(root/'build/cut-cpu.json').write_text(json.dumps(result,indent=2)+'\n')

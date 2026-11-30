@@ -5,6 +5,8 @@ OUT="$ROOT/stella-evidence"
 mkdir -p "$OUT"
 export SDL_VIDEODRIVER=x11
 export THECABIN_TIA_TRACE=1
+export THECABIN_REALTIME=1
+export CABIN_SECONDS=300
 AUDIO=0
 if pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink sink_name=cabin > "$OUT/pulse-module.txt" && pactl set-default-sink cabin; then
   export SDL_AUDIODRIVER=pulse
@@ -28,9 +30,9 @@ xdotool windowfocus "$WIN" || true
 import -window "$WIN" "$OUT/start.png"
 # Record actual visible Stella window on the virtual display, without compositing.
 if test "$AUDIO" = 1; then
-  ffmpeg -nostdin -hide_banner -loglevel warning -y -f x11grab -draw_mouse 0 -framerate 60 -video_size 960x720 -i "$DISPLAY+0,0" -f pulse -i cabin.monitor -t 24 -c:a aac -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p "$OUT/gameplay.mp4" > "$OUT/ffmpeg.log" 2>&1 &
+  ffmpeg -nostdin -hide_banner -loglevel warning -y -f x11grab -draw_mouse 0 -framerate 60 -video_size 960x720 -i "$DISPLAY+0,0" -f pulse -i cabin.monitor -t "$CABIN_SECONDS" -c:a aac -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p "$OUT/gameplay.mp4" > "$OUT/ffmpeg.log" 2>&1 &
 else
-  ffmpeg -nostdin -hide_banner -loglevel warning -y -f x11grab -draw_mouse 0 -framerate 60 -video_size 960x720 -i "$DISPLAY+0,0" -t 24 -an -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p "$OUT/gameplay.mp4" > "$OUT/ffmpeg.log" 2>&1 &
+  ffmpeg -nostdin -hide_banner -loglevel warning -y -f x11grab -draw_mouse 0 -framerate 60 -video_size 960x720 -i "$DISPLAY+0,0" -t "$CABIN_SECONDS" -an -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p "$OUT/gameplay.mp4" > "$OUT/ffmpeg.log" 2>&1 &
 fi
 VPID=$!
 python3 game/ci/stella_agent.py "$OUT/tia.log" game/build/bank0.sym "$WIN" "$OUT/input.csv"

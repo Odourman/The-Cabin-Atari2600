@@ -1,5 +1,5 @@
 """Real X11 joystick/FIRE/console reset test, state-guided from read-only telemetry."""
-import sys,time,subprocess,re,csv,json
+import os,sys,time,subprocess,re,csv,json
 from pathlib import Path
 trace,sym,win,out=map(str,sys.argv[1:5])
 symbols={m[1]:int(m[2],16)-128 for m in re.finditer(r'^(\w+)\s+([0-9a-fA-F]+)',Path(sym).read_text(),re.M)}
@@ -27,7 +27,7 @@ waypoints=[(114,55),(114,125),(36,125),(36,55),(76,90)]
 with open(out,'w',newline='') as f:
     writer=csv.writer(f);writer.writerow(['seconds','frame','scanlines','keys','player_x','player_y','hp0','hp1','captured','dead'])
     try:
-        while time.monotonic()-start<24:
+        while time.monotonic()-start<float(os.environ.get('CABIN_SECONDS','300')):
             state=last()
             if not state:time.sleep(.05);continue
             n,sc,r=state;elapsed=time.monotonic()-start
