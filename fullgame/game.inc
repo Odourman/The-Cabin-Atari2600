@@ -333,6 +333,8 @@ EnterBias
         bcs HpReady
         inc HP,x
 HpReady
+        lda HP,x
+        sta MonX,x
         jsr NextRand
         and #63
         clc
@@ -691,7 +693,8 @@ LivePose
         adc #1
         sta GirlPose
 ObjectSelect
-        lda Tick
+        inc MonDir
+        lda MonDir
         and #3
         cmp #2
         bcs TryAxe
@@ -714,13 +717,16 @@ TryAxe
         bne ShowMonster
         lda #255
         sta ObjectType
+        lda #0
+        sta ObjectY
+        sta ObjectX
         jmp WaitOver
 ShowMonster
         lda MonsterX,x
         sta ObjectX
         lda MonsterY,x
         sta ObjectY
-        lda HP,x
+        lda MonX,x
         cmp #3
         bcc WeakMonster
         beq MediumMonster

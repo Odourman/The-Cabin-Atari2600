@@ -21,3 +21,5 @@ PairCheck
         jmp ToPairReturn
         include "pair_data.inc"
 PairEnd
+
+        include "bands.inc"

@@ -87,5 +87,29 @@ ToFrame
         else
         jmp $F000
         endif
+        org $FFD0
+ToTop
+        lda $FFF8
+        if BANK = 2
+        jmp TopBand
+        else
+        jmp $F000
+        endif
+        org $FFD8
+ToFloor
+        lda $FFF6
+        if BANK = 0
+        jmp RowA
+        else
+        jmp $F000
+        endif
+        org $FFE0
+ToBottom
+        lda $FFF8
+        if BANK = 2
+        jmp BottomBand
+        else
+        jmp $F000
+        endif
         org $FFFA
         word ToReset,ToReset,ToReset
