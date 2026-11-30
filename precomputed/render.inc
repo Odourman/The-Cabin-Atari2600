@@ -39,8 +39,6 @@ AfterLogic
         lda Base+1
         sta RowIdx+1
         jsr PrepFirst
-        inc RowIdx
-        inc RowIdx+1
         lda GirlX
         asl
         asl
@@ -175,8 +173,8 @@ RowA
         sta $02
         lda #0
         sta $0D
-        lda GirlPage,y
-        sta $1B
+        inc RowIdx
+        nop
         lda M0+0
         sta $0E
         lda M0+1
@@ -186,11 +184,9 @@ RowA
         nop
         nop
         nop
-        nop
         lda M0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda M0+4
         sta $0F
         iny
@@ -210,8 +206,8 @@ StoreA0
         sta $02
         lda #0
         sta $0D
-        lda (MonsterPtr),y
-        sta $1C
+        inc RowIdx+1
+        nop
         lda M0+0
         sta $0E
         lda M0+1
@@ -221,11 +217,9 @@ StoreA0
         nop
         nop
         nop
-        nop
         lda M0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda M0+4
         sta $0F
         iny
@@ -256,11 +250,9 @@ StoreA1
         nop
         nop
         nop
-        nop
         lda M0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda M0+4
         sta $0F
         iny
@@ -283,11 +275,9 @@ StoreA1
         nop
         nop
         nop
-        nop
         lda M0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda M0+4
         sta $0F
         iny
@@ -310,11 +300,9 @@ StoreA1
         nop
         nop
         nop
-        nop
         lda M0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda M0+4
         sta $0F
         iny
@@ -337,11 +325,9 @@ StoreA1
         nop
         nop
         nop
-        nop
         lda M0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda M0+4
         sta $0F
         iny
@@ -364,11 +350,9 @@ StoreA1
         nop
         nop
         nop
-        nop
         lda M0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda M0+4
         sta $0F
         iny
@@ -380,8 +364,9 @@ StoreA1
         sta $02
         lda #0
         sta $0D
-        lda (MonsterPtr),y
-        sta $1C
+        bit $80
+        nop
+        nop
         lda M0+0
         sta $0E
         lda M0+1
@@ -391,11 +376,9 @@ StoreA1
         nop
         nop
         nop
-        nop
         lda M0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda M0+4
         sta $0F
         iny
@@ -403,8 +386,6 @@ StoreA1
         lda RowCount
         cmp #12
         beq LastA
-        inc RowIdx
-        inc RowIdx+1
         jmp RowB
 LastA
         jmp LastFourA
@@ -412,8 +393,8 @@ RowB
         sta $02
         lda #0
         sta $0D
-        lda GirlPage,y
-        sta $1B
+        inc RowIdx
+        nop
         lda N0+0
         sta $0E
         lda N0+1
@@ -423,11 +404,9 @@ RowB
         nop
         nop
         nop
-        nop
         lda N0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda N0+4
         sta $0F
         iny
@@ -447,8 +426,8 @@ StoreB0
         sta $02
         lda #0
         sta $0D
-        lda (MonsterPtr),y
-        sta $1C
+        inc RowIdx+1
+        nop
         lda N0+0
         sta $0E
         lda N0+1
@@ -458,11 +437,9 @@ StoreB0
         nop
         nop
         nop
-        nop
         lda N0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda N0+4
         sta $0F
         iny
@@ -493,11 +470,9 @@ StoreB1
         nop
         nop
         nop
-        nop
         lda N0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda N0+4
         sta $0F
         iny
@@ -520,11 +495,9 @@ StoreB1
         nop
         nop
         nop
-        nop
         lda N0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda N0+4
         sta $0F
         iny
@@ -547,11 +520,9 @@ StoreB1
         nop
         nop
         nop
-        nop
         lda N0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda N0+4
         sta $0F
         iny
@@ -574,11 +545,9 @@ StoreB1
         nop
         nop
         nop
-        nop
         lda N0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda N0+4
         sta $0F
         iny
@@ -601,11 +570,9 @@ StoreB1
         nop
         nop
         nop
-        nop
         lda N0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda N0+4
         sta $0F
         iny
@@ -617,8 +584,9 @@ StoreB1
         sta $02
         lda #0
         sta $0D
-        lda (MonsterPtr),y
-        sta $1C
+        bit $80
+        nop
+        nop
         lda N0+0
         sta $0E
         lda N0+1
@@ -628,11 +596,9 @@ StoreB1
         nop
         nop
         nop
-        nop
         lda N0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda N0+4
         sta $0F
         iny
@@ -640,8 +606,6 @@ StoreB1
         lda RowCount
         cmp #12
         beq LastB
-        inc RowIdx
-        inc RowIdx+1
         jmp RowA
 LastB
         jmp LastFourB
@@ -660,11 +624,9 @@ LastFourA
         nop
         nop
         nop
-        nop
         lda N0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda N0+4
         sta $0F
         iny
@@ -682,11 +644,9 @@ LastFourA
         nop
         nop
         nop
-        nop
         lda N0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda N0+4
         sta $0F
         iny
@@ -704,11 +664,9 @@ LastFourA
         nop
         nop
         nop
-        nop
         lda N0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda N0+4
         sta $0F
         iny
@@ -726,11 +684,9 @@ LastFourA
         nop
         nop
         nop
-        nop
         lda N0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda N0+4
         sta $0F
         iny
@@ -750,11 +706,9 @@ LastFourB
         nop
         nop
         nop
-        nop
         lda M0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda M0+4
         sta $0F
         iny
@@ -772,11 +726,9 @@ LastFourB
         nop
         nop
         nop
-        nop
         lda M0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda M0+4
         sta $0F
         iny
@@ -794,11 +746,9 @@ LastFourB
         nop
         nop
         nop
-        nop
         lda M0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda M0+4
         sta $0F
         iny
@@ -816,11 +766,9 @@ LastFourB
         nop
         nop
         nop
-        nop
         lda M0+3
         sta $0E
-        nop
-        nop
+        bit $80
         lda M0+4
         sta $0F
         iny

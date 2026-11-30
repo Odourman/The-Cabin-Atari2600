@@ -46,4 +46,5 @@ N0 = $B7
 MonsterPtr = $BC
 RowCount = $BE
 SaveY = $BF
-RamEnd = $C0
+InitFlag = $C0
+RamEnd = $C1

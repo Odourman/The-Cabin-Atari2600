@@ -1,12 +1,13 @@
         org $F000
 Logic
-        lda Tick
-        cmp #$FF
+        lda InitFlag
         beq Init
         lda $0282
         and #1
         bne NoReset
 Init
+        lda #1
+        sta InitFlag
         lda #0
         sta Length
         sta Length+1
@@ -65,7 +66,9 @@ CoolDone
         ; Actual joystick cell movement, 8 frames per step.
         lda Tick
         and #7
-        bne Fire
+        beq MoveInput
+        jmp Fire
+MoveInput
         lda $0280
         sta Tmp
         lda GirlX
@@ -348,8 +351,6 @@ ChooseAlternate
         lda Base,x
         sta OldBase
         lsr
-        lsr
-        lsr
         sta Tmp
         jsr Random
         and #7
@@ -453,7 +454,9 @@ Grow
         tay
         lda Length,x
         cmp PathLength,y
-        bcs GrowBlocked
+        bcc GrowAvailable
+        jmp GrowBlocked
+GrowAvailable
         inc Length,x
         jsr SyncTip
         ldx Owner
