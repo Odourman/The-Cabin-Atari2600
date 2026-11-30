@@ -226,7 +226,7 @@ def emit(tables):
         for i in range(0,len(values),16):out.append('        byte '+','.join(str(v) for v in values[i:i+16]))
     return '\n'.join(out)+'\n'
 ft=[('CellByte',list(fb)+[0]),('CellMask',list(fm)+[0])]
-for label,(dx,dy) in zip(('Right','Left','Down','Up'),D):
+for label,(dx,dy) in zip(('Right','Left'),D[:2]):
     ft.append(('Nbr'+label,[IDS.get((x+dx,y+dy),184) for x,y in CELLS]+[184]))
 (src/'fastcut_tables.inc').write_text(emit(ft))
 co=[(x-40)//4 if 40<=x<120 else 255 for x in range(160)]

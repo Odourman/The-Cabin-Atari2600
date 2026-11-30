@@ -176,8 +176,7 @@ ScanNeighbors
         sta LowNbr
         sta HighNbr
         ldx Target
-        lda NbrUp,x
-        tax
+        jsr NeighborUp
         ldy CellByte,x
         lda VineMap,y
         and CellMask,x
@@ -206,8 +205,7 @@ NoScanLeft
         jsr RecordNeighbor
 NoScanRight
         ldx Target
-        lda NbrDown,x
-        tax
+        jsr NeighborDown
         ldy CellByte,x
         lda VineMap,y
         and CellMask,x
@@ -358,8 +356,7 @@ AdvanceRight
         and CellMask,x
         bne LoopRight
         ldx Current
-        lda NbrDown,x
-        tax
+        jsr NeighborDown
         ldy CellByte,x
         lda VineMap,y
         and CellMask,x
@@ -367,8 +364,7 @@ AdvanceRight
         jmp LoopDown
 NoRightDown
         ldx Current
-        lda NbrUp,x
-        tax
+        jsr NeighborUp
         ldy CellByte,x
         lda VineMap,y
         and CellMask,x
@@ -411,8 +407,7 @@ AdvanceLeft
         and CellMask,x
         bne LoopLeft
         ldx Current
-        lda NbrDown,x
-        tax
+        jsr NeighborDown
         ldy CellByte,x
         lda VineMap,y
         and CellMask,x
@@ -420,8 +415,7 @@ AdvanceLeft
         jmp LoopDown
 NoLeftDown
         ldx Current
-        lda NbrUp,x
-        tax
+        jsr NeighborUp
         ldy CellByte,x
         lda VineMap,y
         and CellMask,x
@@ -439,8 +433,7 @@ SingleDown
         sta VineMap,y
 AdvanceDown
         stx Current
-        lda NbrDown,x
-        tax
+        jsr NeighborDown
         ldy CellByte,x
         lda VineMap,y
         and CellMask,x
@@ -474,8 +467,7 @@ SingleUp
         sta VineMap,y
 AdvanceUp
         stx Current
-        lda NbrUp,x
-        tax
+        jsr NeighborUp
         ldy CellByte,x
         lda VineMap,y
         and CellMask,x
@@ -500,5 +492,72 @@ NoUpRight
 NoUpLeft
         ldx Current
         jmp FinishTip
+NeighborDown
+        cpx #2
+        bcc DownRoot
+        cpx #162
+        bcs DownEdge
+        txa
+        clc
+        adc #20
+        tax
+        rts
+DownRoot
+        cpx #0
+        bne DownRootSecond
+        inx
+        rts
+DownRootSecond
+        ldx #12
+        rts
+DownEdge
+        cpx #172
+        beq DownTo182
+        cpx #182
+        beq DownTo183
+        ldx #184
+        rts
+DownTo182
+        ldx #182
+        rts
+DownTo183
+        ldx #183
+        rts
+NeighborUp
+        cpx #22
+        bcc UpEdge
+        cpx #182
+        bcs UpRoot
+        txa
+        sec
+        sbc #20
+        tax
+        rts
+UpEdge
+        cpx #12
+        beq UpTo1
+        cpx #1
+        beq UpTo0
+        ldx #184
+        rts
+UpTo1
+        ldx #1
+        rts
+UpTo0
+        ldx #0
+        rts
+UpRoot
+        cpx #182
+        beq UpTo172
+        cpx #183
+        beq UpTo182
+        ldx #184
+        rts
+UpTo172
+        ldx #172
+        rts
+UpTo182
+        ldx #182
+        rts
         include "fastcut_tables.inc"
 CutServiceEnd

@@ -266,10 +266,10 @@ WaitVBlank
         sta $02
         jmp ToB2Top
 VBlankTimer = 31
-        if * > $F200
+        if * > $F1C0
         err
         endif
-        org $F200
+        org $F1C0
         include "fastcut.inc"
         if * > $F900
         err
