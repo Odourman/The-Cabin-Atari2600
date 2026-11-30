@@ -1,4 +1,4 @@
-"""Ordinary X11 joystick/FIRE input; read-only Stella RAM used as agent feedback."""
+"""Frame-feedback controller: target body cuts, then deliberately capture/escape."""
 import sys,time,subprocess,json,re,collections,os,csv
 from pathlib import Path
 trace,sym,win,catalog,out=sys.argv[1:]
@@ -23,41 +23,41 @@ def bfs(start,goals,occupied):
     queue=collections.deque([(start,None)]);seen={start}
     while queue:
         p,first=queue.popleft()
-        if p in goals:return first,p
+        if p in goals:return first
         for dx,dy,k in D:
             q=p[0]+dx,p[1]+dy
-            if 0<=q[0]<26 and 0<=q[1]<13 and q not in seen and q not in occupied:
-                seen.add(q);queue.append((q,first or k))
-    return None,None
+            if 0<=q[0]<26 and 0<=q[1]<13 and q not in seen and q not in occupied:seen.add(q);queue.append((q,first or k))
+    return None
 subprocess.run(['xdotool','windowfocus',win],check=False)
-start=time.monotonic()
+start=time.monotonic();pressed_at=0;release_at=0;last_cuts=0
 with open(out,'w',newline='') as f:
-    w=csv.writer(f);w.writerow(['sec','frame','scanlines','keys','girl','lens','bases','cuts','switches','growth','captured','edges'])
+    w=csv.writer(f);w.writerow(['sec','frame','scanlines','keys','girl','lens','bases','cuts','switches','growth','captured','edges','prevfire'])
     try:
-        while time.monotonic()-start<float(os.getenv('CABIN_SECONDS','30')):
+        while time.monotonic()-start<float(os.getenv('CABIN_SECONDS','45')):
             st=latest()
-            if not st:time.sleep(.05);continue
+            if not st:time.sleep(.03);continue
             n,sc,r=st;elapsed=time.monotonic()-start
-            g=(v(r,'GirlX'),v(r,'GirlY'));lens=[v(r,'Length',i) for i in range(2)]
-            bases=[v(r,'Base',i)//16 for i in range(2)]
+            g=(v(r,'GirlX'),v(r,'GirlY'));lens=[v(r,'Length',i) for i in range(2)];bases=[v(r,'Base',i)//16 for i in range(2)]
             p=[list(map(tuple,paths[bases[i]][:lens[i]])) for i in range(2)]
-            occupied=set(p[0]+p[1]);new=set()
+            occupied=set(p[0]+p[1]);new=set();cuts=v(r,'Cuts')
             if v(r,'Captured'):
-                if int(elapsed*5)%2==0:new={'space'}
-            else:
-                owner=(v(r,'Cuts')//2)%2
-                chain=p[owner] or p[owner^1]
-                if chain:
-                    # Allow growth, then approach a near-root cell or tip.
-                    target=chain[-1] if int(elapsed//6)%2==0 else chain[min(2,len(chain)-1)]
+                if 'space' in keys:
+                    if n-pressed_at>=18 and v(r,'PrevFire'):release_at=n
+                    else:new={'space'}
+                elif n-release_at>=5 and not v(r,'PrevFire'):new={'space'};pressed_at=n
+            elif elapsed>7:
+                owner=cuts%2;chain=p[owner]
+                if len(chain)<4:chain=max(p,key=len)
+                if len(chain)>=2:
+                    # First two cuts target non-tip cells and retain a prefix.
+                    target=chain[-1] if cuts>=2 else chain[min(2,len(chain)-2)]
                     goals={(target[0]-dx,target[1]-dy):k for dx,dy,k in D if 0<=target[0]-dx<26 and 0<=target[1]-dy<13 and (target[0]-dx,target[1]-dy) not in occupied}
                     if g in goals:
                         new={goals[g]}
-                        if elapsed>4 and int(elapsed*4)%3!=0:new.add('space')
+                        if cuts<2:new.add('space')
                     else:
-                        k,q=bfs(g,goals,occupied)
+                        k=bfs(g,goals,occupied)
                         if k:new={k}
-                else:new={'Up' if owner==0 else 'Down'}
-            apply(new);w.writerow([round(elapsed,3),n,sc,'+'.join(sorted(new)),g,lens,bases,v(r,'Cuts'),v(r,'Switches'),v(r,'Growth'),v(r,'Captured'),v(r,'Edges')]);f.flush()
-            time.sleep(.08)
+            apply(new);w.writerow([round(elapsed,3),n,sc,'+'.join(sorted(new)),g,lens,bases,cuts,v(r,'Switches'),v(r,'Growth'),v(r,'Captured'),v(r,'Edges'),v(r,'PrevFire')]);f.flush()
+            time.sleep(.035)
     finally:apply(set())

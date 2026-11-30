@@ -4,28 +4,44 @@ import random,json
 from pathlib import Path
 R=random.Random(20261130)
 D=((1,0),(-1,0),(0,1),(0,-1))
+W=26;H=13;MASK=(1<<(W*H))-1
+LEFT=sum(1<<(y*W) for y in range(H));RIGHT=LEFT<<(W-1)
+ANCHOR=MASK&~RIGHT&((1<<(W*(H-1)))-1)
+DOORS=[sum(1<<(y*W+x) for y in range(5,7)) for x in (0,W-2)]
+def safe(occ):
+    free=ANCHOR&~(occ|(occ>>1)|(occ>>W)|(occ>>(W+1)))
+    if not free or not all(free&d for d in DOORS):return False
+    reach=free&-free
+    while True:
+        n=reach|((((reach&~RIGHT)<<1)|((reach&~LEFT)>>1)|(reach<<W)|(reach>>W))&free)
+        if n==reach:return reach==free
+        reach=n
 def legal(p,q,d,o):
     x,y=q;dx,dy=D[d]
-    if not(0<=x<26 and 0<=y<13) or (y in (0,12) and x!=13) or y==(0 if o else 12):return False
+    if not(0<=x<26 and 0<=y<13) or y in ((11,12) if o==0 else (0,1)):return False
+    if y in (0,1,11,12):
+        if x!=13:return False
+    elif not 2<=x<=23:return False
     return not any(x-(0 if dx==1 else 3)<=a<=x+(0 if dx==-1 else 3) and y-(0 if dy==1 else 2)<=b<=y+(0 if dy==-1 else 2) for a,b in p)
 def route(o):
-    p=[(13,12 if o else 0)];d=3 if o else 2
+    p=[(13,12 if o else 0)];d=3 if o else 2;occ=1<<(p[0][1]*W+13)
     for _ in range(80):
         ds=[d]*4+[3 if o else 2,0,1];R.shuffle(ds)
         for k in ds:
             x,y=p[-1];dx,dy=D[k];q=(x+dx,y+dy)
             if legal(p,q,k,o) and sum(b==q[1] for a,b in p)<10:
-                p.append(q);d=k;break
+                no=occ|1<<(q[1]*W+q[0])
+                if safe(no):p.append(q);d=k;occ=no;break
         else:break
     return p
-pool=[[p for _ in range(9000) if len(p:=route(o))>=20] for o in range(2)]
+pool=[[p for _ in range(9000) if len(p:=route(o))>=18] for o in range(2)]
 lib=[[],[]];seen=set()
 for i in range(16):
     o=i%2
     p=max(pool[o],key=lambda p:10*sum(q not in seen for q in p)+.15*len(p))
     lib[o].append(p);seen.update(p);pool[o].remove(p)
 paths=lib[0]+lib[1]
-required={(x,y) for y in range(1,12) for x in range(26)}|{(13,0),(13,12)}
+required={(x,y) for y in range(2,11) for x in range(2,24)}|{(13,y) for y in (0,1,11,12)}
 assert seen==required,sorted(required-seen)
 spans=[(-1,-1)]+[(x,x+n-1) for n in range(1,11) for x in range(27-n)]
 assert len(spans)<256
@@ -67,5 +83,28 @@ s=(out/'logic_data.inc').read_text()
 import re
 s=re.sub(r'<PrefixData\+(\d+)',r'<(PrefixData+\1)',s).replace('> (','>(')
 (out/'logic_data.inc').write_text(s)
-(out/'catalog.json').write_text(json.dumps(dict(paths=paths,spans=spans,coverage=len(seen),lengths=length,full=full,entry=entry,start=start,lcp=lcp),indent=1))
+# Downward-closed exact prefix compatibility table. Each threshold includes
+# cross-vine H3/V2 clearance, connected conservative 2x2 anchors and both doors.
+def prefix(p):
+    occ=[0];avoid=[0]
+    for x,y in p:
+        occ.append(occ[-1]|1<<(y*W+x))
+        avoid.append(avoid[-1]|sum(1<<(b*W+a) for b in range(max(0,y-2),min(H,y+3)) for a in range(max(0,x-3),min(W,x+4))))
+    return occ,avoid
+prefixes=list(map(prefix,paths));thresholds=[];pair_offsets=[];pair_data=[];reachable=set()
+for i in range(8):
+    aa,av=prefixes[i]
+    for k in range(8,16):
+        bb,_=prefixes[k];lim=len(bb)-1;table=[]
+        for na,a0 in enumerate(aa):
+            for nb in range(lim+1):
+                if bb[nb]&av[na] or not safe(a0|bb[nb]):
+                    lim=nb-1;break
+            assert lim>=0
+            table.append(lim)
+            if lim>=0:reachable.update(paths[i][:na]);reachable.update(paths[k][:lim])
+        pair_offsets.append(len(pair_data));pair_data.extend(table);thresholds.append(table)
+assert reachable==required
+(out/'pair_data.inc').write_text(emit('PairLo',['<(PairData+'+str(x)+')' for x in pair_offsets])+emit('PairHi',['>(PairData+'+str(x)+')' for x in pair_offsets])+emit('PairData',pair_data))
+(out/'catalog.json').write_text(json.dumps(dict(paths=paths,spans=spans,coverage=len(seen),lengths=length,full=full,entry=entry,start=start,lcp=lcp,thresholds=thresholds,required=sorted(required),pair_bytes=len(pair_data)+128),indent=1))
 print('catalog',len(paths),'coverage',len(seen),'lengths',length,'span codes',len(spans))

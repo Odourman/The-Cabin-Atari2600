@@ -197,12 +197,12 @@ EscapeDone
         lda #0
         sta Captured
         sta Edges
-        jmp GrowthPhase
+        jmp MonsterMove
 NormalCut
         jsr HitCell
         bcc GrowthPhase
         jsr Cut
-        jmp GrowthPhase
+        jmp MonsterMove
 SetHeld
         lda #1
         sta PrevFire
@@ -272,6 +272,7 @@ FullRow
         tay
         lda FullRows,y
         ldy Tmp2
+        cmp #0
         rts
 GetPartial
         lda Partial,x
@@ -480,58 +481,9 @@ GrowCol
         cmp MonY
         beq UndoGrow
 CheckOther
-        ; Conservative other-vine clearance: +/-3 cols, +/-2 rows.
-        ; Stronger than directed clearance, so no legal passage gets narrower.
-        lda QX
-        sec
-        sbc #3
-        bcs LoXOK
-        lda #0
-LoXOK
-        sta LoX
-        lda QX
-        clc
-        adc #3
-        sta HiX
-        lda QY
-        sec
-        sbc #2
-        bcs LoYOK
-        lda #0
-LoYOK
-        sta LoY
-        lda QY
-        clc
-        adc #2
-        cmp #13
-        bcc HiYOK
-        lda #12
-HiYOK
-        sta HiY
-        lda Owner
-        eor #1
-        tax
-        ldy LoY
-OtherRows
-        jsr GetRow
-        beq OtherNext
-        sty Probe
-        tay
-        lda SpanLo,y
-        cmp HiX
-        bcc OtherHigh
-        bne OtherRestore
-OtherHigh
-        lda SpanHi,y
-        cmp LoX
-        bcs UndoGrow
-OtherRestore
-        ldy Probe
-OtherNext
-        cpy HiY
-        beq GrowthOK
-        iny
-        bne OtherRows
+        jsr CheckPair
+        bcc UndoGrow
+
 GrowthOK
         inc Growth
         ldx Owner
@@ -563,6 +515,10 @@ GrowBlocked
         ldx Owner
         lda #20
         sta Timer,x
+        rts
+CheckPair
+        jmp ToPair
+PairReturn
         rts
 Random
         lda Rand

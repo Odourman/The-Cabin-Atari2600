@@ -28,7 +28,7 @@ jobs:
           sha256sum evidence/a.bin
           cp "$RUNNER_TEMP/a/precomputed/build/"*.lst "$RUNNER_TEMP/a/precomputed/build/"*.sym "$RUNNER_TEMP/a/precomputed/catalog.json" evidence/
           cp evidence/a.bin evidence/TheCabin_Precomputed_NTSC_F6.bin
-          grep -E '^(RenderEnd|LogicEnd|RamEnd)' evidence/*.sym
+          grep -E '^(RenderEnd|LogicEnd|PairEnd|RamEnd)' evidence/*.sym
       - name: Actual assembled CPU path tests
         run: |
           set -euo pipefail

@@ -106,7 +106,61 @@ for seed in range(48):
                 assert new==old
                 stats['blocked_growth']+=1
             stats['max_grow_cycles']=max(stats['max_grow_cycles'],c.processorCycles)
+            assert m.get('Length',1)<=j['thresholds'][(m.get('Base')//16)*8+(m.get('Base',1)//16-8)][m.get('Length')]
         stats['max_stack']=max(stats['max_stack'],256-m.low)
         assert state(m,i^1)==other
         rowcheck(m,i)
+# Exhaustive actual F6 compatibility service, all catalogue prefix pairs.
+for i in range(8):
+    for k in range(8,16):
+        m=Mem();m.set('Base',i*16);m.set('Base',k*16,1)
+        for na,lim in enumerate(j['thresholds'][i*8+k-8]):
+            m.set('Length',na)
+            for nb in range(len(paths[k])+1):
+                m.set('Length',nb,1)
+                c=m.call('CheckPair')
+                assert bool(c.p&1)==(nb<=lim),(i,k,na,nb,lim)
+                stats['native_pair_checks']+=1
+                stats['native_legal_pairs']+=nb<=lim
+                stats['max_pair_cycles']=max(stats['max_pair_cycles'],c.processorCycles)
+# Actual kernel bus-write oracle, not a TIA simulation. Compare six PF stores,
+# cycle windows, and row stream against paths for all single prefixes plus pairs.
+def raster(m):
+    for i in range(2):m.set('RowIdx',m.get('Base',i),i)
+    m.call('PrepFirst',bank=0)
+    m.set('RowCount',0);m.set('MonsterPtr',0);m.set('MonsterPtr',S[0]['MonsterPage']>>8,1)
+    p=state(m,0)+state(m,1);c=MPU(memory=m,pc=S[0]['RowA']);c.y=0
+    last=None;writes=[];lines=0
+    def expect(y):
+        bits=[0]*40
+        for x,r in p:
+            if r==y:bits[x+7]=1
+        z=[]
+        for off in (0,20):
+            b=bits[off:off+20]
+            z += [sum(b[i]<<(i+4) for i in range(4)),sum(b[i+4]<<(7-i) for i in range(8)),sum(b[i+12]<<i for i in range(8))]
+        return z
+    while c.pc!=S[0]['Bottom']:
+        pc=c.pc;op=m[pc];addr=m[pc+1] if op==0x85 else None;val=c.a
+        c.step()
+        if addr==2:
+            if last is not None:
+                assert c.processorCycles-last<=76,(lines,c.processorCycles-last,hex(pc))
+                assert [x[1] for x in writes]==expect(lines//8),(lines,writes,expect(lines//8))
+                assert [x[0] for x in writes]==[13,14,15,13,14,15]
+                for (_,_,t),(lo,hi) in zip(writes,[(5,21),(5,26),(5,37),(30,48),(41,53),(51,64)]):assert lo<=t<=hi,(lines,t,lo,hi)
+                stats['kernel_max_cycles']=max(stats['kernel_max_cycles'],c.processorCycles-last)
+                lines+=1
+            last=c.processorCycles;writes=[]
+        elif addr in (13,14,15) and last is not None:writes.append((addr,val,c.processorCycles-last))
+    assert [x[1] for x in writes]==expect(lines//8)
+    assert c.processorCycles-last+3<=76
+    assert lines==99,lines
+    stats['kernel_rows']+=100
+for i,p in enumerate(paths):
+    for n in range(len(p)+1):
+        m=Mem();o=i//8;setvine(m,o,i,n);setvine(m,o^1,(o^1)*8,0);raster(m)
+for _ in range(128):
+    i=rng.randrange(8);k=rng.randrange(8,16);na=rng.randrange(len(paths[i])+1);nb=rng.randrange(j['thresholds'][i*8+k-8][na]+1)
+    m=Mem();setvine(m,0,i,na);setvine(m,1,k,nb);raster(m)
 print(json.dumps(dict(stats),indent=2));(root/'build/cpu-results.json').write_text(json.dumps(dict(stats),indent=2)+'\n')

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 O="$PWD/stella-evidence"
-export SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy THECABIN_TIA_TRACE=1 THECABIN_REALTIME=1 CABIN_SECONDS=30
+export SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy THECABIN_TIA_TRACE=1 THECABIN_REALTIME=1 CABIN_SECONDS=45
 "$STELLA" -fullscreen 0 -vsync 0 -speed 100 -turbo 0 -video software -autopause 0 -plr.stats 0 -bs F6 -audio.enabled 0 "$PWD/precomputed/build/TheCabin_Precomputed_NTSC_F6.bin" > "$O/stella.stdout" 2> "$O/tia.log" &
 SPID=$!
 trap 'kill "$SPID" 2>/dev/null || true' EXIT
