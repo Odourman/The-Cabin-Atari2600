@@ -29,6 +29,11 @@ jobs:
           cp "$RUNNER_TEMP/a/precomputed/build/"*.lst "$RUNNER_TEMP/a/precomputed/build/"*.sym "$RUNNER_TEMP/a/precomputed/catalog.json" evidence/
           cp evidence/a.bin evidence/TheCabin_Precomputed_NTSC_F6.bin
           grep -E '^(RenderEnd|LogicEnd|RamEnd)' evidence/*.sym
+      - name: Actual assembled CPU path tests
+        run: |
+          set -euo pipefail
+          (cd "$RUNNER_TEMP/a/precomputed" && python3 cpu_test.py) | tee evidence/cpu-results.log
+          cp "$RUNNER_TEMP/a/precomputed/build/cpu-results.json" evidence/
       - name: Manifest
         if: always()
         run: |
