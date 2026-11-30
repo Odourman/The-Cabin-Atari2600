@@ -1,0 +1,25 @@
+name: Cabin fullgame R1 native cut
+on:
+  push:
+    branches: [feature/full-game-development-20261130]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y dasm
+      - run: python3 -m pip install py65==1.2.0
+      - name: Assemble and execute actual instructions
+        working-directory: development/fullgame/cut-r1
+        run: |
+          python3 cut_test.py generate
+          dasm cut.asm -f3 -ocut.bin -lcut.lst -scut.sym
+          python3 cut_test.py test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cabin-fullgame-cut-r1
+          path: development/fullgame/cut-r1/
