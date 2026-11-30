@@ -482,29 +482,29 @@ FastCutLoop
 FastCutFinish
         cpx #$FF
         beq CutEmpty
-        txa
-        pha
+        stx V0
+        ; New tip direction is its incoming surviving edge, not the removed edge.
+        jsr FindPacked
+        cpx #$FF
+        beq CutRootDir
+        lda V2
+        eor #1
+        jmp CutSaveNewDir
+CutRootDir
         ldx V3
+        lda InitDir,x
+CutSaveNewDir
+        ldx V3
+        sta VineDir,x
+        lda V0
         and #$0F
         sta TipCol,x
-        pla
+        lda V0
         lsr
         lsr
         lsr
         lsr
         sta TipRow,x
-        cmp RootRow,x
-        bne CutKeepDir
-        lda TipCol,x
-        cmp #VineRoot
-        bne CutKeepDir
-        lda InitDir,x
-        bne CutSaveDir
-CutKeepDir
-        lda V2
-        eor #1
-CutSaveDir
-        sta VineDir,x
         lda #$40
         sta VineRun,x
         bne CutTimer
