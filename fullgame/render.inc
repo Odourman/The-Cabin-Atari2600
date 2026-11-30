@@ -194,11 +194,6 @@ FirstStoreB
         ldx CodeB
         ora Mask3,x
         sta M0+3
-        ldx CodeA
-        lda Mask4,x
-        ldx CodeB
-        ora Mask4,x
-        sta M0+4
         rts
 RowA
         sta $02
@@ -249,7 +244,7 @@ StoreA0
         lda M0+3
         sta $0E
         bit $80
-        lda M0+4
+        lda #0
         sta $0F
         iny
         ldx RowIdx+1
@@ -305,7 +300,7 @@ StoreA1
         lda M0+3
         sta $0E
         bit $80
-        lda M0+4
+        lda #0
         sta $0F
         iny
         ldx CodeA
@@ -353,7 +348,7 @@ StoreA1
         lda M0+3
         sta $0E
         bit $80
-        lda M0+4
+        lda #0
         sta $0F
         iny
         ldx CodeA
@@ -380,11 +375,6 @@ StoreA1
         lda WallRight,x
         sta $0F
         iny
-        ldx CodeA
-        lda Mask4,x
-        ldx CodeB
-        ora Mask4,x
-        sta N0+4
         sta $02
         lda #0
         sta $0D
@@ -402,7 +392,7 @@ StoreA1
         lda M0+3
         sta $0E
         bit $80
-        lda M0+4
+        lda #0
         sta $0F
         iny
         inc RowCount
@@ -458,7 +448,7 @@ StoreB0
         lda N0+3
         sta $0E
         bit $80
-        lda N0+4
+        lda #0
         sta $0F
         iny
         ldx RowIdx+1
@@ -514,7 +504,7 @@ StoreB1
         lda N0+3
         sta $0E
         bit $80
-        lda N0+4
+        lda #0
         sta $0F
         iny
         ldx CodeA
@@ -562,7 +552,7 @@ StoreB1
         lda N0+3
         sta $0E
         bit $80
-        lda N0+4
+        lda #0
         sta $0F
         iny
         ldx CodeA
@@ -589,11 +579,6 @@ StoreB1
         lda WallRight,x
         sta $0F
         iny
-        ldx CodeA
-        lda Mask4,x
-        ldx CodeB
-        ora Mask4,x
-        sta M0+4
         sta $02
         lda #0
         sta $0D
@@ -611,7 +596,7 @@ StoreB1
         lda N0+3
         sta $0E
         bit $80
-        lda N0+4
+        lda #0
         sta $0F
         iny
         inc RowCount
@@ -658,7 +643,7 @@ LastFour
         lda M0+3
         sta $0E
         bit $80
-        lda M0+4
+        lda #0
         sta $0F
         iny
         sta $02
@@ -696,7 +681,7 @@ LastFour
         lda M0+3
         sta $0E
         bit $80
-        lda M0+4
+        lda #0
         sta $0F
         iny
         jmp ToBottom

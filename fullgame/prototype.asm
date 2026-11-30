@@ -12,6 +12,7 @@
         if BANK = 3
         include "game.inc"
         endif
+        echo "BANK END",BANK,*
         if * > $FF80
         err
         endif

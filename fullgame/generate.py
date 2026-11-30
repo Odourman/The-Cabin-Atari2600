@@ -43,7 +43,13 @@ for i in range(16):
 paths=lib[0]+lib[1]
 required={(x,y) for y in range(2,11) for x in range(2,24)}|{(13,y) for y in (0,1,11,12)}
 assert seen==required,sorted(required-seen)
-spans=[(-1,-1)]+[(x,x+n-1) for n in range(1,11) for x in range(27-n)]
+used={(-1,-1)}
+for p in paths:
+    for k,(x,y) in enumerate(p):
+        xs=[a for a,b in p[:k+1] if b==y]
+        used.add((min(xs),max(xs)))
+spans=[(-1,-1)]+sorted(used-{(-1,-1)})
+assert all(hi<=23 for lo,hi in spans)
 assert len(spans)<256
 codes={p:i for i,p in enumerate(spans)}
 full=[];entry=[];start=[];prefix=[];offset=[];length=[];lcp=[]
@@ -76,7 +82,7 @@ def masks(lo,hi):
         z += [sum(b[i]<<(i+4) for i in range(4)),sum(b[i+4]<<(7-i) for i in range(8)),sum(b[i+12]<<i for i in range(8))]
     return z[1:]
 out=Path(__file__).parent
-(out/'render_data.inc').write_text('        align 256\n'+emit('FullRows',full)+''.join('        align 256\n'+emit('Mask'+str(i),[masks(*s)[i] for s in spans]) for i in range(5)))
+(out/'render_data.inc').write_text('        align 256\n'+emit('FullRows',full)+''.join('        align 256\n'+emit('Mask'+str(i),[masks(*s)[i] for s in spans]) for i in range(4)))
 (out/'logic_data.inc').write_text(emit('FullRows',full)+emit('Entries',entry)+emit('Starts',start)+emit('SpanLo',[255 if a<0 else a for a,b in spans])+emit('SpanHi',[0 if b<0 else b for a,b in spans])+emit('PathLength',length)+emit('PrefixLo',['<PrefixData+'+str(a) for a in offset])+emit('PrefixHi',['> (PrefixData+'+str(a)+')' for a in offset])+emit('LCP',lcp)+emit('PrefixData',prefix))
 # Fix expression parentheses for DASM.
 s=(out/'logic_data.inc').read_text()
