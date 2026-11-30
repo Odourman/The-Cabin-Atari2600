@@ -2,6 +2,7 @@ name: Cabin fullgame R1 native cut
 on:
   push:
     branches: [feature/full-game-development-20261130]
+    paths: ['development/fullgame/cut-r1/**', '.github/workflows/cabin-fullgame-cut-r1.yml']
   workflow_dispatch:
 permissions:
   contents: read
