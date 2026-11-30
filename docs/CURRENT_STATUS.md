@@ -1,4 +1,9 @@
 # THE CABIN – CURRENT MAIN STATUS (2026-11-30)
+**P2_FEASIBILITY_PASS_BOUNDED_ACCEPTED / P2_FULL_GAME_INTEGRATION_AUTHORIZED / NO PRODUCT ROM**
+
+Active order: [P2 integration decision](https://github.com/Odourman/The-Cabin-Atari2600/blob/4e104c5bfbf45ddcbf6481d57999ed1e4f4f13e4/docs/MAIN_XI_DECISION_P2_FULL_GAME_INTEGRATION_20261130.md). P2 source 738e9567f85285a535f82a4e4f64e61f0e3cf7ad, ROM SHA-256 cae0a94547fea67580b9edebbeec8e45dff44dfe8ccbde20fafb14055c99521f. Audit-only HEAD 00933766098a2d9a2bdcdb88558dd1aad474a774. G4 preserved. Prototype completed; full game integration now authorized on separate branch. Standard F6, precomputed paths, unchanged remaining canon. P2 geometry accepted as technical starting point; final collision and timing require proof. No merge/promotion. Previous orders below historical.
+
+# THE CABIN – CURRENT MAIN STATUS (2026-11-30)
 
 **PRECOMPUTED_VINE_PATHS_AUTHORIZED / G4_PRESERVED / BOUNDED_PROTOTYPE_ONLY / NO PRODUCT ROM**
 
