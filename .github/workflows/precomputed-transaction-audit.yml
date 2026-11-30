@@ -1,0 +1,27 @@
+name: Precomputed P2 full frame transaction audit
+on:
+  push:
+    branches: [feature/precomputed-vine-paths-20261130]
+    paths: ['development/precomputed-audit/**', '.github/workflows/precomputed-transaction-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq dasm
+      - run: python3 -m pip install py65==1.2.0
+      - name: Build exact P2 and run transaction audit
+        run: |
+          set -euo pipefail
+          sh precomputed/build.sh
+          sha256sum precomputed/build/TheCabin_Precomputed_NTSC_F6.bin
+          echo "cae0a94547fea67580b9edebbeec8e45dff44dfe8ccbde20fafb14055c99521f  precomputed/build/TheCabin_Precomputed_NTSC_F6.bin" | sha256sum -c -
+          python3 development/precomputed-audit/transaction_test.py | tee transaction-results.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: precomputed-p2-transaction-audit
+          path: transaction-results.*
