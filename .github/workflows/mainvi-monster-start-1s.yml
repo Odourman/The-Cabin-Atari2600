@@ -1,0 +1,93 @@
+name: "THE CABIN MAIN VI - Monster 1 at 1s and Monster 2 at 5-10s (native NTSC F6)"
+on:
+  push:
+    branches:
+      - "experiment/mainvi-monster-start-1s-5to10s-20261108"
+    paths:
+      - "experiments/alpha1-two-monsters/src/combat.inc"
+      - "ci/mainvi_monster_start_*.py"
+      - "ci/mainvi_monster_start_run.sh"
+      - "ci/mainvi_monster_start_joystick.py"
+      - ".github/workflows/mainvi-monster-start-1s.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  natural-gameplay-startup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Scope check - only approved gameplay source file changed
+        run: |
+          set -euo pipefail
+          BASE=cf6e7ce6017b54e0c8b0d1d3310818fe4f488ede
+          git diff --exit-code "$BASE" HEAD -- baselines/ docs/canon/ GAME_DESIGN.md
+          diff_files="$(git diff --name-only "$BASE" HEAD -- experiments/alpha1-two-monsters/src)"
+          test "$diff_files" = "experiments/alpha1-two-monsters/src/combat.inc"
+          echo "Exactly one gameplay source file changed:"
+          echo "$diff_files"
+          git diff -- "$BASE" HEAD -- experiments/alpha1-two-monsters/src/combat.inc || true
+      - name: Install pinned toolchain, Stella build requirements and telemetry/video tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y git g++ make pkg-config dasm xvfb xauth xdotool imagemagick ffmpeg \
+            libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev
+          python -m pip install --disable-pip-version-check --no-input "py65==1.2.0" "Pillow==12.3.0"
+          dasm -h 2>&1 | head -5 || true
+      - name: Build entire real 16KB NTSC F6 cartridge from new source
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          sh build.sh
+          ROM=build/TheCabin_NTSC_F6.bin
+          test "$(wc -c < "$ROM")" -eq 16384
+          mkdir -p ../../ci/mainvi-monster-start
+          sha256sum "$ROM" | tee ../../ci/mainvi-monster-start/ROM_SHA256.txt
+          cp build/bank0.sym ../../ci/mainvi-monster-start/bank0.sym
+          cp build/bank2.sym ../../ci/mainvi-monster-start/bank2.sym
+      - name: CPU - validate initialization across 255 seeds and both difficulty modes
+        run: |
+          set -euo pipefail
+          python ci/mainvi_monster_start_cpu.py
+      - name: Build disposable official Stella 6.7.1 with read-only native TIA/RIOT telemetry
+        run: |
+          set -euo pipefail
+          STELLA_SRC="$RUNNER_TEMP/stella-mainvi-natural-monster-timing"
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$STELLA_SRC"
+          test "$(git -C "$STELLA_SRC" rev-parse HEAD)" = "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94"
+          test "$(git -C "$STELLA_SRC" rev-parse HEAD^{tree})" = "c591171609d2d8fc86668b4077b64a5a626cbf0a"
+          python ci/mainv_native_state_patch.py "$STELLA_SRC"
+          python ci/mainvi_monster_start_native_patch.py "$STELLA_SRC"
+          git -C "$STELLA_SRC" diff > ci/mainvi-monster-start/stella-readonly-telemetry.patch
+          # Keep the working instrumented binary in raw artifacts for repeatability.
+          
+          cd "$STELLA_SRC"
+          ./configure > "$GITHUB_WORKSPACE/ci/mainvi-monster-start/stella-configure.log" 2>&1
+          make -j 5 > "$GITHUB_WORKSPACE/ci/mainvi-monster-start/stella-compile.log" 2>&1
+          test -x ./stella
+          echo "$STELLA_SRC/stella" > "$GITHUB_WORKSPACE/ci/mainvi-monster-start/stella-executable.txt"
+      - name: Run genuine, unmodified game ROM in Stella - no input or RAM injection
+        run: |
+          set -euo pipefail
+          export STELLA_INSTRUMENTED="$(cat ci/mainvi-monster-start/stella-executable.txt)"
+          timeout 110s xvfb-run -a -s "-screen 0 960x720x24" bash ci/mainvi_monster_start_run.sh
+      - name: Require both real monster arrivals, their time windows, and exact NTSC scanline count
+        run: |
+          set -euo pipefail
+          python ci/mainvi_monster_start_analyze.py
+      - name: Upload exact ROM, sources-based symbols, raw evidence and video even on FAILURE
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mainvi-real-F6-monster-start-1s-and-5to10s
+          path: |
+            experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin
+            ci/mainvi-monster-start/
+          if-no-files-found: warn
