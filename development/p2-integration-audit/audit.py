@@ -55,6 +55,7 @@ def checkrect(m,x,y,w,h):
 def raster(m):
     for i in range(2):m.set('RowIdx',m.get('Base',i),i)
     m.call('PrepFirst',bank=0)
+    for i in range(2):m.set('RowIdx',m.get('RowIdx',i)+1,i)
     m.set('RowCount',0)
     for k,a in [('GirlPtr',S[0]['Sprite0']-m.get('GirlY')),('MonsterPtr',S[0]['Sprite5']-m.get('ObjectY'))]:
         m.set(k,a&255);m.set(k,a>>8,1)

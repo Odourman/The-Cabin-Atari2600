@@ -38,6 +38,8 @@ AfterLogic
         lda Base+1
         sta RowIdx+1
         jsr PrepFirst
+        inc RowIdx
+        inc RowIdx+1
         lda GirlX
         clc
         adc #28
@@ -204,8 +206,8 @@ RowA
         ldx WallIndex
         lda WallLeft,x
         sta $0E
-        inc RowIdx
-        nop
+        lda (GirlPtr),y
+        sta $1B
         lda #0
         sta $0F
         sta $0D
@@ -233,8 +235,8 @@ StoreA0
         sta $0D
         lda #$C6
         sta $08
-        inc RowIdx+1
-        nop
+        lda (MonsterPtr),y
+        sta $1C
         lda M0
         sta $0E
         lda M0+1
@@ -375,14 +377,16 @@ StoreA1
         lda WallRight,x
         sta $0F
         iny
+        inc RowIdx
+        inc RowIdx+1
+        inc WallIndex
         sta $02
         lda #0
         sta $0D
         lda #$C6
         sta $08
-        bit $80
-        nop
-        nop
+        lda (MonsterPtr),y
+        sta $1C
         lda M0
         sta $0E
         lda M0+1
@@ -395,8 +399,6 @@ StoreA1
         lda #0
         sta $0F
         iny
-        inc RowCount
-        inc WallIndex
         jmp RowB
 
 RowB
@@ -408,8 +410,8 @@ RowB
         ldx WallIndex
         lda WallLeft,x
         sta $0E
-        inc RowIdx
-        nop
+        lda (GirlPtr),y
+        sta $1B
         lda #0
         sta $0F
         sta $0D
@@ -437,8 +439,8 @@ StoreB0
         sta $0D
         lda #$C6
         sta $08
-        inc RowIdx+1
-        nop
+        lda (MonsterPtr),y
+        sta $1C
         lda N0
         sta $0E
         lda N0+1
@@ -579,14 +581,16 @@ StoreB1
         lda WallRight,x
         sta $0F
         iny
+        inc RowIdx
+        inc RowIdx+1
+        inc WallIndex
         sta $02
         lda #0
         sta $0D
         lda #$C6
         sta $08
-        bit $80
-        nop
-        nop
+        lda (MonsterPtr),y
+        sta $1C
         lda N0
         sta $0E
         lda N0+1
@@ -599,9 +603,8 @@ StoreB1
         lda #0
         sta $0F
         iny
-        inc RowCount
-        inc WallIndex
-        lda RowCount
+        lda WallIndex
+        and #15
         cmp #12
         beq LastB
         jmp RowA

@@ -6,7 +6,7 @@ mkdir -p "$OUT"
 export SDL_VIDEODRIVER=x11
 export THECABIN_TIA_TRACE=1
 export THECABIN_REALTIME=1
-export CABIN_SECONDS=60
+export CABIN_SECONDS=90
 AUDIO=0
 if pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink sink_name=cabin > "$OUT/pulse-module.txt" && pactl set-default-sink cabin; then
   export SDL_AUDIODRIVER=pulse

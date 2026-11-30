@@ -182,7 +182,7 @@ BottomWood
         sta $0D
         dex
         bne BottomWood
-        ldx #25
+        ldx #26
 BottomGap
         sta $02
         lda #0

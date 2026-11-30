@@ -2,7 +2,7 @@ name: Cabin P2 integration native gameplay audit
 on:
   push:
     branches: [feature/p2-full-game-integration-20261130]
-    paths: ['development/p2-integration-audit/**', '.github/workflows/p2-fullgame-audit.yml']
+    paths: ['fullgame/**', 'development/p2-integration-audit/**', '.github/workflows/p2-fullgame-audit.yml']
 permissions:
   contents: read
 jobs:

@@ -98,7 +98,9 @@ Seed
         lda Rand
         and #1
         tax
-        lda #2
+        txa
+        clc
+        adc #2
         sta DoorTimer,x
         txa
         eor #1
@@ -106,7 +108,7 @@ Seed
         jsr NextRand
         and #7
         clc
-        adc #10
+        adc #11
         sta DoorTimer,x
         rts
 ; 8.8 fixed point: full axial step 1px/frame, diagonal 181/256 per axis.
