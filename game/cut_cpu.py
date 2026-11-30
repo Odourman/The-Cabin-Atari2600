@@ -1,10 +1,10 @@
-"""Actual candidate bank2 machine-code suffix tests. No TIA or gameplay claim."""
+"""Actual candidate bank0 machine-code suffix tests. No TIA or gameplay claim."""
 from pathlib import Path
 import re,random,json,hashlib
 from py65.devices.mpu6502 import MPU
 root=Path(__file__).resolve().parent
-syms={m[1]:int(m[2],16) for m in re.finditer(r'^(\w+)\s+([0-9a-fA-F]+)',(root/'build/bank2.sym').read_text(),re.M)}
-rom=(root/'build/bank2.bin').read_bytes()
+syms={m[1]:int(m[2],16) for m in re.finditer(r'^(\w+)\s+([0-9a-fA-F]+)',(root/'build/bank0.sym').read_text(),re.M)}
+rom=(root/'build/bank0.bin').read_bytes()
 D=((1,0),(-1,0),(0,1),(0,-1))
 def bits(paths):
     result=[0]*30
@@ -26,7 +26,7 @@ def case(paths,owner,cutidx):
         write('TipRow',p[-1][1] if p else 255,i);write('TipCol',p[-1][0] if p else 0,i)
         write('VineDir',direction(p,i),i);write('CutCell',255,i)
     target=paths[owner][cutidx];write('CutCell',target[1]*16+target[0],owner);write('Rand',87)
-    m[0x200:0x204]=[0x20,syms['RetractStep']&255,syms['RetractStep']>>8,0]
+    m[0x200:0x204]=[0x20,syms['CutCore']&255,syms['CutCore']>>8,0]
     cpu=MPU(memory=m,pc=0x200);cpu.x=owner;cpu.sp=255
     while cpu.pc!=0x203:
         cpu.step()

@@ -62,7 +62,6 @@ StartupSecondReady
         clc
         adc #19
         sta DoorTimer,x
-        jsr PrepareDoors
         ; Vines start empty and begin growing from their windows within 1-2 s.
         lda #$FF
         sta TipRow
@@ -614,15 +613,15 @@ PrepareDoors
         ora DoorOpen
         tay
         lda DoorTable0,y
-        sta DoorPF
+        sta DoorPF0
         lda DoorTable1,y
-        sta DoorPF+1
+        sta DoorPF1
         lda DoorTable2,y
-        sta DoorPF+2
+        sta DoorPF2
         lda DoorTable5,y
-        sta DoorPF+3
+        sta DoorPF3
         lda DoorTable6,y
-        sta DoorPF+4
+        sta DoorPF4
         rts
 CombatDead
         ; Frozen world: collapse pose, then the final time blinks.
@@ -645,7 +644,6 @@ DeadInk
         lda #0
         sta Swing
 RenderStart
-        jsr PrepareDoors
         ; Rotate P1 between visible objects: 0/1 monsters, 2/3 vine tips, 4 axe.
         ldy #5
 NextPhase

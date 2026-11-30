@@ -14,7 +14,7 @@ RAM=[('PlayerX',1),('XFrac',1),('PlayerY',1),('YFrac',1),
      ('Temp',1),('Temp2',1),('AxeX',1),('AxeY',1),('Rand',1),('Temp3',1),
      ('MonsterX',2),('MonsterY',2),('HP',2),('ChaseDir',2),('DoorTimer',2),('DoorOpen',2),
      ('Speed',2),('SpeedAcc',2),('Stun',2),
-     ('DoorPF',5),('MinBin',1),('SecBin',1),('FrameCnt',1),('HudColor',1),('SndA',1),('SndB',1),
+     ('MinBin',1),('SecBin',1),('FrameCnt',1),('HudColor',1),('SndA',1),('SndB',1),
      ('TipCol',2),('TipRow',2),('VineDir',2),('GrowTimer',2),('VineRun',2),('CutCell',2),
      ('VineMap',30),('Captured',1),('EscapeCount',1),
      ('MonsterBlock',2),('GirlBlock',1),('KnockM',2),('V1',1),('V2',1),('V3',1)]
@@ -25,10 +25,14 @@ for name,size in RAM:
 # when ObjectPtr is computed, and is regenerated during overscan RenderStart.
 for alias,target in [('PrevX','Temp2'),('PrevXFrac','Temp'),('PrevY','V1'),('PrevYFrac','Temp3'),('V0','ObjectOfs')]:
     ram[alias]=ram[target]
+# Axe coordinates expire after vine attack processing; the following scratch
+# bytes expire after collision masks. Door cache is rebuilt after VineLogic.
+for i,target in enumerate(('AxeX','AxeY','Temp','Temp2','Temp3')):
+    ram['DoorPF'+str(i)]=ram[target]
 STACK_RESERVE=0x100-addr
 assert STACK_RESERVE>=8,STACK_RESERVE
 (src/'ram.inc').write_text(''.join(f'{n} = ${a:02X}\n' for n,a in ram.items())+f'RamEnd = ${addr:02X}\n')
-DOOR_PF=ram['DoorPF']
+DOOR_PF=0  # virtual door table index only
 
 # ---------------------------------------------------------------- room raster
 HUD_TOP=1;HUD_LINES=15
@@ -63,7 +67,7 @@ for y in range(192):
     if 87<=y<=104:
         # Door rows: PF1 left, PF1 right and PF2 right come from RAM prepared per door state.
         address=DOOR_PF+(0 if y<91 else 6 if y>=101 else 3)
-        mapping=[DOOR_PF,DOOR_PF+1,DOOR_PF+2,DOOR_PF,ram['GirlPtr'],DOOR_PF+3,DOOR_PF+4,ram['GirlPtr'],DOOR_PF+3]
+        mapping=[ram['DoorPF0'],ram['DoorPF1'],ram['DoorPF2'],ram['DoorPF0'],ram['GirlPtr'],ram['DoorPF3'],ram['DoorPF4'],ram['GirlPtr'],ram['DoorPF3']]
         ramfed={reg:f'${mapping[address-DOOR_PF+i]:04X}' for i,reg in enumerate((1,4,5))}
         encoded=[raster.encode(s) for s in states]
         assert all(all(a[i]==encoded[0][i] for i in (0,2,3)) for a in encoded)
@@ -193,15 +197,18 @@ vt+=['ClearStartRow','        byte 254,254,0,254',
 for i,values in enumerate(mask_rows):
     assert len(values)==56
     vt +=[f'ClearMask{i}','        byte '+','.join(str(x) for x in values)]
-# Direct packed-cell address table for actual integrated suffix traversal.
-fastbyte=[];fastmask=[]
-for i in range(160):
+# Bank 0 direct page-aligned lookup tables, invalid packed IDs have zero mask.
+fb=[]; fm=[]
+for i in range(256):
     row,col=divmod(i,16)
-    fastbyte.append(row*3+col_byte[col] if col<14 else 0)
-    
-for name,values in [('FastByte',fastbyte),('FastMask',col_mask+[0,0])]:
-    vt.append(name)
-    for off in range(0,len(values),16): vt.append('        byte '+','.join(map(str,values[off:off+16])))
+    valid=row<10 and col<14
+    fb.append(row*3+col_byte[col] if valid else 0)
+    fm.append(col_mask[col] if valid else 0)
+ft=[]
+for label,values in [('FastByte',fb),('FastMask',fm),('FastClear',[255^m for m in fm])]:
+    ft+=['        align 256',label]
+    for off in range(0,256,16):ft.append('        byte '+','.join(map(str,values[off:off+16])))
+(src/'fastcut_tables.inc').write_text('\n'.join(ft)+'\n')
 (src/'vinetables.inc').write_text('\n'.join(vt)+'\n')
 
 # ---------------------------------------------------------------- sprites (banks 1 and 3)

@@ -64,5 +64,21 @@ ToB0Vines
         else
         jmp $F000
         endif
+        org $FFC0
+ToB0Cut
+        lda $FFF6
+        ifconst CutBank0
+        jmp CutBank0
+        else
+        jmp $F000
+        endif
+        org $FFC8
+ToB2CutReturn
+        lda $FFF8
+        ifconst CutReturn
+        jmp CutReturn
+        else
+        jmp $F000
+        endif
         org $FFFA
         word ToB0Reset,ToB0Reset,ToB0Reset

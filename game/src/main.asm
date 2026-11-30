@@ -237,6 +237,7 @@ PoseReady
         sta $0296
         jmp ToB2Vines
 AfterVines
+        jsr PrepareDoors
         ; Vine logic clobbers Y; the kernel needs Y = -PlayerY at row 0.
         lda #0
         sec
@@ -265,6 +266,14 @@ WaitVBlank
         sta $02
         jmp ToB2Top
 VBlankTimer = 31
+        if * > $F200
+        err
+        endif
+        org $F200
+        include "fastcut.inc"
+        if * > $F800
+        err
+        endif
         org $F800
 AfterRender
         sta $02
