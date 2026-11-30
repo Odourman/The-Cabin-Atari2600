@@ -228,12 +228,6 @@ SetCell
         ora VineMap,y
         sta VineMap,y
         rts
-ClearCell
-        jsr CellAddress
-        eor #$FF
-        and VineMap,y
-        sta VineMap,y
-        rts
 
 ; ------------------------------------------------------------ growth
 TryGrow
@@ -470,6 +464,9 @@ RetractStep
 FastCutLoop
         ldx V0
         ldy FastByte,x
+        txa
+        and #$0F
+        tax
         lda FastMask,x
         eor #$FF
         and VineMap,y
@@ -561,9 +558,15 @@ PackedUpper
         cpx #80
         bcs PackedMiss
 PackedCheck
+        stx Temp3
         ldy FastByte,x
+        txa
+        and #$0F
+        tax
         lda VineMap,y
         and FastMask,x
+        ldx Temp3
+        cmp #0
         rts
 PackedMiss
         lda #0
@@ -766,8 +769,6 @@ DCol
         byte 1,255,0,0
 DRow
         byte 0,0,1,255
-Opposite
-        byte 1,0,3,2
 InitDir
         byte 2,3
 RootRow
@@ -776,10 +777,6 @@ GrowMin
         byte 1,5
 GrowEnd
         byte 5,9
-RegionLo
-        byte 0,5
-RegionEnd
-        byte 5,10
 AxeSampleX
         byte 0,4,7,0,4,7
 AxeSampleY

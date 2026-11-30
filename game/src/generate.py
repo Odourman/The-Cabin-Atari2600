@@ -193,10 +193,10 @@ fastbyte=[];fastmask=[]
 for i in range(160):
     row,col=divmod(i,16)
     fastbyte.append(row*3+col_byte[col] if col<14 else 0)
-    fastmask.append(col_mask[col] if col<14 else 0)
-for name,values in [('FastByte',fastbyte),('FastMask',fastmask)]:
+    
+for name,values in [('FastByte',fastbyte),('FastMask',col_mask+[0,0])]:
     vt.append(name)
-    for off in range(0,160,16): vt.append('        byte '+','.join(map(str,values[off:off+16])))
+    for off in range(0,len(values),16): vt.append('        byte '+','.join(map(str,values[off:off+16])))
 (src/'vinetables.inc').write_text('\n'.join(vt)+'\n')
 
 # ---------------------------------------------------------------- sprites (banks 1 and 3)
