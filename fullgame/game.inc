@@ -1,0 +1,779 @@
+        org $F000
+Game
+        jsr UpdateSound
+        lda InitFlag
+        beq StartGame
+        lda $0282
+        and #1
+        bne GameReady
+StartGame
+        jsr InitGame
+        jmp SelectRender
+GameReady
+        lda Dead
+        beq GameLive
+        cmp #255
+        beq DeadHold
+        inc Dead
+DeadHold
+        inc FrameCnt
+        jmp SelectRender
+GameLive
+        inc Tick
+        jsr ClockTick
+        lda Cool
+        beq GameCool
+        dec Cool
+GameCool
+        lda Swing
+        beq GameSwing
+        dec Swing
+GameSwing
+        jsr MoveGirl
+        ; One monster movement service each frame; both contact tests every frame.
+        lda Tick
+        and #1
+        sta Actor
+        jsr MonsterStep
+        jsr DoorTouch
+        jsr Contact
+        lda Dead
+        bne GameEnd
+        jsr Fire
+GameEnd
+        jmp SelectRender
+InitGame
+        lda #0
+        ldx #RamEnd-$80-1
+InitLoop
+        sta $80,x
+        dex
+        bpl InitLoop
+        lda #1
+        sta InitFlag
+        lda $0284
+        eor #$A7
+        bne Seed
+        lda #$A7
+Seed
+        sta Rand
+        lda #48
+        sta GirlX
+        lda #44
+        sta GirlY
+        lda #1
+        sta Aim
+        lda #0
+        sta $19
+        sta $1A
+        jsr NextRand
+        and #7
+        asl
+        asl
+        asl
+        asl
+        sta Base
+        sta Limit
+        jsr NextRand
+        and #7
+        ora #8
+        asl
+        asl
+        asl
+        asl
+        sta Base+1
+        ora #12
+        sta Limit+1
+        lda #60
+        sta Timer
+        lda #70
+        sta Timer+1
+        lda Rand
+        and #1
+        tax
+        lda #2
+        sta DoorTimer,x
+        txa
+        eor #1
+        tax
+        jsr NextRand
+        and #7
+        clc
+        adc #10
+        sta DoorTimer,x
+        rts
+; 8.8 fixed point: full axial step 1px/frame, diagonal 181/256 per axis.
+MoveGirl
+        lda #0
+        sta Walk
+        lda $0280
+        lsr
+        lsr
+        lsr
+        lsr
+        tax
+        stx Input
+        lda AimTable,x
+        bmi NoNewAim
+        sta Aim
+NoNewAim
+        lda FaceTable,x
+        bmi NoNewFace
+        sta Facing
+NoNewFace
+        lda Captured
+        bne MoveDone
+        lda GirlX
+        sta NewX
+        lda GirlY
+        sta NewY
+        lda XFrac
+        clc
+        adc DXLow,x
+        sta XFrac
+        lda GirlX
+        adc DXHigh,x
+        cmp #97
+        bcs NoMoveX
+        sta NewX
+NoMoveX
+        lda YFrac
+        clc
+        adc DYLow,x
+        sta YFrac
+        lda GirlY
+        adc DYHigh,x
+        cmp #89
+        bcs NoMoveY
+        sta NewY
+NoMoveY
+        lda NewX
+        cmp GirlX
+        bne GirlProbe
+        lda NewY
+        cmp GirlY
+        beq MoveDone
+GirlProbe
+        lda NewX
+        sta RectX
+        lda NewY
+        sta RectY
+        lda #7
+        sta RectW
+        lda #11
+        sta RectH
+        jsr ToRect
+        bcc GirlAccept
+        ldx HitOwner
+        lda Safe,x
+        bne MoveDone
+        lda HitIndex
+        clc
+        adc #1
+        cmp Length,x
+        bne MoveDone
+        txa
+        clc
+        adc #1
+        sta Captured
+        lda #0
+        sta Edges
+        lda #7
+        jsr PlaySfx
+        rts
+GirlAccept
+        lda NewX
+        sta GirlX
+        lda NewY
+        sta GirlY
+        lda #1
+        sta Walk
+MoveDone
+        rts
+; Door timers use 32-frame ticks: alternate monster services at tick parity.
+MonsterStep
+        ldx Actor
+        lda HP,x
+        bne MonsterAlive
+        lda Tick
+        and #31
+        cmp Actor
+        bne MonsterDone
+        dec DoorTimer,x
+        bne MonsterDone
+        jmp EnterMonster
+MonsterAlive
+        lda Stun,x
+        beq Chase
+        dec Stun,x
+        lda Stun,x
+        cmp #5
+        bcc MonsterDone
+        ldy Knock,x
+        jmp MonsterAdvance
+Chase
+        lda Tick
+        and #15
+        cmp Actor
+        bne ChaseSpeed
+        lda GirlX
+        sec
+        sbc MonsterX,x
+        bcs ChaseAbsX
+        eor #255
+        clc
+        adc #1
+ChaseAbsX
+        sta Tmp
+        lda GirlY
+        sec
+        sbc MonsterY,x
+        bcs ChaseAbsY
+        eor #255
+        clc
+        adc #1
+ChaseAbsY
+        cmp Tmp
+        bcs ChaseV
+        lda GirlX
+        cmp MonsterX,x
+        lda #0
+        bcs ChaseSet
+        lda #1
+        bne ChaseSet
+ChaseV
+        lda GirlY
+        cmp MonsterY,x
+        lda #2
+        bcs ChaseSet
+        lda #3
+ChaseSet
+        sta ChaseDir,x
+ChaseSpeed
+        lda SpeedAcc,x
+        clc
+        adc Speed,x
+        sta SpeedAcc,x
+        bcc MonsterDone
+        ldy ChaseDir,x
+MonsterAdvance
+        lda MonsterX,x
+        clc
+        adc DX,y
+        cmp #97
+        bcs MonsterBlocked
+        sta NewX
+        sta RectX
+        lda MonsterY,x
+        clc
+        adc DY,y
+        cmp #89
+        bcs MonsterBlocked
+        sta NewY
+        sta RectY
+        lda #7
+        sta RectW
+        lda #11
+        sta RectH
+        jsr ToRect
+        ldx Actor
+        bcs MonsterBlocked
+        lda NewX
+        sta MonsterX,x
+        lda NewY
+        sta MonsterY,x
+MonsterDone
+        rts
+MonsterBlocked
+        ldx Actor
+        lda ChaseDir,x
+        cmp #2
+        bcs BlockH
+        lda GirlY
+        cmp MonsterY,x
+        lda #2
+        bcs BlockSet
+        lda #3
+        bne BlockSet
+BlockH
+        lda GirlX
+        cmp MonsterX,x
+        lda #0
+        bcs BlockSet
+        lda #1
+BlockSet
+        sta ChaseDir,x
+        rts
+EnterMonster
+        jsr NextRand
+        and #63
+        tay
+        lda HpTable,y
+        sta HP,x
+        lda MinBin
+        cmp #12
+        bcc EnterBias
+        lda #12
+EnterBias
+        asl
+        asl
+        asl
+        sta Tmp
+        jsr NextRand
+        cmp Tmp
+        bcs HpReady
+        lda HP,x
+        cmp #5
+        bcs HpReady
+        inc HP,x
+HpReady
+        jsr NextRand
+        and #63
+        clc
+        adc #90
+        adc Tmp
+        sta Speed,x
+        lda #0
+        sta Stun,x
+        sta SpeedAcc,x
+        lda #1
+        sta DoorOpen,x
+        lda DoorX,x
+        sta MonsterX,x
+        lda #44
+        sta MonsterY,x
+        txa
+        sta ChaseDir,x
+        lda #3
+        jsr PlaySfx
+        rts
+Contact
+        ldx #1
+ContactLoop
+        lda HP,x
+        beq ContactNext
+        lda MonsterX,x
+        sec
+        sbc GirlX
+        bcs ContactAbsX
+        eor #255
+        clc
+        adc #1
+ContactAbsX
+        cmp #8
+        bcs ContactNext
+        lda MonsterY,x
+        sec
+        sbc GirlY
+        bcs ContactAbsY
+        eor #255
+        clc
+        adc #1
+ContactAbsY
+        cmp #12
+        bcs ContactNext
+        lda #1
+        sta Dead
+        lda #0
+        sta Swing
+        lda #5
+        jsr PlaySfx
+        rts
+ContactNext
+        dex
+        bpl ContactLoop
+        rts
+DoorTouch
+        ldx #1
+DoorTouchLoop
+        lda DoorOpen,x
+        beq DoorNext
+        lda GirlY
+        cmp #32
+        bcc DoorNext
+        cmp #57
+        bcs DoorNext
+        lda GirlX
+        sec
+        sbc DoorX,x
+        bcs DoorAbs
+        eor #255
+        clc
+        adc #1
+DoorAbs
+        cmp #3
+        bcs DoorNext
+        lda #0
+        sta DoorOpen,x
+        lda #4
+        jsr PlaySfx
+        lda HP,x
+        bne DoorNext
+        lda DoorTimer,x
+        clc
+        adc #28
+        sta DoorTimer,x
+DoorNext
+        dex
+        bpl DoorTouchLoop
+        rts
+Fire
+        lda $0C
+        bmi FireReleased
+        lda PrevFire
+        beq Attack
+        lda Captured
+        bne FireDone
+        lda Cool
+        bne FireDone
+Attack
+        lda #1
+        sta PrevFire
+        lda #16
+        sta Cool
+        lda #6
+        sta Swing
+        lda #0
+        jsr PlaySfx
+        jsr AxeRect
+        ldx #1
+AttackMonster
+        lda HP,x
+        beq AttackNext
+        lda RectX
+        clc
+        adc #8
+        cmp MonsterX,x
+        bcc AttackNext
+        beq AttackNext
+        lda MonsterX,x
+        clc
+        adc #8
+        cmp RectX
+        bcc AttackNext
+        beq AttackNext
+        lda RectY
+        clc
+        adc #8
+        cmp MonsterY,x
+        bcc AttackNext
+        beq AttackNext
+        lda MonsterY,x
+        clc
+        adc #12
+        cmp RectY
+        bcc AttackNext
+        beq AttackNext
+        dec HP,x
+        beq AttackKill
+        lda #8
+        sta Stun,x
+        lda Aim
+        sta Knock,x
+        lda #1
+        jsr PlaySfx
+        rts
+AttackKill
+        jsr SetDoorWait
+        lda #2
+        jsr PlaySfx
+        rts
+AttackNext
+        dex
+        bpl AttackMonster
+        lda Captured
+        beq AttackVine
+        inc Edges
+        lda Edges
+        cmp #3
+        bcc FireDone
+        ldx Captured
+        dex
+        stx HitOwner
+        lda Length,x
+        beq Escape
+        sec
+        sbc #1
+        sta HitIndex
+        jsr ToCut
+Escape
+        lda #0
+        sta Captured
+        sta Edges
+        lda #6
+        jsr PlaySfx
+        rts
+AttackVine
+        jsr ToRect
+        bcc FireDone
+        jsr ToCut
+        lda #6
+        jsr PlaySfx
+        rts
+FireReleased
+        lda #0
+        sta PrevFire
+FireDone
+        rts
+; 8x8 outside the body. Clip at floor edges, never wrap into far side.
+AxeRect
+        ldx Aim
+        lda GirlX
+        clc
+        adc AxeDX,x
+        cmp #248
+        bcc AxeXOK
+        lda #0
+AxeXOK
+        sta RectX
+        lda GirlY
+        clc
+        adc AxeDY,x
+        cmp #248
+        bcc AxeYOK
+        lda #0
+AxeYOK
+        sta RectY
+        lda #7
+        sta RectW
+        sta RectH
+        rts
+SetDoorWait
+        jsr NextRand
+        bit $0282
+        bvs ExpertWait
+        lda DoorOpen,x
+        beq LongWait
+        lda Rand
+        and #7
+        clc
+        adc #12
+        sta DoorTimer,x
+        rts
+LongWait
+        lda Rand
+        and #15
+        clc
+        adc #34
+        sta DoorTimer,x
+        rts
+ExpertWait
+        lda DoorOpen,x
+        beq ExpertLong
+        lda Rand
+        and #7
+        clc
+        adc #8
+        sta DoorTimer,x
+        rts
+ExpertLong
+        lda Rand
+        and #15
+        clc
+        adc #26
+        sta DoorTimer,x
+        rts
+; Reused TIA effects from G4.
+PlaySfx
+        ; A = effect. Preserves X.
+        tay
+        lda SfxChan,y
+        bne SfxChannel1
+        lda SfxCtrl,y
+        sta $15
+        lda SfxFreq,y
+        sta $17
+        lda SfxLen,y
+        sta SndA
+        rts
+SfxChannel1
+        lda SfxCtrl,y
+        sta $16
+        lda SfxFreq,y
+        sta $18
+        lda SfxLen,y
+        sta SndB
+        rts
+UpdateSound
+        ldy #0
+        lda SndA
+        beq SetVolume0
+        dec SndA
+        ldy #6
+SetVolume0
+        sty $19
+        ldy #0
+        lda SndB
+        beq SetVolume1
+        dec SndB
+        ldy #6
+        lda Dead
+        beq SetVolume1
+        ; Death sound falls in pitch.
+        lsr
+        clc
+        adc #4
+        sta $18
+SetVolume1
+        sty $1A
+        rts
+NextRand
+        lda Rand
+        lsr
+        bcc RandStore
+        eor #$B4
+RandStore
+        sta Rand
+        rts
+ClockTick
+        ; Survival time MM:SS, frozen at 99:59.
+        inc FrameCnt
+        lda FrameCnt
+        cmp #60
+        bcc ClockDone
+        lda #0
+        sta FrameCnt
+        lda SecBin
+        cmp #59
+        bcc NextSecond
+        lda MinBin
+        cmp #99
+        bcs ClockDone
+        inc MinBin
+        lda #0
+        sta SecBin
+        rts
+NextSecond
+        inc SecBin
+ClockDone
+        rts
+SelectRender
+        lda #0
+        sta GirlPose
+        sta HudInk
+        lda Dead
+        beq LivePose
+        lda #3
+        sta GirlPose
+        lda Dead
+        cmp #12
+        bcc ObjectSelect
+        inc GirlPose
+        cmp #24
+        bcc ObjectSelect
+        lda FrameCnt
+        and #16
+        beq ObjectSelect
+        lda #$2A
+        sta HudInk
+        jmp ObjectSelect
+LivePose
+        lda Walk
+        beq ObjectSelect
+        lda Tick
+        and #8
+        lsr
+        lsr
+        lsr
+        clc
+        adc #1
+        sta GirlPose
+ObjectSelect
+        lda Tick
+        and #3
+        cmp #2
+        bcs TryAxe
+        tax
+        lda HP,x
+        bne ShowMonster
+        txa
+        eor #1
+        tax
+        lda HP,x
+        bne ShowMonster
+TryAxe
+        lda Swing
+        bne ShowAxe
+        ldx #0
+        lda HP,x
+        bne ShowMonster
+        inx
+        lda HP,x
+        bne ShowMonster
+        lda #255
+        sta ObjectType
+        jmp WaitOver
+ShowMonster
+        lda MonsterX,x
+        sta ObjectX
+        lda MonsterY,x
+        sta ObjectY
+        lda HP,x
+        cmp #3
+        bcc WeakMonster
+        beq MediumMonster
+        lda #7
+        bne SetObject
+WeakMonster
+        lda #5
+        bne SetObject
+MediumMonster
+        lda #6
+SetObject
+        sta ObjectType
+        jmp WaitOver
+ShowAxe
+        jsr AxeRect
+        lda RectX
+        sta ObjectX
+        lda RectY
+        sta ObjectY
+        lda Aim
+        cmp #2
+        bcc AxeHorizontal
+        clc
+        adc #7
+        bne SetObject
+AxeHorizontal
+        lda #8
+        bne SetObject
+WaitOver
+        lda $0285
+        bpl WaitOver
+        jmp ToFrame
+DoorX
+        byte 0,96
+DX
+        byte 1,255,0,0
+DY
+        byte 0,0,1,255
+AxeDX
+        byte 8,248,0,0
+AxeDY
+        byte 2,2,12,248
+HpTable
+        byte 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+        byte 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+        byte 3,3,3,3,3,3,3,3,3,3,3,3
+        byte 4,4,5
+SfxChan
+        byte 0,0,0,1,1,1,0,1
+SfxCtrl
+        byte 8,4,12,3,2,12,8,4
+SfxFreq
+        byte 2,12,18,28,6,4,10,20
+SfxLen
+        byte 4,6,12,18,4,48,6,10
+DXLow
+        byte 0,0,0,0,0,181,181,0,0,75,75,0,0,0,0,0
+DXHigh
+        byte 0,0,0,0,1,0,0,1,255,255,255,255,0,0,0,0
+DYLow
+        byte 0,0,0,0,0,181,75,0,0,181,75,0,0,0,0,0
+DYHigh
+        byte 0,1,255,0,0,0,255,0,0,0,255,0,0,1,255,0
+FaceTable
+        byte 255,255,255,255,0,0,0,0,8,8,8,8,255,255,255,255
+AimTable
+        byte 255,2,3,255,0,0,0,0,1,1,1,1,255,2,3,255
+GameBankEnd
