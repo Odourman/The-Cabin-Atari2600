@@ -51,9 +51,9 @@ RectXValid
         sta RectHi
         lda RectY
         cmp #100
-        bcc RectLong49
+        bcc RectYValid
         jmp RectMiss
-RectLong49
+RectYValid
         lsr
         lsr
         lsr
@@ -70,55 +70,69 @@ RectYOK
         lsr
         sta RectBottom
         ldy RectTop
+; Same row-major, lower-owner-first selection as F4.
 RectRow
-        sty Dir
-        ldx #1
-RectOwner
-        lda Length,x
-        beq RectNextOwner
+        sty QY
+        lda Length+1
+        beq RectUpper
         tya
         clc
-        adc Base,x
-        cmp Limit,x
-        beq RectPartial
-        cpx #0
-        bne RectBottomOwner
-        cmp Limit,x
-        bcs RectNextOwner
-        bcc RectFull
-RectBottomOwner
-        cmp Limit,x
-        bcc RectNextOwner
-RectFull
+        adc Base+1
+        cmp Limit+1
+        bcc RectUpper
+        beq RectLowerPartial
         tay
         lda FullRows,y
-        bne RectCode
-        beq RectNextOwner
-RectPartial
-        lda Partial,x
-        beq RectNextOwner
-RectCode
+        jmp RectLowerCode
+RectLowerPartial
+        lda Partial+1
+RectLowerCode
+        beq RectUpper
         tay
         lda SpanLo,y
         cmp RectHi
-        bcc RectCheckHi
-        bne RectNextOwner
-RectCheckHi
+        bcc RectLowerHi
+        bne RectUpper
+RectLowerHi
         lda SpanHi,y
         cmp RectLo
-        bcc RectNextOwner
-        ; Prefer the live tip if this rectangle touches it, otherwise choose
-        ; the proximal cell within the overlap. All occupied cells are solid.
+        bcc RectUpper
+        ldx #1
+        jmp RectHit
+RectUpper
+        lda Length
+        beq RectNextRow
+        lda QY
+        clc
+        adc Base
+        cmp Limit
+        beq RectUpperPartial
+        bcs RectNextRow
+        tay
+        lda FullRows,y
+        jmp RectUpperCode
+RectUpperPartial
+        lda Partial
+RectUpperCode
+        beq RectNextRow
+        tay
+        lda SpanLo,y
+        cmp RectHi
+        bcc RectUpperHi
+        bne RectNextRow
+RectUpperHi
+        lda SpanHi,y
+        cmp RectLo
+        bcc RectNextRow
+        ldx #0
+RectHit
         lda SpanLo,y
         cmp RectLo
-        bcs RectQX
+        bcs RectStoreQX
         lda RectLo
-RectQX
+RectStoreQX
         sta QX
-        ldy Dir
-        sty QY
-        ; If the current terminal row overlaps, test exact terminal x.
-        tya
+        lda QY
         clc
         adc Base,x
         cmp Limit,x
@@ -134,19 +148,16 @@ RectTipUse
 RectFound
         jsr HitFound
         jmp ToGameReturn
-RectNextOwner
-        ldy Dir
-        dex
-        bpl RectOwner
+RectNextRow
+        ldy QY
         cpy RectBottom
         beq RectMiss
         iny
-        beq RectLong147
         jmp RectRow
-RectLong147
 RectMiss
         clc
         jmp ToGameReturn
+
 CutService
         jsr Cut
         lda #1

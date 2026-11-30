@@ -148,7 +148,7 @@ for seed in range(64):
         g0=(m.get('GirlX'),m.get('GirlY'));capt=m.get('Captured')
         pre=m.m[0x80:0x100].hex(); inputs=[m.m[0x280],m.m[0x282],m.m[12]]
         c=m.phase('Game',3,'WaitOver',3);stats['max_overscan_logic']=max(stats['max_overscan_logic'],c)
-        if c>2150:
+        if c+7>2150:
             stats['overscan_over2150']+=1;witnesses.append(dict(seed=seed,frame=f,ram=pre,inputs=inputs,cycles=c))
         if deadframes>24:stats['reset_cases']+=1
         elif dead:
@@ -161,5 +161,6 @@ for seed in range(64):
         stats['capture_frames']+=m.get('Captured')!=0
         stats['logic_frames']+=1
 Path('worst-witnesses.json').write_text(json.dumps(witnesses,indent=2)+'\n')
-assert not stats['kernel_over76'],stats
 print(json.dumps(dict(stats),indent=2));Path('audit-results.json').write_text(json.dumps(dict(stats),indent=2)+'\n')
+assert not stats['kernel_over76'],stats
+assert not stats['overscan_over2150'],stats

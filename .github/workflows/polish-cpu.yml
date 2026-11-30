@@ -5,6 +5,7 @@ on:
     paths: ['fullgame/**', 'development/polish/**', '.github/workflows/polish-cpu.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   audit:
     strategy:
@@ -19,6 +20,18 @@ jobs:
           fetch-depth: 0
       - run: bash development/polish/install-tools.sh curl
       - run: python3 -m pip install py65==1.2.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: polish-cpu-f4
+          run-id: 46425392285
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: witness-f4
+      - uses: actions/download-artifact@v4
+        with:
+          name: polish-cpu-candidate
+          run-id: 46425392285
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: witness-p6
       - name: Native witness reconstruction or candidate
         run: |
           set -euo pipefail
@@ -33,6 +46,8 @@ jobs:
           else
             sh fullgame/build.sh
             sha256sum fullgame/build/TheCabin_NTSC_F6.bin | tee evidence/hash.txt
+            python3 development/polish/replay.py | tee evidence/witness-replay.log
+            cp witness-replay.json evidence/
             python3 development/polish/audit.py | tee evidence/audit.log
             cp audit-results.json worst-witnesses.json evidence/
             python3 development/polish/functional.py | tee evidence/functional.log
@@ -42,4 +57,9 @@ jobs:
         if: always()
         with:
           name: polish-cpu-${{ matrix.version }}
-          path: evidence/
+          path: |
+            evidence/
+            audit-results.json
+            worst-witnesses.json
+            witness-replay.json
+            functional-results.json
