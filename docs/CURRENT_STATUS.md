@@ -1,3 +1,19 @@
+# THE CABIN – CURRENT MAIN STATUS (2026-11-30)
+
+**FULL_GAME_DEVELOPMENT_AUTHORIZED / PREVIOUS_CODEX_SESSION_STOPPED_OFFLINE / INFRASTRUCTURE_MODERNIZATION_IN_PROGRESS / NO NEW PRODUCT ROM.**
+
+User authorized full implementation on 30 November, then stopped the blocked ROM DEVELOPMENT session, then authorized MAIN infrastructure modernization. Prior ALFA-only/T2 sequential implementation gates are historical restrictions, superseded within the new full-game scope. Canon and frozen evidence remain unchanged. See [current handoff](FULL_GAME_DEVELOPMENT_20261130.md).
+
+- GitHub repository public, connector read/write metadata available. No new gameplay code was produced by the stopped session: local execution reported pending/offline and even pwd failed. Root cause unknown; changing visibility did not repair it.
+- Historical 5-minute Stella CI run [43493624938](https://github.com/Odourman/The-Cabin-Atari2600/actions/runs/43493624938) completed successfully; not evidence that the full game passes. Original main has only frozen 3A/3B workflow. Later experimental workflows are branch-specific.
+- Reference F6 diagnostic commit [c2b9ef90](https://github.com/Odourman/The-Cabin-Atari2600/commit/c2b9ef9023999687a647ca9e68a3ee3c2807c194), reported ROM SHA-256 6811ced1b4f1ff140f61e6cb801117f00b3ba2a0bedb32e273330fe1d0322cc3. Scope limited to vine diagnostics: split grid, long cuts timing failures, not full-game pass. Reference for CI only, NOT prescribed full-game base.
+- T2X [99b4f8a6](https://github.com/Odourman/The-Cabin-Atari2600/commit/99b4f8a6749303f0ddfb9d5c7e96691277a4e07d) synthetic host analysis is inconclusive for actual F6 timing. ALFA-1 independent FAIL on raster, not a product baseline.
+- Next: verify native two-build + real Gopher smoke on infrastructure branch; adopt CI-first full-game candidate after branch/source inventory. MAIN product approval and independent verification remain separate.
+- No merge or official ROM change in infrastructure scope. CI result must be read from actual jobs and artifacts.
+
+---
+
+## Historical snapshot (2026-11-07; superseded for active scope)
 # THE CABIN – MAIN IV | OPERATIV PROJEKTSTATUS
 
 **Avstämningsdatum:** 2026-11-07. **Typ:** läsbaserad MAIN IV-status och navigationsindex, **inte** nytt speldesignbeslut, implementationsmandat, independent Verification-PASS eller promotion. Baserad på verkliga GitHub-/Drive-läsningar den 7 november samt redan levererade oberoende rapporter. Kontrollera alltid senare originalbeslut och HEAD innan arbete.
