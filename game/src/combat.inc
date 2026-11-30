@@ -619,18 +619,10 @@ PrepareDoors
         sta DoorPF+1
         lda DoorTable2,y
         sta DoorPF+2
-        lda DoorTable3,y
-        sta DoorPF+3
-        lda DoorTable4,y
-        sta DoorPF+4
         lda DoorTable5,y
-        sta DoorPF+5
+        sta DoorPF+3
         lda DoorTable6,y
-        sta DoorPF+6
-        lda DoorTable7,y
-        sta DoorPF+7
-        lda DoorTable8,y
-        sta DoorPF+8
+        sta DoorPF+4
         rts
 CombatDead
         ; Frozen world: collapse pose, then the final time blinks.

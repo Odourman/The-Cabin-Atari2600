@@ -7,20 +7,24 @@ root=Path(__file__).resolve().parents[1]
 src=root/'src'
 
 # ---------------------------------------------------------------- RAM map (single source for all banks)
-RAM=[('PlayerX',1),('XFrac',1),('PlayerY',1),('YFrac',1),('PrevX',1),('PrevXFrac',1),('PrevY',1),('PrevYFrac',1),
+RAM=[('PlayerX',1),('XFrac',1),('PlayerY',1),('YFrac',1),
      ('Facing',1),('Direction',1),('GirlPtr',2),('WalkTick',1),
      ('Dead',1),('Tick',1),('AttackDir',1),('Cooldown',1),('Swing',1),('PreviousFire',1),('SwingHit',1),
      ('ObjectPtr',2),('ObjectX',1),('ObjectOfs',1),('RenderPhase',1),('KernelVec',2),
      ('Temp',1),('Temp2',1),('AxeX',1),('AxeY',1),('Rand',1),('Temp3',1),
      ('MonsterX',2),('MonsterY',2),('HP',2),('ChaseDir',2),('DoorTimer',2),('DoorOpen',2),
      ('Speed',2),('SpeedAcc',2),('Stun',2),
-     ('DoorPF',9),('MinBin',1),('SecBin',1),('FrameCnt',1),('HudColor',1),('SndA',1),('SndB',1),
+     ('DoorPF',5),('MinBin',1),('SecBin',1),('FrameCnt',1),('HudColor',1),('SndA',1),('SndB',1),
      ('TipCol',2),('TipRow',2),('VineDir',2),('GrowTimer',2),('VineRun',2),('CutCell',2),
-     ('VineMap',30),('Captured',1),('EscapeCount',1),('Grace',1),
-     ('MonsterBlock',2),('GirlBlock',1),('KnockM',2),('V0',1),('V1',1),('V2',1),('V3',1)]
+     ('VineMap',30),('Captured',1),('EscapeCount',1),
+     ('MonsterBlock',2),('GirlBlock',1),('KnockM',2),('V1',1),('V2',1),('V3',1)]
 addr=0x80;ram={}
 for name,size in RAM:
     ram[name]=addr;addr+=size
+# Scratch aliases: previous coordinates expire before VineLogic; ObjectOfs expires
+# when ObjectPtr is computed, and is regenerated during overscan RenderStart.
+for alias,target in [('PrevX','Temp2'),('PrevXFrac','Temp'),('PrevY','V1'),('PrevYFrac','Temp3'),('V0','ObjectOfs')]:
+    ram[alias]=ram[target]
 STACK_RESERVE=0x100-addr
 assert STACK_RESERVE>=8,STACK_RESERVE
 (src/'ram.inc').write_text(''.join(f'{n} = ${a:02X}\n' for n,a in ram.items())+f'RamEnd = ${addr:02X}\n')
@@ -59,7 +63,8 @@ for y in range(192):
     if 87<=y<=104:
         # Door rows: PF1 left, PF1 right and PF2 right come from RAM prepared per door state.
         address=DOOR_PF+(0 if y<91 else 6 if y>=101 else 3)
-        ramfed={1:f'${address:04X}',4:f'${address+1:04X}',5:f'${address+2:04X}'}
+        mapping=[DOOR_PF,DOOR_PF+1,DOOR_PF+2,DOOR_PF,ram['GirlPtr'],DOOR_PF+3,DOOR_PF+4,ram['GirlPtr'],DOOR_PF+3]
+        ramfed={reg:f'${mapping[address-DOOR_PF+i]:04X}' for i,reg in enumerate((1,4,5))}
         encoded=[raster.encode(s) for s in states]
         assert all(all(a[i]==encoded[0][i] for i in (0,2,3)) for a in encoded)
         assert door_cells.setdefault(address,encoded)==encoded,y
@@ -125,7 +130,7 @@ for number,(y,key,count,p) in enumerate(groups):
         if source=='(GirlPtr),y':lines.append('        lda (GirlPtr),y')
         elif source=='REG_A':pass
         elif source=='V3':lines.append('        lda V3')
-        elif source and y==46 and source in ('$00CE','$00CF','$00D0'):
+        elif source and y==46 and source in tuple(f'${ram["VineMap"]+i:04X}' for i in range(3)):
             lines.append(f'        lda {source}')  # save three zero-page load cycles for M1 off
         elif source:lines.append(f'        lda.w {source}')
         else:lines.append(f'        lda #${val:02X}')

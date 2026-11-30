@@ -33,7 +33,10 @@ jobs:
             d="$RUNNER_TEMP/cabin-$n"
             mkdir -p "$d"
             git archive HEAD game | tar -x -C "$d"
-            (cd "$d/game" && sh build.sh) 2>&1 | tee "candidate-evidence/build-$n.log"
+            (cd "$d/game" && sh build.sh) 2>&1 | tee "candidate-evidence/build-$n.log" || {
+              cp "$d/game/build/"*.lst "$d/game/build/"*.sym candidate-evidence/ || true
+              exit 1
+            }
             test "$(wc -c < "$d/game/build/TheCabin_NTSC_F6.bin")" -eq 16384
             cp "$d/game/build/TheCabin_NTSC_F6.bin" "candidate-evidence/$n.bin"
           done
