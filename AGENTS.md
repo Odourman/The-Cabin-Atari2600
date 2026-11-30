@@ -1,3 +1,6 @@
+# ACTIVE MAIN XI SCOPE — P2 FULL GAME INTEGRATION
+Read [the latest binding MAIN order](https://github.com/Odourman/The-Cabin-Atari2600/blob/4e104c5bfbf45ddcbf6481d57999ed1e4f4f13e4/docs/MAIN_XI_DECISION_P2_FULL_GAME_INTEGRATION_20261130.md) first. Bounded P2 prototype accepted; full game integration now authorized on separate P2-based branch, not free geometry G4. Prior scope statements below historical. Standard F6, no merge/promotion or independent verification claim. 
+
 # ACTIVE MAIN XI SCOPE — 2026-11-30
 **Read the [new binding design decision and bounded work order](https://github.com/Odourman/The-Cabin-Atari2600/blob/9a9dd264393f9d087cd8f8f034a1ea4c34d38647/docs/MAIN_XI_DECISION_PRECOMPUTED_VINE_PATHS_20261130.md) first.** Issue #19 is the active mandate. The previous free-geometry full-game implementation is stopped and G4 preserved per Issue #18. Only the precomputed-path prototype is authorized now. Older full-game instructions below remain historical/reference and do not authorize continuation beyond the new scope. No new mapper, full-game integration, merge or promotion without subsequent MAIN decision.
 
