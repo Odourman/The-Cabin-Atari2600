@@ -31,7 +31,9 @@ LogicDone
 RectService
         lda RectX
         cmp #104
-        bcs RectMiss
+        bcc RectXValid
+        jmp RectMiss
+RectXValid
         lsr
         lsr
         sta RectLo
