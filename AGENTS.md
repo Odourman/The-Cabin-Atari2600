@@ -1,3 +1,6 @@
+# ACTIVE MAIN XI SCOPE — 2026-11-30
+**Read the [new binding design decision and bounded work order](https://github.com/Odourman/The-Cabin-Atari2600/blob/9a9dd264393f9d087cd8f8f034a1ea4c34d38647/docs/MAIN_XI_DECISION_PRECOMPUTED_VINE_PATHS_20261130.md) first.** Issue #19 is the active mandate. The previous free-geometry full-game implementation is stopped and G4 preserved per Issue #18. Only the precomputed-path prototype is authorized now. Older full-game instructions below remain historical/reference and do not authorize continuation beyond the new scope. No new mapper, full-game integration, merge or promotion without subsequent MAIN decision.
+
 # THE CABIN — ROM DEVELOPMENT / current operational instructions
 Updated 2026-11-30. MAIN infrastructure modernization authorized by user. The complete game implementation mandate of 30 November is already authorized; the stopped execution session did not modify code. This branch is infrastructure only, not the game candidate and not independent verification.
 
