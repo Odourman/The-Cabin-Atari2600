@@ -64,14 +64,13 @@ StartupSecondReady
         sta DoorTimer,x
         ; Vines start empty and begin growing from their windows within 1-2 s.
         lda #$FF
-        sta TipRow
-        sta TipRow+1
-        sta CutCell
-        sta CutCell+1
+        sta TipId
+        sta TipId+1
+        sta CutTarget
         lda #2
-        sta VineDir
+        sta VineState
         lda #3
-        sta VineDir+1
+        sta VineState+1
         ldx #1
 InitVines
         jsr NextRand
@@ -356,13 +355,8 @@ DoorTouch
         bcc NoEscape
         ldx Captured
         dex
-        lda TipRow,x
-        asl
-        asl
-        asl
-        asl
-        ora TipCol,x
-        sta CutCell,x
+        lda TipId,x
+        sta CutTarget
         lda #0
         sta Captured
         lda #SfxVineCut
@@ -645,11 +639,11 @@ DeadInk
         sta Swing
 RenderStart
         ; Rotate P1 between visible objects: 0/1 monsters, 2/3 vine tips, 4 axe.
-        ldy #5
+        ldy #3
 NextPhase
         ldx RenderPhase
         inx
-        cpx #5
+        cpx #3
         bcc PhaseInRange
         ldx #0
 PhaseInRange
@@ -673,10 +667,8 @@ PhaseInRange
         sta $02
         rts
 PhaseChosen
-        cpx #4
-        beq ShowAxe
         cpx #2
-        bcs ShowTip
+        beq ShowAxe
         jsr UseMonsterKernel
         lda #0
         sta $0C
@@ -689,28 +681,6 @@ PhaseChosen
         lda #0
         sec
         sbc MonsterY,x
-        sta ObjectOfs
-        sta $02
-        rts
-ShowTip
-        ; Light-green bud centred on the vine tip cell.
-        jsr UseMonsterKernel
-        lda #TipColour
-        sta $07
-        lda #0
-        sta $0C
-        lda #>MonsterPair
-        sta ObjectPtr+1
-        lda TipCol-2,x
-        asl
-        asl
-        clc
-        adc #46
-        sta ObjectX
-        ldy TipRow-2,x
-        lda #128
-        sec
-        sbc RowTop,y
         sta ObjectOfs
         sta $02
         rts
@@ -747,15 +717,9 @@ PhaseVisible
         lda HP,x
         rts
 PhaseNotMonster
-        cpx #4
-        bcc PhaseTip
         lda Dead
         bne PhaseHidden
         lda Swing
-        rts
-PhaseTip
-        lda TipRow-2,x
-        eor #$FF
         rts
 PhaseHidden
         lda #0

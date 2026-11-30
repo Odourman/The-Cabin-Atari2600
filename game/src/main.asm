@@ -250,14 +250,9 @@ AfterVines
         tay
         ; Vine logic has finished using V3; save the active P1 object color.
         lda RenderPhase
-        cmp #4
-        beq SaveAxeInk
         cmp #2
-        bcs SaveTipInk
+        beq SaveAxeInk
         lda #$66
-        bne SaveP1Ink
-SaveTipInk
-        lda #$C6
         bne SaveP1Ink
 SaveAxeInk
         lda #$0C
@@ -276,10 +271,10 @@ VBlankTimer = 31
         endif
         org $F200
         include "fastcut.inc"
-        if * > $F800
+        if * > $F900
         err
         endif
-        org $F800
+        org $F900
 AfterRender
         sta $02
         lda #34
@@ -324,7 +319,6 @@ ClearTiaList
         byte $04,$05,$07,$08,$0A,$0B,$0C,$0D,$0E,$0F,$15,$16,$17,$18,$19,$1A,$1B,$1C,$1D,$1E,$1F
         byte $20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$2B
 ClearTiaEnd
-        align 256
         include "tables.inc"
 CodeEnd
         if * > $FF80

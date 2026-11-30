@@ -1,52 +1,43 @@
-; Vine logic and vine collision masks (bank 2, runs in vblank under TIM64T).
-; Vine 0 grows from the top window (map rows 0..4), vine 1 from the bottom window (rows 5..9).
-; Directions: 0 right, 1 left, 2 down, 3 up. Cells are packed as row*16+col; $FF = none.
-VineRoot = 8
-GrowDelay = 180
+; G3 shared floor, G1 H12/V16 clearance, no per-vine region split.
+VineCols = 20
 VineLogic
         lda Dead
-        beq VineAlive
+        beq LiveVines
         jmp ToB0Vines
-VineAlive
-        ; First resolve pending escape / axe hit. All mutations precede cache.
+LiveVines
+        lda CutTarget
+        cmp #$FF
+        bne CutPending
         jsr AxeCutCheck
-        lda CutCell
-        and CutCell+1
+        lda CutTarget
         cmp #$FF
-        beq NoPendingCut
-        ldx #1
-CutBoth
-        lda CutCell,x
-        cmp #$FF
-        beq CutNext
+        beq DoGrowth
+CutPending
         jsr RetractStep
-CutNext
-        dex
-        bpl CutBoth
         jmp CaptureAndMasks
-NoPendingCut
+DoGrowth
         ldx #1
-VineLoop
+GrowLoop
         txa
         clc
         adc #1
         cmp Captured
-        beq VineNext
+        beq GrowNext
         dec GrowTimer,x
-        bne VineNext
-        lda VineRun,x
+        bne GrowNext
+        lda VineState,x
         and #$BF
-        sta VineRun,x
+        sta VineState,x
         lda $0284
-        cmp #19
-        bcs VineGrowNow
+        cmp #20
+        bcs DoGrowNow
         inc GrowTimer,x
-        bne VineNext
-VineGrowNow
+        bne GrowNext
+DoGrowNow
         jsr TryGrow
-VineNext
+GrowNext
         dex
-        bpl VineLoop
+        bpl GrowLoop
 CaptureAndMasks
         jsr CaptureCheck
         lda Captured
@@ -55,7 +46,6 @@ CaptureAndMasks
         sta GirlBlock
         jmp GirlMaskReady
 GirlMaskDynamic
-        ; Girl: one blocked bit per joystick direction.
         lda PlayerX
         sta V0
         lda PlayerY
@@ -73,11 +63,9 @@ GirlMaskLoop
 GirlDirFree
         dex
         bpl GirlMaskLoop
-GirlMaskDone
         lda Temp
         sta GirlBlock
 GirlMaskReady
-        ; Monsters: is the next pixel in the current move direction a vine?
         ldx #1
 MonsterMaskLoop
         lda #0
@@ -99,8 +87,15 @@ MonsterMaskNext
         dex
         bpl MonsterMaskLoop
         jmp ToB0Vines
+RetractStep
+        jmp ToB0Cut
+CutReturn
+        rts
+GrowStep
+        jmp ToB0Grow
+GrowReturn
+        rts
 
-; ------------------------------------------------------------ collision strips
 DirStrip
         ; A = direction, box at V0,V1 (8x12). Returns A=1 (Z clear) if the next pixel holds vine.
         cmp #2
@@ -140,7 +135,14 @@ VStrip
         bne StripHit
         lda V1
         clc
-        adc #6
+        adc #4
+        tay
+        lda RowOfY,y
+        jsr TestColRow
+        bne StripHit
+        lda V1
+        clc
+        adc #8
         tay
         lda RowOfY,y
         jsr TestColRow
@@ -166,7 +168,7 @@ HStrip
         ; Row at pixel y=A, columns covering V0..V0+7.
         tay
         lda RowOfY,y
-        cmp #10
+        cmp #13
         bcs StripNone
         sta Temp3
         ldy V0
@@ -192,15 +194,18 @@ HStrip
         bne StripHit
         beq StripNone
 
-; ------------------------------------------------------------ cell access
+
 TestCell
-        ; A = col, Y = row. Returns A != 0 (Z clear) if the cell is vine. Uses V3.
-        cmp #VineCols
+        cmp #20
         bcs TestMiss
-        cpy #10
+        cpy #13
         bcs TestMiss
+        cpy #2
+        bcc TestRoot
+        cpy #11
+        bcs TestRoot
         sta V3
-        lda Row3,y
+        lda RowBase,y
         ldy V3
         clc
         adc ColByte,y
@@ -209,174 +214,207 @@ TestCell
         ldy V3
         and ColMask,y
         rts
+TestRoot
+        cmp #10
+        bne TestMiss
+        lda RootMask,y
+        ldy RowBase,y
+        and VineMap,y
+        rts
 TestMiss
         lda #0
         rts
-CellAddress
-        ; A = col, Y = row -> V2 = byte index, A = mask. Uses V3.
-        sta V3
-        lda Row3,y
-        ldy V3
+GridID
+        cmp #20
+        bcs GridMiss
+        cpy #13
+        bcs GridMiss
+        cpy #2
+        bcc GridRoot
+        cpy #11
+        bcs GridRoot
         clc
-        adc ColByte,y
-        sta V2
-        lda ColMask,y
-        ldy V2
+        adc RowId,y
         rts
-SetCell
-        jsr CellAddress
-        ora VineMap,y
-        sta VineMap,y
+GridRoot
+        cmp #10
+        bne GridMiss
+        lda RowId,y
         rts
-
-; ------------------------------------------------------------ growth
+GridMiss
+        lda #$FF
+        rts
+DecodeID
+        cmp #2
+        bcc DecodeTop
+        cmp #182
+        bcs DecodeBottom
+        sec
+        sbc #2
+        ldy #2
+DecodeLoop
+        cmp #20
+        bcc DecodeRegular
+        sbc #20
+        iny
+        bne DecodeLoop
+DecodeRegular
+        sta V0
+        sty V1
+        rts
+DecodeBottom
+        sec
+        sbc #171
+DecodeTop
+        sta V1
+        lda #10
+        sta V0
+        rts
 TryGrow
-        ; X = vine. Candidate cell in V0 (col), V1 (row), direction in Temp.
-        lda TipRow,x
+        lda TipId,x
         cmp #$FF
         bne GrowFromTip
-        lda #VineRoot
+        lda #10
         sta V0
         lda RootRow,x
         sta V1
-        lda InitDir,x
+        txa
+        clc
+        adc #2
         sta Temp
-        sta VineDir,x
-        jmp GrowPlace
+        jmp GrowCheckCell
 GrowFromTip
-        ; Bit 7 of VineRun flags a delayed perpendicular retry.
-        ; Only one direction candidate is checked per VBlank, so a blocked
-        ; tip cannot cause multiple expensive clearance passes in one frame.
-        lda VineRun,x
-        bmi GrowRetryDirection
+        jsr DecodeID
+        lda VineState,x
+        and #$30
+        bne GrowRetry
         jsr VineRand
-        ldy VineRun,x
-        cpy #2
-        bcc GrowStraight
-        cmp #192
-        bcc GrowStraight
-        ; Occasional 90-degree turn.
-        lda VineDir,x
-        cmp #2
-        bcs TurnHorizontal
+        and #7
+        bne GrowStraight
+        lda VineState,x
+        eor #2
+        and #2
+        sta Temp
         lda Rand
         and #1
-        ora #2
-        bne GrowDirReady
-TurnHorizontal
-        lda Rand
-        and #1
-        jmp GrowDirReady
+        ora Temp
+        jmp GrowDir
 GrowStraight
-        lda VineDir,x
-        jmp GrowDirReady
-GrowRetryDirection
-        ; $80: first 90-degree alternative; $81: the other.
-        ; VineDir holds the last successful direction until a new cell grows.
-        lda VineDir,x
-        cmp #2
-        bcc RetryFromHorizontal
-        lda VineRun,x
-        and #1                     ; vertical -> horizontal 0/1
-        jmp GrowDirReady
-RetryFromHorizontal
-        lda VineRun,x
-        and #1
-        ora #2                     ; horizontal -> vertical 2/3
-GrowDirReady
+        lda VineState,x
+        and #3
+        jmp GrowDir
+GrowRetry
+        cmp #$10
+        bne RetryOther
+        lda VineState,x
+        eor #2
+        and #2
+        jmp GrowDir
+RetryOther
+        lda VineState,x
+        eor #2
+        and #2
+        ora #1
+GrowDir
         sta Temp
         tay
-        lda TipCol,x
+        lda V0
         clc
         adc DCol,y
         sta V0
-        cmp #VineCols
-        bcs GrowFail
-        lda TipRow,x
+        lda V1
         clc
         adc DRow,y
         sta V1
-        cmp GrowMin,x
-        bcc GrowFail
-        cmp GrowEnd,x
+GrowCheckCell
+        lda V1
+        cmp #13
         bcs GrowFail
+        cmp #2
+        bcs CheckBottom
+        cpx #0
+        bne GrowFail
+        beq CheckCell
+CheckBottom
+        cmp #11
+        bcc CheckCell
+        cpx #1
+        bne GrowFail
+CheckCell
+        tay
+        lda V0
+        jsr GridID
+        cmp #$FF
+        beq GrowFail
         lda V0
         ldy V1
         jsr TestCell
         bne GrowFail
         jsr Clearance
         bne GrowFail
-GrowPlace
         jsr CellHitsMonster
         bne GrowFail
-        ; Clear retry state only after all cell/monster checks succeeded.
-        lda VineRun,x
-        bpl GrowPlaceNormal
-        lda #0
-        sta VineRun,x
-GrowPlaceNormal
+        lda Temp
+        sta VineState,x
         lda V0
         ldy V1
-        jsr SetCell
-        lda Temp
-        cmp VineDir,x
-        beq GrowSameDir
-        sta VineDir,x
-        lda #0
-        sta VineRun,x
-GrowSameDir
-        inc VineRun,x
-        lda V0
-        sta TipCol,x
-        lda V1
-        sta TipRow,x
-        jsr VineRand
-        and #63
-        clc
-        adc #GrowDelay
-        sta GrowTimer,x
+        jsr GridID
+        sta CutTarget
+        jsr GrowStep
         rts
 GrowFail
-        ; On an obstacle, attempt each perpendicular direction on successive
-        ; growth events. If both fail, back off and reconsider without
-        ; forcing an immediate 180-degree turn or corrupting the path.
-        lda VineRun,x
-        cmp #$80
-        beq GrowFailAlternate
-        cmp #$81
-        beq GrowFailExhausted
-        lda #$80
-        bne GrowFailStage
-GrowFailAlternate
-        lda #$81
-        bne GrowFailStage
-GrowFailExhausted
-        lda #2
-GrowFailStage
-        sta VineRun,x
+        lda VineState,x
+        and #$30
+        cmp #$10
+        beq Retry2
+        cmp #$20
+        beq RetryReset
+        lda #$10
+        bne RetrySave
+Retry2
+        lda #$20
+        bne RetrySave
+RetryReset
+        lda #0
+RetrySave
+        sta V2
+        lda VineState,x
+        and #3
+        ora V2
+        sta VineState,x
         lda #6
         sta GrowTimer,x
         rts
 Clearance
-        ; Precomputed three-byte PF masks. V0,V1,Temp and X preserved.
         ldy Temp
-        lda ClearStartRow,y
+        lda ClearRowBase,y
         clc
         adc V1
+        tay
+        lda ClearStartRow,y
         sta Temp2
         lda ClearEndRow,y
-        clc
-        adc V1
         sta V2
+        ldy Temp
         lda ClearMaskBase,y
         clc
         adc V0
         sta V3
-ClearMaskRow
+ClearRow
         ldy Temp2
-        cpy #10
-        bcs ClearMaskNext
-        lda Row3,y
+        lda RootMask,y
+        beq ClearRegular
+        ldy V3
+        lda ClearRootOK,y
+        beq ClearNext
+        ldy Temp2
+        lda RootMask,y
+        ldy RowBase,y
+        and VineMap,y
+        bne ClearBlocked
+        beq ClearNext
+ClearRegular
+        lda RowBase,y
         sta Temp3
         ldy V3
         lda ClearMask0,y
@@ -393,28 +431,32 @@ ClearMaskRow
         ldy Temp3
         and VineMap+2,y
         bne ClearBlocked
-ClearMaskNext
+ClearNext
         inc Temp2
         lda Temp2
         cmp V2
-        bne ClearMaskRow
-ClearFree
+        bne ClearRow
         lda #0
         rts
 ClearBlocked
         lda #1
         rts
-
 CellHitsMonster
-        ; Candidate cell V0,V1 against both live monster boxes. A != 0 if blocked.
         lda V0
         asl
         asl
-        adc #48
+        clc
+        adc #40
         sta Temp2
         ldy V1
         lda RowTopB2,y
         sta Temp3
+        lda RowEndB2,y
+        sec
+        sbc Temp3
+        clc
+        adc #12
+        sta V2
         ldy #1
 CellMonsterLoop
         lda HP,y
@@ -431,7 +473,7 @@ CellMonsterLoop
         sbc Temp3
         clc
         adc #12
-        cmp #20
+        cmp V2
         bcs CellMonsterNext
         lda #1
         rts
@@ -440,29 +482,22 @@ CellMonsterNext
         bpl CellMonsterLoop
         lda #0
         rts
-
-; ------------------------------------------------------------ cutting
-RetractStep
-        jmp ToB0Cut
-CutReturn
-        rts
-
-; ------------------------------------------------------------ axe and capture
-
 AxeCutCheck
+        lda Captured
+        bne AxeDone
         lda Swing
-        beq AxeCutDone
+        beq AxeDone
         lda SwingHit
-        bne AxeCutDone
+        bne AxeDone
         lda #0
         sta Temp2
-AxeCutLoop
+AxeLoop
         ldy Temp2
         lda AxeX
         clc
         adc AxeSampleX,y
         cmp #160
-        bcs AxeSampleNext
+        bcs AxeNext
         tay
         lda ColOfX,y
         sta V0
@@ -471,40 +506,26 @@ AxeCutLoop
         clc
         adc AxeSampleY,y
         cmp #160
-        bcs AxeSampleNext
+        bcs AxeNext
         tay
         lda RowOfY,y
         sta V1
         tay
         lda V0
         jsr TestCell
-        bne AxeCutHit
-AxeSampleNext
+        bne AxeHit
+AxeNext
         inc Temp2
         lda Temp2
-        cmp #6
-        bcc AxeCutLoop
-AxeCutDone
+        cmp #9
+        bcc AxeLoop
+AxeDone
         rts
-AxeCutHit
-        ldx #0
-        lda V1
-        cmp #5
-        bcc AxeCutVine
-        inx
-AxeCutVine
-        txa
-        clc
-        adc #1
-        cmp Captured
-        beq AxeCutDone
-        lda V1
-        asl
-        asl
-        asl
-        asl
-        ora V0
-        sta CutCell,x
+AxeHit
+        lda V0
+        ldy V1
+        jsr GridID
+        sta CutTarget
         lda #1
         sta SwingHit
         lda #8
@@ -519,44 +540,44 @@ CaptureCheck
         bne CaptureDone
         ldx #1
 CaptureLoop
-        lda VineRun,x
+        lda VineState,x
         and #$40
         bne CaptureNext
-        lda TipRow,x
+        lda TipId,x
         cmp #$FF
         beq CaptureNext
-        lda CutCell,x
-        cmp #$FF
-        bne CaptureNext
-        ; Girl box grown by one pixel against the tip cell.
-        lda TipCol,x
+        jsr DecodeID
+        lda V0
         asl
         asl
-        adc #48
+        clc
+        adc #40
         sta Temp2
         lda PlayerX
         sec
         sbc Temp2
         clc
-        adc #8
-        cmp #13
+        adc #9
+        cmp #14
         bcs CaptureNext
-        ldy TipRow,x
+        ldy V1
+        lda RowEndB2,y
+        sec
+        sbc RowTopB2,y
+        clc
+        adc #14
+        sta V2
         lda PlayerY
         sec
         sbc RowTopB2,y
         clc
-        adc #12
-        cmp #21
+        adc #13
+        cmp V2
         bcs CaptureNext
         txa
         clc
         adc #1
         sta Captured
-        ; GirlBlock was computed earlier in this VBlank. Set it immediately:
-        ; the next InputLine must not permit one final movement after capture.
-        lda #$0F
-        sta GirlBlock
         lda #0
         sta EscapeCount
         lda #4
@@ -579,24 +600,16 @@ VineRand
 VineRandStore
         sta Rand
         rts
-VineCols = 14
 DirBit
         byte 8,4,2,1
 DCol
         byte 1,255,0,0
 DRow
         byte 0,0,1,255
-InitDir
-        byte 2,3
 RootRow
-        byte 0,9
-GrowMin
-        byte 1,5
-GrowEnd
-        byte 5,9
+        byte 0,12
 AxeSampleX
-        byte 0,4,7,0,4,7
+        byte 0,4,7,0,4,7,0,4,7
 AxeSampleY
-        byte 0,0,0,7,7,7
-
+        byte 0,0,0,4,4,4,7,7,7
         include "vinetables.inc"

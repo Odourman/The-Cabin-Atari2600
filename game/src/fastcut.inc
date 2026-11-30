@@ -1,233 +1,504 @@
-; Bank 0 cut service. Split-region interim geometry; R3 directional traversal.
-; The cross-bank entry returns via an identical stub, not directly through RTS.
+; G3 directed adjacent-pair bitmap. All 184 G1 cells, no path-length cap.
+; Each pair is an actual orthogonal edge. With two occupied members its bit
+; orients that edge; with one occupied member it chooses the higher/lower
+; successor among the two neighbors of an internal cell. Tips/roots ignore bit.
+Current = V0
+PrevCut = V1
+LowNbr = V2
+HighNbr = Temp
+LowDir = Temp2
+HighDir = Temp3
+NextCell = AxeX
+NextDir = AxeY
+Owner = V3
+Target = CutTarget
 CutBank0
         jsr CutCore
         jmp ToB2CutReturn
+GrowBank0
+        stx Owner
+        jsr GrowCore
+        jmp ToB2GrowReturn
 CutCore
-        stx V3
-        lda CutCell,x
-        sta V1
-        lda TipRow,x
+        ldx Target
+        cpx #184
+        bcc CutCheck
+        rts
+CutCheck
+        ldy CellByte,x
+        lda CellMask,x
+        and VineMap,y
+        bne CutOccupied
+        rts
+CutOccupied
+        jsr ScanNeighbors
+        ldx Target
+        cpx TipId
+        bne NotTip0
+        jmp Terminal
+NotTip0
+        cpx TipId+1
+        bne NotTip1
+        jmp Terminal
+NotTip1
+        cpx #0
+        beq Root
+        cpx #183
+        beq Root
+        jsr PairInfo
+        ldx Target
+        txa
+        eor #1
+        tax
+        stx PartnerId
+        ldy CellByte,x
+        lda CellMask,x
+        and VineMap,y
+        bne Paired
+        lda PairValue
+        bne HighSuccessor
+        beq LowSuccessor
+Paired
+        lda Target
+        and #1
+        eor PairValue
+        ; A=1 if the partner is the successor, 0 if predecessor.
+        beq PartnerIncoming
+        ldx PartnerId
+        cpx HighNbr
+        beq HighSuccessor
+        bne LowSuccessor
+PartnerIncoming
+        ldx PartnerId
+        cpx HighNbr
+        beq LowSuccessor
+HighSuccessor
+        lda LowNbr
+        sta PrevCut
+        lda HighNbr
+        sta NextCell
+        lda HighDir
+        sta NextDir
+        jmp StartCut
+LowSuccessor
+        lda HighNbr
+        sta PrevCut
+        jmp ChooseLow
+Root
+        lda #$FF
+        sta PrevCut
+ChooseLow
+        lda LowNbr
+        sta NextCell
+        lda LowDir
+        sta NextDir
+StartCut
+        ldx Target
+        jsr Erase
+        ldx NextCell
+        lda NextDir
+        cmp #1
+        bcs StartNotRight
+        jmp LoopRight
+StartNotRight
+        bne StartNotLeft
+        jmp LoopLeft
+StartNotLeft
+        cmp #2
+        bne StartUp
+        jmp LoopDown
+StartUp
+        jmp LoopUp
+Terminal
+        lda LowNbr
+        cmp #184
+        bne TerminalPrev
+        lda #$FF
+TerminalPrev
+        sta PrevCut
+        ldx Target
+        jsr Erase
+        jmp FinishTip
+Erase
+        ldy CellByte,x
+        lda CellMask,x
+        eor #$FF
+        and VineMap,y
+        sta VineMap,y
+        rts
+FinishTip
+        ldy #0
+        cpx TipId
+        beq SaveOwner
+        iny
+        cpx TipId+1
+        bne BadCut
+SaveOwner
+        sty Owner
+        lda PrevCut
+        sta TipId,y
         cmp #$FF
-        bne CutStartLive
-        jmp CutEmpty
-CutStartLive
-        asl
-        asl
-        asl
-        asl
-        ora TipCol,x
-        sta V0
-        lda CutLo,x
-        sta Temp
-        lda CutHi,x
-        sta Temp2
-        lda VineDir,x
+        beq RootDirection
+        sta Target
+        jsr ScanNeighbors
+        lda LowNbr
+        cmp #184
+        beq RootDirection
+        lda LowDir
         eor #1
-        sta V2
-        ldx V0
-        jmp CutDispatch
-CutDispatch
-        lda V2
-        cmp #2
-        bcs CutVertical
-        cmp #0
-        bne CutDispatchLeft
-        jmp CutRight
-CutDispatchLeft
-        jmp CutLeft
-CutVertical
-        cmp #2
-        bne CutDispatchUp
-        jmp CutDown
-CutDispatchUp
-        jmp CutUp
-CutRight
-        stx V0
-        ldy FastByte,x
-        lda FastClear,x
-        and VineMap,y
-        sta VineMap,y
-        cpx V1
-        bne AdvanceRight
-        jmp FinishHit
-AdvanceRight
-        inx
-        ldy FastByte,x
-        lda FastMask,x
-        and VineMap,y
-        bne CutRight
-TurnRight
-        jmp FindTurn
-CutLeft
-        stx V0
-        ldy FastByte,x
-        lda FastClear,x
-        and VineMap,y
-        sta VineMap,y
-        cpx V1
-        bne AdvanceLeft
-        jmp FinishHit
-AdvanceLeft
-        dex
-        ldy FastByte,x
-        lda FastMask,x
-        and VineMap,y
-        bne CutLeft
-TurnLeft
-        jmp FindTurn
-CutDown
-        stx V0
-        ldy FastByte,x
-        lda FastClear,x
-        and VineMap,y
-        sta VineMap,y
-        cpx V1
-        bne AdvanceDown
-        jmp FinishHit
-AdvanceDown
+        jmp SafeDirection
+RootDirection
+        ldx Owner
         txa
         clc
-        adc #16
-        tax
-        cpx Temp
-        bcc TurnDown
-        cpx Temp2
-        bcs TurnDown
-        ldy FastByte,x
-        lda FastMask,x
-        and VineMap,y
-        bne CutDown
-TurnDown
-        jmp FindTurn
-CutUp
-        stx V0
-        ldy FastByte,x
-        lda FastClear,x
-        and VineMap,y
-        sta VineMap,y
-        cpx V1
-        bne AdvanceUp
-        jmp FinishHit
-AdvanceUp
-        txa
-        clc
-        adc #240
-        tax
-        cpx Temp
-        bcc TurnUp
-        cpx Temp2
-        bcs TurnUp
-        ldy FastByte,x
-        lda FastMask,x
-        and VineMap,y
-        bne CutUp
-TurnUp
-        jmp FindTurn
-FindTurn
-        ; The last cleared cell has at most one remaining occupied neighbor.
-        ; Straight was already probed, so only perpendicular directions remain.
-        lda V2
-        eor #2
-        and #2
-        sta V2
-        jsr ProbePacked
-        bne TurnFound
-        inc V2
-        jsr ProbePacked
-        bne TurnFound
-        jmp CutEmpty
-TurnFound
-        jmp CutDispatch
-FinishHit
-        jsr FindPacked
-        jmp FastCutFinish
-
-FastCutFinish
-        cpx #$FF
-        beq CutEmpty
-        stx V0
-        ; New tip direction is its incoming surviving edge, not the removed edge.
-        jsr FindPacked
-        cpx #$FF
-        beq CutRootDir
-        lda V2
-        eor #1
-        jmp CutSaveNewDir
-CutRootDir
-        ldx V3
-        lda CutInitDir,x
-CutSaveNewDir
-        ldx V3
-        sta VineDir,x
-        lda V0
-        and #$0F
-        sta TipCol,x
-        lda V0
-        lsr
-        lsr
-        lsr
-        lsr
-        sta TipRow,x
-        lda #$40
-        sta VineRun,x
-        bne CutTimer
-CutEmpty
-        ldx V3
+        adc #2
+SafeDirection
+        ora #$40
+        ldx Owner
+        sta VineState,x
         lda #$FF
-        sta TipRow,x
-        lda CutInitDir,x
-        sta VineDir,x
-        lda #0
-        sta VineRun,x
-CutTimer
-        lda #$FF
-        sta CutCell,x
+        sta Target
         jsr NextRand
-        and #$1F
+        and #31
         clc
         adc #120
         sta GrowTimer,x
+        sec
         rts
-FindPacked
-        jsr ProbePacked
-        bne PackedFound
-        lda V2
-        eor #2
-        and #2
-        sta V2
-        jsr ProbePacked
-        bne PackedFound
-        inc V2
-        jsr ProbePacked
-        bne PackedFound
-        ldx #$FF
-PackedFound
-        rts
-ProbePacked
-        ldy V2
-        lda PackedDelta,y
+BadCut
+        ; Only reachable if the induced-chain invariant was broken.
+        lda #$FF
+        sta Target
         clc
-        adc V0
+        rts
+ScanNeighbors
+        lda #184
+        sta LowNbr
+        sta HighNbr
+        ldx Target
+        lda NbrUp,x
         tax
-        cpx Temp
-        bcc PackedMiss
-        cpx Temp2
-        bcs PackedMiss
-        ldy FastByte,x
-        lda FastMask,x
-        and VineMap,y
-        rts
-PackedMiss
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        beq NoScanUp
+        lda #3
+        jsr RecordNeighbor
+NoScanUp
+        ldx Target
+        lda NbrLeft,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        beq NoScanLeft
+        lda #1
+        jsr RecordNeighbor
+NoScanLeft
+        ldx Target
+        lda NbrRight,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        beq NoScanRight
         lda #0
+        jsr RecordNeighbor
+NoScanRight
+        ldx Target
+        lda NbrDown,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        beq NoScanDown
+        lda #2
+        jsr RecordNeighbor
+NoScanDown
         rts
-PackedDelta
-        byte 1,255,16,240
-CutInitDir
-        byte 2,3
-CutLo
-        byte 0,80
-CutHi
-        byte 80,160
+RecordNeighbor
+        ldy LowNbr
+        cpy #184
+        bne RecordHigh
+        stx LowNbr
+        sta LowDir
+        rts
+RecordHigh
+        stx HighNbr
+        sta HighDir
+        rts
+PairInfo
+        ; X = cell ID, output PairIndex/PairBit and boolean PairValue.
+        txa
+        lsr
+        and #7
+        tay
+        lda PairMasks,y
+        sta PairBit
+        txa
+        lsr
+        lsr
+        lsr
+        lsr
+        tay
+        sty PairIndex
+        lda Orient,y
+        and PairBit
+        beq PairZero
+        lda #1
+PairZero
+        sta PairValue
+        rts
+PairMasks
+        byte 1,2,4,8,16,32,64,128
+GrowCore
+        ldx Target
+        cpx #184
+        bcc GrowCheck
+        rts
+GrowCheck
+        stx NewCell
+        ldy CellByte,x
+        lda CellMask,x
+        and VineMap,y
+        bne GrowReject
+        ldy Owner
+        ldx TipId,y
+        cpx #$FF
+        beq GrowPlace
+        stx Target
+        jsr PairInfo
+        ldx Target
+        txa
+        eor #1
+        tax
+        cpx NewCell
+        beq GrowPairEdge
+        ldy CellByte,x
+        lda CellMask,x
+        and VineMap,y
+        bne GrowPlace
+        ; Old tip is singleton, becomes an internal cell unless root.
+        jsr ScanNeighbors
+        lda LowNbr
+        cmp NewCell
+        bcc SetPair
+        bcs ClearPair
+GrowPairEdge
+        lda Target
+        and #1
+        beq SetPair
+ClearPair
+        ldy PairIndex
+        lda PairBit
+        eor #$FF
+        and Orient,y
+        sta Orient,y
+        jmp GrowPlace
+SetPair
+        ldy PairIndex
+        lda PairBit
+        ora Orient,y
+        sta Orient,y
+GrowPlace
+        ldx NewCell
+        ldy CellByte,x
+        lda CellMask,x
+        ora VineMap,y
+        sta VineMap,y
+        txa
+        ldx Owner
+        sta TipId,x
+        lda #$FF
+        sta Target
+        jsr NextRand
+        and #63
+        clc
+        adc #180
+        sta GrowTimer,x
+        sec
+        rts
+GrowReject
+        ldx Owner
+        lda #$FF
+        sta Target
+        clc
+        rts
+LoopRight
+        cpx #2
+        bcc SingleRight
+        cpx #182
+        bcs SingleRight
+        txa
+        and #1
+        bne SingleRight
+        ldy CellByte,x
+        lda CellMask+1,x
+        and VineMap,y
+        beq SingleRight
+        lda CellMask,x
+        ora CellMask+1,x
+        eor #$FF
+        and VineMap,y
+        sta VineMap,y
+        inx
+        jmp AdvanceRight
+SingleRight
+        ldy CellByte,x
+        lda CellMask,x
+        eor #$FF
+        and VineMap,y
+        sta VineMap,y
+AdvanceRight
+        stx Current
+        lda NbrRight,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        bne LoopRight
+        ldx Current
+        lda NbrDown,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        beq NoRightDown
+        jmp LoopDown
+NoRightDown
+        ldx Current
+        lda NbrUp,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        beq NoRightUp
+        jmp LoopUp
+NoRightUp
+        ldx Current
+        jmp FinishTip
+LoopLeft
+        cpx #2
+        bcc SingleLeft
+        cpx #182
+        bcs SingleLeft
+        txa
+        and #1
+        beq SingleLeft
+        ldy CellByte,x
+        lda CellMask-1,x
+        and VineMap,y
+        beq SingleLeft
+        lda CellMask,x
+        ora CellMask-1,x
+        eor #$FF
+        and VineMap,y
+        sta VineMap,y
+        dex
+        jmp AdvanceLeft
+SingleLeft
+        ldy CellByte,x
+        lda CellMask,x
+        eor #$FF
+        and VineMap,y
+        sta VineMap,y
+AdvanceLeft
+        stx Current
+        lda NbrLeft,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        bne LoopLeft
+        ldx Current
+        lda NbrDown,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        beq NoLeftDown
+        jmp LoopDown
+NoLeftDown
+        ldx Current
+        lda NbrUp,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        beq NoLeftUp
+        jmp LoopUp
+NoLeftUp
+        ldx Current
+        jmp FinishTip
+LoopDown
+SingleDown
+        ldy CellByte,x
+        lda CellMask,x
+        eor #$FF
+        and VineMap,y
+        sta VineMap,y
+AdvanceDown
+        stx Current
+        lda NbrDown,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        bne LoopDown
+        ldx Current
+        lda NbrRight,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        beq NoDownRight
+        jmp LoopRight
+NoDownRight
+        ldx Current
+        lda NbrLeft,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        beq NoDownLeft
+        jmp LoopLeft
+NoDownLeft
+        ldx Current
+        jmp FinishTip
+LoopUp
+SingleUp
+        ldy CellByte,x
+        lda CellMask,x
+        eor #$FF
+        and VineMap,y
+        sta VineMap,y
+AdvanceUp
+        stx Current
+        lda NbrUp,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        bne LoopUp
+        ldx Current
+        lda NbrRight,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        beq NoUpRight
+        jmp LoopRight
+NoUpRight
+        ldx Current
+        lda NbrLeft,x
+        tax
+        ldy CellByte,x
+        lda VineMap,y
+        and CellMask,x
+        beq NoUpLeft
+        jmp LoopLeft
+NoUpLeft
+        ldx Current
+        jmp FinishTip
         include "fastcut_tables.inc"
 CutServiceEnd

@@ -15,8 +15,8 @@ RAM=[('PlayerX',1),('XFrac',1),('PlayerY',1),('YFrac',1),
      ('MonsterX',2),('MonsterY',2),('HP',2),('ChaseDir',2),('DoorTimer',2),('DoorOpen',2),
      ('Speed',2),('SpeedAcc',2),('Stun',2),
      ('MinBin',1),('SecBin',1),('FrameCnt',1),('HudColor',1),('SndA',1),('SndB',1),
-     ('TipCol',2),('TipRow',2),('VineDir',2),('GrowTimer',2),('VineRun',2),('CutCell',2),
-     ('VineMap',30),('Captured',1),('EscapeCount',1),
+     ('TipId',2),('VineState',2),('GrowTimer',2),('CutTarget',1),
+     ('VineMap',27),('Orient',12),('PairIndex',1),('PairBit',1),('NewCell',1),('PartnerId',1),('PairValue',1),('Captured',1),('EscapeCount',1),
      ('MonsterBlock',2),('GirlBlock',1),('KnockM',2),('V1',1),('V2',1),('V3',1)]
 addr=0x80;ram={}
 for name,size in RAM:
@@ -38,10 +38,11 @@ DOOR_PF=0  # virtual door table index only
 HUD_TOP=1;HUD_LINES=15
 # Vine grid: 14 columns (PF cells 12..25, x 48..103), rows of 8 lines.
 # Map rows 0..4 cover lines 46..85 (top vine), rows 5..9 lines 106..145 (bottom vine).
-VINE_COLS=14;VINE_ROW_TOP=[46,54,62,70,78,106,114,122,130,138]
+VINE_COLS=20;VINE_ROW_TOP=[46,54,62,70,78,86,94,102,106,114,122,130,138]
+VINE_ROW_END=VINE_ROW_TOP[1:]+[146]
 def vine_row(y):
     for r,t in enumerate(VINE_ROW_TOP):
-        if t<=y<t+8:return r
+        if t<=y<VINE_ROW_END[r]:return r
     return None
 VINE_GREEN=0xC6
 TOP_END=36;MID_END=154
@@ -79,35 +80,57 @@ for y in range(192):
         assert all(v is None for v in cells),y
     vr=vine_row(y)
     extra=()
-    if vr is not None:
-        # Vine rows: PF2L, PF0R and PF1R come from the vine bitmap; COLUPF goes green for the
-        # vine columns and back to wall brown before the right wall.
-        assert all(v is None for v in cells[12:32]) and {v for v in cells if v is not None}<={0x22},y
-        base=ram['VineMap']+3*vr
-        ramfed={2:f'${base:04X}',3:f'${base+1:04X}',4:f'${base+2:04X}'}
-        extra=(('COLUPF',VINE_GREEN,34,38,None,5),('COLUPF2',0x22,58,59,None,5))
+    # On odd physical lines in the interior, draw the entire shared PF map.
+    # Even lines keep the historic cabin/door mask. This is a bounded
+    # Venetian Blinds intermediate kernel, not final visual acceptance.
+    if vr is not None and y%2:
+        cells=[None]*40
+        ramfed={}
+        if 2<=vr<=10:
+            base=ram['VineMap']+3*(vr-2)
+            ramfed={1:f'MASK:{base:02X}:3',2:f'ZP:{base+1:02X}',3:f'ZP:{base:02X}',4:f'ZP:{base+2:02X}'}
+        else:
+            addr=ram['VineMap']+(0 if vr<2 else 24)
+            bit=2 if vr in (0,11) else 3
+            ramfed={3:f'ROOT:{addr:02X}:{1<<bit}:{4-bit}'}
+        extra=(('COLUPF',VINE_GREEN,5,32,None,5),)
+    elif vr is not None and 87<=y<=104:
+        extra=(('COLUPF',0x24,5,19,None,5),)
     # Missile M1 bridges the black-window opening to the first VineMap row.
     # Root column is 8 (x80..83), centered within black pixels x72..87.
     if y == 25: extra=(('ENAM1',2,55,66,None,5),)
     if y == 45: extra=(('COLUP1',0,52,65,'V3',6),)
-    if y == 144: extra=(('COLUP1',0xC6,63,69,None,5),)
-    if y == 145: extra=(('ENAM1',2,56,72,None,5),)
+    if y == 144: extra=extra+(('COLUP1',0xC6,63,69,None,5),)
+    if y == 145: extra=extra+(('ENAM1',2,56,62,None,5),)
     if y == 165: extra=(('ENAM1',0,55,66,None,5),)
     mid=TOP_END<y<=MID_END
     obj=38<=y<=MID_END
     # Cycles left after the last write: loop overhead, bank switch at segment ends, next group's ldx and WSYNC.
-    cap=53 if y==TOP_END else 55 if y==MID_END else 72 if y==45 else 69 if y==144 else 59 if mid else 65
-    p=raster.plan(cells,y,ramfed,blank_colour=0x24 if y==86 else 0x22,keep_colour=87<=y<=104 or vr is not None,
+    cap=53 if y==TOP_END else 55 if y==MID_END else 66 if y in (45,144) else 59 if mid else 65
+    p=raster.plan(cells,y,ramfed,blank_colour=0x24 if y==86 else 0x22,keep_colour=87<=y<=104 or (vr is not None and y%2),
                   cap=cap,start=3 if obj else 0,girl=mid,extra=extra)
     segment='top' if y<=TOP_END else 'mid' if mid else 'bot'
-    special=y in (TOP_END,MID_END,46,144) or HUD_TOP<=y<HUD_TOP+HUD_LINES
+    special=y in (TOP_END,MID_END,45,46,144,145) or HUD_TOP<=y<HUD_TOP+HUD_LINES
     key=(segment,p,obj,mid and y<MID_END,special and y)
     rows.append((y,key,p))
 
+# Group adjacent pairs by both actual instruction schedules.
 groups=[]
-for y,key,p in rows:
-    if groups and groups[-1][1]==key:groups[-1][2]+=1
-    else:groups.append([y,key,1,p])
+y=0
+while y<192:
+    if 46<=y<=144:
+        p=rows[y];q=rows[y+1]
+        key=('pair',p[1],q[1])
+        if groups and groups[-1][1]==key:
+            groups[-1][2]+=1
+        else:
+            groups.append([y,key,1,(p[2],q[2])])
+        y+=2
+    else:
+        _,key,p=rows[y]
+        if groups and groups[-1][1]==key:groups[-1][2]+=1
+        else:groups.append([y,key,1,p])
+        y+=1
 
 HUD_GLYPHS=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001',
             '111100111001111','111100111101111','111001001001001','111101111101111','111101111001111']
@@ -122,37 +145,49 @@ def hud_line(line):
             '        sta $0E ; c45','        lda #0','        nop','        nop','        sta $0F ; c54','        iny']
 
 out={'top':[],'mid':[],'bot':[]}
-for number,(y,key,count,p) in enumerate(groups):
-    segment,_,obj,prefetch,special=key
-    lines=out[segment]
-    if HUD_TOP<=y<HUD_TOP+HUD_LINES:
-        lines.extend(hud_line(y-HUD_TOP));continue
-    lines.extend([f'        ldx #{count}',f'Row{number}','        sta $02'])
+def emit_line(lines,y,p,obj,prefetch):
+    lines.append('        sta $02')
     if obj:lines.append('        sta $1C')
     for reg,val,end,delay,source in p:
         lines.extend(raster.pad(delay))
         if source=='(GirlPtr),y':lines.append('        lda (GirlPtr),y')
         elif source=='REG_A':pass
         elif source=='V3':lines.append('        lda V3')
-        elif source and y==46 and source in tuple(f'${ram["VineMap"]+i:04X}' for i in range(3)):
-            lines.append(f'        lda {source}')  # save three zero-page load cycles for M1 off
+        elif source and source.startswith('ZP:'):
+            lines.append('        lda $'+source.split(':')[1])
+        elif source and source.startswith('MASK:'):
+            _,addr,mask=source.split(':')
+            lines.extend(['        lda $'+addr,'        and #'+mask])
+        elif source and source.startswith('ROOT:'):
+            _,addr,mask,n=source.split(':')
+            lines.extend(['        lda $'+addr,'        and #'+mask]+['        asl']*int(n))
         elif source:lines.append(f'        lda.w {source}')
         else:lines.append(f'        lda #${val:02X}')
         lines.append(f'        sta ${raster.REG[reg]:02X} ; c{end}')
-        if y == 46 and reg == 'PF0' and end<=15:
-            # A is the PF0 value with D1 clear; switch off the top missile before vine body.
-            lines.append('        sta $1E ; M1 off, A & 2 = 0')
+        if y==46 and reg=='PF0' and end<=15:
+            lines.append('        sta $1E ; disable root missile')
     lines.append('        iny')
     if prefetch:lines.append('        lda (ObjectPtr),y')
-    if y in (45,46,144):
-        pass  # one-line split; next group reloads X, save critical raster cycles
-    else:
+for number,(y,key,count,p) in enumerate(groups):
+    if key[0]=='pair':
+        lines=out['mid']
+        lines.extend([f'        ldx #{count}',f'Row{number}'])
+        emit_line(lines,y,p[0],True,True)
+        emit_line(lines,y+1,p[1],True,True)
         lines.extend(['        dex',f'        bne Row{number}'])
+        continue
+    segment,_,obj,prefetch,special=key
+    lines=out[segment]
+    if HUD_TOP<=y<HUD_TOP+HUD_LINES:
+        lines.extend(hud_line(y-HUD_TOP));continue
+    lines.extend([f'        ldx #{count}',f'Row{number}'])
+    emit_line(lines,y,p,obj,prefetch)
+    if y not in (45,):lines.extend(['        dex',f'        bne Row{number}'])
     if y==TOP_END:lines.append('        jmp (KernelVec)')
     if y==MID_END:lines.append('        jmp ToB2Bottom')
 out['bot'].append('        jmp ToB0Overscan')
 for segment in out:(src/f'raster_{segment}.inc').write_text('\n'.join(out[segment])+'\n')
-(root/'evidence/raster_plan.json').write_text(json.dumps({'groups':[[g[0],g[2],g[3]] for g in groups],'windows':raster.DEADLINE_ROWS},indent=1))
+(root/'evidence/raster_plan.json').write_text(json.dumps({'groups':[[q[0],q[2],q[3]] for q in groups],'windows':raster.DEADLINE_ROWS},indent=1))
 
 # ---------------------------------------------------------------- HUD tables (bank 2)
 hud=[]
@@ -169,48 +204,49 @@ for r in range(5):
     hud+=[f'HudMin{r}','        byte '+','.join(map(str,mins)),f'HudSec{r}','        byte '+','.join(map(str,secs))]
 (src/'hud.inc').write_text('\n'.join(hud)+'\n')
 
-# ---------------------------------------------------------------- vine tables (bank 2)
-# Indexed by pixel; callers stay below 160 (x up to PlayerX+8, y up to PlayerY+12).
-col_of_x=[(x-48)//4 if 48<=x<48+4*VINE_COLS else 255 for x in range(160)]
-row_of_y=[vine_row(y) if vine_row(y) is not None else 255 for y in range(160)]
-col_byte=[0 if c<8 else 1 if c<12 else 2 for c in range(VINE_COLS)]
-col_mask=[1<<c if c<8 else 1<<(c-8+4) if c<12 else 0x80>>(c-12) for c in range(VINE_COLS)]
-vt=['ColOfX','        byte '+','.join(map(str,col_of_x[:80])),'        byte '+','.join(map(str,col_of_x[80:])),
-    'RowOfY','        byte '+','.join(map(str,row_of_y[:80])),'        byte '+','.join(map(str,row_of_y[80:])),
-    'ColByte','        byte '+','.join(map(str,col_byte)),'ColMask','        byte '+','.join(map(str,col_mask)),
-    'Row3','        byte '+','.join(str(3*r) for r in range(10)),'RowTopB2','        byte '+','.join(map(str,VINE_ROW_TOP))]
-# Constant raw PF masks for each candidate column and growth direction.
-# These replace repeated 19-20 TestCell subroutine calls per candidate.
-mask_rows=[[],[],[]]
-for direction in range(4):
-    cols=range(0,4) if direction==0 else range(-3,1) if direction==1 else range(-3,4)
-    for candidate in range(VINE_COLS):
-        masks=[0,0,0]
-        for dc in cols:
-            c=candidate+dc
-            if 0<=c<VINE_COLS:
-                masks[col_byte[c]]|=col_mask[c]
-        for i in range(3):mask_rows[i].append(masks[i])
-vt+=['ClearStartRow','        byte 254,254,0,254',
-     'ClearEndRow','        byte 3,3,3,1',
-     'ClearMaskBase','        byte 0,14,28,42']
-for i,values in enumerate(mask_rows):
-    assert len(values)==56
-    vt +=[f'ClearMask{i}','        byte '+','.join(str(x) for x in values)]
-# Bank 0 direct page-aligned lookup tables, invalid packed IDs have zero mask.
-fb=[]; fm=[]
-for i in range(256):
-    row,col=divmod(i,16)
-    valid=row<10 and col<14
-    fb.append(row*3+col_byte[col] if valid else 0)
-    fm.append(col_mask[col] if valid else 0)
-ft=[]
-for label,values in [('FastByte',fb),('FastMask',fm),('FastClear',[255^m for m in fm])]:
-    ft+=['        align 256',label]
-    for off in range(0,256,16):ft.append('        byte '+','.join(map(str,values[off:off+16])))
-(src/'fastcut_tables.inc').write_text('\n'.join(ft)+'\n')
-(src/'vinetables.inc').write_text('\n'.join(vt)+'\n')
-
+# Shared G1 floor: all 184 admissible cells, IDs row-major, adjacent ID pairs.
+T=VINE_ROW_TOP; E=VINE_ROW_END
+CELLS=[(10,0),(10,1)]+[(x,y) for y in range(2,11) for x in range(20)]+[(10,11),(10,12)]
+IDS={p:i for i,p in enumerate(CELLS)}
+assert len(CELLS)==184
+D=((1,0),(-1,0),(0,1),(0,-1))
+colbyte=[0 if x<2 or 10<=x<14 else 1 if x<10 else 2 for x in range(20)]
+colmask=[2>>x if x<2 else 1<<(x-2) if x<10 else 1<<(x-6) if x<14 else 128>>(x-14) for x in range(20)]
+def loc(p):
+    x,y=p
+    if y<2:return 0,4<<y
+    if y>=11:return 24,4<<(y-11)
+    return 3*(y-2)+colbyte[x],colmask[x]
+assert len(set(map(loc,CELLS)))==184
+fb,fm=zip(*map(loc,CELLS))
+def emit(tables):
+    out=[]
+    for label,values in tables:
+        out.append(label)
+        for i in range(0,len(values),16):out.append('        byte '+','.join(str(v) for v in values[i:i+16]))
+    return '\n'.join(out)+'\n'
+ft=[('CellByte',list(fb)+[0]),('CellMask',list(fm)+[0])]
+for label,(dx,dy) in zip(('Right','Left','Down','Up'),D):
+    ft.append(('Nbr'+label,[IDS.get((x+dx,y+dy),184) for x,y in CELLS]+[184]))
+(src/'fastcut_tables.inc').write_text(emit(ft))
+co=[(x-40)//4 if 40<=x<120 else 255 for x in range(160)]
+ro=[vine_row(y) if vine_row(y) is not None else 255 for y in range(160)]
+vt=[('ColOfX',co),('RowOfY',ro),('ColByte',colbyte),('ColMask',colmask),('RowBase',[0,0]+[3*i for i in range(9)]+[24,24]),('RowId',[0,1]+[2+20*i for i in range(9)]+[182,183]),('RootMask',[4,8]+[0]*9+[4,8]),('RowTopB2',T),('RowEndB2',E)]
+masks=[[],[],[]];rootok=[];starts=[];ends=[]
+for d,(dx,dy) in enumerate(D):
+    for x in range(20):
+        lo=x-(0 if dx==1 else 3);hi=x+(0 if dx==-1 else 3)
+        m=[0,0,0]
+        for c0 in range(max(0,lo),min(19,hi)+1):m[colbyte[c0]]|=colmask[c0]
+        for i in range(3):masks[i].append(m[i])
+        rootok.append(int(lo<=10<=hi))
+    for y in range(13):
+        lo=T[y]-(0 if dy==1 else 16);hi=E[y]+(0 if dy==-1 else 16)
+        hits=[i for i in range(13) if T[i]<hi and E[i]>lo]
+        starts.append(min(hits));ends.append(max(hits)+1)
+vt += [('ClearMask'+str(i),masks[i]) for i in range(3)]
+vt += [('ClearRootOK',rootok),('ClearStartRow',starts),('ClearEndRow',ends),('ClearMaskBase',[0,20,40,60]),('ClearRowBase',[0,13,26,39])]
+(src/'vinetables.inc').write_text(emit(vt))
 # ---------------------------------------------------------------- sprites (banks 1 and 3)
 def bits(rows):return [int(r.replace('.','0').replace('X','1'),2) for r in rows]
 def sprite(side, pose):

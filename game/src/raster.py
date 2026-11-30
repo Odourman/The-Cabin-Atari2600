@@ -23,7 +23,7 @@ def plan(c,y,ram=None,blank_colour=0x22,keep_colour=False,cap=65,start=0,girl=Fa
  vals=encode(c)
  tasks=[]
  def add(reg,v,lo,hi,addr=None):
-  tasks.append((reg,v,lo,hi,addr,(3 if addr=='REG_A' else 6 if addr=='V3' else 7) if addr else 5))
+  tasks.append((reg,v,lo,hi,addr,(3 if addr=='REG_A' else 6 if addr=='V3' or addr.startswith('ZP:') else 8 if addr.startswith('MASK:') else 8+2*int(addr.split(':')[-1]) if addr.startswith('ROOT:') else 7) if addr else 5))
  for i,(v,(lo,hi)) in enumerate(zip(vals,WINDOWS)):
   add(NAMES[i],v,lo,hi,ram.get(i))
  if girl:tasks.append(('GRP0',0,7,29,'(GirlPtr),y',8))

@@ -80,5 +80,21 @@ ToB2CutReturn
         else
         jmp $F000
         endif
+        org $FFD0
+ToB0Grow
+        lda $FFF6
+        ifconst GrowBank0
+        jmp GrowBank0
+        else
+        jmp $F000
+        endif
+        org $FFD8
+ToB2GrowReturn
+        lda $FFF8
+        ifconst GrowReturn
+        jmp GrowReturn
+        else
+        jmp $F000
+        endif
         org $FFFA
         word ToB0Reset,ToB0Reset,ToB0Reset
