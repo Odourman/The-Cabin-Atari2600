@@ -1,3 +1,6 @@
+# ACTIVE MAIN XI — F4 FINAL POLISH (2026-11-30)
+**F4_PLAYABLE_CANDIDATE_ACCEPTED / TARGETED_FINAL_POLISH_AUTHORIZED / NOT_PRODUCT_APPROVED.** [Current binding order](https://github.com/Odourman/The-Cabin-Atari2600/blob/9dfd41095c8d8ccc32c79a43bc6cc878d81229e0/docs/MAIN_XI_DECISION_F4_FINAL_POLISH_20261130.md). F4 source 3a89971d40510755b483ac40826c7324a6a13d0b, ROM SHA-256 e2b23f91ff48639f65924e4e404b0123930dbc31d806578c24e89b9ea5d2a78a. PR20 draft. F5 separate visual alternative. Preserve checkpoints. Continue targeted completion, no mapper change, no merge/promotion or independent verification claim. Older orders below historical.
+
 # THE CABIN – CURRENT MAIN STATUS (2026-11-30)
 **P2_FEASIBILITY_PASS_BOUNDED_ACCEPTED / P2_FULL_GAME_INTEGRATION_AUTHORIZED / NO PRODUCT ROM**
 
