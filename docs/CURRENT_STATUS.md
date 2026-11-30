@@ -1,5 +1,13 @@
 # THE CABIN – CURRENT MAIN STATUS (2026-11-30)
 
+**PRECOMPUTED_VINE_PATHS_AUTHORIZED / G4_PRESERVED / BOUNDED_PROTOTYPE_ONLY / NO PRODUCT ROM**
+
+## Active decision (supersedes previous continuation orders)
+User selected alternative C and accepted MAIN's recommended precomputed vine paths with prefix-compatible alternatives after cutting. [Official design decision and bounded development order](https://github.com/Odourman/The-Cabin-Atari2600/blob/9a9dd264393f9d087cd8f8f034a1ea4c34d38647/docs/MAIN_XI_DECISION_PRECOMPUTED_VINE_PATHS_20261130.md); [Issue #19](https://github.com/Odourman/The-Cabin-Atari2600/issues/19). Earlier free-geometry full-game work remains stopped; [Issue #18](https://github.com/Odourman/The-Cabin-Atari2600/issues/18). G4 is frozen at bb943d8f07b049b8313a1c7b8d487f496d028d39, ROM SHA-256 d7ba7d4c22ff44472bd0e0e9af7414477fda506688989f2c5dc6e1b0feea3c19. Standard F6 NTSC first. Only the new bounded prototype is reactivated; no old G4 optimization loop, mapper change, full-game integration authorization, merge or promotion. All other canon unchanged. CI-first build/test remains available.
+
+## Historical status (superseded as active scope)
+# THE CABIN – CURRENT MAIN STATUS (2026-11-30)
+
 **FULL_GAME_DEVELOPMENT_AUTHORIZED / NEW_ROM_DEVELOPMENT_MIGRATION_ACCEPTED / INFRASTRUCTURE_SMOKE_PASS_BOUNDED / R3B_ISOLATED_CPU_CHECKPOINT_ACCEPTED_BOUNDED / NO NEW PRODUCT ROM.**
 
 ## MAIN XI — R1–R3 intake (2026-11-30)
