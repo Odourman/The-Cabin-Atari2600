@@ -89,6 +89,11 @@ ObjectValid
         lda SpriteHi,x
         sbc #0
         sta MonsterPtr+1
+        lda ObjectY
+        cmp #248
+        bcc ObjectYPositive
+        inc MonsterPtr+1
+ObjectYPositive
         lda DoorOpen+1
         asl
         ora DoorOpen
@@ -97,8 +102,6 @@ ObjectValid
         asl
         asl
         sta WallIndex
-        lda #0
-        sta RowCount
         ; Convert binary clock to four digits for bank2 HUD.
         ldx #0
         lda MinBin
@@ -205,9 +208,8 @@ RowA
         lda #0
         sta $0F
         sta $0D
-        nop
+        lda WallRightMid,x
         sta $0E
-        nop
         lda WallRight,x
         sta $0F
         iny
@@ -230,6 +232,7 @@ StoreA0
         lda #$C6
         sta $08
         lda (MonsterPtr),y
+        and ObjectMask
         sta $1C
         lda M0
         sta $0E
@@ -239,7 +242,6 @@ StoreA0
         sta $0D
         lda M0+3
         sta $0E
-        bit $80
         lda #0
         sta $0F
         iny
@@ -269,9 +271,8 @@ StoreA1
         lda #0
         sta $0F
         sta $0D
-        nop
+        lda WallRightMid,x
         sta $0E
-        nop
         lda WallRight,x
         sta $0F
         iny
@@ -286,6 +287,7 @@ StoreA1
         lda #$C6
         sta $08
         lda (MonsterPtr),y
+        and ObjectMask
         sta $1C
         lda M0
         sta $0E
@@ -295,7 +297,6 @@ StoreA1
         sta $0D
         lda M0+3
         sta $0E
-        bit $80
         lda #0
         sta $0F
         iny
@@ -317,9 +318,8 @@ StoreA1
         lda #0
         sta $0F
         sta $0D
-        nop
+        lda WallRightMid,x
         sta $0E
-        nop
         lda WallRight,x
         sta $0F
         iny
@@ -334,6 +334,7 @@ StoreA1
         lda #$C6
         sta $08
         lda (MonsterPtr),y
+        and ObjectMask
         sta $1C
         lda M0
         sta $0E
@@ -343,7 +344,6 @@ StoreA1
         sta $0D
         lda M0+3
         sta $0E
-        bit $80
         lda #0
         sta $0F
         iny
@@ -382,6 +382,7 @@ StoreA1
         lda #$C6
         sta $08
         lda (MonsterPtr),y
+        and ObjectMask
         sta $1C
         lda M0
         sta $0E
@@ -391,7 +392,6 @@ StoreA1
         sta $0D
         lda M0+3
         sta $0E
-        bit $80
         lda #0
         sta $0F
         iny
@@ -411,9 +411,8 @@ RowB
         lda #0
         sta $0F
         sta $0D
-        nop
+        lda WallRightMid,x
         sta $0E
-        nop
         lda WallRight,x
         sta $0F
         iny
@@ -436,6 +435,7 @@ StoreB0
         lda #$C6
         sta $08
         lda (MonsterPtr),y
+        and ObjectMask
         sta $1C
         lda N0
         sta $0E
@@ -445,7 +445,6 @@ StoreB0
         sta $0D
         lda N0+3
         sta $0E
-        bit $80
         lda #0
         sta $0F
         iny
@@ -475,9 +474,8 @@ StoreB1
         lda #0
         sta $0F
         sta $0D
-        nop
+        lda WallRightMid,x
         sta $0E
-        nop
         lda WallRight,x
         sta $0F
         iny
@@ -492,6 +490,7 @@ StoreB1
         lda #$C6
         sta $08
         lda (MonsterPtr),y
+        and ObjectMask
         sta $1C
         lda N0
         sta $0E
@@ -501,7 +500,6 @@ StoreB1
         sta $0D
         lda N0+3
         sta $0E
-        bit $80
         lda #0
         sta $0F
         iny
@@ -523,9 +521,8 @@ StoreB1
         lda #0
         sta $0F
         sta $0D
-        nop
+        lda WallRightMid,x
         sta $0E
-        nop
         lda WallRight,x
         sta $0F
         iny
@@ -540,6 +537,7 @@ StoreB1
         lda #$C6
         sta $08
         lda (MonsterPtr),y
+        and ObjectMask
         sta $1C
         lda N0
         sta $0E
@@ -549,7 +547,6 @@ StoreB1
         sta $0D
         lda N0+3
         sta $0E
-        bit $80
         lda #0
         sta $0F
         iny
@@ -588,6 +585,7 @@ StoreB1
         lda #$C6
         sta $08
         lda (MonsterPtr),y
+        and ObjectMask
         sta $1C
         lda N0
         sta $0E
@@ -597,7 +595,6 @@ StoreB1
         sta $0D
         lda N0+3
         sta $0E
-        bit $80
         lda #0
         sta $0F
         iny
@@ -622,9 +619,8 @@ LastFour
         lda #0
         sta $0F
         sta $0D
-        nop
+        lda WallRightMid,x
         sta $0E
-        nop
         lda WallRight,x
         sta $0F
         iny
@@ -634,6 +630,7 @@ LastFour
         lda #$C6
         sta $08
         lda (MonsterPtr),y
+        and ObjectMask
         sta $1C
         lda M0
         sta $0E
@@ -643,7 +640,6 @@ LastFour
         sta $0D
         lda M0+3
         sta $0E
-        bit $80
         lda #0
         sta $0F
         iny
@@ -674,6 +670,7 @@ LastFour
         lda #$C6
         sta $08
         lda (MonsterPtr),y
+        and ObjectMask
         sta $1C
         lda M0
         sta $0E
@@ -683,7 +680,6 @@ LastFour
         sta $0D
         lda M0+3
         sta $0E
-        bit $80
         lda #0
         sta $0F
         iny
@@ -696,8 +692,10 @@ WallLeft
 WallRight
         byte 254,254,254,254,254,2,2,254,254,254,254,254,254,254,254,254
         byte 254,254,254,254,254,2,2,254,254,254,254,254,254,254,254,254
-        byte 254,254,254,254,254,255,0,254,254,254,254,254,254,254,254,254
-        byte 254,254,254,254,254,255,0,254,254,254,254,254,254,254,254,254
+        byte 254,254,254,254,254,3,0,254,254,254,254,254,254,254,254,254
+        byte 254,254,254,254,254,3,0,254,254,254,254,254,254,254,254,254
+WallRightMid
+        byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0
 SpriteLo
         byte <Sprite0,<Sprite1,<Sprite2,<Sprite3,<Sprite4,<Sprite5,<Sprite6,<Sprite7,<Sprite8,<Sprite9,<Sprite10,<Sprite11
 SpriteHi
@@ -735,7 +733,6 @@ Sprite9
         ds 92,0
 Sprite10
         byte 255,255,126,126,24,24,24,24
-        ds 92,0
 Sprite11
         ds 100,0
         include "render_data.inc"

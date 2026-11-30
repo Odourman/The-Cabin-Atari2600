@@ -1,4 +1,4 @@
-name: Cabin polish F4 witness reconstruction and candidate CPU
+name: Cabin polish candidate million CPU and directed fixtures
 on:
   push:
     branches: [feature/f4-final-polish-20261130]
@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [f4, candidate]
+        version: [candidate]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:

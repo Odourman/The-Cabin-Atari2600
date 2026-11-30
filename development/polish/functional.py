@@ -147,13 +147,15 @@ for i,p in enumerate(paths):
         for gy in range(0,89,2):
             if found:break
             for gx in range(0,97,2):
-                rx=max(0,gx+[8,-8,0,0][ax]);ry=max(0,gy+[2,2,12,-8][ax])
+                ox=gx+[8,-8,0,0][ax];oy=gy+[2,2,12,-8][ax]
+                rx=max(0,ox);ry=max(0,oy);rw=min(104,ox+8)-rx;rh=min(100,oy+8)-ry
+                if rw<=0 or rh<=0:continue
                 if any(rect_hit(q,gx,gy,8,12) for q in p):continue
-                if not any(rect_hit(q,rx,ry,8,8) for q in p):continue
+                if not any(rect_hit(q,rx,ry,rw,rh) for q in p):continue
                 m=init();setvine(m,o,i,len(p));setvine(m,o^1,(o^1)*8,0)
                 m.set('GirlX',gx);m.set('GirlY',gy);m.set('Aim',ax);fire(m)
                 assert m.get('SkipGrow')==1
-                k=m.get('HitIndex');assert rect_hit(p[k],rx,ry,8,8)
+                k=m.get('HitIndex');assert rect_hit(p[k],rx,ry,rw,rh)
                 applycut(m);assert path(m,o)==p[:k]
                 stats['axe_to_cut_cases']+=1;found=1;break
 for hp in range(1,6):
@@ -189,4 +191,23 @@ for i in range(2):
         assert not m.get('DoorOpen',i) and m.get('DoorTimer',i)==(10 if hp else 38)
         m.call('DoorTouch',bank=3);assert m.get('DoorTimer',i)==(10 if hp else 38)
         stats['door_close_cases']+=1
+for ax in range(4):
+    m=init()
+    for x in range(97):
+        for y in range(89):
+            m.set('GirlX',x);m.set('GirlY',y);m.set('Aim',ax);m.set('Swing',6)
+            ox=x+[8,-8,0,0][ax];oy=y+[2,2,12,-8][ax]
+            rx=max(0,ox);ry=max(0,oy);rw=min(104,ox+8)-rx;rh=min(100,oy+8)-ry
+            m.call('AxeRect',bank=3)
+            if rw<=0 or rh<=0:
+                assert m.get('RectX')==255 and m.get('RectY')==255
+            else:
+                assert (m.get('RectX'),m.get('RectY'),m.get('RectW'),m.get('RectH'))==(rx,ry,rw-1,rh-1)
+            m.phase('SelectRender',3,'Logic',1)
+            if rw<=0 or rh<=0:
+                assert m.get('ObjectType')==255
+            else:
+                assert (m.get('ObjectX'),m.get('ObjectY'))==(ox%256,oy%256)
+                assert m.get('ObjectMask')==(255<<(8-rw))&255
+            stats['axe_edge_geometry_cases']+=1
 print(json.dumps(dict(stats),indent=2));Path('functional-results.json').write_text(json.dumps(dict(stats),indent=2)+'\n')

@@ -757,8 +757,11 @@ LivePose
         adc #1
         sta GirlPose
 ObjectSelect
-        lda #0
+        lda $0282
+        and #64
         sta ObjectFlip
+        lda #255
+        sta ObjectMask
         inc MonDir
         lda MonDir
         and #3
@@ -807,7 +810,8 @@ ShowMonster
         lda ChaseDir,x
         cmp #1
         bne MonsterFacingOK
-        lda #8
+        lda ObjectFlip
+        ora #8
         sta ObjectFlip
 MonsterFacingOK
         lda MonX,x
@@ -830,16 +834,30 @@ ShowAxe
         cmp #255
         bne ShowAxeValid
         sta ObjectType
+        lda #0
+        sta ObjectY
+        sta ObjectX
         jmp ToLogic
 ShowAxeValid
+        ldx Aim
+        lda GirlX
+        clc
+        adc AxeDX,x
         sta ObjectX
         lda Aim
         cmp #1
         bne AxeFacingOK
-        lda #8
+        lda ObjectFlip
+        ora #8
         sta ObjectFlip
 AxeFacingOK
-        lda RectY
+        ldx RectW
+        lda AxeMask,x
+        sta ObjectMask
+        ldx Aim
+        lda GirlY
+        clc
+        adc AxeDY,x
         sta ObjectY
         lda Aim
         cmp #2
@@ -889,4 +907,6 @@ FaceTable
         byte 255,255,255,255,0,0,0,0,8,8,8,8,255,255,255,255
 AimTable
         byte 255,2,3,255,0,0,0,0,1,1,1,1,255,2,3,255
+AxeMask
+        byte 128,192,224,240,248,252,254,255
 GameBankEnd

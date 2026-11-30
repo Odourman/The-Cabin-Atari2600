@@ -103,3 +103,6 @@ TipUpper = $E7
 TipLower = $EB
 
 ObjectFlip = $EE
+
+; P7 render-only mask; RowCount was obsolete in F4's wall-index kernel.
+ObjectMask = $BE

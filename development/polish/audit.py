@@ -56,7 +56,7 @@ def raster(m):
     for i in range(2):m.set('RowIdx',m.get('Base',i),i)
     m.call('PrepFirst',bank=0)
     for i in range(2):m.set('RowIdx',m.get('RowIdx',i)+1,i)
-    m.set('RowCount',0)
+    m.set('ObjectMask',255)
     for k,a in [('GirlPtr',S[0]['Sprite0']-m.get('GirlY')),('MonsterPtr',S[0]['Sprite5']-m.get('ObjectY'))]:
         m.set(k,a&255);m.set(k,a>>8,1)
     doors=m.get('DoorOpen')+2*m.get('DoorOpen',1);m.set('WallIndex',doors*16)
@@ -82,7 +82,8 @@ def raster(m):
         else:
             w=doors*16+lines//8
             wl=rom[0][S[0]['WallLeft']-0xf000+w];wr=rom[0][S[0]['WallRight']-0xf000+w]
-            assert [x[1] for x in writes]==[240,wl,0,0,0,wr],(lines,writes)
+            mid=rom[0][S[0]['WallRightMid']-0xf000+w]
+            assert [x[1] for x in writes]==[240,wl,0,0,mid,wr],(lines,writes)
             assert colors==[0x24]
         assert [x[0] for x in writes]==[13,14,15,13,14,15],(lines,writes)
         for (_,_,t),(lo,hi) in zip(writes,[(3,21),(5,28),(5,37),(30,48),(40,53),(49,64)]):
@@ -160,4 +161,5 @@ for seed in range(64):
         stats['capture_frames']+=m.get('Captured')!=0
         stats['logic_frames']+=1
 Path('worst-witnesses.json').write_text(json.dumps(witnesses,indent=2)+'\n')
+assert not stats['kernel_over76'],stats
 print(json.dumps(dict(stats),indent=2));Path('audit-results.json').write_text(json.dumps(dict(stats),indent=2)+'\n')

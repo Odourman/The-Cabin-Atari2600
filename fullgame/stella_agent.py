@@ -27,9 +27,9 @@ waypoints=[(12,20),(84,20),(84,68),(12,68),(48,44)]
 subprocess.run(['xdotool','windowfocus',win],check=False)
 # Ordinary input only. Capture diagnostic uses natural movement to window root.
 start=time.monotonic();last_n=-1;dead_at=None;reset_until=0;release_until=0
-last_capture=False;escaped=0;capture_seen=0;rounds=0;last_dead=0;last_reset=-100
+last_capture=False;escaped=0;capture_seen=0;rounds=0;last_dead=0;last_reset=-100;difficulty_stage=-1
 with open(out,'w',newline='') as f:
-    w=csv.writer(f);w.writerow(['sec','frame','scanlines','keys','mode','x','y','hp0','hp1','captured','dead','cuts','growth','mins','secs','edges','prevfire'])
+    w=csv.writer(f);w.writerow(['sec','frame','scanlines','keys','mode','x','y','hp0','hp1','captured','dead','cuts','growth','mins','secs','edges','prevfire','difficulty'])
     try:
         while time.monotonic()-start<float(os.getenv('CABIN_SECONDS','480')):
             st=last()
@@ -39,6 +39,9 @@ with open(out,'w',newline='') as f:
             last_n=n;t=time.monotonic()-start
             x,y=v(r,'GirlX'),v(r,'GirlY');hp=[v(r,'HP',i) for i in range(2)]
             dead=v(r,'Dead');capt=v(r,'Captured');aim=v(r,'Aim')
+            ds=int(t>=float(os.getenv('CABIN_SECONDS','480'))/2)
+            if ds!=difficulty_stage:
+                apply(set());subprocess.run(['xdotool','key','F5' if ds else 'F6'],check=True);difficulty_stage=ds
             tick=v(r,'Tick');age=60*v(r,'MinBin')+v(r,'SecBin')
             # First attempt natural capture, then cycle personalities in 75-second blocks.
             mode='capture' if t<45 and not escaped else ['ambush','defensive','aggressive','careful','skilled'][int(max(0,t-45)//75)%5]
@@ -108,6 +111,6 @@ with open(out,'w',newline='') as f:
                             best=score;new=set(k)
                             if canhit or cancut or (mons and mode!='defensive'):new.add('space')
                     if best==-1e9:new={'space'}
-            apply(new);w.writerow([round(t,3),n,sc,'+'.join(sorted(new)),mode,x,y,*hp,capt,dead,v(r,'Cuts'),v(r,'Growth'),v(r,'MinBin'),v(r,'SecBin'),v(r,'Edges'),v(r,'PrevFire')]);f.flush()
+            apply(new);w.writerow([round(t,3),n,sc,'+'.join(sorted(new)),mode,x,y,*hp,capt,dead,v(r,'Cuts'),v(r,'Growth'),v(r,'MinBin'),v(r,'SecBin'),v(r,'Edges'),v(r,'PrevFire'),(v(r,'ObjectFlip')>>6)&1]);f.flush()
             time.sleep(.007)
     finally:apply(set())
