@@ -46,7 +46,9 @@ RectXValid
         sta RectHi
         lda RectY
         cmp #100
-        bcs RectMiss
+        bcc RectLong49
+        jmp RectMiss
+RectLong49
         lsr
         lsr
         lsr
@@ -144,7 +146,9 @@ RectNextOwner
         cpy RectBottom
         beq RectMiss
         iny
-        bne RectRow
+        beq RectLong147
+        jmp RectRow
+RectLong147
 RectMiss
         clc
         jmp ToGameReturn
