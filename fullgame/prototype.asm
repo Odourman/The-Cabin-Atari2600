@@ -112,5 +112,13 @@ ToBottom
         else
         jmp $F000
         endif
+        org $FFE8
+ToSelect
+        lda $FFF9
+        if BANK = 3
+        jmp SelectRender
+        else
+        jmp $F000
+        endif
         org $FFFA
         word ToReset,ToReset,ToReset

@@ -31,7 +31,7 @@ Frame
         sta $00
         lda #43
         sta $0296
-        jmp ToLogic
+        jmp ToSelect
 AfterLogic
         lda Base
         sta RowIdx
@@ -56,19 +56,13 @@ AfterLogic
         sta $0B
         lda #$1E
         sta $06
-        lda #0
+        lda ObjectFlip
         sta $0C
         ldx ObjectType
         cpx #8
         bcc MonsterInk
         cpx #255
         beq MonsterInk
-        lda Aim
-        cmp #1
-        bne AxeInk
-        lda #8
-        sta $0C
-AxeInk
         lda #$0C
         bne ObjectInk
 MonsterInk
@@ -359,22 +353,24 @@ StoreA1
         ora Mask3,x
         sta N0+3
         sta $02
-        lda #$24
-        sta $08
-        lda #$F0
-        sta $0D
-        ldx WallIndex
-        lda WallLeft,x
-        sta $0E
-        lda (GirlPtr),y
-        sta $1B
         lda #0
-        sta $0F
         sta $0D
-        nop
+        lda WallIndex
+        and #15
+        tax
+        lda TipRows,x
+        tax
+        lda $00,x
         sta $0E
-        nop
-        lda WallRight,x
+        lda #$C6
+        sta $08
+        lda $01,x
+        sta $0F
+        lda $02,x
+        sta $0D
+        lda $03,x
+        sta $0E
+        lda #0
         sta $0F
         iny
         inc RowIdx
@@ -563,22 +559,24 @@ StoreB1
         ora Mask3,x
         sta M0+3
         sta $02
-        lda #$24
-        sta $08
-        lda #$F0
-        sta $0D
-        ldx WallIndex
-        lda WallLeft,x
-        sta $0E
-        lda (GirlPtr),y
-        sta $1B
         lda #0
-        sta $0F
         sta $0D
-        nop
+        lda WallIndex
+        and #15
+        tax
+        lda TipRows,x
+        tax
+        lda $00,x
         sta $0E
-        nop
-        lda WallRight,x
+        lda #$C6
+        sta $08
+        lda $01,x
+        sta $0F
+        lda $02,x
+        sta $0D
+        lda $03,x
+        sta $0E
+        lda #0
         sta $0F
         iny
         inc RowIdx
@@ -650,22 +648,24 @@ LastFour
         sta $0F
         iny
         sta $02
-        lda #$24
-        sta $08
-        lda #$F0
-        sta $0D
-        ldx WallIndex
-        lda WallLeft,x
-        sta $0E
-        lda (GirlPtr),y
-        sta $1B
         lda #0
-        sta $0F
         sta $0D
-        nop
+        lda WallIndex
+        and #15
+        tax
+        lda TipLast
+        tax
+        lda $00,x
         sta $0E
-        nop
-        lda WallRight,x
+        lda #$C6
+        sta $08
+        lda $01,x
+        sta $0F
+        lda $02,x
+        sta $0D
+        lda $03,x
+        sta $0E
+        lda #0
         sta $0F
         iny
         sta $02
@@ -719,22 +719,22 @@ Sprite4
         byte 0,0,0,0,0,0,0,112,255,254,108,0
         ds 88,0
 Sprite5
-        byte 60,126,219,255,126,60,126,90,90,102,66,195
+        byte 60,60,126,126,219,219,126,126,36,90,102,66
         ds 88,0
 Sprite6
-        byte 60,126,255,219,255,126,126,90,90,102,66,195
+        byte 126,126,219,219,255,255,126,126,90,36,195,102
         ds 88,0
 Sprite7
-        byte 126,255,219,255,255,126,255,90,90,102,66,195
+        byte 126,126,255,255,219,219,255,255,102,90,195,66
         ds 88,0
 Sprite8
-        byte 6,15,15,255,255,15,15,6
+        byte 7,7,255,255,255,255,7,7
         ds 92,0
 Sprite9
-        byte 24,24,24,24,24,126,255,126
+        byte 24,24,24,24,126,126,255,255
         ds 92,0
 Sprite10
-        byte 126,255,126,24,24,24,24,24
+        byte 255,255,126,126,24,24,24,24
         ds 92,0
 Sprite11
         ds 100,0

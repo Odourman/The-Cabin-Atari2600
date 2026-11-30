@@ -1,0 +1,42 @@
+name: Cabin polish actual Stella
+on:
+  push:
+    branches: [feature/f4-final-polish-20261130]
+    paths: ['fullgame/**', '.github/workflows/polish-stella.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stella:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build toolchain
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg pulseaudio pulseaudio-utils
+      - name: Actual ROM
+        run: |
+          mkdir -p stella-evidence
+          sh fullgame/build.sh
+          sha256sum fullgame/build/TheCabin_NTSC_F6.bin | tee stella-evidence/rom-sha256.txt
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/bank3.sym fullgame/catalog.json stella-evidence/
+      - name: Source-built Stella with read-only TIA telemetry
+        run: |
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > stella-evidence/readonly.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > stella-evidence/build-stella.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+      - name: Real joystick video and raster trace
+        run: CABIN_SECONDS=480 xvfb-run -a -s "-screen 0 960x720x24" bash fullgame/stella_run.sh
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p stella-evidence
+          (cd stella-evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: polish-stella
+          path: stella-evidence/

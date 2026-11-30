@@ -94,3 +94,12 @@ RectHi = HiX
 RectTop = LoY
 RectBottom = HiY
 
+
+; Render-only aliases. TopBand after HUD until ToGame; no persistent state.
+TipRows = $A2
+TipLast = $9B
+TipZero = $9C
+TipUpper = $E7
+TipLower = $EB
+
+ObjectFlip = $EE

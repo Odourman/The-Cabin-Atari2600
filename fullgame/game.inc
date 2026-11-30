@@ -8,7 +8,7 @@ Game
         bne GameReady
 StartGame
         jsr InitGame
-        jmp SelectRender
+        jmp WaitOver
 GameReady
         lda Dead
         beq GameLive
@@ -17,7 +17,7 @@ GameReady
         inc Dead
 DeadHold
         inc FrameCnt
-        jmp SelectRender
+        jmp WaitOver
 GameLive
         inc Tick
         jsr ClockTick
@@ -41,7 +41,7 @@ GameSwing
         bne GameEnd
         jsr Fire
 GameEnd
-        jmp SelectRender
+        jmp WaitOver
 InitGame
         lda Rand
         pha
@@ -121,7 +121,6 @@ MoveGirl
         lsr
         lsr
         tax
-        stx Input
         lda AimTable,x
         bmi NoNewAim
         sta Aim
@@ -220,7 +219,7 @@ MonsterAlive
         beq Chase
         dec Stun,x
         lda Stun,x
-        cmp #5
+        cmp #3
         bcs Long211
         jmp MonsterDone
 Long211
@@ -301,6 +300,8 @@ MonsterDone
         rts
 MonsterBlocked
         ldx Actor
+        lda Stun,x
+        bne MonsterDone
         lda ChaseDir,x
         cmp #2
         bcs BlockH
@@ -462,16 +463,20 @@ Attack
         lda #0
         jsr PlaySfx
         jsr AxeRect
+        lda RectX
+        cmp #255
+        bne AxeHasArea
+        jmp AttackNoMonster
+AxeHasArea
         ldx #1
 AttackMonster
         lda HP,x
         beq AttackNext
         lda RectX
         clc
-        adc #8
+        adc RectW
         cmp MonsterX,x
         bcc AttackNext
-        beq AttackNext
         lda MonsterX,x
         clc
         adc #8
@@ -480,10 +485,9 @@ AttackMonster
         beq AttackNext
         lda RectY
         clc
-        adc #8
+        adc RectH
         cmp MonsterY,x
         bcc AttackNext
-        beq AttackNext
         lda MonsterY,x
         clc
         adc #12
@@ -507,6 +511,7 @@ AttackKill
 AttackNext
         dex
         bpl AttackMonster
+AttackNoMonster
         lda Captured
         beq AttackVine
         inc Edges
@@ -531,6 +536,9 @@ Escape
         jsr PlaySfx
         rts
 AttackVine
+        lda RectX
+        cmp #255
+        beq FireDone
         jsr ToRect
         bcc FireDone
         lda #1
@@ -546,25 +554,67 @@ FireDone
 ; 8x8 outside the body. Clip at floor edges, never wrap into far side.
 AxeRect
         ldx Aim
+        lda #7
+        sta RectW
+        sta RectH
         lda GirlX
         clc
         adc AxeDX,x
         cmp #248
-        bcc AxeXOK
+        bcc AxeXPositive
+        ; Negative x from leftward swing: reduce width instead of shifting hitbox.
+        clc
+        adc #8
+        beq AxeEmpty
+        sec
+        sbc #1
+        sta RectW
         lda #0
+        beq AxeXOK
+AxeXPositive
+        cmp #104
+        bcs AxeEmpty
+        cmp #97
+        bcc AxeXOK
+        pha
+        eor #255
+        clc
+        adc #104
+        sta RectW
+        pla
 AxeXOK
         sta RectX
         lda GirlY
         clc
         adc AxeDY,x
         cmp #248
-        bcc AxeYOK
+        bcc AxeYPositive
+        clc
+        adc #8
+        beq AxeEmpty
+        sec
+        sbc #1
+        sta RectH
         lda #0
+        beq AxeYOK
+AxeYPositive
+        cmp #100
+        bcs AxeEmpty
+        cmp #93
+        bcc AxeYOK
+        pha
+        eor #255
+        clc
+        adc #100
+        sta RectH
+        pla
 AxeYOK
         sta RectY
-        lda #7
-        sta RectW
-        sta RectH
+        rts
+AxeEmpty
+        lda #255
+        sta RectX
+        sta RectY
         rts
 SetDoorWait
         jsr NextRand
@@ -707,6 +757,8 @@ LivePose
         adc #1
         sta GirlPose
 ObjectSelect
+        lda #0
+        sta ObjectFlip
         inc MonDir
         lda MonDir
         and #3
@@ -738,12 +790,26 @@ TryAxe
         lda #0
         sta ObjectY
         sta ObjectX
-        jmp WaitOver
+        jmp ToLogic
 ShowMonster
         lda MonsterX,x
         sta ObjectX
         lda MonsterY,x
+        and #$FE
         sta ObjectY
+        lda Tick
+        and #8
+        lsr
+        lsr
+        lsr
+        ora ObjectY
+        sta ObjectY
+        lda ChaseDir,x
+        cmp #1
+        bne MonsterFacingOK
+        lda #8
+        sta ObjectFlip
+MonsterFacingOK
         lda MonX,x
         cmp #3
         bcc WeakMonster
@@ -757,11 +823,22 @@ MediumMonster
         lda #6
 SetObject
         sta ObjectType
-        jmp WaitOver
+        jmp ToLogic
 ShowAxe
         jsr AxeRect
         lda RectX
+        cmp #255
+        bne ShowAxeValid
+        sta ObjectType
+        jmp ToLogic
+ShowAxeValid
         sta ObjectX
+        lda Aim
+        cmp #1
+        bne AxeFacingOK
+        lda #8
+        sta ObjectFlip
+AxeFacingOK
         lda RectY
         sta ObjectY
         lda Aim

@@ -30,6 +30,11 @@ LogicDone
 ; Bank-3 rectangle service; half-open 8x12 or attack rectangle, coordinates
 ; relative to floor x28 and y0. Scan up to three rows, both actual prefix spans.
 RectService
+        lda Length
+        ora Length+1
+        bne RectNonempty
+        jmp RectMiss
+RectNonempty
         lda RectX
         cmp #104
         bcc RectXValid
@@ -118,17 +123,7 @@ RectQX
         adc Base,x
         cmp Limit,x
         bne RectFound
-        ldy Limit,x
-        lda Starts,y
-        bmi RectTipLeft
-        ldy Partial,x
-        lda SpanHi,y
-        bne RectTipCheck
-        beq RectTipCheck
-RectTipLeft
-        ldy Partial,x
-        lda SpanLo,y
-RectTipCheck
+        lda TipCol,x
         cmp RectLo
         bcc RectFound
         cmp RectHi
