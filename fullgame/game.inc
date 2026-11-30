@@ -198,9 +198,13 @@ MonsterStep
         lda Tick
         and #31
         cmp Actor
-        bne MonsterDone
+        beq Long201
+        jmp MonsterDone
+Long201
         dec DoorTimer,x
-        bne MonsterDone
+        beq Long203
+        jmp MonsterDone
+Long203
         jmp EnterMonster
 MonsterAlive
         lda Stun,x
@@ -208,7 +212,9 @@ MonsterAlive
         dec Stun,x
         lda Stun,x
         cmp #5
-        bcc MonsterDone
+        bcs Long211
+        jmp MonsterDone
+Long211
         ldy Knock,x
         jmp MonsterAdvance
 Chase
@@ -419,13 +425,19 @@ DoorNext
         rts
 Fire
         lda $0C
-        bmi FireReleased
+        bpl Long422
+        jmp FireReleased
+Long422
         lda PrevFire
         beq Attack
         lda Captured
-        bne FireDone
+        beq Long426
+        jmp FireDone
+Long426
         lda Cool
-        bne FireDone
+        beq Long428
+        jmp FireDone
+Long428
 Attack
         lda #1
         sta PrevFire
