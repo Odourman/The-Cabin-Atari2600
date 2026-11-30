@@ -1,0 +1,30 @@
+name: Cabin fullgame R3 directed bitmap
+on:
+  push:
+    branches: [feature/full-game-development-20261130]
+    paths: ['development/fullgame/cut-r3/**', '.github/workflows/cabin-fullgame-cut-r3.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        grouped: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y dasm
+      - run: python3 -m pip install py65==1.2.0
+      - name: Assemble and execute actual instructions
+        working-directory: development/fullgame/cut-r3
+        run: |
+          python3 cut_test.py generate ${{ matrix.grouped }}
+          dasm cut.asm -f3 -DGROUPED=${{ matrix.grouped }} -ocut.bin -lcut.lst -scut.sym
+          python3 cut_test.py test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cabin-fullgame-cut-r3-grouped-${{ matrix.grouped }}
+          path: development/fullgame/cut-r3/
