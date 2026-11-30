@@ -1,0 +1,47 @@
+name: Cabin P8 native-pacing Stella arcade test
+on:
+  push:
+    branches: [feature/f4-final-polish-20261130]
+    paths: ['development/final-evidence/**', '.github/workflows/polish-nativepace.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stella:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build toolchain
+        run: bash development/polish/install-tools.sh g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg pulseaudio pulseaudio-utils
+      - name: Actual ROM
+        run: |
+          mkdir -p stella-evidence
+          sh fullgame/build.sh
+          sha256sum fullgame/build/TheCabin_NTSC_F6.bin | tee stella-evidence/rom-sha256.txt
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/bank3.sym fullgame/catalog.json stella-evidence/
+      - name: Source-built Stella with read-only TIA telemetry
+        run: |
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > stella-evidence/readonly.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > stella-evidence/build-stella.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+      - name: Real joystick video and raster trace
+        run: |
+          echo 'a9e81acbc830a05ee2fdc388612793187cb4395d578d1cdec5c1adb674c223ec  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c -
+          cp development/final-evidence/native_agent.py fullgame/stella_agent.py
+          sed -i 's/export THECABIN_REALTIME=1/unset THECABIN_REALTIME/; s/-vsync 0 -speed 100/-vsync 0 -threads 0 -speed 100/; s/-bs F6 /-bs F6 -ld B /' fullgame/stella_run.sh
+          "$STELLA" -help > stella-evidence/stella-help.txt 2>&1 || true
+          CABIN_SECONDS=540 xvfb-run -a -s "-screen 0 960x720x24" bash fullgame/stella_run.sh
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p stella-evidence
+          (cd stella-evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p8-nativepace
+          path: stella-evidence/

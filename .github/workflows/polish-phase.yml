@@ -1,0 +1,28 @@
+name: Cabin P8 full CPU phase and late-state fixtures
+on:
+  push:
+    branches: [feature/f4-final-polish-20261130]
+    paths: ['development/final-evidence/phase.py', '.github/workflows/polish-phase.yml']
+permissions:
+  contents: read
+jobs:
+  phase:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash development/polish/install-tools.sh curl
+      - run: python3 -m pip install py65==1.2.0
+      - name: Exact candidate phase timing
+        run: |
+          set -o pipefail
+          sh fullgame/build.sh
+          echo 'a9e81acbc830a05ee2fdc388612793187cb4395d578d1cdec5c1adb674c223ec  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c -
+          python3 development/final-evidence/phase.py | tee phase.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p8-phase
+          path: |
+            phase.log
+            phase-results.json
