@@ -31,6 +31,34 @@ CutCheck
         bne CutOccupied
         rts
 CutOccupied
+        ; If the cut hits the root and the other chain is empty, clear the
+        ; entire shared occupancy directly. No length-dependent walk needed.
+        cpx #0
+        bne FastRootBottom
+        ldy #1
+        bne FastRootCheck
+FastRootBottom
+        cpx #183
+        bne GeneralCut
+        ldy #0
+FastRootCheck
+        lda TipId,y
+        cmp #$FF
+        bne GeneralCut
+        tya
+        eor #1
+        tay
+        ldx TipId,y
+        lda #$FF
+        sta PrevCut
+        lda #0
+        ldy #26
+FastRootErase
+        sta VineMap,y
+        dey
+        bpl FastRootErase
+        jmp FinishTip
+GeneralCut
         jsr ScanNeighbors
         ldx Target
         cpx TipId
@@ -433,7 +461,18 @@ SingleDown
         sta VineMap,y
 AdvanceDown
         stx Current
+        ; Regular rows are exactly twenty consecutive IDs apart.
+        cpx #2
+        bcc SlowDown
+        cpx #162
+        bcs SlowDown
+        txa
+        adc #20          ; carry clear from CPX #162
+        tax
+        jmp CheckDown
+SlowDown
         jsr NeighborDown
+CheckDown
         ldy CellByte,x
         lda VineMap,y
         and CellMask,x
@@ -467,7 +506,17 @@ SingleUp
         sta VineMap,y
 AdvanceUp
         stx Current
+        cpx #22
+        bcc SlowUp
+        cpx #182
+        bcs SlowUp
+        txa
+        sbc #19          ; carry clear from CPX #182: subtract 20
+        tax
+        jmp CheckUp
+SlowUp
         jsr NeighborUp
+CheckUp
         ldy CellByte,x
         lda VineMap,y
         and CellMask,x
