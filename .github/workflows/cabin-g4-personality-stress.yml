@@ -1,0 +1,75 @@
+name: Cabin G4 personality video stress
+on:
+  pull_request:
+    branches: [feature/full-game-reconstruction-and-completion]
+    paths: ['game/ci/stress_agent.py', '.github/workflows/cabin-g4-personality-stress.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-stella:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install build and emulator dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq git g++ make pkg-config dasm xvfb xauth xdotool imagemagick ffmpeg libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev pulseaudio
+          python3 -m pip install Pillow==12.3.0
+      - name: Native actual game ROM
+        run: |
+          mkdir -p stella-evidence
+          (cd game && sh build.sh) 2>&1 | tee stella-evidence/build.log
+          test "$(wc -c < game/build/TheCabin_NTSC_F6.bin)" -eq 16384
+          sha256sum game/build/TheCabin_NTSC_F6.bin | tee stella-evidence/rom-sha256.txt
+          git rev-parse HEAD > stella-evidence/commit.txt
+          git diff --exit-code bb943d8f07b049b8313a1c7b8d487f496d028d39 -- game/src game/assets game/build.sh
+      - name: Official Stella pinned source with read-only frame logging
+        run: |
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > stella-evidence/readonly.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 5) > stella-evidence/stella-build.log 2>&1
+          test -x "$RUNNER_TEMP/stella/stella"
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+      - name: Actual X11 controller and TIA trace
+        run: |
+          cp game/ci/stress_agent.py game/ci/stella_agent.py
+          sed -i 's/export CABIN_SECONDS=300/export CABIN_SECONDS=600/' game/ci/stella_run.sh
+          xvfb-run -a -s "-screen 0 960x720x24" bash game/ci/stella_run.sh
+      - name: Summarize ten profiles (sampled telemetry, not full frame oracle)
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import csv,json,collections,pathlib
+          p=pathlib.Path('stella-evidence/input.csv')
+          if not p.exists(): raise SystemExit('No gameplay input telemetry')
+          groups=collections.defaultdict(list)
+          for r in csv.DictReader(p.open()):groups[r['profile']].append(r)
+          report={}
+          for name, rows in groups.items():
+              report[name]={'samples':len(rows),'start_s':float(rows[0]['seconds']),'end_s':float(rows[-1]['seconds']),'distinct_player_positions':len({(r['player_x'],r['player_y']) for r in rows}),'sampled_death_transitions':sum(a['dead']=='0' and b['dead']!='0' for a,b in zip(rows,rows[1:])),'sampled_capture_transitions':sum(a['captured']=='0' and b['captured']!='0' for a,b in zip(rows,rows[1:])),'sampled_scanline_counts':dict(collections.Counter(r['scanlines'] for r in rows)),'samples_two_monsters':sum(int(r['hp0'])>0 and int(r['hp1'])>0 for r in rows)}
+          pathlib.Path('stella-evidence/profiles.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          if len(report)!=10:raise SystemExit('Incomplete profile coverage')
+          PY
+          test -s stella-evidence/gameplay.mp4
+          test -s stella-evidence/video-info.json
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p stella-evidence
+          cp game/build/TheCabin_NTSC_F6.bin game/build/bank0.sym stella-evidence/ || true
+          (cd stella-evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cabin-g4-personality-video-stress
+          path: stella-evidence/
+          retention-days: 90
