@@ -61,6 +61,7 @@ def raster(m):
         m.set(k,a&255);m.set(k,a>>8,1)
     doors=m.get('DoorOpen')+2*m.get('DoorOpen',1);m.set('WallIndex',doors*16)
     m.phase('TipPrep',2,'TipPrepEnd',2)
+    m.bank=0
     tips=[q[-1] for q in [path(m,0),path(m,1)] if q]
     p=path(m,0)+path(m,1);c=MPU(memory=m,pc=S[0]['RowA']);c.y=0
     last=None;writes=[];lines=0;colors=[]
