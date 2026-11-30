@@ -108,7 +108,7 @@ def release(m):
     m.m[12]=128;m.call('Fire',bank=3)
 def applycut(m):
     return m.phase('Logic',1,'AfterLogic',0)
-for expert,sw in [(0,255),(1,191)]:
+for expert,sw in [(0,191),(1,255)]:
     for opened in [0,1]:
         for seed in range(1,256):
             m=init();m.m[0x282]=sw;m.set('Rand',seed);m.set('DoorOpen',opened)
