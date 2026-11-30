@@ -1,0 +1,41 @@
+name: Precomputed vine paths native F6
+on:
+  push:
+    branches: [feature/precomputed-vine-paths-20261130]
+    paths: ['precomputed/**', '.github/workflows/precomputed-vines.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq dasm
+      - run: python3 -m pip install py65==1.2.0
+      - name: Native duplicate build
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          for n in a b; do
+            mkdir -p "$RUNNER_TEMP/$n"
+            git archive HEAD precomputed | tar -x -C "$RUNNER_TEMP/$n"
+            (cd "$RUNNER_TEMP/$n/precomputed" && sh build.sh) 2>&1 | tee "evidence/build-$n.log"
+            cp "$RUNNER_TEMP/$n/precomputed/build/TheCabin_Precomputed_NTSC_F6.bin" "evidence/$n.bin"
+          done
+          cmp evidence/a.bin evidence/b.bin
+          sha256sum evidence/a.bin
+          cp "$RUNNER_TEMP/a/precomputed/build/"*.lst "$RUNNER_TEMP/a/precomputed/build/"*.sym "$RUNNER_TEMP/a/precomputed/catalog.json" evidence/
+          cp evidence/a.bin evidence/TheCabin_Precomputed_NTSC_F6.bin
+          grep -E '^(RenderEnd|LogicEnd|RamEnd)' evidence/*.sym
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && sha256sum * > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: precomputed-native
+          path: evidence/
