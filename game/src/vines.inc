@@ -20,6 +20,435 @@ CutBoth
         cmp #$FF
         beq CutNext
         jsr RetractStep
+CutNext
+        dex
+        bpl CutBoth
+        jmp CaptureAndMasks
+NoPendingCut
+        ldx #1
+VineLoop
+        txa
+        clc
+        adc #1
+        cmp Captured
+        beq VineNext
+        dec GrowTimer,x
+        bne VineNext
+        lda VineRun,x
+        and #$BF
+        sta VineRun,x
+        lda $0284
+        cmp #19
+        bcs VineGrowNow
+        inc GrowTimer,x
+        bne VineNext
+VineGrowNow
+        jsr TryGrow
+VineNext
+        dex
+        bpl VineLoop
+CaptureAndMasks
+        jsr CaptureCheck
+        lda Captured
+        beq GirlMaskDynamic
+        lda #$0F
+        sta GirlBlock
+        jmp GirlMaskReady
+GirlMaskDynamic
+        ; Girl: one blocked bit per joystick direction.
+        lda PlayerX
+        sta V0
+        lda PlayerY
+        sta V1
+        lda #0
+        sta Temp
+        ldx #3
+GirlMaskLoop
+        txa
+        jsr DirStrip
+        beq GirlDirFree
+        lda DirBit,x
+        ora Temp
+        sta Temp
+GirlDirFree
+        dex
+        bpl GirlMaskLoop
+GirlMaskDone
+        lda Temp
+        sta GirlBlock
+GirlMaskReady
+        ; Monsters: is the next pixel in the current move direction a vine?
+        ldx #1
+MonsterMaskLoop
+        lda #0
+        sta MonsterBlock,x
+        lda HP,x
+        beq MonsterMaskNext
+        lda MonsterX,x
+        sta V0
+        lda MonsterY,x
+        sta V1
+        lda ChaseDir,x
+        ldy Stun,x
+        beq MonsterDirReady
+        lda KnockM,x
+MonsterDirReady
+        jsr DirStrip
+        sta MonsterBlock,x
+MonsterMaskNext
+        dex
+        bpl MonsterMaskLoop
+        jmp ToB0Vines
+
+; ------------------------------------------------------------ collision strips
+DirStrip
+        ; A = direction, box at V0,V1 (8x12). Returns A=1 (Z clear) if the next pixel holds vine.
+        cmp #2
+        bcs DirVertical
+        cmp #1
+        beq DirLeft
+        lda V0
+        clc
+        adc #8
+        jmp VStrip
+DirLeft
+        lda V0
+        sec
+        sbc #1
+        jmp VStrip
+DirVertical
+        bne DirUp
+        lda V1
+        clc
+        adc #12
+        jmp HStrip
+DirUp
+        lda V1
+        sec
+        sbc #1
+        jmp HStrip
+VStrip
+        ; Column at pixel x=A, rows covering V1..V1+11.
+        tay
+        lda ColOfX,y
+        cmp #VineCols
+        bcs StripNone
+        sta Temp3
+        ldy V1
+        lda RowOfY,y
+        jsr TestColRow
+        bne StripHit
+        lda V1
+        clc
+        adc #6
+        tay
+        lda RowOfY,y
+        jsr TestColRow
+        bne StripHit
+        lda V1
+        clc
+        adc #11
+        tay
+        lda RowOfY,y
+        jsr TestColRow
+        bne StripHit
+StripNone
+        lda #0
+        rts
+StripHit
+        lda #1
+        rts
+TestColRow
+        tay
+        lda Temp3
+        jmp TestCell
+HStrip
+        ; Row at pixel y=A, columns covering V0..V0+7.
+        tay
+        lda RowOfY,y
+        cmp #10
+        bcs StripNone
+        sta Temp3
+        ldy V0
+        lda ColOfX,y
+        ldy Temp3
+        jsr TestCell
+        bne StripHit
+        lda V0
+        clc
+        adc #4
+        tay
+        lda ColOfX,y
+        ldy Temp3
+        jsr TestCell
+        bne StripHit
+        lda V0
+        clc
+        adc #7
+        tay
+        lda ColOfX,y
+        ldy Temp3
+        jsr TestCell
+        bne StripHit
+        beq StripNone
+
+; ------------------------------------------------------------ cell access
+TestCell
+        ; A = col, Y = row. Returns A != 0 (Z clear) if the cell is vine. Uses V3.
+        cmp #VineCols
+        bcs TestMiss
+        cpy #10
+        bcs TestMiss
+        sta V3
+        lda Row3,y
+        ldy V3
+        clc
+        adc ColByte,y
+        tay
+        lda VineMap,y
+        ldy V3
+        and ColMask,y
+        rts
+TestMiss
+        lda #0
+        rts
+CellAddress
+        ; A = col, Y = row -> V2 = byte index, A = mask. Uses V3.
+        sta V3
+        lda Row3,y
+        ldy V3
+        clc
+        adc ColByte,y
+        sta V2
+        lda ColMask,y
+        ldy V2
+        rts
+SetCell
+        jsr CellAddress
+        ora VineMap,y
+        sta VineMap,y
+        rts
+ClearCell
+        jsr CellAddress
+        eor #$FF
+        and VineMap,y
+        sta VineMap,y
+        rts
+
+; ------------------------------------------------------------ growth
+TryGrow
+        ; X = vine. Candidate cell in V0 (col), V1 (row), direction in Temp.
+        lda TipRow,x
+        cmp #$FF
+        bne GrowFromTip
+        lda #VineRoot
+        sta V0
+        lda RootRow,x
+        sta V1
+        lda InitDir,x
+        sta Temp
+        sta VineDir,x
+        jmp GrowPlace
+GrowFromTip
+        ; Bit 7 of VineRun flags a delayed perpendicular retry.
+        ; Only one direction candidate is checked per VBlank, so a blocked
+        ; tip cannot cause multiple expensive clearance passes in one frame.
+        lda VineRun,x
+        bmi GrowRetryDirection
+        jsr VineRand
+        ldy VineRun,x
+        cpy #2
+        bcc GrowStraight
+        cmp #192
+        bcc GrowStraight
+        ; Occasional 90-degree turn.
+        lda VineDir,x
+        cmp #2
+        bcs TurnHorizontal
+        lda Rand
+        and #1
+        ora #2
+        bne GrowDirReady
+TurnHorizontal
+        lda Rand
+        and #1
+        jmp GrowDirReady
+GrowStraight
+        lda VineDir,x
+        jmp GrowDirReady
+GrowRetryDirection
+        ; $80: first 90-degree alternative; $81: the other.
+        ; VineDir holds the last successful direction until a new cell grows.
+        lda VineDir,x
+        cmp #2
+        bcc RetryFromHorizontal
+        lda VineRun,x
+        and #1                     ; vertical -> horizontal 0/1
+        jmp GrowDirReady
+RetryFromHorizontal
+        lda VineRun,x
+        and #1
+        ora #2                     ; horizontal -> vertical 2/3
+GrowDirReady
+        sta Temp
+        tay
+        lda TipCol,x
+        clc
+        adc DCol,y
+        sta V0
+        cmp #VineCols
+        bcs GrowFail
+        lda TipRow,x
+        clc
+        adc DRow,y
+        sta V1
+        cmp GrowMin,x
+        bcc GrowFail
+        cmp GrowEnd,x
+        bcs GrowFail
+        lda V0
+        ldy V1
+        jsr TestCell
+        bne GrowFail
+        jsr Clearance
+        bne GrowFail
+GrowPlace
+        jsr CellHitsMonster
+        bne GrowFail
+        ; Clear retry state only after all cell/monster checks succeeded.
+        lda VineRun,x
+        bpl GrowPlaceNormal
+        lda #0
+        sta VineRun,x
+GrowPlaceNormal
+        lda V0
+        ldy V1
+        jsr SetCell
+        lda Temp
+        cmp VineDir,x
+        beq GrowSameDir
+        sta VineDir,x
+        lda #0
+        sta VineRun,x
+GrowSameDir
+        inc VineRun,x
+        lda V0
+        sta TipCol,x
+        lda V1
+        sta TipRow,x
+        jsr VineRand
+        and #63
+        clc
+        adc #GrowDelay
+        sta GrowTimer,x
+        rts
+GrowFail
+        ; On an obstacle, attempt each perpendicular direction on successive
+        ; growth events. If both fail, back off and reconsider without
+        ; forcing an immediate 180-degree turn or corrupting the path.
+        lda VineRun,x
+        cmp #$80
+        beq GrowFailAlternate
+        cmp #$81
+        beq GrowFailExhausted
+        lda #$80
+        bne GrowFailStage
+GrowFailAlternate
+        lda #$81
+        bne GrowFailStage
+GrowFailExhausted
+        lda #2
+GrowFailStage
+        sta VineRun,x
+        lda #6
+        sta GrowTimer,x
+        rts
+Clearance
+        ; Precomputed three-byte PF masks. V0,V1,Temp and X preserved.
+        ldy Temp
+        lda ClearStartRow,y
+        clc
+        adc V1
+        sta Temp2
+        lda ClearEndRow,y
+        clc
+        adc V1
+        sta V2
+        lda ClearMaskBase,y
+        clc
+        adc V0
+        sta V3
+ClearMaskRow
+        ldy Temp2
+        cpy #10
+        bcs ClearMaskNext
+        lda Row3,y
+        sta Temp3
+        ldy V3
+        lda ClearMask0,y
+        ldy Temp3
+        and VineMap,y
+        bne ClearBlocked
+        ldy V3
+        lda ClearMask1,y
+        ldy Temp3
+        and VineMap+1,y
+        bne ClearBlocked
+        ldy V3
+        lda ClearMask2,y
+        ldy Temp3
+        and VineMap+2,y
+        bne ClearBlocked
+ClearMaskNext
+        inc Temp2
+        lda Temp2
+        cmp V2
+        bne ClearMaskRow
+ClearFree
+        lda #0
+        rts
+ClearBlocked
+        lda #1
+        rts
+
+CellHitsMonster
+        ; Candidate cell V0,V1 against both live monster boxes. A != 0 if blocked.
+        lda V0
+        asl
+        asl
+        adc #48
+        sta Temp2
+        ldy V1
+        lda RowTopB2,y
+        sta Temp3
+        ldy #1
+CellMonsterLoop
+        lda HP,y
+        beq CellMonsterNext
+        lda MonsterX,y
+        sec
+        sbc Temp2
+        clc
+        adc #8
+        cmp #12
+        bcs CellMonsterNext
+        lda MonsterY,y
+        sec
+        sbc Temp3
+        clc
+        adc #12
+        cmp #20
+        bcs CellMonsterNext
+        lda #1
+        rts
+CellMonsterNext
+        dey
+        bpl CellMonsterLoop
+        lda #0
+        rts
+
+; ------------------------------------------------------------ cutting
+RetractStep
         ; Actual integrated R3-derived backward traversal.
         ; Split-region interim checkpoint: owner is known from hit row.
         ; The only surviving orthogonal neighbor after clearing a tip is its predecessor.
@@ -67,8 +496,17 @@ FastCutFinish
         lsr
         lsr
         sta TipRow,x
+        cmp RootRow,x
+        bne CutKeepDir
+        lda TipCol,x
+        cmp #VineRoot
+        bne CutKeepDir
+        lda InitDir,x
+        bne CutSaveDir
+CutKeepDir
         lda V2
         eor #1
+CutSaveDir
         sta VineDir,x
         lda #$40
         sta VineRun,x
