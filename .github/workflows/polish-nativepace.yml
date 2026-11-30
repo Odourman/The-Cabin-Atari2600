@@ -1,4 +1,4 @@
-name: Cabin P8 native-pacing Stella arcade test
+name: Cabin P8 corrected native-speed Stella arcade test
 on:
   push:
     branches: [feature/f4-final-polish-20261130]
@@ -32,9 +32,11 @@ jobs:
         run: |
           echo 'a9e81acbc830a05ee2fdc388612793187cb4395d578d1cdec5c1adb674c223ec  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c -
           cp development/final-evidence/native_agent.py fullgame/stella_agent.py
-          sed -i 's/export THECABIN_REALTIME=1/unset THECABIN_REALTIME/; s/-vsync 0 -speed 100/-vsync 0 -threads 0 -speed 100/; s/-bs F6 /-bs F6 -ld B /' fullgame/stella_run.sh
+          sed -i 's/export THECABIN_REALTIME=1/unset THECABIN_REALTIME/; s/-vsync 0 -speed 100/-vsync 0 -speed 1.0/; s/-bs F6 /-bs F6 -ld B /' fullgame/stella_run.sh
           "$STELLA" -help > stella-evidence/stella-help.txt 2>&1 || true
           CABIN_SECONDS=540 xvfb-run -a -s "-screen 0 960x720x24" bash fullgame/stella_run.sh
+      - name: Exact source archive
+        run: git archive --format=zip --output=stella-evidence/full-source.zip HEAD fullgame development/polish development/final-evidence .github/workflows game/ci/stella_patch.py
       - name: Manifest
         if: always()
         run: |
@@ -43,5 +45,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: p8-nativepace
+          name: p8-corrected-nativepace
           path: stella-evidence/
