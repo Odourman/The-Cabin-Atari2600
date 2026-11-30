@@ -1,6 +1,6 @@
 # THE CABIN – CURRENT MAIN STATUS (2026-11-30)
 
-**FULL_GAME_DEVELOPMENT_AUTHORIZED / PREVIOUS_CODEX_SESSION_STOPPED_OFFLINE / INFRASTRUCTURE_MODERNIZATION_IN_PROGRESS / NO NEW PRODUCT ROM.**
+**FULL_GAME_DEVELOPMENT_AUTHORIZED / PREVIOUS_CODEX_SESSION_STOPPED_OFFLINE / INFRASTRUCTURE_SMOKE_PASS_BOUNDED / NO NEW PRODUCT ROM.**
 
 User authorized full implementation on 30 November, then stopped the blocked ROM DEVELOPMENT session, then authorized MAIN infrastructure modernization. Prior ALFA-only/T2 sequential implementation gates are historical restrictions, superseded within the new full-game scope. Canon and frozen evidence remain unchanged. See [current handoff](FULL_GAME_DEVELOPMENT_20261130.md).
 
@@ -8,7 +8,8 @@ User authorized full implementation on 30 November, then stopped the blocked ROM
 - Historical 5-minute Stella CI run [43493624938](https://github.com/Odourman/The-Cabin-Atari2600/actions/runs/43493624938) completed successfully; not evidence that the full game passes. Original main has only frozen 3A/3B workflow. Later experimental workflows are branch-specific.
 - Reference F6 diagnostic commit [c2b9ef90](https://github.com/Odourman/The-Cabin-Atari2600/commit/c2b9ef9023999687a647ca9e68a3ee3c2807c194), reported ROM SHA-256 6811ced1b4f1ff140f61e6cb801117f00b3ba2a0bedb32e273330fe1d0322cc3. Scope limited to vine diagnostics: split grid, long cuts timing failures, not full-game pass. Reference for CI only, NOT prescribed full-game base.
 - T2X [99b4f8a6](https://github.com/Odourman/The-Cabin-Atari2600/commit/99b4f8a6749303f0ddfb9d5c7e96691277a4e07d) synthetic host analysis is inconclusive for actual F6 timing. ALFA-1 independent FAIL on raster, not a product baseline.
-- Next: verify native two-build + real Gopher smoke on infrastructure branch; adopt CI-first full-game candidate after branch/source inventory. MAIN product approval and independent verification remain separate.
+- Infrastructure smoke PASS (run [46375730488](https://github.com/Odourman/The-Cabin-Atari2600/actions/runs/46375730488), workflow commit `a9c6be3b4a6fa8e3f5e5442478bbd12964cd394e`): 2/2 fresh native DASM builds, 16,384 bytes each, both exact historical ROM SHA, 4x4096-byte banks, Gopher2600 v0.55.0 actual deterministic 600-frame video regression 1 success/0 fail. MAIN downloaded artifact 15355534854; ZIP CRC PASS, 26/26 manifest hashes, actual a.bin/b.bin byte identity and ROM SHA independently rechecked. Drive backup retrieved and rehashed: [evidence ZIP](https://drive.google.com/file/d/1rQ21ZmIaHN_fb3t6sopkoIsPDOS0ckC-/view), 60,692 bytes, SHA-256 `24642023e90569f686bd231a7a4b36a68aa2759ae72424842bb58d24ec012503`. Not full gameplay, raster or independent product verification.
+- Next: new ROM DEVELOPMENT chat uses CI-first connector workflow, chooses actual candidate source after branch/source inventory, and adapts infrastructure to candidate. MAIN product approval and independent verification remain separate. [Draft PR16](https://github.com/Odourman/The-Cabin-Atari2600/pull/16) is not merged; explicitly use modernized branch instructions.
 - No merge or official ROM change in infrastructure scope. CI result must be read from actual jobs and artifacts.
 
 ---
