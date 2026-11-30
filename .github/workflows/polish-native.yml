@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq dasm curl libsdl2-2.0-0 libsdl2-ttf-2.0-0 libgl1
+      - run: bash development/polish/install-tools.sh curl libsdl2-2.0-0 libsdl2-ttf-2.0-0 libgl1
       - run: python3 -m pip install py65==1.2.0
       - name: Dual clean build
         run: |
@@ -30,6 +30,7 @@ jobs:
           cp "$RUNNER_TEMP/a/fullgame/build/"*.lst "$RUNNER_TEMP/a/fullgame/build/"*.sym "$RUNNER_TEMP/a/fullgame/catalog.json" evidence/
           grep -E '^(RenderEnd|LogicEnd|PairEnd|GameBankEnd|RamEnd)' evidence/*.sym
           cp evidence/a.bin evidence/TheCabin_NTSC_F6.bin
+          git archive --format=zip --output=evidence/full-source.zip HEAD fullgame development/polish .github/workflows game/ci/stella_patch.py
       - name: Gopher actual regression
         run: |
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
@@ -41,7 +42,7 @@ jobs:
         if: always()
         run: |
           mkdir -p evidence
-          (cd evidence && sha256sum * > SHA256SUMS.txt)
+          (cd evidence && find . -maxdepth 1 -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
       - uses: actions/upload-artifact@v4
         if: always()
         with:
