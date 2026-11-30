@@ -176,7 +176,7 @@ CutEmpty
         ldx V3
         lda #$FF
         sta TipRow,x
-        lda InitDir,x
+        lda CutInitDir,x
         sta VineDir,x
         lda #0
         sta VineRun,x
