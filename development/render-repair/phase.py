@@ -106,7 +106,7 @@ Actual TIA frame results are obtained separately from Stella; no claim that
 this is a cycle-exact TIA/RIOT emulator."""
 def frame(m):
     m.bank=0;c=MPU(memory=m,pc=S[0]['Frame']);c.sp=255
-    timer=None;vb=None;vblines=0;w=0
+    timer=None;vb=None;vblines=0;w=0;visible=False;lastws=None;visstart=None
     while not(m.bank==3 and c.pc==S[3]['WaitOver']):
         if m.bank==0 and c.pc==S[0]['WaitBlank']:
             assert timer is not None
@@ -118,8 +118,18 @@ def frame(m):
             m.m[0x285]=128
         pc=c.pc;op=m[pc];addr=(m[pc+1] if op==0x85 else m[pc+1]+256*m[pc+2] if op==0x8d else None)
         c.step()
+        if addr==1:
+            if c.a==0:visible=True;visstart=c.processorCycles
+            elif visible:
+                visible=False
+                assert (c.processorCycles-visstart)//76==192,(c.processorCycles-visstart,hex(pc))
         if addr==2:
+            if visible and lastws is not None:
+                delta=c.processorCycles-lastws
+                stats['whole_visible_max_cycles']=max(stats['whole_visible_max_cycles'],delta)
+                assert delta<=76,(hex(pc),m.bank,delta,w)
             c.processorCycles+=(-c.processorCycles)%76;w+=1
+            lastws=c.processorCycles
         if addr==0x296:timer=c.processorCycles
         assert c.processorCycles<24000,(hex(pc),m.bank,c.processorCycles)
     ov=c.processorCycles-timer+4
@@ -140,6 +150,15 @@ for seed in range(16):
             with open('phase-witnesses.jsonl','a') as f:f.write(json.dumps(dict(seed=seed,frame=i,ram=before.hex(),vb=vb,ov=ov))+'\n')
         deadframes=deadframes+1 if m.get('Dead') else 0
         stats['natural_cpu_whole_phase_frames']+=1
+# All door combinations and legal Y positions, with both vines active.
+for d in range(4):
+    for y in range(89):
+        m=Mem();m.phase('Game',3,'WaitOver',3)
+        setvine(m,0,0,15);setvine(m,1,8,15)
+        m.set('DoorOpen',d&1);m.set('DoorOpen',d>>1,1)
+        m.set('GirlY',y);m.set('MonsterY',88-y)
+        frame(m)
+        stats['door_y_whole_frame_cases']+=1
 # Long compatible prefix states, maximum HUD digit division, both active monsters,
 # attack/cut/grow workloads. Deliberate fixtures, not ordinary game recordings.
 for i in range(8):

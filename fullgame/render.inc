@@ -244,12 +244,6 @@ PrepDone
         lda #2
 PrepUpperDone
         sta RootUpper
-        lda #0
-        ldx Length+1
-        beq PrepLowerDone
-        lda #2
-PrepLowerDone
-        sta RootLower
         ldx DoorOpen
         lda BladeLeft,x
         sta DoorBladeLeft
