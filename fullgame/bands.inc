@@ -133,51 +133,98 @@ TopGap
         sta $0F
         dex
         bne TopGap
+        lda #1
+        sta $0A
+        lda #$24
+        sta $08
+        lda #$C6
+        sta $07
         ldx #20
 TopWood
         sta $02
         lda WoodBG-1,x
         sta $09
-        lda #1
-        sta $0A
-        lda #$24
-        sta $08
         lda WoodPF0-1,x
         sta $0D
         lda WoodPF1-1,x
         sta $0E
         lda WoodPF2-1,x
         sta $0F
+        lda TopRoot-1,x
+        and RootUpper
+        sta $1E
         dex
+        cpx #1
         bne TopWood
-        lda #0
-        sta $0A
+        ; Final top plank line. M1 bridge remains visible through x83,
+        ; then disable it and restore the selected P1 ink before floor.
+        sta $02
         lda #$2A
         sta $09
+        lda #$C0
+        sta $0D
+        lda #$FF
+        sta $0E
+        sta $0F
+        lda RootUpper
+        sta $1E
+        bit $80
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        nop
+        lda #0
+        sta $1E
+        sta $0A
+        lda RenderInk
+        sta $07
         ldy #0
         jmp ToFloor
 BottomBand
-        ldx #20
-BottomWood
+        ; First lower plank line also clears both actor graphics.
         sta $02
         lda #0
         sta $1B
         sta $1C
-        lda WoodBG-1,x
+        lda #$24
+        sta $08
+        lda #$C0
+        sta $0D
+        lda #$FF
+        sta $0E
+        sta $0F
+        lda #$2A
         sta $09
         lda #1
         sta $0A
-        lda #$24
-        sta $08
+        lda #$C6
+        sta $07
+        lda RootLower
+        sta $1E
+        ldx #19
+BottomWood
+        sta $02
+        lda WoodBG-1,x
+        sta $09
         lda WoodPF0-1,x
         sta $0D
         lda WoodPF1-1,x
         sta $0E
         lda WoodPF2-1,x
         sta $0F
+        lda BottomRoot-1,x
+        and RootLower
+        sta $1E
         dex
         bne BottomWood
         lda #0
+        sta $1E
         sta $0A
         ldx #26
 BottomGap
@@ -246,3 +293,8 @@ WoodPF1
         byte 255,255,255,255,255,255,0,255,255,255,255,255,255,0,255,255,255,255,255,255
 WoodPF2
         byte 255,255,255,255,255,255,0,63,63,63,63,63,63,0,255,255,255,255,255,255
+
+TopRoot
+        byte 2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0
+BottomRoot
+        byte 0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2

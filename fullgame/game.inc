@@ -118,7 +118,7 @@ MoveGirl
         lsr
         lsr
         tax
-        stx Input
+        stx JoyIndex
         lda AimTable,x
         bmi NoNewAim
         sta Aim
@@ -167,7 +167,7 @@ ProbeUp
         inc RectH
 GirlProbe
         jsr ToRect
-        ldx Input
+        ldx JoyIndex
         bcc GirlVelocity
         txa
         ora #16

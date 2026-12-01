@@ -50,6 +50,11 @@ AfterLogic
         adc #28
         ldx #1
         jsr Position
+        lda #80
+        ldx #3
+        jsr Position
+        lda #$20
+        sta $05
         sta $02
         sta $2A
         lda Facing
@@ -69,6 +74,7 @@ MonsterInk
         lda ObjectTint
 ObjectInk
         sta $07
+        sta RenderInk
         ldx GirlPose
         lda SpriteLo,x
         sec
@@ -125,6 +131,18 @@ SecDivide
 SecDigits
         stx HudDigit+2
         sta HudDigit+3
+        lda #0
+        ldx Length
+        beq RootUpDone
+        lda #2
+RootUpDone
+        sta RootUpper
+        lda #0
+        ldx Length+1
+        beq RootLowDone
+        lda #2
+RootLowDone
+        sta RootLower
 WaitBlank
         lda $0285
         bpl WaitBlank
@@ -715,10 +733,10 @@ Sprite6
         ds 88,0
 Sprite7
         byte 124,254,224,192,224,254,120,58,124,56,108,198
-        ds 88,0
+        ds 100,0
 Sprite8
         byte 7,7,255,255,255,255,7,7
-        ds 92,0
+        ds 100,0
 Sprite9
         byte 24,24,24,24,126,126,255,255
         ds 92,0

@@ -113,3 +113,9 @@ MonsterDrag = $91
 VineHits = $A0
 MonsterHits = $A1
 ObjectTint = $9C
+
+; Phase overlay: joystick index during Game, P1 ink during visible bands.
+JoyIndex = $9D
+RenderInk = $9D
+RootUpper = $A2
+RootLower = $A3
