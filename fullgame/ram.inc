@@ -106,3 +106,10 @@ ObjectFlip = $EE
 
 ; P7 render-only mask; RowCount was obsolete in F4's wall-index kernel.
 ObjectMask = $BE
+
+; MAIN XII lifetime: persistent across phases; former tip/capture slots.
+VineDamage = $8A
+MonsterDrag = $91
+VineHits = $A0
+MonsterHits = $A1
+ObjectTint = $9C

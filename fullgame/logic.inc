@@ -15,15 +15,8 @@ GrowPhase
         and #1
         tax
         stx Owner
-        txa
-        clc
-        adc #1
-        cmp Captured
-        beq LogicDone
         dec Timer,x
         bne LogicDone
-        lda #0
-        sta Safe,x
         jsr Grow
 LogicDone
         jmp ToRender
@@ -126,27 +119,8 @@ RectUpperHi
         bcc RectNextRow
         ldx #0
 RectHit
-        lda SpanLo,y
-        cmp RectLo
-        bcs RectStoreQX
-        lda RectLo
-RectStoreQX
-        sta QX
-        lda QY
-        clc
-        adc Base,x
-        cmp Limit,x
-        bne RectFound
-        lda TipCol,x
-        cmp RectLo
-        bcc RectFound
-        cmp RectHi
-        bcc RectTipUse
-        bne RectFound
-RectTipUse
-        sta QX
-RectFound
-        jsr HitFound
+        stx HitOwner
+        sec
         jmp ToGameReturn
 RectNextRow
         ldy QY
@@ -191,69 +165,42 @@ GetPartial
 EmptyRow
         lda #0
         rts
-; Actual occupancy and O(1) hit index from row entry and direction.
-HitCell
-        lda QX
-        cmp #26
-        bcs Miss
-        lda QY
-        cmp #13
-        bcs Miss
-        ldx #1
-HitLoop
-        ldy QY
-        jsr GetRow
-        tay
-        beq HitNext
-        lda QX
-        cmp SpanLo,y
-        bcc HitNext
-        cmp SpanHi,y
-        bcc HitFound
-        bne HitNext
-HitFound
-        stx HitOwner
-        lda QY
-        clc
-        adc Base,x
-        tay
-        lda Starts,y
-        bmi HitLeft
-        sta Tmp
-        lda QX
-        sec
-        sbc Tmp
-        jmp HitAdd
-HitLeft
-        and #127
-        sec
-        sbc QX
-HitAdd
-        clc
-        adc Entries,y
-        sta HitIndex
-        sec
-        rts
-HitNext
-        dex
-        bpl HitLoop
-Miss
-        clc
-        rts
 Cut
         ldx HitOwner
         stx Owner
-        lda HitIndex
+        inc VineHits
+        inc VineDamage,x
+        lda Length,x
+        cmp #9
+        bcc RankHP2
+        cmp #21
+        bcc RankHP3
+        lda #4
+        bne RankHP
+RankHP2
+        lda #2
+        bne RankHP
+RankHP3
+        lda #3
+RankHP
+        cmp VineDamage,x
+        beq RankDestroy
+        bcc RankDestroy
+        lda Timer,x
+        cmp #18
+        bcs RankHitDone
+        lda #18
+        sta Timer,x
+RankHitDone
+        rts
+RankDestroy
+        lda #0
         sta Length,x
+        sta VineDamage,x
         jsr ChooseAlternate
         jsr SyncTip
         ldx Owner
-        lda #1
-        sta Safe,x
-        jsr Random
-        and #15
-        clc
-        adc #60
+        lda #90
         sta Timer,x
         inc Cuts
         rts
@@ -311,8 +258,6 @@ SyncStart
         lda Length,x
         bne SyncLive
         sta Partial,x
-        lda #255
-        sta TipCol,x
         rts
 SyncLive
         lda Base,x
@@ -355,17 +300,6 @@ SyncAccept
         sta Limit,x
         jmp SyncRow
 SyncEnd
-        ldy Limit,x
-        lda Starts,y
-        bmi SyncTipLeft
-        ldy Partial,x
-        lda SpanHi,y
-        jmp SyncTipStore
-SyncTipLeft
-        ldy Partial,x
-        lda SpanLo,y
-SyncTipStore
-        sta TipCol,x
         rts
 Grow
         ldx Owner
@@ -384,68 +318,8 @@ Grow
 GrowAvailable
         inc Length,x
         jsr SyncTip
-        ldx Owner
-        lda Limit,x
-        and #15
-        sta QY
-        ldy Limit,x
-        lda Starts,y
-        bmi GrowLeft
-        ldy Partial,x
-        lda SpanHi,y
-        jmp GrowCol
-GrowLeft
-        ldy Partial,x
-        lda SpanLo,y
-GrowCol
-        sta QX
-        asl
-        asl
-        sta NewX
-        lda QY
-        asl
-        asl
-        asl
-        sta NewY
-        ldx #1
-GrowMonCheck
-        lda HP,x
-        beq GrowMonNext
-        lda NewX
-        clc
-        adc #4
-        cmp MonsterX,x
-        bcc GrowMonNext
-        beq GrowMonNext
-        lda MonsterX,x
-        clc
-        adc #8
-        cmp NewX
-        bcc GrowMonNext
-        beq GrowMonNext
-        lda NewY
-        clc
-        adc #8
-        cmp MonsterY,x
-        bcc GrowMonNext
-        beq GrowMonNext
-        lda MonsterY,x
-        clc
-        adc #12
-        cmp NewY
-        bcc GrowMonNext
-        bne UndoJump
-GrowMonNext
-        dex
-        bpl GrowMonCheck
-        jmp CheckOther
-UndoJump
-        jmp UndoGrow
-CheckOther
         jsr CheckPair
         bcc UndoGrow
-
-GrowthOK
         inc Growth
         ldx Owner
         jsr Random
@@ -453,43 +327,8 @@ GrowthOK
         clc
         adc #48
         sta Timer,x
-        lda NewX
-        clc
-        adc #4
-        cmp GirlX
-        bcc GrowDone
-        beq GrowDone
-        lda GirlX
-        clc
-        adc #8
-        cmp NewX
-        bcc GrowDone
-        beq GrowDone
-        lda NewY
-        clc
-        adc #8
-        cmp GirlY
-        bcc GrowDone
-        beq GrowDone
-        lda GirlY
-        clc
-        adc #12
-        cmp NewY
-        bcc GrowDone
-        beq GrowDone
-        lda Captured
-        bne UndoCaptured
-        txa
-        clc
-        adc #1
-        sta Captured
-        lda #0
-        sta Edges
-GrowDone
         rts
-UndoCaptured
-        dec Growth
-        jmp UndoGrow
+
 UndoGrow
         ldx Owner
         lda OldLen

@@ -67,9 +67,6 @@ Seed
         sta GirlY
         lda #1
         sta Aim
-        lda #255
-        sta TipCol
-        sta TipCol+1
         lda #0
         sta $19
         sta $1A
@@ -129,12 +126,52 @@ NoNewAim
         bmi NoNewFace
         sta Facing
 NoNewFace
-        lda Captured
-        bne MoveDone
+        lda DXHigh,x
+        ora DXLow,x
+        ora DYHigh,x
+        ora DYLow,x
+        bne GirlMoving
+        rts
+GirlMoving
         lda GirlX
-        sta NewX
+        sta RectX
         lda GirlY
-        sta NewY
+        sta RectY
+        lda #7
+        sta RectW
+        lda #11
+        sta RectH
+        lda DXHigh,x
+        bmi ProbeLeft
+        ora DXLow,x
+        beq ProbeY
+        inc RectW
+        jmp ProbeY
+ProbeLeft
+        lda RectX
+        beq ProbeY
+        dec RectX
+        inc RectW
+ProbeY
+        lda DYHigh,x
+        bmi ProbeUp
+        ora DYLow,x
+        beq GirlProbe
+        inc RectH
+        jmp GirlProbe
+ProbeUp
+        lda RectY
+        beq GirlProbe
+        dec RectY
+        inc RectH
+GirlProbe
+        jsr ToRect
+        ldx Input
+        bcc GirlVelocity
+        txa
+        ora #16
+        tax
+GirlVelocity
         lda XFrac
         clc
         adc DXLow,x
@@ -142,9 +179,9 @@ NoNewFace
         lda GirlX
         adc DXHigh,x
         cmp #97
-        bcs NoMoveX
-        sta NewX
-NoMoveX
+        bcs GirlYVelocity
+        sta GirlX
+GirlYVelocity
         lda YFrac
         clc
         adc DYLow,x
@@ -152,52 +189,14 @@ NoMoveX
         lda GirlY
         adc DYHigh,x
         cmp #89
-        bcs NoMoveY
-        sta NewY
-NoMoveY
-        lda NewX
-        cmp GirlX
-        bne GirlProbe
-        lda NewY
-        cmp GirlY
-        beq MoveDone
-GirlProbe
-        lda NewX
-        sta RectX
-        lda NewY
-        sta RectY
-        lda #7
-        sta RectW
-        lda #11
-        sta RectH
-        jsr ToRect
-        bcc GirlAccept
-        ldx HitOwner
-        lda Safe,x
-        bne MoveDone
-        lda HitIndex
-        clc
-        adc #1
-        cmp Length,x
-        bne MoveDone
-        txa
-        clc
-        adc #1
-        sta Captured
-        lda #0
-        sta Edges
-        lda #7
-        jsr PlaySfx
-        rts
-GirlAccept
-        lda NewX
-        sta GirlX
-        lda NewY
+        bcs GirlWalk
         sta GirlY
+GirlWalk
         lda #1
         sta Walk
 MoveDone
         rts
+
 ; Door timers use 32-frame ticks: alternate monster services at tick parity.
 MonsterStep
         ldx Actor
@@ -219,7 +218,7 @@ MonsterAlive
         beq Chase
         dec Stun,x
         lda Stun,x
-        cmp #3
+        cmp #7
         bcs Long211
         jmp MonsterDone
 Long211
@@ -291,7 +290,14 @@ MonsterAdvance
         sta RectH
         jsr ToRect
         ldx Actor
-        bcs MonsterBlocked
+        bcc MonsterAccept
+        lda Stun,x
+        bne MonsterAccept
+        inc MonsterDrag,x
+        lda MonsterDrag,x
+        and #3
+        beq MonsterDone
+MonsterAccept
         lda NewX
         sta MonsterX,x
         lda NewY
@@ -445,10 +451,6 @@ Fire
 Long422
         lda PrevFire
         beq Attack
-        lda Captured
-        beq Long426
-        jmp FireDone
-Long426
         lda Cool
         beq Long428
         jmp FireDone
@@ -456,12 +458,10 @@ Long428
 Attack
         lda #1
         sta PrevFire
-        lda #16
+        lda #14
         sta Cool
         lda #6
         sta Swing
-        lda #0
-        jsr PlaySfx
         jsr AxeRect
         lda RectX
         cmp #255
@@ -494,47 +494,25 @@ AttackMonster
         cmp RectY
         bcc AttackNext
         beq AttackNext
+        inc MonsterHits
         dec HP,x
         beq AttackKill
-        lda #6
+        lda #10
         sta Stun,x
         lda Aim
         sta Knock,x
-        lda #1
+        lda #0
         jsr PlaySfx
         rts
 AttackKill
         jsr SetDoorWait
-        lda #2
+        lda #0
         jsr PlaySfx
         rts
 AttackNext
         dex
         bpl AttackMonster
 AttackNoMonster
-        lda Captured
-        beq AttackVine
-        inc Edges
-        lda Edges
-        cmp #3
-        bcc FireDone
-        ldx Captured
-        dex
-        stx HitOwner
-        lda Length,x
-        beq Escape
-        sec
-        sbc #1
-        sta HitIndex
-        lda #1
-        sta SkipGrow
-Escape
-        lda #0
-        sta Captured
-        sta Edges
-        lda #6
-        jsr PlaySfx
-        rts
 AttackVine
         lda RectX
         cmp #255
@@ -543,9 +521,10 @@ AttackVine
         bcc FireDone
         lda #1
         sta SkipGrow
-        lda #6
+        lda #0
         jsr PlaySfx
         rts
+
 FireReleased
         lda #0
         sta PrevFire
@@ -760,6 +739,8 @@ ObjectSelect
         lda $0282
         and #64
         sta ObjectFlip
+        lda #$66
+        sta ObjectTint
         lda #255
         sta ObjectMask
         inc MonDir
@@ -798,14 +779,6 @@ ShowMonster
         lda MonsterX,x
         sta ObjectX
         lda MonsterY,x
-        and #$FE
-        sta ObjectY
-        lda Tick
-        and #8
-        lsr
-        lsr
-        lsr
-        ora ObjectY
         sta ObjectY
         lda ChaseDir,x
         cmp #1
@@ -814,17 +787,20 @@ ShowMonster
         ora #8
         sta ObjectFlip
 MonsterFacingOK
-        lda MonX,x
-        cmp #3
-        bcc WeakMonster
-        beq MediumMonster
-        lda #7
+        ldy MonX,x
+        lda MonsterTints,y
+        sta ObjectTint
+        lda Tick
+        and #8
+        lsr
+        lsr
+        lsr
+        clc
+        adc #5
         bne SetObject
-WeakMonster
-        lda #5
-        bne SetObject
-MediumMonster
-        lda #6
+MonsterTints
+        byte $66,$66,$66,$68,$6A,$6A
+
 SetObject
         sta ObjectType
         jmp ToLogic
@@ -896,13 +872,13 @@ SfxFreq
 SfxLen
         byte 4,6,12,18,4,48,6,10
 DXLow
-        byte 0,0,0,0,0,181,181,0,0,75,75,0,0,0,0,0
+        byte 0,0,0,0,0,181,181,0,0,75,75,0,0,0,0,0,0,0,0,0,102,72,72,102,154,184,184,154,0,0,0,0
 DXHigh
-        byte 0,0,0,0,1,0,0,1,255,255,255,255,0,0,0,0
+        byte 0,0,0,0,1,0,0,1,255,255,255,255,0,0,0,0,0,0,0,0,0,0,0,0,255,255,255,255,0,0,0,0
 DYLow
-        byte 0,0,0,0,0,181,75,0,0,181,75,0,0,0,0,0
+        byte 0,0,0,0,0,181,75,0,0,181,75,0,0,0,0,0,0,102,154,0,0,72,184,0,0,72,184,0,0,102,154,0
 DYHigh
-        byte 0,1,255,0,0,0,255,0,0,0,255,0,0,1,255,0
+        byte 0,1,255,0,0,0,255,0,0,0,255,0,0,1,255,0,0,0,255,0,0,0,255,0,0,0,255,0,0,0,255,0
 FaceTable
         byte 255,255,255,255,0,0,0,0,8,8,8,8,255,255,255,255
 AimTable

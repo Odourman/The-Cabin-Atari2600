@@ -124,98 +124,7 @@ HudRow4
         sta $0F
         dey
         bne HudRow4
-; Tip raster masks preserve logical footprint, same color, both every frame.
-TipPrep
-        sta $02
-        lda #0
-        sta $0D
-        sta $0E
-        sta $0F
-        sta TipZero
-        sta TipZero+1
-        sta TipZero+2
-        sta TipZero+3
-        lda #TipZero
-        sta TipLast
-        sta $02
-        lda #TipZero
-        sta TipRows
-        sta TipRows+1
-        sta TipRows+2
-        sta TipRows+3
-        sta TipRows+4
-        sta TipRows+5
-        sta TipRows+6
-        sta TipRows+7
-        sta TipRows+8
-        sta TipRows+9
-        sta TipRows+10
-        sta TipRows+11
-        sta $02
-        ldx TipCol
-        cpx #26
-        bcs TipPrepUpperDone
-        lda TipMask0,x
-        sta TipUpper
-        lda TipMask1,x
-        sta TipUpper+1
-        lda TipMask2,x
-        sta TipUpper+2
-        lda TipMask3,x
-        sta TipUpper+3
-        lda Limit
-        and #15
-        tax
-        lda #TipUpper
-        sta TipRows,x
-TipPrepUpperDone
-        sta $02
-        ldx TipCol+1
-        cpx #26
-        bcs TipPrepLowerDone
-        lda TipMask0,x
-        sta TipLower
-        lda TipMask1,x
-        sta TipLower+1
-        lda TipMask2,x
-        sta TipLower+2
-        lda TipMask3,x
-        sta TipLower+3
-TipPrepLowerDone
-        sta $02
-        lda TipCol+1
-        cmp #26
-        bcs TipPrepEnd
-        lda Limit+1
-        and #15
-        cmp #12
-        bne TipPrepLowerInner
-        lda #TipLower
-        sta TipLast
-        jmp TipPrepEnd
-TipPrepLowerInner
-        tax
-        lda TipRows,x
-        cmp #TipUpper
-        beq TipPrepUnion
-        lda #TipLower
-        sta TipRows,x
-        jmp TipPrepEnd
-TipPrepUnion
-        lda TipUpper
-        ora TipLower
-        sta TipUpper
-        lda TipUpper+1
-        ora TipLower+1
-        sta TipUpper+1
-        lda TipUpper+2
-        ora TipLower+2
-        sta TipUpper+2
-        lda TipUpper+3
-        ora TipLower+3
-        sta TipUpper+3
-TipPrepEnd
-        ldx #5
+        ldx #10
 TopGap
         sta $02
         lda #0
@@ -328,12 +237,3 @@ HR4
 HS4
         byte 14,14,14,14,2,14,14,2,14,14
 BandEnd
-
-TipMask0
-        byte 16,8,4,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-TipMask1
-        byte 0,0,0,0,0,1,2,4,8,16,32,64,128,0,0,0,0,0,0,0,0,0,0,0,0,0
-TipMask2
-        byte 0,0,0,0,0,0,0,0,0,0,0,0,0,16,32,64,128,0,0,0,0,0,0,0,0,0
-TipMask3
-        byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,128,64,32,16,8,4,2,1,0
