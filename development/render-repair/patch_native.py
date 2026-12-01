@@ -10,7 +10,7 @@ assert s.count(needle)==1
 s=s.replace(needle,'static uint64_t cabinSamples = 0;\nuint64_t cabinAudioSamples() { return cabinSamples; }\n'+needle,1)
 needle='\n  addSample(sample0, sample1);\n#ifdef GUI_SUPPORT'
 assert s.count(needle)==1
-s=s.replace(needle,r'''\n  if (const char* path = std::getenv("CABIN_NATIVE_AUDIO"))
+s=s.replace(needle,'''\n  if (const char* path = std::getenv("CABIN_NATIVE_AUDIO"))
   {
     static FILE* out = std::fopen(path, "wb");
     if (out)

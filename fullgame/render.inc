@@ -330,7 +330,6 @@ RootOdd
         sta $0F
         bit $80
         nop
-        nop
         lda #$24
         sta $08
         iny
@@ -425,7 +424,6 @@ MidOdd
         sta $0F
         bit $80
         nop
-        nop
         lda #$24
         sta $08
         iny
@@ -438,14 +436,8 @@ MidAdvance
         sta $1B
         lda #0
         sta $0D
-        sta $0F
-        cpy #56
-        bne SeamLeftReady
-        lda DoorOpen
-        beq SeamLeftReady
-        lda #$3E ; west door blade extends inward from lower hinge
-SeamLeftReady
         sta $0E
+        sta $0F
         inx
         cpx #9
         bcs StartLower
@@ -453,36 +445,6 @@ SeamLeftReady
         beq LeftHingeSeam
         cpy #40
         beq RightHingeSeam
-        jmp SetupMiddle
-LeftHingeSeam
-        lda #0
-        sta $0E ; clear left blade before right PF1
-        lda Mix2,x
-        and #$0F
-        asl
-        sta RightWallNow
-        lda #64
-        sta RowEnd
-        iny
-        jmp MidOdd
-RightHingeSeam
-        lda DoorOpen+1
-        beq RightHingeClosed
-        lda #7
-        sta $0E ; right PF1: x116..127
-        lda #3
-        sta $0F ; right PF2: x128..135, upper hinge
-        lda #0
-        sta RightWallNow
-        beq RightHingeDone
-RightHingeClosed
-        lda #2
-        sta RightWallNow
-RightHingeDone
-        lda #48
-        sta RowEnd
-        iny
-        jmp MidOdd
 SetupMiddle
         lda Mix2,x
         and #$0F
@@ -496,6 +458,40 @@ SetupMiddle
         lda (MonsterPtr),y
         and RenderMask
         sta $1C
+        jmp MidOdd
+LeftHingeSeam
+        lda DoorOpen
+        beq LeftHingeClosed
+        lda #$3E
+        sta $0E
+        lda #0
+        sta $0E
+LeftHingeClosed
+        lda Mix2,x
+        and #$0F
+        asl
+        sta RightWallNow
+        lda #64
+        sta RowEnd
+        iny
+        jmp MidOdd
+RightHingeSeam
+        lda DoorOpen+1
+        beq RightHingeClosed
+        lda #7
+        sta $0E
+        lda #3
+        sta $0F
+        lda #0
+        sta RightWallNow
+        beq RightHingeDone
+RightHingeClosed
+        lda #2
+        sta RightWallNow
+RightHingeDone
+        lda #48
+        sta RowEnd
+        iny
         jmp MidOdd
 StartLower
         ldx #0

@@ -1,4 +1,4 @@
-name: R5 repair B2 actual native TIA smoke
+name: R5 repair B3 native frame/audio recorder
 on:
   push:
     branches: [feature/r5-critical-render-repair-20261201]
@@ -30,6 +30,9 @@ jobs:
           python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
           git -C "$RUNNER_TEMP/stella" diff > stella-evidence/readonly.patch
           (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > stella-evidence/stella-build.log 2>&1
+          cp "$RUNNER_TEMP/stella/stella" stella-evidence/stella-native
+          cp "$RUNNER_TEMP/stella/src/common/PaletteHandler.cxx" stella-evidence/
+          ldd "$RUNNER_TEMP/stella/stella" > stella-evidence/stella-ldd.txt
           echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
           echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
       - name: Native candidate smoke
