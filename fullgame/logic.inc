@@ -187,9 +187,9 @@ RankHP
         beq RankDestroy
         bcc RankDestroy
         lda Timer,x
-        cmp #18
+        cmp #6
         bcs RankHitDone
-        lda #18
+        lda #6
         sta Timer,x
 RankHitDone
         rts
@@ -324,8 +324,8 @@ GrowAvailable
         ldx Owner
         jsr Random
         and #15
-        clc
-        adc #48
+        tay
+        lda GrowthDelay,y
         sta Timer,x
         rts
 
@@ -337,9 +337,11 @@ GrowBlocked
         jsr ChooseAlternate
         jsr SyncTip
         ldx Owner
-        lda #20
+        lda #7
         sta Timer,x
         rts
+GrowthDelay
+        byte 16,16,16,17,17,17,18,18,18,19,19,19,20,20,20,21
 CheckPair
         jmp ToPair
 PairReturn

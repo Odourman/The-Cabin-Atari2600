@@ -88,9 +88,9 @@ Seed
         sta Base+1
         ora #12
         sta Limit+1
-        lda #60
+        lda #20
         sta Timer
-        lda #70
+        lda #24
         sta Timer+1
         lda Rand
         and #1
@@ -224,6 +224,13 @@ MonsterAlive
         jmp MonsterDone
 Long211
         ldy Knock,x
+        cpy #4
+        bcc KnockAdvance
+        lda Stun,x
+        cmp #7
+        bne KnockAdvance
+        rts
+KnockAdvance
         jmp MonsterAdvance
 Chase
         lda Tick
@@ -285,6 +292,8 @@ MonsterAdvance
         bcs MonsterBlocked
         sta NewY
         sta RectY
+        lda Stun,x
+        bne MonsterAccept
         lda #7
         sta RectW
         lda #11
@@ -292,8 +301,6 @@ MonsterAdvance
         jsr ToRect
         ldx Actor
         bcc MonsterAccept
-        lda Stun,x
-        bne MonsterAccept
         inc MonsterDrag,x
         lda MonsterDrag,x
         and #3
@@ -463,6 +470,8 @@ Attack
         sta Cool
         lda #6
         sta Swing
+        lda Aim
+        sta SwingAim
         jsr AxeRect
         lda RectX
         cmp #255
@@ -534,6 +543,7 @@ FireDone
 ; 8x8 outside the body. Clip at floor edges, never wrap into far side.
 AxeRect
         ldx Aim
+AxeRectX
         lda #7
         sta RectW
         sta RectH
@@ -806,45 +816,47 @@ SetObject
         sta ObjectType
         jmp ToLogic
 ShowAxe
-        jsr AxeRect
+        ldx SwingAim
+        jsr AxeRectX
         lda RectX
         cmp #255
         bne ShowAxeValid
-        sta ObjectType
-        lda #0
-        sta ObjectY
-        sta ObjectX
-        jmp ToLogic
-ShowAxeValid
-        ldx Aim
+        ldx SwingAim
         lda GirlX
         clc
         adc AxeDX,x
         sta ObjectX
-        lda Aim
-        cmp #1
-        bne AxeFacingOK
-        lda ObjectFlip
-        ora #8
+        lda AxeFlip,x
+        ora ObjectFlip
         sta ObjectFlip
-AxeFacingOK
-        ldx RectW
-        lda AxeMask,x
-        sta ObjectMask
-        ldx Aim
         lda GirlY
         clc
         adc AxeDY,x
         sta ObjectY
-        lda Aim
-        cmp #2
-        bcc AxeHorizontal
-        clc
-        adc #7
-        bne SetObject
-AxeHorizontal
-        lda #8
-        bne SetObject
+        ; Clip physical pixels at the floor edge before REFP1 reflection.
+        lda ObjectX
+        bmi MaskLeftEdge
+        lda ObjectFlip
+        and #8
+        bne MaskLow
+        beq MaskHigh
+MaskLeftEdge
+        lda ObjectFlip
+        and #8
+        bne MaskHigh
+MaskLow
+        ldx RectW
+        lda AxeMaskLow,x
+        jmp MaskReady
+MaskHigh
+        ldx RectW
+        lda AxeMask,x
+MaskReady
+        sta ObjectMask
+        ldx SwingAim
+        lda AxeType,x
+        jmp SetObject
+
 WaitOver
         lda $0285
         bpl WaitOver
@@ -852,13 +864,17 @@ WaitOver
 DoorX
         byte 0,96
 DX
-        byte 1,255,0,0
+        byte 1,255,0,0,1,1,255,255
 DY
-        byte 0,0,1,255
+        byte 0,0,1,255,1,255,1,255
 AxeDX
-        byte 8,248,0,0
+        byte 8,248,0,0,6,6,250,250
 AxeDY
-        byte 2,2,12,248
+        byte 2,2,12,248,10,250,10,250
+AxeFlip
+        byte 0,8,0,0,8,0,0,8
+AxeType
+        byte 8,8,9,10,7,7,7,7
 HpTable
         byte 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
         byte 2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
@@ -883,7 +899,9 @@ DYHigh
 FaceTable
         byte 255,255,255,255,0,0,0,0,8,8,8,8,255,255,255,255
 AimTable
-        byte 255,2,3,255,0,0,0,0,1,1,1,1,255,2,3,255
+        byte 255,2,3,255,0,4,5,0,1,6,7,1,255,2,3,255
 AxeMask
         byte 128,192,224,240,248,252,254,255
+AxeMaskLow
+        byte 1,3,7,15,31,63,127,255
 GameBankEnd

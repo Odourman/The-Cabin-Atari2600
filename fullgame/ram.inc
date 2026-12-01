@@ -119,3 +119,6 @@ JoyIndex = $9D
 RenderInk = $9D
 RootUpper = $A2
 RootLower = $A3
+
+; R5: formerly unused Dir ($AC), attack aim retained for the whole displayed swing.
+SwingAim = $AC

@@ -60,7 +60,7 @@ with open(out,'w',newline='') as f:
                 def safe(nx,ny):
                     return 0<=nx<=96 and 0<=ny<=88 and not any(intersects(nx,ny,8,12,a,b,8,12) for a,b,i in mons)
                 def hit(nx,ny,ax,targets):
-                    rx=nx+[8,-8,0,0][ax];ry=ny+[2,2,12,-8][ax]
+                    rx=nx+[8,-8,0,0,6,6,-6,-6][ax];ry=ny+[2,2,12,-8,10,-6,10,-6][ax]
                     return any(intersects(rx,ry,8,8,a,b,w,h) for a,b,w,h in targets)
                 def margin(nx,ny,a,b):
                     return max(abs(nx-a)-8,abs(ny-b)-12)
@@ -97,7 +97,7 @@ with open(out,'w',newline='') as f:
                             d=.707 if dx and dy else 1
                             nx=max(0,min(96,x+dx*4*d));ny=max(0,min(88,y+dy*4*d))
                             if not safe(nx,ny) or not safe((x+nx)/2,(y+ny)/2):continue
-                            ax=0 if dx>0 else 1 if dx<0 else 2 if dy>0 else 3 if dy<0 else aim
+                            ax={(1,0):0,(-1,0):1,(0,1):2,(0,-1):3,(1,1):4,(1,-1):5,(-1,1):6,(-1,-1):7}.get((dx,dy),aim)
                             canhit=hit(nx,ny,ax,mt);cancut=hit(nx,ny,ax,vt)
                             mrg=min((margin(nx,ny,a,b) for a,b,i in mons),default=100)
                             score=-.6*(abs(goal[0]-nx)+abs(goal[1]-ny))
