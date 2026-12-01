@@ -1,0 +1,75 @@
+name: Cabin integrated F6 candidate
+on:
+  push:
+    branches: [feature/full-game-reconstruction-and-completion]
+    paths: ['game/**', '.github/workflows/cabin-integrated-f6.yml']
+  pull_request:
+    paths: ['game/**', '.github/workflows/cabin-integrated-f6.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq dasm curl libsdl2-2.0-0 libsdl2-ttf-2.0-0 libgl1
+          python -m pip install Pillow==12.3.0 py65==1.2.0
+      - name: Dual clean native build and exact CPU test
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p candidate-evidence
+          for n in a b; do
+            d="$RUNNER_TEMP/cabin-$n"
+            mkdir -p "$d"
+            git archive HEAD game | tar -x -C "$d"
+            (cd "$d/game" && sh build.sh) 2>&1 | tee "candidate-evidence/build-$n.log" || {
+              cp "$d/game/build/"*.lst "$d/game/build/"*.sym candidate-evidence/ || true
+              exit 1
+            }
+            test "$(wc -c < "$d/game/build/TheCabin_NTSC_F6.bin")" -eq 16384
+            cp "$d/game/build/TheCabin_NTSC_F6.bin" "candidate-evidence/$n.bin"
+          done
+          cmp candidate-evidence/a.bin candidate-evidence/b.bin
+          cp "$RUNNER_TEMP/cabin-a/game/build/"*.lst "$RUNNER_TEMP/cabin-a/game/build/"*.sym candidate-evidence/
+          sha256sum candidate-evidence/a.bin
+          for i in 0 1 2 3; do
+            sha256sum "$RUNNER_TEMP/cabin-a/game/build/bank$i.bin"
+            grep -E '^CodeEnd|^RamEnd' "candidate-evidence/bank$i.sym"
+          done | tee candidate-evidence/bank-budget.txt
+          git rev-parse HEAD > candidate-evidence/commit.txt
+          cp candidate-evidence/a.bin candidate-evidence/TheCabin_NTSC_F6.bin
+          (cd "$RUNNER_TEMP/cabin-a/game" && python cut_cpu.py) | tee candidate-evidence/cut-cpu.log
+          cp "$RUNNER_TEMP/cabin-a/game/build/cut-cpu.json" candidate-evidence/
+      - name: Actual Gopher2600 regression 600 frames
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" version | tee candidate-evidence/gopher-version.txt
+          cp candidate-evidence/a.bin "$RUNNER_TEMP/TheCabin_NTSC_F6.bin"
+          "$RUNNER_TEMP/gopher2600" regress add -frames 600 "$RUNNER_TEMP/TheCabin_NTSC_F6.bin" | tee candidate-evidence/gopher-add.log
+          "$RUNNER_TEMP/gopher2600" regress run | tee candidate-evidence/gopher-run.log
+          grep -Eiq '1 success' candidate-evidence/gopher-run.log
+          grep -Eiq '0 fail' candidate-evidence/gopher-run.log
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p candidate-evidence
+          (cd candidate-evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cabin-integrated-f6-candidate
+          path: candidate-evidence/
+          retention-days: 90

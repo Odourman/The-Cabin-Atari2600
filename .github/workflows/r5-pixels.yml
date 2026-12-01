@@ -1,0 +1,56 @@
+name: R5 actual TIA pixel comparisons R4 and R5
+on:
+  push:
+    branches: [feature/mainxii-r5-20261201]
+    paths: ['development/r5-pixels/**', '.github/workflows/r5-pixels.yml']
+permissions:
+  contents: read
+jobs:
+  pixels:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [R4, R5]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash development/polish/install-tools.sh g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg pulseaudio pulseaudio-utils
+      - name: Exact candidate ROM
+        run: |
+          mkdir -p stella-evidence
+          if [ "${{ matrix.version }}" = R4 ]; then
+            git archive 6c1d65380f6b7e465064324f79f4c8e9566018c7 fullgame | tar -x
+          else
+            git archive bdfe33fd40262b20c110c58bc1121a9268078726 fullgame | tar -x
+          fi
+          sh fullgame/build.sh
+          sha256sum fullgame/build/TheCabin_NTSC_F6.bin | tee stella-evidence/rom-sha256.txt
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/bank0.sym fullgame/build/bank3.sym stella-evidence/
+      - name: Source-built Stella with read-only pixel and RAM telemetry
+        run: |
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/r5-pixels/patch_pixels.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > stella-evidence/readonly.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > stella-evidence/build-stella.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+      - name: Actual input-based pixel comparison campaign
+        run: |
+          sed -i 's/int(t\/\/60)/int(t\/\/12)/g' fullgame/stella_agent.py
+          export THECABIN_PIXEL_DUMP="$PWD/stella-evidence/tia-pixels.bin"
+          CABIN_SECONDS=108 xvfb-run -a -s "-screen 0 960x720x24" bash fullgame/stella_run.sh
+          test -s stella-evidence/tia-pixels.bin
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p stella-evidence
+          (cd stella-evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r5-pixels-${{ matrix.version }}
+          path: stella-evidence/

@@ -1,0 +1,24 @@
+Working directory: repository root, unless stated otherwise.
+Branch from exact anchor:
+git switch -c feature/alpha1-combat-sandbox-20261107 85c6bad9bc3545c87a955f89a5cfeb85bda9d96c
+Actual build:
+PATH=/workspace/toolchain/cabin-build-venv/bin:/workspace/toolchain/bin:$PATH sh experiments/alpha1-combat-sandbox/build.sh
+Logic tests:
+/workspace/toolchain/cabin-build-venv/bin/python experiments/alpha1-combat-sandbox/evidence/test_combat.py
+Capture helper compilation:
+gcc -shared -fPIC -o /tmp/alpha-normal-capture.so experiments/alpha1-combat-sandbox/evidence/normal_capture.c -ldl
+For each CASE = hit,death,up,down,right (separate process and basedir):
+mkdir -p /tmp/alpha-final-CASE
+ALPHA_CASE=CASE ALPHA_CAPTURE_DIR=/tmp/alpha-final-CASE LD_PRELOAD=/tmp/alpha-normal-capture.so SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy timeout 12 /workspace/toolchain/bin/stella -basedir /tmp/alpha-final-CASE-run -video software -audio.enabled 0 -bs F8 -loglevel 2 -logtoconsole 1 experiments/alpha1-combat-sandbox/build/TheCabin_ALPHA1_NTSC_F8.bin
+All five final normal runs exited 0 via helper after 260 presentations. Output logs: final-CASE.log. Source helper controls input at declared presentation ordinals and reads normal SDL output; it does not patch ROM/RAM.
+CPU/TIA focused debugger command (timeout 4 returned 124 as planned, after script completed):
+SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy timeout 4 /workspace/toolchain/bin/stella -basedir /tmp/cabin-alpha-stella -snapsavedir /tmp/cabin-alpha-stella -video software -audio.enabled 0 -bs F8 -loglevel 2 -logtoconsole 1 -debug experiments/alpha1-combat-sandbox/build/TheCabin_ALPHA1_NTSC_F8.bin
+Autoexec.script:
+base dec
+frame #4
+logTrace
+frame #2
+logTrace
+saveSnap
+
+Two traced periods 4/5 each cover scanlines 0..261, 19912 CPU cycles. This is separate from the SDL runs, not claimed same-period correlation or full-path proof.

@@ -1,0 +1,104 @@
+--- Symbol List (sorted by symbol)
+AxeData                  fd00                  
+AxeLine10                f1f3              (R )
+AxeLine11                f22e              (R )
+AxeLine12                f269              (R )
+AxeLine13                f2a4              (R )
+AxeLine14                f2df              (R )
+AxeLine15                f31a              (R )
+AxeLine16                f355              (R )
+AxeLine17                f390              (R )
+AxeLine18                f3cb              (R )
+AxeLine19                f406              (R )
+AxeLine20                f441              (R )
+AxeLine21                f47c              (R )
+AxeLine22                f4b7              (R )
+AxeLine23                f4f2              (R )
+AxeLine24                f52d              (R )
+AxeLine25                f568              (R )
+AxeLine26                f5a3              (R )
+AxeLine27                f5de              (R )
+AxeLine28                f619              (R )
+AxeLine29                f654              (R )
+AxeLine8                 f17d              (R )
+AxeLine9                 f1b8              (R )
+CodeEnd                  ff00                  
+GirlIdle                 f800                  
+GirlPtr                  0087              (R )
+GirlStepA                f900                  
+GirlStepB                fa00                  
+MonsterData              fb00                  
+ObjectPtr                0098              (R )
+Pixels0                  f004                  
+Pixels1                  f032                  
+Pixels10                 f1fa              (R )
+Pixels11                 f235              (R )
+Pixels12                 f270              (R )
+Pixels13                 f2ab              (R )
+Pixels14                 f2e6              (R )
+Pixels15                 f321              (R )
+Pixels16                 f35c              (R )
+Pixels17                 f397              (R )
+Pixels18                 f3d2              (R )
+Pixels19                 f40d              (R )
+Pixels2                  f05f                  
+Pixels20                 f448              (R )
+Pixels21                 f483              (R )
+Pixels22                 f4be              (R )
+Pixels23                 f4f9              (R )
+Pixels24                 f534              (R )
+Pixels25                 f56f              (R )
+Pixels26                 f5aa              (R )
+Pixels27                 f5e5              (R )
+Pixels28                 f620              (R )
+Pixels29                 f65b              (R )
+Pixels3                  f08c                  
+Pixels30                 f684                  
+Pixels31                 f6b1                  
+Pixels32                 f6e3                  
+Pixels33                 f710                  
+Pixels34                 f73d                  
+Pixels4                  f0b9                  
+Pixels5                  f0eb                  
+Pixels6                  f118                  
+Pixels7                  f145                  
+Pixels8                  f184              (R )
+Pixels9                  f1bf              (R )
+RenderMode               00a1              (R )
+RenderStart              f000                  
+Row0                     f002              (R )
+Row1                     f030              (R )
+Row10                    f1e8              (R )
+Row11                    f223              (R )
+Row12                    f25e              (R )
+Row13                    f299              (R )
+Row14                    f2d4              (R )
+Row15                    f30f              (R )
+Row16                    f34a              (R )
+Row17                    f385              (R )
+Row18                    f3c0              (R )
+Row19                    f3fb              (R )
+Row2                     f05d              (R )
+Row20                    f436              (R )
+Row21                    f471              (R )
+Row22                    f4ac              (R )
+Row23                    f4e7              (R )
+Row24                    f522              (R )
+Row25                    f55d              (R )
+Row26                    f598              (R )
+Row27                    f5d3              (R )
+Row28                    f60e              (R )
+Row29                    f649              (R )
+Row3                     f08a              (R )
+Row30                    f682              (R )
+Row31                    f6af              (R )
+Row32                    f6e1              (R )
+Row33                    f70e              (R )
+Row34                    f73b              (R )
+Row4                     f0b7              (R )
+Row5                     f0e9              (R )
+Row6                     f116              (R )
+Row7                     f143              (R )
+Row8                     f172              (R )
+Row9                     f1ad              (R )
+--- End of Symbol List.
