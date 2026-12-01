@@ -34,13 +34,6 @@ Frame
         sta $0296
         jmp ToSelect
 AfterLogic
-        lda Base
-        sta RowIdx
-        lda Base+1
-        sta RowIdx+1
-        jsr PrepFirst
-        inc RowIdx
-        inc RowIdx+1
         lda GirlX
         clc
         adc #28
@@ -89,15 +82,25 @@ ObjectValid
         lda SpriteLo,x
         sec
         sbc ObjectY
-        sta MonsterPtr
+        sta Ptr
         lda SpriteHi,x
         sbc #0
-        sta MonsterPtr+1
+        sta Ptr+1
         lda ObjectY
         cmp #248
         bcc ObjectYPositive
-        inc MonsterPtr+1
+        inc Ptr+1
 ObjectYPositive
+        lda Ptr
+        sta MonsterPtr
+        lda Ptr+1
+        sta MonsterPtr+1
+        lda ObjectMask
+        sta RenderMask
+        lda #1
+        sta $26 ; VDELP1: transfer late P1 data on next GRP0 write
+        lda #0
+        sta PrepFlag
         lda DoorOpen+1
         asl
         ora DoorOpen
@@ -105,7 +108,9 @@ ObjectYPositive
         asl
         asl
         asl
-        sta WallIndex
+        clc
+        adc #2
+        sta PrepWall
         ; Convert binary clock to four digits for bank2 HUD.
         ldx #0
         lda MinBin
@@ -129,18 +134,6 @@ SecDivide
 SecDigits
         stx HudDigit+2
         sta HudDigit+3
-        lda #0
-        ldx Length
-        beq RootUpDone
-        lda #2
-RootUpDone
-        sta RootUpper
-        lda #0
-        ldx Length+1
-        beq RootLowDone
-        lda #2
-RootLowDone
-        sta RootLower
 WaitBlank
         lda $0285
         bpl WaitBlank
@@ -162,561 +155,402 @@ PosLoop
         sta $20,x
         sta $10,x
         rts
-PrepFirst
-        ldx RowIdx
+; 27 visible blank preparation lines; 9 middle rows x 3 scanlines.
+; Row codes and merged walls occupy only phase-local scratch.
+PrepRows
+        lda #0
+        sta PrepIndex
+PrepLoop
+        sta $02
+        lda #0
+        sta $0D
+        sta $0E
+        sta $0F
+        lda PrepIndex
+        clc
+        adc #2
+        tay
+        clc
+        adc Base
+        tax
         cpx Limit
-        beq FirstPartialA
-        bcs FirstEmptyA
+        beq PrepPartialA
+        bcs PrepEmptyA
         lda FullRows,x
-        jmp FirstStoreA
-FirstPartialA
+        jmp PrepStoreA
+PrepPartialA
         lda Partial
-        jmp FirstStoreA
-FirstEmptyA
+        jmp PrepStoreA
+PrepEmptyA
         lda #0
-FirstStoreA
-        sta CodeA
-        ldx RowIdx+1
+PrepStoreA
+        sta PrepA
+        tya
+        clc
+        adc Base+1
+        tax
         cpx Limit+1
-        beq FirstPartialB
-        bcc FirstEmptyB
+        beq PrepPartialB
+        bcc PrepEmptyB
         lda FullRows,x
-        jmp FirstStoreB
-FirstPartialB
+        jmp PrepStoreB
+PrepPartialB
         lda Partial+1
-        jmp FirstStoreB
-FirstEmptyB
+        jmp PrepStoreB
+PrepEmptyB
         lda #0
-FirstStoreB
-        sta CodeB
-        ldx CodeA
+PrepStoreB
+        sta PrepB
+        sta $02
+        ldx PrepA
+        ldy PrepB
         lda Mask0,x
-        ldx CodeB
-        ora Mask0,x
-        sta M0+0
-        ldx CodeA
+        ora Mask0,y
+        ldx PrepWall
+        ora WallLeft,x
+        ldx PrepIndex
+        sta Mix0,x
+        ldx PrepA
         lda Mask1,x
-        ldx CodeB
-        ora Mask1,x
-        sta M0+1
-        ldx CodeA
+        ora Mask1,y
+        ldx PrepIndex
+        sta Mix1,x
+        sta $02
+        ldx PrepA
+        ldy PrepB
         lda Mask2,x
-        ldx CodeB
-        ora Mask2,x
-        sta M0+2
-        ldx CodeA
+        ora Mask2,y
+        ldx PrepWall
+        ora WallRightCode,x
+        ldx PrepIndex
+        sta Mix2,x
+        ldx PrepA
         lda Mask3,x
-        ldx CodeB
-        ora Mask3,x
-        sta M0+3
-        rts
-        ds 4,0 ; preserve every floor-kernel address after root setup relocation
-RowA
-        sta $02
-        lda #$24
-        sta $08
-        lda #$C0
-        sta $0D
-        ldx WallIndex
-        lda WallLeft,x
-        sta $0E
-        lda (GirlPtr),y
-        sta $1B
+        ora Mask3,y
+        ldx PrepIndex
+        sta Mix3,x
+        inc PrepWall
+        inc PrepIndex
+        lda PrepIndex
+        cmp #9
+        beq PrepDone
+        jmp PrepLoop
+PrepDone
         lda #0
-        sta $0F
-        sta $0D
-        lda WallRightMid,x
-        sta $0E
-        lda WallRight,x
-        sta $0F
-        iny
-        ldx RowIdx
-        cpx Limit
-        beq PartialA0
-        bcs EmptyA0
-        lda FullRows,x
-        bne StoreA0
-PartialA0
-        lda Partial
-        jmp StoreA0
-EmptyA0
+        sta PrepWall ; restore consumed SkipGrow flag before Game
+        ldx Length
+        beq PrepUpperDone
+        lda #2
+PrepUpperDone
+        sta RootUpper
         lda #0
-StoreA0
-        sta CodeA
-        sta $02
-        lda #0
-        sta $0D
-        lda #$C6
-        sta $08
-        lda (MonsterPtr),y
-        and ObjectMask
-        sta $1C
-        lda M0
-        sta $0E
-        lda M0+1
-        sta $0F
-        lda M0+2
-        sta $0D
-        lda M0+3
-        sta $0E
-        lda #0
-        sta $0F
-        iny
-        ldx RowIdx+1
-        cpx Limit+1
-        beq PartialA1
-        bcc EmptyA1
-        lda FullRows,x
-        bne StoreA1
-PartialA1
-        lda Partial+1
-        jmp StoreA1
-EmptyA1
-        lda #0
-StoreA1
-        sta CodeB
-        sta $02
-        lda #$24
-        sta $08
-        lda #$C0
-        sta $0D
-        ldx WallIndex
-        lda WallLeft,x
-        sta $0E
-        lda (GirlPtr),y
-        sta $1B
-        lda #0
-        sta $0F
-        sta $0D
-        lda WallRightMid,x
-        sta $0E
-        lda WallRight,x
-        sta $0F
-        iny
-        ldx CodeA
-        lda Mask0,x
-        ldx CodeB
-        ora Mask0,x
-        sta N0+0
-        sta $02
-        lda #0
-        sta $0D
-        lda #$C6
-        sta $08
-        lda (MonsterPtr),y
-        and ObjectMask
-        sta $1C
-        lda M0
-        sta $0E
-        lda M0+1
-        sta $0F
-        lda M0+2
-        sta $0D
-        lda M0+3
-        sta $0E
-        lda #0
-        sta $0F
-        iny
-        ldx CodeA
-        lda Mask1,x
-        ldx CodeB
-        ora Mask1,x
-        sta N0+1
-        sta $02
-        lda #$24
-        sta $08
-        lda #$C0
-        sta $0D
-        ldx WallIndex
-        lda WallLeft,x
-        sta $0E
-        lda (GirlPtr),y
-        sta $1B
-        lda #0
-        sta $0F
-        sta $0D
-        lda WallRightMid,x
-        sta $0E
-        lda WallRight,x
-        sta $0F
-        iny
-        ldx CodeA
-        lda Mask2,x
-        ldx CodeB
-        ora Mask2,x
-        sta N0+2
-        sta $02
-        lda #0
-        sta $0D
-        lda #$C6
-        sta $08
-        lda (MonsterPtr),y
-        and ObjectMask
-        sta $1C
-        lda M0
-        sta $0E
-        lda M0+1
-        sta $0F
-        lda M0+2
-        sta $0D
-        lda M0+3
-        sta $0E
-        lda #0
-        sta $0F
-        iny
-        ldx CodeA
-        lda Mask3,x
-        ldx CodeB
-        ora Mask3,x
-        sta N0+3
-        sta $02
-        lda #$24
-        sta $08
-        lda #$C0
-        sta $0D
-        ldx WallIndex
-        lda WallLeft,x
-        sta $0E
-        lda (GirlPtr),y
-        sta $1B
-        lda #0
-        sta $0F
-        sta $0D
-        lda WallRightMid,x
-        sta $0E
-        lda WallRight,x
-        sta $0F
-        iny
-        inc RowIdx
-        inc RowIdx+1
-        inc WallIndex
-        sta $02
-        lda #0
-        sta $0D
-        lda #$C6
-        sta $08
-        lda (MonsterPtr),y
-        and ObjectMask
-        sta $1C
-        lda M0
-        sta $0E
-        lda M0+1
-        sta $0F
-        lda M0+2
-        sta $0D
-        lda M0+3
-        sta $0E
-        lda #0
-        sta $0F
-        iny
-        jmp RowB
+        ldx Length+1
+        beq PrepLowerDone
+        lda #2
+PrepLowerDone
+        sta RootLower
+        lda #1
+        sta PrepFlag
+        jmp ToTop
 
-RowB
+; Floor = 100 physical scanlines. P0 gets all 12 bitmap rows.
+; Root bands have no inner spans; middle rows have precomputed merged masks.
+RowA
+        ldx #0
+        lda Length
+        beq FirstRootMask
+        ldx #$10
+FirstRootMask
+        lda #8
+        sta RowEnd
         sta $02
-        lda #$24
-        sta $08
-        lda #$C0
+        lda #0
         sta $0D
-        ldx WallIndex
-        lda WallLeft,x
         sta $0E
+        sta $0F
         lda (GirlPtr),y
         sta $1B
-        lda #0
-        sta $0F
-        sta $0D
-        lda WallRightMid,x
-        sta $0E
-        lda WallRight,x
-        sta $0F
         iny
-        ldx RowIdx
-        cpx Limit
-        beq PartialB0
-        bcs EmptyB0
-        lda FullRows,x
-        bne StoreB0
-PartialB0
-        lda Partial
-        jmp StoreB0
-EmptyB0
-        lda #0
-StoreB0
-        sta CodeA
-        sta $02
-        lda #0
-        sta $0D
-        lda #$C6
-        sta $08
         lda (MonsterPtr),y
-        and ObjectMask
+        and RenderMask
         sta $1C
-        lda N0
-        sta $0E
-        lda N0+1
-        sta $0F
-        lda N0+2
-        sta $0D
-        lda N0+3
-        sta $0E
-        lda #0
-        sta $0F
-        iny
-        ldx RowIdx+1
-        cpx Limit+1
-        beq PartialB1
-        bcc EmptyB1
-        lda FullRows,x
-        bne StoreB1
-PartialB1
-        lda Partial+1
-        jmp StoreB1
-EmptyB1
-        lda #0
-StoreB1
-        sta CodeB
+        jmp RootOdd
+
+RootEven
         sta $02
-        lda #$24
-        sta $08
-        lda #$C0
-        sta $0D
-        ldx WallIndex
-        lda WallLeft,x
-        sta $0E
         lda (GirlPtr),y
         sta $1B
-        lda #0
-        sta $0F
-        sta $0D
-        lda WallRightMid,x
+        lda #$E0
         sta $0E
-        lda WallRight,x
-        sta $0F
-        iny
-        ldx CodeA
-        lda Mask0,x
-        ldx CodeB
-        ora Mask0,x
-        sta M0+0
-        sta $02
-        lda #0
-        sta $0D
-        lda #$C6
-        sta $08
-        lda (MonsterPtr),y
-        and ObjectMask
-        sta $1C
-        lda N0
-        sta $0E
-        lda N0+1
-        sta $0F
-        lda N0+2
-        sta $0D
-        lda N0+3
-        sta $0E
-        lda #0
-        sta $0F
-        iny
-        ldx CodeA
-        lda Mask1,x
-        ldx CodeB
-        ora Mask1,x
-        sta M0+1
-        sta $02
-        lda #$24
-        sta $08
         lda #$C0
         sta $0D
-        ldx WallIndex
-        lda WallLeft,x
+        lda #0
+        sta $0F
+        nop
+        nop
+        sta $0D
+        nop
+        nop
+        nop
+        nop
         sta $0E
+        lda #$1E
+        bit $80
+        nop
+        sta $0F
+        iny
+        lda (MonsterPtr),y
+        and RenderMask
+        sta $1C
+        jmp RootOdd
+
+
+RootOdd
+        sta $02
         lda (GirlPtr),y
         sta $1B
-        lda #0
-        sta $0F
-        sta $0D
-        lda WallRightMid,x
+        lda #$E0
         sta $0E
-        lda WallRight,x
-        sta $0F
-        iny
-        ldx CodeA
-        lda Mask2,x
-        ldx CodeB
-        ora Mask2,x
-        sta M0+2
-        sta $02
-        lda #0
-        sta $0D
-        lda #$C6
-        sta $08
-        lda (MonsterPtr),y
-        and ObjectMask
-        sta $1C
-        lda N0
-        sta $0E
-        lda N0+1
-        sta $0F
-        lda N0+2
-        sta $0D
-        lda N0+3
-        sta $0E
-        lda #0
-        sta $0F
-        iny
-        ldx CodeA
-        lda Mask3,x
-        ldx CodeB
-        ora Mask3,x
-        sta M0+3
-        sta $02
-        lda #$24
-        sta $08
         lda #$C0
         sta $0D
-        ldx WallIndex
-        lda WallLeft,x
-        sta $0E
-        lda (GirlPtr),y
-        sta $1B
         lda #0
         sta $0F
-        sta $0D
-        lda WallRightMid,x
-        sta $0E
-        lda WallRight,x
-        sta $0F
-        iny
-        inc RowIdx
-        inc RowIdx+1
-        inc WallIndex
-        sta $02
-        lda #0
-        sta $0D
+        nop
+        nop
         lda #$C6
         sta $08
-        lda (MonsterPtr),y
-        and ObjectMask
-        sta $1C
-        lda N0
-        sta $0E
-        lda N0+1
-        sta $0F
-        lda N0+2
-        sta $0D
-        lda N0+3
-        sta $0E
+        stx $0D
         lda #0
+        sta $0E
+        bit $80
+        nop
+        nop
+        lda #$1E
         sta $0F
-        iny
-        lda WallIndex
-        and #15
-        cmp #12
-        beq LastB
-        jmp RowA
-LastB
-        jmp LastFour
-LastFour
-        sta $02
+        bit $80
+        nop
+        nop
         lda #$24
         sta $08
-        lda #$C0
+        iny
+        cpy RowEnd
+        bne RootEven
+
+RootAdvance
+        sta $02
+        lda #0
         sta $0D
-        ldx WallIndex
-        lda WallLeft,x
         sta $0E
+        sta $0F
         lda (GirlPtr),y
         sta $1B
+        cpy #16
+        beq StartMiddle
+        cpy #8
+        beq SecondUpper
+        ; Y=96: last lower root group is four lines.
+        ldx #0
+        lda Length+1
+        beq LastLowerMask
+        ldx #$10
+LastLowerMask
+        iny
+        lda (MonsterPtr),y
+        and RenderMask
+        sta $1C
+        jmp LastOdd
+SecondUpper
+        ldx #0
+        lda Length
+        cmp #2
+        bcc SecondUpperMask
+        ldx #$10
+SecondUpperMask
+        lda #16
+        sta RowEnd
+        iny
+        lda (MonsterPtr),y
+        and RenderMask
+        sta $1C
+        jmp RootOdd
+StartMiddle
+        ldx #0
+        jmp SetupMiddle
+
+MidEven
+        sta $02
+        lda (GirlPtr),y
+        sta $1B
+        lda Mix0,x
+        and #$F8
+        sta $0E
+        and #$C0
+        sta $0D
         lda #0
         sta $0F
         sta $0D
-        lda WallRightMid,x
+        nop
+        nop
+        nop
+        nop
         sta $0E
-        lda WallRight,x
+        lda RightWallNow
+        bit $80
         sta $0F
         iny
+        lda (MonsterPtr),y
+        and RenderMask
+        sta $1C
+        jmp MidOdd
+
+
+MidOdd
         sta $02
-        lda #0
+        lda (GirlPtr),y
+        sta $1B
+        lda Mix0,x
+        sta $0E
+        and #$C0
         sta $0D
+        lda Mix1,x
+        sta $0F
         lda #$C6
         sta $08
-        lda (MonsterPtr),y
-        and ObjectMask
-        sta $1C
-        lda M0
-        sta $0E
-        lda M0+1
-        sta $0F
-        lda M0+2
+        lda Mix2,x
         sta $0D
-        lda M0+3
+        lda Mix3,x
         sta $0E
-        lda #0
+        lda RightWallNow
         sta $0F
-        iny
-        sta $02
+        bit $80
+        nop
+        nop
         lda #$24
         sta $08
-        lda #$C0
-        sta $0D
-        ldx WallIndex
-        lda WallLeft,x
-        sta $0E
-        lda (GirlPtr),y
-        sta $1B
-        lda #0
-        sta $0F
-        sta $0D
-        lda WallRightMid,x
-        sta $0E
-        lda WallRight,x
-        sta $0F
         iny
+        cpy RowEnd
+        bne MidEven
+
+MidAdvance
         sta $02
         lda #0
         sta $0D
-        lda #$C6
-        sta $08
-        lda (MonsterPtr),y
-        and ObjectMask
-        sta $1C
-        lda M0
         sta $0E
-        lda M0+1
         sta $0F
-        lda M0+2
-        sta $0D
-        lda M0+3
+        lda (GirlPtr),y
+        sta $1B
+        inx
+        cpx #9
+        bcs StartLower
+SetupMiddle
+        lda Mix2,x
+        and #$0F
+        asl
+        sta RightWallNow
+        tya
+        clc
+        adc #8
+        sta RowEnd
+        iny
+        lda (MonsterPtr),y
+        and RenderMask
+        sta $1C
+        jmp MidOdd
+StartLower
+        ldx #0
+        lda Length+1
+        cmp #2
+        bcc FirstLowerMask
+        ldx #$10
+FirstLowerMask
+        lda #96
+        sta RowEnd
+        iny
+        lda (MonsterPtr),y
+        and RenderMask
+        sta $1C
+        jmp RootOdd
+
+LastEven
+        sta $02
+        lda (GirlPtr),y
+        sta $1B
+        lda #$E0
         sta $0E
+        lda #$C0
+        sta $0D
         lda #0
         sta $0F
+        nop
+        nop
+        sta $0D
+        nop
+        nop
+        nop
+        nop
+        sta $0E
+        lda #$1E
+        bit $80
+        nop
+        sta $0F
         iny
+        lda (MonsterPtr),y
+        and RenderMask
+        sta $1C
+        jmp LastOdd
+
+
+LastOdd
+        sta $02
+        lda (GirlPtr),y
+        sta $1B
+        lda #$E0
+        sta $0E
+        lda #$C0
+        sta $0D
+        lda #0
+        sta $0F
+        nop
+        nop
+        lda #$C6
+        sta $08
+        stx $0D
+        lda #0
+        sta $0E
+        bit $80
+        nop
+        nop
+        lda #$1E
+        sta $0F
+        bit $80
+        nop
+        nop
+        lda #$24
+        sta $08
+        iny
+        cpy #100
+        bne LastEven
         jmp ToBottom
+
+
 WallLeft
-        byte 224,192,224,192,224,32,32,192,224,192,224,192,224,192,224,192
-        byte 224,192,224,192,224,0,252,192,224,192,224,192,224,192,224,192
-        byte 224,192,224,192,224,32,32,192,224,192,224,192,224,192,224,192
-        byte 224,192,224,192,224,0,252,192,224,192,224,192,224,192,224,192
-WallRight
-        byte 126,124,126,124,126,2,2,124,126,124,126,124,126,124,126,124
-        byte 126,124,126,124,126,2,2,124,126,124,126,124,126,124,126,124
-        byte 126,124,126,124,126,3,0,124,126,124,126,124,126,124,126,124
-        byte 126,124,126,124,126,3,0,124,126,124,126,124,126,124,126,124
-WallRightMid
-        byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0
+        byte 224,192,224,192,224,32,32,192,224,192,224,192,224,192,224,192,224,192,224,192,224,0,0,192,224,192,224,192,224,192,224,192,224,192,224,192,224,32,32,192,224,192,224,192,224,192,224,192,224,192,224,192,224,0,0,192,224,192,224,192,224,192,224,192
+WallRightCode
+        byte 15,15,15,15,15,1,1,15,15,15,15,15,15,15,15,15,15,15,15,15,15,1,1,15,15,15,15,15,15,15,15,15,15,15,15,15,15,0,0,15,15,15,15,15,15,15,15,15,15,15,15,15,15,0,0,15,15,15,15,15,15,15,15,15
+
 SpriteLo
         byte <Sprite0,<Sprite1,<Sprite2,<Sprite3,<Sprite4,<Sprite5,<Sprite6,<Sprite7,<Sprite8,<Sprite9,<Sprite10,<Sprite11
 SpriteHi
         byte >Sprite0,>Sprite1,>Sprite2,>Sprite3,>Sprite4,>Sprite5,>Sprite6,>Sprite7,>Sprite8,>Sprite9,>Sprite10,>Sprite11
         ds 100,0
 Sprite0
-        byte 56,56,90,90,24,24,60,60,126,126,102,102
+        byte 56,60,60,24,60,90,90,24,60,126,36,102
         ds 88,0
 Sprite1
-        byte 56,56,58,58,24,24,60,60,126,126,195,195
+        byte 56,60,60,24,60,58,88,24,60,126,98,195
         ds 88,0
 Sprite2
-        byte 56,56,92,92,24,24,60,60,126,126,36,36
+        byte 56,60,60,24,60,92,26,24,60,126,36,36
         ds 88,0
 Sprite3
         byte 0,0,0,0,56,60,60,24,126,255,126,36
@@ -725,10 +559,10 @@ Sprite4
         byte 0,0,0,0,0,0,0,112,255,254,108,0
         ds 88,0
 Sprite5
-        byte 124,124,224,224,254,254,90,90,60,60,198,198
+        byte 120,120,224,224,252,252,90,90,24,24,195,195
         ds 88,0
 Sprite6
-        byte 124,124,254,254,248,248,165,165,60,60,102,102
+        byte 120,120,252,252,248,248,165,165,60,60,102,102
         ds 100,0
 Sprite7
         ; Interleaved: down-right rows at even offsets, up-right at odd offsets.

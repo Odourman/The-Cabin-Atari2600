@@ -1,4 +1,8 @@
 TopBand
+        lda PrepFlag
+        beq TopHud
+        jmp TopWoodStart
+TopHud
         lda #$2A
         sta $09
         lda HudInk
@@ -124,15 +128,8 @@ HudRow4
         sta $0F
         dey
         bne HudRow4
-        ldx #10
-TopGap
-        sta $02
-        lda #0
-        sta $0D
-        sta $0E
-        sta $0F
-        dex
-        bne TopGap
+        jmp ToPrep
+TopWoodStart
         lda #1
         sta $0A
         lda #$24
@@ -192,6 +189,7 @@ BottomBand
         lda #0
         sta $1B
         sta $1C
+        sta $26
         lda #$24
         sta $08
         lda #$C0
@@ -205,7 +203,12 @@ BottomBand
         sta $0A
         lda #$C6
         sta $07
-        lda RootLower
+        lda #0
+        ldx Length+1
+        beq BottomRootReady
+        lda #2
+BottomRootReady
+        sta RootLower
         sta $1E
         ldx #19
 BottomWood
@@ -226,7 +229,7 @@ BottomWood
         lda #0
         sta $1E
         sta $0A
-        ldx #26
+        ldx #9
 BottomGap
         sta $02
         lda #0

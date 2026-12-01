@@ -44,7 +44,7 @@ CodeA = $B0
 CodeB = $B1
 M0 = $B2
 N0 = $B7
-MonsterPtr = $BC
+MonsterPtr = $E0 ; render-only alias of ObjectX/Y after positioning
 RowCount = $BE
 SaveY = $BF
 InitFlag = $C0
@@ -73,7 +73,7 @@ ObjectX = $E0
 ObjectY = $E1
 ObjectType = $E2
 GirlPose = $E3
-GirlPtr = $E4
+GirlPtr = $9B ; HitOwner/ObjectTint after Logic and ink setup
 HudInk = $E6
 RectX = $E7
 RectY = $E8
@@ -102,7 +102,7 @@ TipZero = $9C
 TipUpper = $E7
 TipLower = $EB
 
-ObjectFlip = $EE
+ObjectFlip = $9E ; QY used by bank3 rectangle service only before SelectRender
 
 ; P7 render-only mask; RowCount was obsolete in F4's wall-index kernel.
 ObjectMask = $BE
@@ -117,8 +117,22 @@ ObjectTint = $9C
 ; Phase overlay: joystick index during Game, P1 ink during visible bands.
 JoyIndex = $9D
 RenderInk = $9D
-RootUpper = $A2
-RootLower = $A3
+RootUpper = $E3
+RootLower = $E4
 
 ; R5: formerly unused Dir ($AC), attack aim retained for the whole displayed swing.
-SwingAim = $AC
+SwingAim = $99 ; formerly diagnostic Switches counter
+
+; Repair renderer. Only live from PrepRows (after HUD) until BottomBand.
+Mix0 = $A2 ; nine rows: left PF1 with brown wall + rank
+Mix1 = $AB ; nine left PF2 masks
+Mix2 = $B4 ; nine right PF0 masks; low nibble encodes right wall
+Mix3 = $E5 ; nine right PF1 masks
+PrepA = $E3
+PrepB = $E4
+PrepIndex = $9F
+PrepWall = $EF
+PrepFlag = $9F
+RenderMask = $E2
+RightWallNow = $E3
+RowEnd = $E4

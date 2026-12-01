@@ -120,5 +120,13 @@ ToSelect
         else
         jmp $F000
         endif
+        org $FFF0
+ToPrep
+        lda $FFF6
+        if BANK = 0
+        jmp PrepRows
+        else
+        jmp $F000
+        endif
         org $FFFA
         word ToReset,ToReset,ToReset

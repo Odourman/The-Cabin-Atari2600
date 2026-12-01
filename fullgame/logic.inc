@@ -235,7 +235,6 @@ AltTop
         cmp OldBase
         beq AltNext
         sta Base,x
-        inc Switches
         rts
 AltNext
         inc Candidate
