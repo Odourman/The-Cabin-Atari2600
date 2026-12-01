@@ -1,0 +1,27 @@
+name: R5 final input-only policy survival control
+on:
+  push:
+    branches: [feature/mainxii-r5-20261201]
+    paths: ['development/r5-input-only/**', '.github/workflows/r5-input-only.yml']
+permissions:
+  contents: read
+jobs:
+  input:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash development/polish/install-tools.sh curl
+      - run: python3 -m pip install py65==1.2.0
+      - run: |
+          set -o pipefail
+          mkdir -p evidence
+          sh fullgame/build.sh
+          echo 'ab5e47fbc6650a04c83e1de33143123cefdbbef78fc8dc0db612f2fbbc59cafe  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c - | tee evidence/hash.txt
+          python3 development/r5-input-only/input.py | tee evidence/input.log
+          cp input-only-results.json evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r5-input-only
+          path: evidence/
