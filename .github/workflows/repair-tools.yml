@@ -1,0 +1,27 @@
+name: R5 repair portable native DASM and CPU test toolchain
+on:
+  push:
+    branches: [feature/r5-critical-render-repair-20261201]
+    paths: ['.github/workflows/repair-tools.yml']
+permissions:
+  contents: read
+jobs:
+  tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash development/polish/install-tools.sh xdotool
+      - run: |
+          mkdir -p tools/bin tools/python tools/lib
+          cp "$(command -v dasm)" "$(command -v xdotool)" tools/bin/
+          ldd "$(command -v dasm)" > tools/dasm-ldd.txt
+          ldd "$(command -v xdotool)" > tools/xdotool-ldd.txt
+          ldd "$(command -v xdotool)" | awk '/libxdo.so/ {print $3}' | xargs -r -I '{}' cp -L '{}' tools/lib/
+          python3 -m pip install --target tools/python py65==1.2.0
+          tar -czf repair-tools.tar.gz -C tools .
+          sha256sum repair-tools.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: repair-tools
+          path: repair-tools.tar.gz
