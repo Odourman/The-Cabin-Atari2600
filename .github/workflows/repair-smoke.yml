@@ -1,0 +1,47 @@
+name: R5 repair B2 actual native TIA smoke
+on:
+  push:
+    branches: [feature/r5-critical-render-repair-20261201]
+    paths: ['fullgame/**','.github/workflows/repair-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash development/polish/install-tools.sh g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg
+      - run: python3 -m pip install numpy pillow
+      - name: Build candidate
+        run: |
+          set -o pipefail
+          mkdir -p stella-evidence
+          sh fullgame/build.sh
+          sha256sum fullgame/build/TheCabin_NTSC_F6.bin | tee stella-evidence/identity.txt
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/bank0.sym fullgame/build/bank3.sym stella-evidence/
+      - name: Build Stella with read-only native capture
+        run: |
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > stella-evidence/readonly.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > stella-evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: Native candidate smoke
+        run: |
+          CABIN_SECONDS=40 CABIN_FRAME_COUNT=2100 xvfb-run -a -s "-screen 0 960x720x24" bash development/render-repair/run_native.sh
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p stella-evidence
+          (cd stella-evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: repair-candidate-native-capture
+          path: stella-evidence/

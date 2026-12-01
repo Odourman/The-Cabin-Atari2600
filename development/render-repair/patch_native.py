@@ -8,9 +8,9 @@ s=s.replace('#include "Audio.hxx"','#include <cstdio>\n#include <cstdlib>\n#incl
 needle='void Audio::phase1()'
 assert s.count(needle)==1
 s=s.replace(needle,'static uint64_t cabinSamples = 0;\nuint64_t cabinAudioSamples() { return cabinSamples; }\n'+needle,1)
-needle='  addSample(sample0, sample1);'
+needle='\n  addSample(sample0, sample1);\n#ifdef GUI_SUPPORT'
 assert s.count(needle)==1
-s=s.replace(needle,r'''  if (const char* path = std::getenv("CABIN_NATIVE_AUDIO"))
+s=s.replace(needle,r'''\n  if (const char* path = std::getenv("CABIN_NATIVE_AUDIO"))
   {
     static FILE* out = std::fopen(path, "wb");
     if (out)
@@ -19,7 +19,7 @@ s=s.replace(needle,r'''  if (const char* path = std::getenv("CABIN_NATIVE_AUDIO"
       if (std::fwrite(&pcm, sizeof(pcm), 1, out) == 1) ++cabinSamples;
     }
   }
-  addSample(sample0, sample1);''',1)
+  addSample(sample0, sample1);\n#ifdef GUI_SUPPORT''',1)
 p.write_text(s)
 p=root/'src/emucore/tia/TIA.cxx'
 s=p.read_text().replace('#include "TIA.hxx"','#include <cstdint>\n#include <zlib.h>\nextern uint64_t cabinAudioSamples();\n#include "TIA.hxx"',1)

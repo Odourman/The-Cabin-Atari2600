@@ -236,6 +236,7 @@ PrepStoreB
         beq PrepDone
         jmp PrepLoop
 PrepDone
+        sta $02
         lda #0
         sta PrepWall ; restore consumed SkipGrow flag before Game
         ldx Length
@@ -256,13 +257,6 @@ PrepLowerDone
 ; Floor = 100 physical scanlines. P0 gets all 12 bitmap rows.
 ; Root bands have no inner spans; middle rows have precomputed merged masks.
 RowA
-        ldx #0
-        lda Length
-        beq FirstRootMask
-        ldx #$10
-FirstRootMask
-        lda #8
-        sta RowEnd
         sta $02
         lda #0
         sta $0D
@@ -270,6 +264,13 @@ FirstRootMask
         sta $0F
         lda (GirlPtr),y
         sta $1B
+        ldx #0
+        lda Length
+        beq FirstRootMask
+        ldx #$10
+FirstRootMask
+        lda #8
+        sta RowEnd
         iny
         lda (MonsterPtr),y
         and RenderMask
@@ -433,15 +434,55 @@ MidOdd
 
 MidAdvance
         sta $02
-        lda #0
-        sta $0D
-        sta $0E
-        sta $0F
         lda (GirlPtr),y
         sta $1B
+        lda #0
+        sta $0D
+        sta $0F
+        cpy #56
+        bne SeamLeftReady
+        lda DoorOpen
+        beq SeamLeftReady
+        lda #$3E ; west door blade extends inward from lower hinge
+SeamLeftReady
+        sta $0E
         inx
         cpx #9
         bcs StartLower
+        cpy #56
+        beq LeftHingeSeam
+        cpy #40
+        beq RightHingeSeam
+        jmp SetupMiddle
+LeftHingeSeam
+        lda #0
+        sta $0E ; clear left blade before right PF1
+        lda Mix2,x
+        and #$0F
+        asl
+        sta RightWallNow
+        lda #64
+        sta RowEnd
+        iny
+        jmp MidOdd
+RightHingeSeam
+        lda DoorOpen+1
+        beq RightHingeClosed
+        lda #7
+        sta $0E ; right PF1: x116..127
+        lda #3
+        sta $0F ; right PF2: x128..135, upper hinge
+        lda #0
+        sta RightWallNow
+        beq RightHingeDone
+RightHingeClosed
+        lda #2
+        sta RightWallNow
+RightHingeDone
+        lda #48
+        sta RowEnd
+        iny
+        jmp MidOdd
 SetupMiddle
         lda Mix2,x
         and #$0F
@@ -481,8 +522,7 @@ LastEven
         sta $0D
         lda #0
         sta $0F
-        nop
-        nop
+        iny
         sta $0D
         nop
         nop
@@ -493,13 +533,10 @@ LastEven
         bit $80
         nop
         sta $0F
-        iny
         lda (MonsterPtr),y
         and RenderMask
         sta $1C
-        jmp LastOdd
-
-
+        jmp ToBottom
 LastOdd
         sta $02
         lda (GirlPtr),y
@@ -528,10 +565,7 @@ LastOdd
         lda #$24
         sta $08
         iny
-        cpy #100
-        bne LastEven
-        jmp ToBottom
-
+        jmp LastEven
 
 WallLeft
         byte 224,192,224,192,224,32,32,192,224,192,224,192,224,192,224,192,224,192,224,192,224,0,0,192,224,192,224,192,224,192,224,192,224,192,224,192,224,32,32,192,224,192,224,192,224,192,224,192,224,192,224,192,224,0,0,192,224,192,224,192,224,192,224,192

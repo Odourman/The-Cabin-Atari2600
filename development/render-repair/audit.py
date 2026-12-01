@@ -92,8 +92,8 @@ def raster(m):
             for a,v,t in writes:assert t<=66
             stats['mixed_lines']+=1
         lines+=1;p0=0
-    while c.pc!=S[0]['ToBottom']:
-        pc=c.pc;op=m[pc];addr=m[pc+1] if op==0x85 else None;val=c.a
+    while not (m.bank==2 and c.pc==S[2]['BottomWoodFirst']):
+        pc=c.pc;op=m[pc];addr=m[pc+1] if op in (0x85,0x86,0x84) else None;val={0x85:c.a,0x86:c.x,0x84:c.y}.get(op,0)
         c.step()
         if addr==2:
             if last is not None:

@@ -184,6 +184,34 @@ TopWood
         ldy #0
         jmp ToFloor
 BottomBand
+        sta $02
+        lda (GirlPtr),y
+        sta $1B
+        lda #$E0
+        sta $0E
+        lda #$C0
+        sta $0D
+        lda #0
+        sta $0F
+        nop
+        nop
+        lda #$C6
+        sta $08
+        stx $0D
+        lda #0
+        sta $0E
+        bit $80
+        nop
+        nop
+        lda #$1E
+        sta $0F
+        bit $80
+        nop
+        nop
+        lda #$24
+        sta $08
+        iny
+BottomWoodFirst
         ; First lower plank line also clears both actor graphics.
         sta $02
         lda #0
@@ -229,7 +257,7 @@ BottomWood
         lda #0
         sta $1E
         sta $0A
-        ldx #9
+        ldx #8
 BottomGap
         sta $02
         lda #0

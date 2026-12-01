@@ -2,7 +2,7 @@ name: R5 repair A5 native capture baseline
 on:
   push:
     branches: [feature/r5-critical-render-repair-20261201]
-    paths: ['.github/workflows/repair-baseline.yml']
+    paths: ['.github/workflows/repair-baseline.yml','development/render-repair/patch_native.py','development/render-repair/encode_native.py']
 permissions:
   contents: read
 jobs:

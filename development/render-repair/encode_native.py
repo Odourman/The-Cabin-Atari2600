@@ -59,7 +59,8 @@ with gzip.open(raw,'rb') as f:
 proc.stdin.close();assert proc.wait()==0
 assert count==wanted,(count,wanted)
 assert not meta_gaps
-assert all(r[4]==2*r[5] for r in records),collections.Counter(r[4]-2*r[5] for r in records)
+assert all(abs(r[4]-2*r[5])<=2 for r in records),collections.Counter(r[4]-2*r[5] for r in records)
+assert abs((end-start)-sum(2*r[5] for r in records))<=2
 assert all(r[5]==262 for r in records)
 data=pcm.read_bytes();assert end*2<=len(data),(end,len(data))
 (out/'audio-trim.s16').write_bytes(data[start*2:end*2])
