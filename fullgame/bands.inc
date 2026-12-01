@@ -136,17 +136,17 @@ TopGap
         ldx #20
 TopWood
         sta $02
-        lda #0
+        lda WoodBG-1,x
         sta $09
         lda #1
         sta $0A
         lda #$24
         sta $08
-        lda #$F0
+        lda WoodPF0-1,x
         sta $0D
-        lda #$FF
+        lda WoodPF1-1,x
         sta $0E
-        lda #$3F
+        lda WoodPF2-1,x
         sta $0F
         dex
         bne TopWood
@@ -163,17 +163,17 @@ BottomWood
         lda #0
         sta $1B
         sta $1C
-        lda #0
+        lda WoodBG-1,x
         sta $09
         lda #1
         sta $0A
         lda #$24
         sta $08
-        lda #$F0
+        lda WoodPF0-1,x
         sta $0D
-        lda #$FF
+        lda WoodPF1-1,x
         sta $0E
-        lda #$3F
+        lda WoodPF2-1,x
         sta $0F
         dex
         bne BottomWood
@@ -237,3 +237,12 @@ HR4
 HS4
         byte 14,14,14,14,2,14,14,2,14,14
 BandEnd
+
+WoodBG
+        byte 42,42,42,42,42,42,42,0,0,0,0,0,0,42,42,42,42,42,42,42
+WoodPF0
+        byte 192,192,192,192,192,192,0,240,240,240,240,240,240,0,192,192,192,192,192,192
+WoodPF1
+        byte 255,255,255,255,255,255,0,255,255,255,255,255,255,0,255,255,255,255,255,255
+WoodPF2
+        byte 255,255,255,255,255,255,0,63,63,63,63,63,63,0,255,255,255,255,255,255

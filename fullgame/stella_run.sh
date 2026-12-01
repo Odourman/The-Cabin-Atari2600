@@ -5,7 +5,7 @@ OUT="$ROOT/stella-evidence"
 mkdir -p "$OUT"
 export SDL_VIDEODRIVER=x11
 export THECABIN_TIA_TRACE=1
-export THECABIN_REALTIME=1
+unset THECABIN_REALTIME
 export CABIN_SECONDS=${CABIN_SECONDS:-480}
 AUDIO=0
 if pulseaudio --start --exit-idle-time=-1 && pactl load-module module-null-sink sink_name=cabin > "$OUT/pulse-module.txt" && pactl set-default-sink cabin; then
@@ -15,7 +15,7 @@ else
   export SDL_AUDIODRIVER=dummy
 fi
 echo "$AUDIO" > "$OUT/audio-requested.txt"
-"$STELLA" -fullscreen 0 -vsync 0 -speed 100 -turbo 0 -video software -autopause 0 -plr.stats 0 -bs F6 -audio.enabled "$AUDIO" "$ROOT/fullgame/build/TheCabin_NTSC_F6.bin" > "$OUT/stella.stdout" 2> "$OUT/tia.log" &
+"$STELLA" -fullscreen 0 -vsync 0 -speed 1.0 -turbo 0 -video software -autopause 0 -plr.stats 0 -bs F6 -ld B -audio.enabled "$AUDIO" "$ROOT/fullgame/build/TheCabin_NTSC_F6.bin" > "$OUT/stella.stdout" 2> "$OUT/tia.log" &
 SPID=$!
 trap 'kill "$SPID" 2>/dev/null || true' EXIT
 WIN=""
