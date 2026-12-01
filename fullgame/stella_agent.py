@@ -32,12 +32,12 @@ difficulty_stage=-1;last_choice=-1;target_idx=0
 with open(out,'w',newline='') as f:
     w=csv.writer(f);w.writerow(['sec','frame','scanlines','keys','mode','x','y','hp0','hp1','vine_damage0','dead','destroyed','growth','mins','secs','vine_damage1','prevfire','difficulty'])
     try:
-        while time.monotonic()-start<float(os.getenv('CABIN_SECONDS','540')):
+        while (last_n < int(os.getenv('CABIN_STOP_FRAME','0')) if os.getenv('CABIN_STOP_FRAME') else time.monotonic()-start<float(os.getenv('CABIN_SECONDS','540'))):
             st=last()
             if not st:time.sleep(.006);continue
             n,sc,r=st
             if n==last_n:time.sleep(.004);continue
-            last_n=n;t=time.monotonic()-start
+            last_n=n;t=n*131/7850 if os.getenv('CABIN_STOP_FRAME') else time.monotonic()-start
             x,y=v(r,'GirlX'),v(r,'GirlY');hp=[v(r,'HP',i) for i in range(2)]
             dead=v(r,'Dead');aim=v(r,'Aim')
             age=60*v(r,'MinBin')+v(r,'SecBin')

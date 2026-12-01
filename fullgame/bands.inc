@@ -185,8 +185,9 @@ TopWood
         jmp ToFloor
 BottomBand
         sta $02
-        lda (GirlPtr),y
+        lda FinalGirlRow
         sta $1B
+        nop
         lda #$E0
         sta $0E
         lda #$C0

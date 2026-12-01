@@ -69,7 +69,7 @@ def raster(m):
         row=i+2;bits=masks(row)
         left=0 if m.get('DoorOpen') else 32
         if row not in (5,6):left=192 if row&1 else 224
-        right=(0 if m.get('DoorOpen',1) else 1) if row in (5,6) else 15
+        right=(0 if m.get('DoorOpen',1) else 1) if row in (5,6) else (15 if row%2==0 else 7)
         actual=[m.get(k,i) for k in ('Mix0','Mix1','Mix2','Mix3')]
         assert actual==[bits[1]|left,bits[2],bits[3]|right,bits[4]],(row,actual,bits,left,right)
         stats['prepared_rows']+=1

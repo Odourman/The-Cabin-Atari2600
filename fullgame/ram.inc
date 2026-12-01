@@ -138,3 +138,5 @@ RightWallNow = $E3
 RowEnd = $E4
 
 DoorBladeLeft = $BD ; render-only precomputed hinge mask
+
+FinalGirlRow = $BE ; ObjectMask consumed before render; bank-0 row99 prefetch
