@@ -19,6 +19,7 @@ ClearTIA
         sta Rand
         lda #$FF
         sta Tick
+        jsr InitRootM1
 Frame
         lda #2
         sta $01
@@ -49,9 +50,6 @@ AfterLogic
         clc
         adc #28
         ldx #1
-        jsr Position
-        lda #80
-        ldx #3
         jsr Position
         lda #$20
         sta $05
@@ -212,6 +210,7 @@ FirstStoreB
         ora Mask3,x
         sta M0+3
         rts
+        ds 4,0 ; preserve every floor-kernel address after root setup relocation
 RowA
         sta $02
         lda #$24
@@ -745,5 +744,16 @@ Sprite10
         byte 255,255,126,126,24,24,24,24
 Sprite11
         ds 100,0
+; Fixed missile bridge: position once at hardware reset, then zero HMM1.
+; All subsequent HMOVE operations affect P0/P1 only; M1 stays at x80.
+InitRootM1
+        lda #80
+        ldx #3
+        jsr Position
+        sta $02
+        sta $2A
+        lda #0
+        sta $23
+        rts
         include "render_data.inc"
 RenderEnd

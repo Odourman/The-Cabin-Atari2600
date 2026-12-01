@@ -174,7 +174,10 @@ for i in range(8):
                     m.set('HitOwner',owner);m.set('VineDamage',2 if m.get('Length',owner)<=20 else 3,owner);m.set('SkipGrow',1)
             m.m[0x280]=(rng.choice([7,11,13,14,5,6,9,10])<<4)|15
             m.m[12]=0;m.m[0x282]=191 if mode%2 else 255
-            frame(m);stats['late_game_whole_phase_fixtures']+=1
+            before=bytes(m.m[128:256]);vb,ov=frame(m)
+            if vb>2600 or ov>2150:
+                with open('phase-witnesses.jsonl','a') as f:f.write(json.dumps(dict(path0=i,path1=k,mode=mode,ram=before.hex(),vb=vb,ov=ov))+'\n')
+            stats['late_game_whole_phase_fixtures']+=1
 # All legal visible y indices for actor masks, including partially clipped axe.
 for i,ys,h in [(0,range(89),12),(1,range(89),12),(2,range(89),12),(3,range(89),12),(4,range(89),12),(5,range(89),12),(6,range(89),12),(7,range(-6,100),8),(8,range(2,91),8),(9,range(12,100),8),(10,range(-7,81),8),(11,[0],0)]:
     a=S[0]['Sprite'+str(i)]-0xf000
