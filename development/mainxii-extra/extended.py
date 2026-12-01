@@ -178,9 +178,12 @@ for i,p in enumerate(paths):
         m.set('Actor',0);m.set('HP',1);m.set('MonsterX',min(xs)*4);m.set('MonsterY',y*8)
         for _ in range(4):m.call('MonsterAdvance',x=0,y=0,bank=3)
         assert m.get('MonsterX')==min(xs)*4+3
-        m.set('MonsterX',0);m.set('MonsterY',40)
+        # Select a genuinely rank-free swept 12x12 corridor from this exact path.
+        clear=next((x,y) for y in range(89) for x in range(93)
+                   if not any(rect_hit(q,x,y,12,12) for q in p))
+        m.set('MonsterX',clear[0]);m.set('MonsterY',clear[1])
         for _ in range(4):m.call('MonsterAdvance',x=0,y=0,bank=3)
-        assert m.get('MonsterX')==4
+        assert m.get('MonsterX')==clear[0]+4,(i,clear,m.get('MonsterX'))
         stats['monster_speed_cases']+=1;break
 # Actual TIA audio writes: empty swings, border misses, repeated held-FIRE while cooling,
 # all HP values including fatal hits, and monster-before-vine with two overlapping monsters.
