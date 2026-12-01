@@ -1,0 +1,36 @@
+name: MAIN XII comparative rank speed balance
+on:
+  push:
+    branches: [feature/mainxii-simplified-vines-final-20261201]
+    paths: ['development/mainxii-balance/**', '.github/workflows/mainxii-balance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  balance:
+    strategy:
+      fail-fast: false
+      matrix:
+        speed: [30, 40, 50]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      CABIN_SPEED: ${{ matrix.speed }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash development/polish/install-tools.sh curl
+      - run: python3 -m pip install py65==1.2.0
+      - name: Assemble separate test variant and actual CPU game campaign
+        run: |
+          set -o pipefail
+          python3 development/mainxii-balance/patch_speed.py
+          sh fullgame/build.sh
+          mkdir -p balance-evidence
+          sha256sum fullgame/build/TheCabin_NTSC_F6.bin | tee balance-evidence/hash.txt
+          python3 development/mainxii-balance/balance.py | tee balance-evidence/balance.log
+          cp balance.json balance-evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mainxii-balance-${{ matrix.speed }}
+          path: balance-evidence/
