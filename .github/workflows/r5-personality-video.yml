@@ -1,0 +1,98 @@
+name: R5 independent personality video stress
+on:
+  push:
+    branches: [test/r5-personality-video-20261201]
+    paths: ['.github/workflows/r5-personality-video.yml']
+permissions:
+  contents: read
+jobs:
+  personality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        profile: [beginner, offensive, defensive, door, rank, skilled, constant, panic]
+        difficulty: [B, A]
+    env:
+      PROFILE: ${{ matrix.profile }}
+      DIFFICULTY: ${{ matrix.difficulty }}
+      CABIN_SECONDS: '75'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native emulator toolchain
+        run: |
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq || true
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg pulseaudio pulseaudio-utils
+      - name: Freeze candidate identity
+        run: |
+          mkdir -p stella-evidence
+          sh fullgame/build.sh
+          sha256sum fullgame/build/TheCabin_NTSC_F6.bin | tee stella-evidence/rom-sha256.txt
+          echo 'ab5e47fbc6650a04c83e1de33143123cefdbbef78fc8dc0db612f2fbbc59cafe  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c -
+          git rev-parse HEAD > stella-evidence/checkout.txt
+      - name: Read-only Stella telemetry
+        run: |
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > stella-evidence/readonly.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 4) > stella-evidence/build-stella.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+      - name: Pin independent profile and difficulty, no ROM edits
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('fullgame/stella_agent.py')
+          s=p.read_text()
+          def change(a,b):
+              global s
+              assert s.count(a)==1,a
+              s=s.replace(a,b)
+          change("mode=['rank','beginner','offensive','defensive','door','aggressive','careful','constant','skilled'][int(t//60)%9]", "mode=os.environ['PROFILE']")
+          change("ds=int(t>=float(os.getenv('CABIN_SECONDS','540'))/2)", "ds=int(os.environ['DIFFICULTY']=='A')")
+          change("difficulty_stage=ds", "difficulty_stage=ds;subprocess.run(['xdotool','key','F2'],check=True)")
+          change("if mode=='beginner':", "if mode=='panic':\n                    new=set(rng.choice(dirs)[2]);new.add('space') if rng.random()<.65 else None\n                elif mode=='beginner':")
+          change("if nearest and mode!='defensive':", "if mode=='door' and any(v(r,'DoorOpen',i) for i in (0,1)):\n                        goal=min([(96*i,44) for i in (0,1) if v(r,'DoorOpen',i)],key=lambda q:abs(q[0]-x)+abs(q[1]-y))\n                    elif nearest and mode!='defensive':")
+          change("            apply(new);w.writerow", "            if not dead and mode=='constant' and 'F2' not in new:new.add('space')\n            if not dead and mode=='defensive':new.discard('space')\n            apply(new);w.writerow")
+          p.write_text(s)
+          PY
+          git diff -- fullgame/stella_agent.py > stella-evidence/policy.patch
+          cp fullgame/stella_agent.py stella-evidence/
+          cp fullgame/build/bank3.sym stella-evidence/
+      - name: Actual emulator recording and normal joystick inputs
+        run: xvfb-run -a -s "-screen 0 960x720x24" bash fullgame/stella_run.sh
+      - name: Validate recording and profile evidence
+        run: |
+          python3 - <<'PY'
+          import csv,json,os
+          from pathlib import Path
+          p=Path('stella-evidence')
+          s=json.loads((p/'summary.json').read_text())
+          video=json.loads((p/'video-info.json').read_text())
+          rows=list(csv.DictReader((p/'input.csv').open()))
+          assert rows and {r['mode'] for r in rows}=={os.environ['PROFILE']}
+          assert len(rows)>500
+          assert s['total_frames']>3500
+          assert float(video['format']['duration'])>=74
+          assert any(x['codec_type']=='video' for x in video['streams'])
+          assert any(x['codec_type']=='audio' for x in video['streams'])
+          want='1' if os.environ['DIFFICULTY']=='A' else '0'
+          assert s['difficulty_strict_frames'].get(want,0)>.95*s['strict_active_frames'],s
+          result={'profile':os.environ['PROFILE'],'difficulty':os.environ['DIFFICULTY'],'input_samples':len(rows),'summary':s,'video':video}
+          print(json.dumps(result,indent=2))
+          (p/'profile-result.json').write_text(json.dumps(result,indent=2))
+          assert s['non262']==0,s
+          PY
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p stella-evidence
+          (cd stella-evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r5-personality-${{ matrix.profile }}-${{ matrix.difficulty }}
+          path: stella-evidence/
