@@ -732,7 +732,8 @@ Sprite6
         byte 124,124,254,254,248,248,165,165,60,60,102,102
         ds 100,0
 Sprite7
-        byte 7,7,30,30,120,120,224,224,0,0,0,0
+        ; Interleaved: down-right rows at even offsets, up-right at odd offsets.
+        byte 128,15,64,30,62,32,31,192,0,0,0,0
         ds 100,0
 Sprite8
         byte 7,7,255,255,255,255,7,7

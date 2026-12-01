@@ -224,7 +224,7 @@ for expert,sw in [(0,191),(1,255)]:
         for seed in range(1,256):
             m=init();m.m[0x282]=sw;m.set('Rand',seed);m.set('DoorOpen',opened)
             m.call('SetDoorWait',x=0,bank=3)
-            lo,hi={(0,0):(34,49),(0,1):(12,19),(1,0):(26,41),(1,1):(8,15)}[expert,opened]
+            lo,hi={(0,0):(14,29),(0,1):(6,13),(1,0):(12,27),(1,1):(4,11)}[expert,opened]
             assert lo<=m.get('DoorTimer')<=hi
             stats['difficulty_door_wait_cases']+=1
 for o in (0,1):
@@ -232,8 +232,8 @@ for o in (0,1):
         m=init();m.set('GirlX',96*o);m.set('GirlY',44)
         m.set('DoorOpen',1,o);m.set('DoorTimer',10,o);m.set('DoorTimer',9,o^1);m.set('HP',hp,o)
         m.call('DoorTouch',bank=3)
-        assert not m.get('DoorOpen',o) and m.get('DoorTimer',o)==(10 if hp else 38) and m.get('DoorTimer',o^1)==9
-        m.call('DoorTouch',bank=3);assert m.get('DoorTimer',o)==(10 if hp else 38)
+        assert not m.get('DoorOpen',o) and m.get('DoorTimer',o)==(10 if hp else 20) and m.get('DoorTimer',o^1)==9
+        m.call('DoorTouch',bank=3);assert m.get('DoorTimer',o)==(10 if hp else 20)
         stats['door_close_independent_cases']+=1
     m=init();m.set('HP',1,o);m.set('MonsterX',48,o);m.set('MonsterY',44,o);m.set('Swing',6)
     m.call('Contact',bank=3);assert m.get('Dead') and not m.get('Swing')

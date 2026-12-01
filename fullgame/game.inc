@@ -443,7 +443,7 @@ DoorAbs
         bne DoorNext
         lda DoorTimer,x
         clc
-        adc #28
+        adc #10
         bcc BonusOK
         lda #255
 BonusOK
@@ -615,14 +615,14 @@ SetDoorWait
         lda Rand
         and #7
         clc
-        adc #12
+        adc #6
         sta DoorTimer,x
         rts
 LongWait
         lda Rand
         and #15
         clc
-        adc #34
+        adc #14
         sta DoorTimer,x
         rts
 ExpertWait
@@ -631,14 +631,14 @@ ExpertWait
         lda Rand
         and #7
         clc
-        adc #8
+        adc #4
         sta DoorTimer,x
         rts
 ExpertLong
         lda Rand
         and #15
         clc
-        adc #26
+        adc #12
         sta DoorTimer,x
         rts
 ; Reused TIA effects from G4.
@@ -755,22 +755,17 @@ ObjectSelect
         lda #255
         sta ObjectMask
         inc MonDir
-        lda MonDir
-        and #3
-        cmp #2
-        bcs TryAxe
-        tax
-        lda HP,x
-        bne ShowMonster
-        txa
-        eor #1
-        tax
-        lda HP,x
-        bne ShowMonster
-TryAxe
         lda Swing
-        bne ShowAxe
+        beq MonstersOnly
         lda MonDir
+        and #1
+        bne AxeScheduled
+        lda MonDir
+        lsr
+        bpl MonsterPick
+MonstersOnly
+        lda MonDir
+MonsterPick
         and #1
         tax
         lda HP,x
@@ -780,6 +775,9 @@ TryAxe
         tax
         lda HP,x
         bne ShowMonster
+AxeScheduled
+        lda Swing
+        bne ShowAxe
         lda #255
         sta ObjectType
         lda #0
@@ -838,6 +836,19 @@ ShowAxeValid
         lda GirlY
         clc
         adc AxeDY,x
+        cpx #4
+        bcc AxeStoreY
+        pha
+        txa
+        and #1
+        bne AxeUpPose
+        pla
+        ora #1
+        bne AxeStoreY
+AxeUpPose
+        pla
+        and #$FE
+AxeStoreY
         sta ObjectY
         ; Clip physical pixels at the floor edge before REFP1 reflection.
         lda ObjectX
@@ -878,7 +889,7 @@ AxeDX
 AxeDY
         byte 2,2,12,248,10,250,10,250
 AxeFlip
-        byte 0,8,0,0,8,0,0,8
+        byte 0,8,0,0,0,0,8,8
 AxeType
         byte 8,8,9,10,7,7,7,7
 HpTable

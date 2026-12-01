@@ -138,12 +138,36 @@ for ax in range(8):
             if xl>=xh or yl>=yh:assert m.get('ObjectType')==255
             else:
                 assert m.get('ObjectType')==[8,8,9,10,7,7,7,7][ax]
-                assert m.get('ObjectX')==rx%256 and m.get('ObjectY')==ry%256
+                oy=ry if ax<4 else (ry|1 if ax%2==0 else ry&~1)
+                assert m.get('ObjectX')==rx%256 and m.get('ObjectY')==oy%256
+                assert (m.get('ObjectFlip')&8)==[0,8,0,0,0,0,8,8][ax]
+                if ax>=4:
+                    expected=[row for row in range(1,100,2) if ry<=row<ry+8]
+                    selected=[row for row in range(1,100,2) if 0<=row-oy<8]
+                    assert selected==expected
+                    assert all((row-oy)%2==ax%2 for row in selected)
                 mask=m.get('ObjectMask')
                 if m.get('ObjectFlip')&8:mask=int(f'{mask:08b}'[::-1],2)
                 expect=sum(1<<(7-i) for i in range(8) if 0<=rx+i<104)
                 assert mask==expect,(ax,x,y,mask,expect)
             stats['axe_render_cases']+=1
+# Visibility cadence: one monster steady without swing, alternate with axe;
+# two monsters steady 30Hz each without swing, with axe 15Hz each and 30Hz axe.
+for hp0,hp1,swing in [(1,0,0),(0,1,0),(1,1,0),(1,0,6),(0,1,6),(1,1,6),(0,0,6),(0,0,0)]:
+    m=init();m.set('HP',hp0);m.set('HP',hp1,1);m.set('MonX',1);m.set('MonX',1,1)
+    m.set('MonsterX',12);m.set('MonsterX',84,1);m.set('MonsterY',32);m.set('MonsterY',56,1)
+    m.set('Swing',swing);m.set('SwingAim',4);m.set('GirlX',48);m.set('GirlY',44)
+    seq=[]
+    for i in range(8):
+        m.phase('SelectRender',3,'Logic',1)
+        seq.append('A' if m.get('ObjectType')==7 else '0' if m.get('ObjectX')==12 and m.get('ObjectType')!=255 else '1' if m.get('ObjectX')==84 and m.get('ObjectType')!=255 else '-')
+    expect={'0':8*bool(hp0),'1':8*bool(hp1),'A':0,'-':0}
+    if not hp0 and not hp1:expect={'0':0,'1':0,'A':8 if swing else 0,'-':0 if swing else 8}
+    elif hp0 and hp1:expect={'0':2 if swing else 4,'1':2 if swing else 4,'A':4 if swing else 0,'-':0}
+    elif swing:expect={'0':4*bool(hp0),'1':4*bool(hp1),'A':4,'-':0}
+    assert all(seq.count(k)==v for k,v in expect.items()),(hp0,hp1,swing,seq,expect)
+    if swing and (hp0 or hp1):assert all((seq[i]=='A')!=(seq[i-1]=='A') for i in range(1,8))
+    stats['object_cadence_cases']+=1
 # Exact nominal growth timer values and 6-tick hit pause.
 for seed in range(1,256):
     m=init();m.set('Rand',seed);setvine(m,0,0,1);m.set('Owner',0);m.call('Grow')

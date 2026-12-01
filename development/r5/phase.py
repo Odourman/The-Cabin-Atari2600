@@ -176,7 +176,7 @@ for i in range(8):
             m.m[12]=0;m.m[0x282]=191 if mode%2 else 255
             frame(m);stats['late_game_whole_phase_fixtures']+=1
 # All legal visible y indices for actor masks, including partially clipped axe.
-for i,ys,h in [(0,range(89),12),(1,range(89),12),(2,range(89),12),(3,range(89),12),(4,range(89),12),(5,range(89),12),(6,range(89),12),(7,range(-6,99),8),(8,range(2,91),8),(9,range(12,100),8),(10,range(-7,81),8),(11,[0],0)]:
+for i,ys,h in [(0,range(89),12),(1,range(89),12),(2,range(89),12),(3,range(89),12),(4,range(89),12),(5,range(89),12),(6,range(89),12),(7,range(-6,100),8),(8,range(2,91),8),(9,range(12,100),8),(10,range(-7,81),8),(11,[0],0)]:
     a=S[0]['Sprite'+str(i)]-0xf000
     for y in ys:
         for row in range(100):
@@ -184,9 +184,9 @@ for i,ys,h in [(0,range(89),12),(1,range(89),12),(2,range(89),12),(3,range(89),1
             if not 0<=off<h:assert rom[0][a+off]==0,(i,y,row,rom[0][a+off])
             stats['sprite_guard_reads']+=1
 # R5 paired rows: each logical feature is sampled for both Y parities.
-for i in [0,1,2,5,6,7]:
+for i in [0,1,2,5,6]:
     a=S[0]['Sprite'+str(i)]-0xf000
-    n=8 if i==7 else 12
+    n=12
     sprite=rom[0][a:a+n]
     assert sprite[::2]==sprite[1::2]
     stats['paired_sprite_checks']+=1
