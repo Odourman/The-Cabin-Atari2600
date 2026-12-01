@@ -379,18 +379,17 @@ StartMiddle
 
 MidEven
         sta $02
+        lda Mix0,x
+        and #$C0
+        sta $0D
         lda (GirlPtr),y
         sta $1B
         lda Mix0,x
         and #$F8
         sta $0E
-        and #$C0
-        sta $0D
         lda #0
         sta $0F
         sta $0D
-        nop
-        nop
         nop
         nop
         sta $0E
