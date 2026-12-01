@@ -733,7 +733,7 @@ Sprite6
 Sprite7
         ; Interleaved: down-right rows at even offsets, up-right at odd offsets.
         byte 128,15,64,30,62,32,31,192,0,0,0,0
-        ds 100,0
+        ds 99,0
 Sprite8
         byte 7,7,255,255,255,255,7,7
         ds 100,0
@@ -752,6 +752,7 @@ InitRootM1
         jsr Position
         sta $02
         sta $2A
+        sta $02 ; wait a complete scanline before clearing HMM1
         lda #0
         sta $23
         rts
