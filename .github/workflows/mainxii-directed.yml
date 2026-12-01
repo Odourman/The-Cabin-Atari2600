@@ -1,0 +1,38 @@
+name: MAIN XII directed and million CPU stress
+on:
+  push:
+    branches: [feature/mainxii-simplified-vines-final-20261201]
+    paths: ['fullgame/**', 'development/mainxii/**', '.github/workflows/mainxii-directed.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash development/polish/install-tools.sh curl libsdl2-2.0-0 libsdl2-ttf-2.0-0 libgl1
+      - run: python3 -m pip install py65==1.2.0
+      - name: Native directed gameplay fixtures and million CPU frames
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          sh fullgame/build.sh
+          sha256sum fullgame/build/TheCabin_NTSC_F6.bin | tee evidence/rom-hash.txt
+          python3 development/mainxii/directed.py | tee evidence/directed.log
+          cp directed-results.json evidence/
+          CABIN_SEEDS=64 CABIN_FRAMES=18000 python3 development/mainxii/audit.py | tee evidence/million.log
+      - name: Collect
+        if: always()
+        run: |
+          mkdir -p evidence
+          cp audit-results.json timing-witnesses.jsonl evidence/ 2>/dev/null || true
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mainxii-directed
+          path: evidence/

@@ -1,0 +1,60 @@
+name: MAIN XII native baseline and candidate
+on:
+  push:
+    branches: [feature/mainxii-simplified-vines-final-20261201]
+    paths: ['fullgame/**', 'development/mainxii/**', '.github/workflows/mainxii-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash development/polish/install-tools.sh curl libsdl2-2.0-0 libsdl2-ttf-2.0-0 libgl1
+      - run: python3 -m pip install py65==1.2.0
+      - name: Reproduce frozen P8 then dual candidate builds
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          mkdir -p "$RUNNER_TEMP/p8"
+          git archive cdc8d2737f0d5a3ae2a5d1c5cfa69a38e9265a15 fullgame | tar -x -C "$RUNNER_TEMP/p8"
+          sh "$RUNNER_TEMP/p8/fullgame/build.sh" | tee evidence/p8-build.log
+          echo "a9e81acbc830a05ee2fdc388612793187cb4395d578d1cdec5c1adb674c223ec  $RUNNER_TEMP/p8/fullgame/build/TheCabin_NTSC_F6.bin" | sha256sum -c - | tee evidence/p8-identity.txt
+          for n in a b; do
+            mkdir -p "$RUNNER_TEMP/$n"
+            git archive HEAD fullgame | tar -x -C "$RUNNER_TEMP/$n"
+            sh "$RUNNER_TEMP/$n/fullgame/build.sh" | tee "evidence/build-$n.log"
+            cp "$RUNNER_TEMP/$n/fullgame/build/TheCabin_NTSC_F6.bin" "evidence/$n.bin"
+          done
+          cmp evidence/a.bin evidence/b.bin
+          sha256sum evidence/a.bin
+          cp "$RUNNER_TEMP/a/fullgame/build/"*.lst "$RUNNER_TEMP/a/fullgame/build/"*.sym "$RUNNER_TEMP/a/fullgame/catalog.json" evidence/
+          cp evidence/a.bin evidence/TheCabin_NTSC_F6.bin
+          git archive --format=zip --output=evidence/full-source.zip HEAD fullgame development/mainxii development/polish/install-tools.sh game/ci/stella_patch.py .github/workflows/mainxii-native.yml
+      - name: Gopher regression
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" version | tee evidence/gopher-version.txt
+          "$RUNNER_TEMP/gopher2600" regress add -frames 600 evidence/TheCabin_NTSC_F6.bin | tee evidence/gopher-add.log
+          "$RUNNER_TEMP/gopher2600" regress run | tee evidence/gopher-run.log
+      - name: CPU stress and raster oracle
+        run: |
+          set -o pipefail
+          sh fullgame/build.sh
+          python3 development/mainxii/audit.py | tee evidence/audit.log
+      - name: Collect evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          cp audit-results.json timing-witnesses.jsonl evidence/ 2>/dev/null || true
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mainxii-native
+          path: evidence/

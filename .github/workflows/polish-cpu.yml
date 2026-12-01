@@ -1,0 +1,65 @@
+name: Cabin polish candidate million CPU and directed fixtures
+on:
+  push:
+    branches: [feature/f4-final-polish-20261130]
+    paths: ['fullgame/**', 'development/polish/**', '.github/workflows/polish-cpu.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [candidate]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash development/polish/install-tools.sh curl
+      - run: python3 -m pip install py65==1.2.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: polish-cpu-f4
+          run-id: 46425392285
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: witness-f4
+      - uses: actions/download-artifact@v4
+        with:
+          name: polish-cpu-candidate
+          run-id: 46425392285
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: witness-p6
+      - name: Native witness reconstruction or candidate
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          if [ "${{ matrix.version }}" = f4 ]; then
+            mkdir -p "$RUNNER_TEMP/f4"
+            git archive 3a89971d40510755b483ac40826c7324a6a13d0b fullgame | tar -x -C "$RUNNER_TEMP/f4"
+            mkdir -p "$RUNNER_TEMP/f4/development/polish"
+            cp development/polish/f4_witness.py "$RUNNER_TEMP/f4/development/polish/audit.py"
+            (cd "$RUNNER_TEMP/f4" && sh fullgame/build.sh && echo 'e2b23f91ff48639f65924e4e404b0123930dbc31d806578c24e89b9ea5d2a78a  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c - && python3 development/polish/audit.py) | tee evidence/audit.log
+            cp "$RUNNER_TEMP/f4/"{audit-results.json,worst-witnesses.json} evidence/
+          else
+            sh fullgame/build.sh
+            sha256sum fullgame/build/TheCabin_NTSC_F6.bin | tee evidence/hash.txt
+            python3 development/polish/replay.py | tee evidence/witness-replay.log
+            cp witness-replay.json evidence/
+            python3 development/polish/audit.py | tee evidence/audit.log
+            cp audit-results.json worst-witnesses.json evidence/
+            python3 development/polish/functional.py | tee evidence/functional.log
+            cp functional-results.json evidence/
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: polish-cpu-${{ matrix.version }}
+          path: |
+            evidence/
+            audit-results.json
+            worst-witnesses.json
+            witness-replay.json
+            functional-results.json

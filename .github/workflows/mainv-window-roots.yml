@@ -1,0 +1,87 @@
+name: "The Cabin - MAIN V experimental F6 monster/vine direction & roots (NOT PROMOTED)"
+on:
+  push:
+    branches:
+      - "experiment/mainv-monster-vine-direction-20261108"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Frozen baselines untouched
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code bd702a3df828bff3ac3b16b5be7082e71a3ac0c2 HEAD -- baselines/ docs/ experiments/alpha1-combat-sandbox/
+          echo "Verified original frozen baselines are untouched"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install DASM, Stella 6.7.1, Xvfb and test libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y dasm stella xvfb xauth xdotool imagemagick
+          python -m pip install --disable-pip-version-check "py65==1.2.0" "Pillow==12.3.0"
+          command -v dasm
+          command -v stella
+      - name: Rebuild candidate F6 from modified source, pin SHA
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          cp build/TheCabin_NTSC_F6.bin "$RUNNER_TEMP/original_locked_rom.bin"
+          sh build.sh 2>&1 | tee ../../ci/mask-build.log
+          sha256sum build/TheCabin_NTSC_F6.bin | tee ../../ci/mask-sha256.txt
+          test "$(sha256sum build/TheCabin_NTSC_F6.bin | cut -d' ' -f1)" = "612a906704776487336aba25d6659449930bd87c431c55ce8971dc5f62bc64ab"
+          test "$(sha256sum "$RUNNER_TEMP/original_locked_rom.bin" | cut -d' ' -f1)" = "861c84220d1c398045fc839e00f48f2e613e95172711266f8505ec6984a6f94c"
+          echo "Candidate built; original archived F6 ROM preserved"
+      - name: Run existing developer tests on candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          python evidence/test_combat.py > ../../ci/mask-combat.log 2>&1
+          python evidence/test_monster_vine_direction_regression.py > ../../ci/monster-direction-regression.log 2>&1
+          python evidence/frame_timing.py > ../../ci/mask-short-timing.log 2>&1
+          echo "Existing combat and short synthetic frame checks: PASS"
+      - name: Prove actual growth and budget in synthetic 6502 model
+        shell: bash
+        run: |
+          set -euo pipefail
+          python ci/mainv_window_root_probe.py --frames 650 | tee ci/mask-growth.log
+          echo "Developer growth diagnostic PASS (not Stella)"
+      - name: Real Stella/SDL screen capture for candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x ci/mainv_stella_window_root.sh
+          timeout 60s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_stella_window_root.sh | tee ci/mask-stella.log
+      - name: Sample actual Stella scanline overlay during growth
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x ci/mainv_stella_timing_overlay.sh
+          timeout 75s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_stella_timing_overlay.sh | tee ci/window-root-timing-overlay.log
+      - name: Upload candidate ROM, evidence and developer reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mainv-f6-black-window-roots-and-evidence
+          path: |
+            experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin
+            experiments/alpha1-two-monsters/build/bank*.sym
+            experiments/alpha1-two-monsters/build/bank*.lst
+            ci/mask-*.log
+            ci/mask-*.txt
+            ci/mainv_window_root_probe_results.json
+            ci/stella-window-root/
+            ci/stella-window-root-timing/
+          if-no-files-found: warn

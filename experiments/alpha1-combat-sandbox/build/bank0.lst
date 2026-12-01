@@ -1,0 +1,626 @@
+------- FILE main.asm LEVEL 1 PASS 2
+      1  fffa					      processor	6502
+      2  f000					      org	$F000
+      3  f000		       00 80	   PadByte    =	$80
+      4  f000		       00 81	   XFrac      =	$81
+      5  f000		       00 82	   PlayerX    =	$82
+      6  f000		       00 83	   YFrac      =	$83
+      7  f000		       00 84	   PlayerY    =	$84
+      8  f000		       00 85	   Facing     =	$85
+      9  f000		       00 86	   Direction  =	$86
+     10  f000		       00 87	   GirlPtr    =	$87
+     11  f000		       00 89	   WalkTick   =	$89
+     12  f000		       00 8a	   PrevXFrac  =	$8A
+     13  f000		       00 8b	   PrevX      =	$8B
+     14  f000		       00 8c	   PrevYFrac  =	$8C
+     15  f000		       00 8d	   PrevY      =	$8D
+     16  f000		       00 8e	   MonsterX   =	$8E
+     17  f000		       00 8f	   MonsterY   =	$8F
+     18  f000		       00 90	   Alive      =	$90
+     19  f000		       00 91	   Dead       =	$91
+     20  f000		       00 92	   Tick       =	$92
+     21  f000		       00 93	   ChaseDir   =	$93
+     22  f000		       00 94	   AttackDir  =	$94
+     23  f000		       00 95	   Cooldown   =	$95
+     24  f000		       00 96	   Swing      =	$96
+     25  f000		       00 97	   PreviousFire =	$97
+     26  f000		       00 98	   ObjectPtr  =	$98
+     27  f000		       00 9a	   ObjectX    =	$9A
+     28  f000		       00 9b	   ObjectY    =	$9B
+     29  f000		       00 9c	   Temp       =	$9C
+     30  f000		       00 9d	   Temp2      =	$9D
+     31  f000		       00 9e	   AxeX       =	$9E
+     32  f000		       00 9f	   AxeY       =	$9F
+     33  f000		       00 a0	   BankTick   =	$A0
+     34  f000		       00 08	   WalkPoseFrames =	8
+     35  f000		       00 a1	   RenderMode =	$A1
+------- FILE renderlabels.inc LEVEL 2 PASS 2
+      0  f000					      include	"renderlabels.inc"
+      1  f000		       f8 00	   GirlIdle   =	$f800
+      2  f000		       f9 00	   GirlStepA  =	$f900
+      3  f000		       fa 00	   GirlStepB  =	$fa00
+      4  f000		       fb 00	   MonsterData =	$fb00
+      5  f000		       fd 00	   AxeData    =	$fd00
+------- FILE main.asm
+     37  f000				   Reset
+     38  f000		       78		      sei
+     39  f001		       d8		      cld
+     40  f002		       a2 ff		      ldx	#$FF
+     41  f004		       9a		      txs
+     42  f005		       a9 02		      lda	#2
+     43  f007		       85 01		      sta	$01
+     44  f009		       a9 00		      lda	#0
+     45  f00b		       85 00		      sta	$00
+     46  f00d		       85 04		      sta	$04
+     47  f00f		       85 05		      sta	$05
+     48  f011		       85 07		      sta	$07
+     49  f013		       85 08		      sta	$08
+     50  f015		       85 0a		      sta	$0A
+     51  f017		       85 0b		      sta	$0B
+     52  f019		       85 0c		      sta	$0C
+     53  f01b		       85 0d		      sta	$0D
+     54  f01d		       85 0e		      sta	$0E
+     55  f01f		       85 0f		      sta	$0F
+     56  f021		       85 1b		      sta	$1B
+     57  f023		       85 1c		      sta	$1C
+     58  f025		       85 1d		      sta	$1D
+     59  f027		       85 1e		      sta	$1E
+     60  f029		       85 1f		      sta	$1F
+     61  f02b		       85 20		      sta	$20
+     62  f02d		       85 21		      sta	$21
+     63  f02f		       85 22		      sta	$22
+     64  f031		       85 23		      sta	$23
+     65  f033		       85 24		      sta	$24
+     66  f035		       85 25		      sta	$25
+     67  f037		       85 26		      sta	$26
+     68  f039		       85 27		      sta	$27
+     69  f03b		       85 28		      sta	$28
+     70  f03d		       85 29		      sta	$29
+     71  f03f		       85 2b		      sta	$2B
+     72  f041		       85 80		      sta	$80
+     73  f043		       a9 2a		      lda	#$2A
+     74  f045		       85 09		      sta	$09
+     75  f047		       a9 1e		      lda	#$1E
+     76  f049		       85 06		      sta	$06
+     77  f04b		       a9 00		      lda	#0
+     78  f04d		       85 81		      sta	XFrac
+     79  f04f		       85 83		      sta	YFrac
+     80  f051		       85 85		      sta	Facing
+     81  f053		       85 89		      sta	WalkTick
+     82  f055		       85 87		      sta	GirlPtr
+     83  f057		       a9 4c		      lda	#76
+     84  f059		       85 82		      sta	PlayerX
+     85  f05b		       a9 5a		      lda	#90
+     86  f05d		       85 84		      sta	PlayerY
+     87  f05f		       20 26 f8 	      jsr	InitCombat
+     88  f062				   Frame
+     89  f062		       a9 02		      lda	#2
+     90  f064		       85 02		      sta	$02
+     91  f066				   SyncOn
+     92  f066		       85 00		      sta	$00
+     93  f068		       85 02		      sta	$02
+     94  f06a		       85 02		      sta	$02
+     95  f06c		       a9 00		      lda	#0
+     96  f06e		       85 02		      sta	$02
+     97  f070				   SyncOff
+     98  f070		       85 00		      sta	$00
+     99  f072		       85 02		      sta	$02
+    100  f074				   InputLine
+    101  f074		       ad 82 02 	      lda	$0282
+    102  f077		       29 01		      and	#1
+    103  f079		       d0 03		      bne	ReadJoy
+    104  f07b		       4c 00 f0 	      jmp	Reset
+    105  f07e				   ReadJoy
+    106  f07e		       ad 80 02 	      lda	$0280
+    107  f081		       a6 91		      ldx	Dead
+    108  f083		       f0 02		      beq	JoyAlive
+    109  f085		       a9 ff		      lda	#$FF
+    110  f087				   JoyAlive
+    111  f087		       4a		      lsr
+    112  f088		       4a		      lsr
+    113  f089		       4a		      lsr
+    114  f08a		       4a		      lsr
+    115  f08b		       aa		      tax
+    116  f08c		       86 86		      stx	Direction
+    117  f08e		       bd 68 fa 	      lda	FaceTable,x
+    118  f091		       30 05		      bmi	UpdateXLine
+    119  f093		       85 85		      sta	Facing
+    120  f095		       4c 98 f0 	      jmp	UpdateXLine
+    121  f098				   UpdateXLine
+    122  f098		       85 02		      sta	$02
+    123  f09a		       a5 81		      lda	XFrac
+    124  f09c		       85 8a		      sta	PrevXFrac
+    125  f09e		       a5 82		      lda	PlayerX
+    126  f0a0		       85 8b		      sta	PrevX
+    127  f0a2		       a5 83		      lda	YFrac
+    128  f0a4		       85 8c		      sta	PrevYFrac
+    129  f0a6		       a5 84		      lda	PlayerY
+    130  f0a8		       85 8d		      sta	PrevY
+    131  f0aa		       85 02		      sta	$02
+    132  f0ac		       18		      clc
+    133  f0ad		       a5 81		      lda	XFrac
+    134  f0af		       7d 28 fa 	      adc	DXLow,x
+    135  f0b2		       85 81		      sta	XFrac
+    136  f0b4		       a5 82		      lda	PlayerX
+    137  f0b6		       7d 38 fa 	      adc	DXHigh,x
+    138  f0b9		       c9 1c		      cmp	#28
+    139  f0bb		       90 08		      bcc	XMin
+    140  f0bd		       c9 7c		      cmp	#124
+    141  f0bf		       90 0a		      bcc	XStore
+    142  f0c1		       a9 7c		      lda	#124
+    143  f0c3		       d0 02		      bne	XClamp
+    144  f0c5				   XMin
+    145  f0c5		       a9 1c		      lda	#28
+    146  f0c7				   XClamp
+    147  f0c7		       a0 00		      ldy	#0
+    148  f0c9		       84 81		      sty	XFrac
+    149  f0cb				   XStore
+    150  f0cb		       85 82		      sta	PlayerX
+    151  f0cd		       85 02		      sta	$02
+    152  f0cf				   UpdateY
+    153  f0cf		       18		      clc
+    154  f0d0		       a5 83		      lda	YFrac
+    155  f0d2		       7d 48 fa 	      adc	DYLow,x
+    156  f0d5		       85 83		      sta	YFrac
+    157  f0d7		       a5 84		      lda	PlayerY
+    158  f0d9		       7d 58 fa 	      adc	DYHigh,x
+    159  f0dc		       c9 2e		      cmp	#46
+    160  f0de		       90 08		      bcc	YMin
+    161  f0e0		       c9 86		      cmp	#134
+    162  f0e2		       90 0a		      bcc	YStore
+    163  f0e4		       a9 86		      lda	#134
+    164  f0e6		       d0 02		      bne	YClamp
+    165  f0e8				   YMin
+    166  f0e8		       a9 2e		      lda	#46
+    167  f0ea				   YClamp
+    168  f0ea		       a0 00		      ldy	#0
+    169  f0ec		       84 83		      sty	YFrac
+    170  f0ee				   YStore
+    171  f0ee		       85 84		      sta	PlayerY
+    172  f0f0		       a5 82		      lda	PlayerX
+    173  f0f2		       18		      clc
+    174  f0f3		       69 03		      adc	#3
+    175  f0f5		       85 02		      sta	$02
+    176  f0f7				   PositionP0
+    177  f0f7		       38		      sec
+    178  f0f8				   Coarse
+    179  f0f8		       e9 0f		      sbc	#15
+    180  f0fa		       b0 fc		      bcs	Coarse
+    181  f0fc		       49 07		      eor	#7
+    182  f0fe		       0a		      asl
+    183  f0ff		       0a		      asl
+    184  f100		       0a		      asl
+    185  f101		       0a		      asl
+    186  f102		       85 20		      sta	$20
+    187  f104		       85 10		      sta	$10
+    188  f106		       a5 9a		      lda	ObjectX
+    189  f108		       18		      clc
+    190  f109		       69 03		      adc	#3
+    191  f10b		       85 02		      sta	$02
+    192  f10d		       38		      sec
+    193  f10e				   OtherCoarse
+    194  f10e		       e9 0f		      sbc	#15
+    195  f110		       b0 fc		      bcs	OtherCoarse
+    196  f112		       49 07		      eor	#7
+    197  f114		       0a		      asl
+    198  f115		       0a		      asl
+    199  f116		       0a		      asl
+    200  f117		       0a		      asl
+    201  f118		       85 21		      sta	$21
+    202  f11a		       85 11		      sta	$11
+    203  f11c		       a5 9a		      lda	ObjectX
+    204  f11e		       18		      clc
+    205  f11f		       69 03		      adc	#3
+    206  f121		       85 02		      sta	$02
+    207  f123		       38		      sec
+    208  f124				   MissileCoarse
+    209  f124		       e9 0f		      sbc	#15
+    210  f126		       b0 fc		      bcs	MissileCoarse
+    211  f128		       49 07		      eor	#7
+    212  f12a		       0a		      asl
+    213  f12b		       0a		      asl
+    214  f12c		       0a		      asl
+    215  f12d		       0a		      asl
+    216  f12e		       85 22		      sta	$22
+    217  f130		       85 12		      sta	$12
+    218  f132		       85 02		      sta	$02
+    219  f134				   ApplyMotion
+    220  f134		       85 2a		      sta	$2A
+    221  f136		       a5 85		      lda	Facing
+    222  f138		       85 0b		      sta	$0B
+    223  f13a		       a9 00		      lda	#0
+    224  f13c		       38		      sec
+    225  f13d		       e5 84		      sbc	PlayerY
+    226  f13f		       a8		      tay
+    227  f140		       a5 84		      lda	PlayerY
+    228  f142		       38		      sec
+    229  f143		       e5 9b		      sbc	ObjectY
+    230  f145		       85 98		      sta	ObjectPtr
+    231  f147		       85 02		      sta	$02
+    232  f149				   SelectPose
+    233  f149							; Compare accepted 8.8 coordinates after both clamps.
+    234  f149		       a5 82		      lda	PlayerX
+    235  f14b		       c5 8b		      cmp	PrevX
+    236  f14d		       d0 1a		      bne	Walking
+    237  f14f		       a5 84		      lda	PlayerY
+    238  f151		       c5 8d		      cmp	PrevY
+    239  f153		       d0 14		      bne	Walking
+    240  f155		       a5 81		      lda	XFrac
+    241  f157		       c5 8a		      cmp	PrevXFrac
+    242  f159		       d0 0e		      bne	Walking
+    243  f15b		       a5 83		      lda	YFrac
+    244  f15d		       c5 8c		      cmp	PrevYFrac
+    245  f15f		       d0 08		      bne	Walking
+    246  f161		       a9 00		      lda	#0
+    247  f163		       85 89		      sta	WalkTick
+    248  f165		       a9 f8		      lda	#>GirlIdle
+    249  f167		       d0 1b		      bne	PoseReady
+    250  f169				   Walking
+    251  f169							; Tick advances only on accepted movement. First moving frame is StepA.
+    252  f169		       a6 89		      ldx	WalkTick
+    253  f16b		       e8		      inx
+    254  f16c		       e0 10		      cpx	#2*WalkPoseFrames
+    255  f16e		       90 02		      bcc	SaveTick
+    256  f170		       a2 00		      ldx	#0
+    257  f172				   SaveTick
+    258  f172		       86 89		      stx	WalkTick
+    259  f174		       e0 09		      cpx	#WalkPoseFrames+1
+    260  f176		       a9 f9		      lda	#>GirlStepA
+    261  f178		       90 04		      bcc	CheckWrap
+    262  f17a		       a9 fa		      lda	#>GirlStepB
+    263  f17c		       d0 06		      bne	PoseReady
+    264  f17e				   CheckWrap
+    265  f17e		       e0 00		      cpx	#0
+    266  f180		       d0 02		      bne	PoseReady
+    267  f182		       a9 fa		      lda	#>GirlStepB
+    268  f184				   PoseReady
+    269  f184		       85 88		      sta	GirlPtr+1
+    270  f186		       a2 1b		      ldx	#27
+    271  f188				   Blank
+    272  f188		       85 02		      sta	$02
+    273  f18a		       ca		      dex
+    274  f18b		       d0 fb		      bne	Blank
+    275  f18d		       4c 80 ff 	      jmp	$FF80
+    276  f800					      org	$F800
+    277  f800				   AfterRender
+    278  f800		       85 02		      sta	$02
+    279  f802		       a9 22		      lda	#34
+    280  f804		       8d 96 02 	      sta	$0296
+    281  f807		       a9 02		      lda	#2
+    282  f809		       85 01		      sta	$01
+    283  f80b		       a9 00		      lda	#0
+    284  f80d		       85 0d		      sta	$0D
+    285  f80f		       85 0e		      sta	$0E
+    286  f811		       85 0f		      sta	$0F
+    287  f813		       85 1c		      sta	$1C
+    288  f815		       85 1d		      sta	$1D
+    289  f817		       20 58 f8 	      jsr	Combat
+    290  f81a				   Overscan
+    291  f81a		       ad 85 02 	      lda	$0285
+    292  f81d		       10 fb		      bpl	Overscan
+    293  f81f		       85 02		      sta	$02
+    294  f821				   FrameComplete
+    295  f821		       e6 a0		      inc	BankTick
+    296  f823		       4c 62 f0 	      jmp	Frame
+------- FILE combat.inc LEVEL 2 PASS 2
+      0  f826					      include	"combat.inc"
+      1  f826							; ALFA sandbox: 1/4 px/frame monster, 16-frame turn latency.
+      2  f826				   InitCombat
+      3  f826		       a9 00		      lda	#0
+      4  f828		       a2 12		      ldx	#18
+      5  f82a				   InitVars
+      6  f82a		       95 8e		      sta	MonsterX,x
+      7  f82c		       ca		      dex
+      8  f82d		       10 fb		      bpl	InitVars
+      9  f82f		       85 a1		      sta	RenderMode
+     10  f831		       a9 20		      lda	#32
+     11  f833		       85 8e		      sta	MonsterX
+     12  f835		       85 9a		      sta	ObjectX
+     13  f837		       a9 5a		      lda	#90
+     14  f839		       85 8f		      sta	MonsterY
+     15  f83b		       85 9b		      sta	ObjectY
+     16  f83d		       a9 01		      lda	#1
+     17  f83f		       85 90		      sta	Alive
+     18  f841		       85 94		      sta	AttackDir
+     19  f843		       a9 fb		      lda	#>MonsterData
+     20  f845		       85 99		      sta	ObjectPtr+1
+     21  f847		       a9 66		      lda	#$66
+     22  f849		       85 07		      sta	$07
+     23  f84b		       a9 00		      lda	#0
+     24  f84d		       85 04		      sta	$04
+     25  f84f		       85 05		      sta	$05
+     26  f851		       85 28		      sta	$28
+     27  f853		       a9 30		      lda	#$30
+     28  f855		       85 04		      sta	$04
+     29  f857		       60		      rts
+     30  f858				   Combat
+     31  f858		       85 02		      sta	$02
+     32  f85a		       a5 91		      lda	Dead
+     33  f85c		       f0 03		      beq	CombatLive
+     34  f85e		       4c bb f9 	      jmp	CombatRender
+     35  f861				   CombatLive
+     36  f861		       e6 92		      inc	Tick
+     37  f863		       a6 86		      ldx	Direction
+     38  f865		       bd 18 fa 	      lda	AimTable,x
+     39  f868		       30 02		      bmi	AimDone
+     40  f86a		       85 94		      sta	AttackDir
+     41  f86c				   AimDone
+     42  f86c		       85 02		      sta	$02
+     43  f86e		       a5 95		      lda	Cooldown
+     44  f870		       f0 02		      beq	CoolReady
+     45  f872		       c6 95		      dec	Cooldown
+     46  f874				   CoolReady
+     47  f874		       a5 96		      lda	Swing
+     48  f876		       f0 02		      beq	SwingDone
+     49  f878		       c6 96		      dec	Swing
+     50  f87a				   SwingDone
+     51  f87a		       a5 0c		      lda	$0C
+     52  f87c		       29 80		      and	#$80
+     53  f87e		       d0 16		      bne	FireReleased
+     54  f880		       a5 97		      lda	PreviousFire
+     55  f882		       f0 04		      beq	StartSwing
+     56  f884		       a5 95		      lda	Cooldown
+     57  f886		       d0 12		      bne	FireDone
+     58  f888				   StartSwing
+     59  f888		       a9 10		      lda	#16
+     60  f88a		       85 95		      sta	Cooldown
+     61  f88c		       a9 06		      lda	#6
+     62  f88e		       85 96		      sta	Swing
+     63  f890		       a9 01		      lda	#1
+     64  f892		       85 97		      sta	PreviousFire
+     65  f894		       d0 04		      bne	FireDone
+     66  f896				   FireReleased
+     67  f896		       a9 00		      lda	#0
+     68  f898		       85 97		      sta	PreviousFire
+     69  f89a				   FireDone
+     70  f89a		       85 02		      sta	$02
+     71  f89c		       a5 92		      lda	Tick
+     72  f89e		       29 0f		      and	#15
+     73  f8a0		       d0 36		      bne	ChaseReady
+     74  f8a2		       a5 82		      lda	PlayerX
+     75  f8a4		       38		      sec
+     76  f8a5		       e5 8e		      sbc	MonsterX
+     77  f8a7		       b0 05		      bcs	ChasePositive
+     78  f8a9		       49 ff		      eor	#$FF
+     79  f8ab		       18		      clc
+     80  f8ac		       69 01		      adc	#1
+     81  f8ae				   ChasePositive
+     82  f8ae		       85 9c		      sta	Temp
+     83  f8b0		       a5 84		      lda	PlayerY
+     84  f8b2		       38		      sec
+     85  f8b3		       e5 8f		      sbc	MonsterY
+     86  f8b5		       b0 05		      bcs	ChaseYPositive
+     87  f8b7		       49 ff		      eor	#$FF
+     88  f8b9		       18		      clc
+     89  f8ba		       69 01		      adc	#1
+     90  f8bc				   ChaseYPositive
+     91  f8bc		       c5 9c		      cmp	Temp
+     92  f8be		       b0 0c		      bcs	ChaseVertical
+     93  f8c0		       a5 82		      lda	PlayerX
+     94  f8c2		       c5 8e		      cmp	MonsterX
+     95  f8c4		       a9 00		      lda	#0
+     96  f8c6		       b0 0e		      bcs	ChaseSet
+     97  f8c8		       a9 01		      lda	#1
+     98  f8ca		       d0 0a		      bne	ChaseSet
+     99  f8cc				   ChaseVertical
+    100  f8cc		       a5 84		      lda	PlayerY
+    101  f8ce		       c5 8f		      cmp	MonsterY
+    102  f8d0		       a9 02		      lda	#2
+    103  f8d2		       b0 02		      bcs	ChaseSet
+    104  f8d4		       a9 03		      lda	#3
+    105  f8d6				   ChaseSet
+    106  f8d6		       85 93		      sta	ChaseDir
+    107  f8d8				   ChaseReady
+    108  f8d8		       85 02		      sta	$02
+    109  f8da		       a5 92		      lda	Tick
+    110  f8dc		       29 03		      and	#3
+    111  f8de		       d0 26		      bne	MonsterMoved
+    112  f8e0		       a5 90		      lda	Alive
+    113  f8e2		       f0 22		      beq	MonsterMoved
+    114  f8e4		       a6 93		      ldx	ChaseDir
+    115  f8e6		       a5 8e		      lda	MonsterX
+    116  f8e8		       18		      clc
+    117  f8e9		       7d 04 fa 	      adc	MonsterDX,x
+    118  f8ec		       c9 1c		      cmp	#28
+    119  f8ee		       90 16		      bcc	MonsterMoved
+    120  f8f0		       c9 7d		      cmp	#125
+    121  f8f2		       b0 12		      bcs	MonsterMoved
+    122  f8f4		       85 8e		      sta	MonsterX
+    123  f8f6		       a5 8f		      lda	MonsterY
+    124  f8f8		       18		      clc
+    125  f8f9		       7d 08 fa 	      adc	MonsterDY,x
+    126  f8fc		       c9 2e		      cmp	#46
+    127  f8fe		       90 06		      bcc	MonsterMoved
+    128  f900		       c9 87		      cmp	#135
+    129  f902		       b0 02		      bcs	MonsterMoved
+    130  f904		       85 8f		      sta	MonsterY
+    131  f906				   MonsterMoved
+    132  f906		       85 02		      sta	$02
+    133  f908		       a5 82		      lda	PlayerX
+    134  f90a		       18		      clc
+    135  f90b		       69 02		      adc	#2
+    136  f90d		       85 9e		      sta	AxeX
+    137  f90f		       a5 84		      lda	PlayerY
+    138  f911		       18		      clc
+    139  f912		       69 04		      adc	#4
+    140  f914		       85 9f		      sta	AxeY
+    141  f916		       a6 94		      ldx	AttackDir
+    142  f918		       a5 82		      lda	PlayerX
+    143  f91a		       18		      clc
+    144  f91b		       7d 0c fa 	      adc	AxeDX,x
+    145  f91e		       85 9e		      sta	AxeX
+    146  f920		       a5 84		      lda	PlayerY
+    147  f922		       18		      clc
+    148  f923		       7d 10 fa 	      adc	AxeDY,x
+    149  f926		       85 9f		      sta	AxeY
+    150  f928		       85 02		      sta	$02
+    151  f92a		       a5 8e		      lda	MonsterX
+    152  f92c		       38		      sec
+    153  f92d		       e5 82		      sbc	PlayerX
+    154  f92f		       b0 05		      bcs	BodyX
+    155  f931		       49 ff		      eor	#$FF
+    156  f933		       18		      clc
+    157  f934		       69 01		      adc	#1
+    158  f936				   BodyX
+    159  f936		       85 9c		      sta	Temp
+    160  f938		       a5 8f		      lda	MonsterY
+    161  f93a		       38		      sec
+    162  f93b		       e5 84		      sbc	PlayerY
+    163  f93d		       b0 05		      bcs	BodyY
+    164  f93f		       49 ff		      eor	#$FF
+    165  f941		       18		      clc
+    166  f942		       69 01		      adc	#1
+    167  f944				   BodyY
+    168  f944		       85 9d		      sta	Temp2
+    169  f946		       85 02		      sta	$02
+    170  f948		       a5 90		      lda	Alive
+    171  f94a		       f0 14		      beq	ContactDone
+    172  f94c		       a5 9c		      lda	Temp
+    173  f94e		       c9 08		      cmp	#8
+    174  f950		       b0 0e		      bcs	ContactDone
+    175  f952		       a5 9d		      lda	Temp2
+    176  f954		       c9 0c		      cmp	#12
+    177  f956		       b0 08		      bcs	ContactDone
+    178  f958		       a9 01		      lda	#1
+    179  f95a		       85 91		      sta	Dead
+    180  f95c		       a9 00		      lda	#0
+    181  f95e		       85 96		      sta	Swing
+    182  f960				   ContactDone
+    183  f960		       85 02		      sta	$02
+    184  f962		       a5 96		      lda	Swing
+    185  f964		       f0 52		      beq	HitDone
+    186  f966		       a5 91		      lda	Dead
+    187  f968		       d0 4e		      bne	HitDone
+    188  f96a		       a5 90		      lda	Alive
+    189  f96c		       f0 4a		      beq	HitDone
+    190  f96e		       a5 94		      lda	AttackDir
+    191  f970		       c9 02		      cmp	#2
+    192  f972		       b0 0a		      bcs	VerticalHit
+    193  f974		       a9 08		      lda	#8
+    194  f976		       85 9c		      sta	Temp
+    195  f978		       a9 08		      lda	#8
+    196  f97a		       85 9d		      sta	Temp2
+    197  f97c		       d0 08		      bne	HitSizeReady
+    198  f97e				   VerticalHit
+    199  f97e		       a9 08		      lda	#8
+    200  f980		       85 9c		      sta	Temp
+    201  f982		       a9 08		      lda	#8
+    202  f984		       85 9d		      sta	Temp2
+    203  f986				   HitSizeReady
+    204  f986		       85 02		      sta	$02
+    205  f988							; Half-open AABB: axe [x,x+w),[y,y+h), monster 8x12.
+    206  f988		       a5 9e		      lda	AxeX
+    207  f98a		       18		      clc
+    208  f98b		       65 9c		      adc	Temp
+    209  f98d		       c5 8e		      cmp	MonsterX
+    210  f98f		       90 27		      bcc	HitDone
+    211  f991		       f0 25		      beq	HitDone
+    212  f993		       a5 8e		      lda	MonsterX
+    213  f995		       18		      clc
+    214  f996		       69 08		      adc	#8
+    215  f998		       c5 9e		      cmp	AxeX
+    216  f99a		       90 1c		      bcc	HitDone
+    217  f99c		       f0 1a		      beq	HitDone
+    218  f99e		       a5 9f		      lda	AxeY
+    219  f9a0		       18		      clc
+    220  f9a1		       65 9d		      adc	Temp2
+    221  f9a3		       c5 8f		      cmp	MonsterY
+    222  f9a5		       90 11		      bcc	HitDone
+    223  f9a7		       f0 0f		      beq	HitDone
+    224  f9a9		       a5 8f		      lda	MonsterY
+    225  f9ab		       18		      clc
+    226  f9ac		       69 0c		      adc	#12
+    227  f9ae		       c5 9f		      cmp	AxeY
+    228  f9b0		       90 06		      bcc	HitDone
+    229  f9b2		       f0 04		      beq	HitDone
+    230  f9b4		       a9 00		      lda	#0
+    231  f9b6		       85 90		      sta	Alive
+    232  f9b8				   HitDone
+    233  f9b8		       4c c2 f9 	      jmp	RenderStart
+    234  f9bb				   CombatRender
+    235  f9bb							; Keep a fixed number of lines while frozen.
+    236  f9bb		       a2 08		      ldx	#8
+    237  f9bd				   DeadWait
+    238  f9bd		       85 02		      sta	$02
+    239  f9bf		       ca		      dex
+    240  f9c0		       d0 fb		      bne	DeadWait
+    241  f9c2				   RenderStart
+    242  f9c2		       85 02		      sta	$02
+    243  f9c4							; Choose next frame's object bank; P0 remains visible every frame.
+    244  f9c4		       a5 a0		      lda	BankTick
+    245  f9c6		       29 01		      and	#1
+    246  f9c8		       f0 16		      beq	NextAxe
+    247  f9ca		       a9 00		      lda	#0
+    248  f9cc		       85 a1		      sta	RenderMode
+    249  f9ce		       a9 fb		      lda	#>MonsterData
+    250  f9d0		       85 99		      sta	ObjectPtr+1
+    251  f9d2		       a5 8e		      lda	MonsterX
+    252  f9d4		       85 9a		      sta	ObjectX
+    253  f9d6		       a5 8f		      lda	MonsterY
+    254  f9d8		       85 9b		      sta	ObjectY
+    255  f9da		       a5 90		      lda	Alive
+    256  f9dc		       d0 23		      bne	ObjectReady
+    257  f9de		       f0 1d		      beq	HideObject
+    258  f9e0				   NextAxe
+    259  f9e0		       a9 80		      lda	#$80
+    260  f9e2		       85 a1		      sta	RenderMode
+    261  f9e4		       a9 fd		      lda	#>AxeData
+    262  f9e6		       85 99		      sta	ObjectPtr+1
+    263  f9e8		       a5 9e		      lda	AxeX
+    264  f9ea		       85 9a		      sta	ObjectX
+    265  f9ec		       a5 9f		      lda	AxeY
+    266  f9ee		       85 9b		      sta	ObjectY
+    267  f9f0		       a5 96		      lda	Swing
+    268  f9f2		       f0 09		      beq	HideObject
+    269  f9f4		       a6 94		      ldx	AttackDir
+    270  f9f6		       bd 14 fa 	      lda	AxeWidth,x
+    271  f9f9		       85 04		      sta	$04
+    272  f9fb		       d0 04		      bne	ObjectReady
+    273  f9fd				   HideObject
+    274  f9fd		       a9 f0		      lda	#240
+    275  f9ff		       85 9b		      sta	ObjectY
+    276  fa01				   ObjectReady
+    277  fa01		       85 02		      sta	$02
+    278  fa03		       60		      rts
+    279  fa04				   MonsterDX
+    280  fa04		       01 ff 00 00	      byte.b	1,255,0,0
+    281  fa08				   MonsterDY
+    282  fa08		       00 00 01 ff	      byte.b	0,0,1,255
+    283  fa0c				   AxeDX
+    284  fa0c		       f8 08 02 02	      byte.b	248,8,2,2
+    285  fa10				   AxeDY
+    286  fa10		       04 04 f8 0c	      byte.b	4,4,248,12
+    287  fa14				   AxeWidth
+    288  fa14		       30 30 30 30	      byte.b	$30,$30,$30,$30
+    289  fa18
+    290  fa18				   AimTable
+    291  fa18		       01 01 01 01*	      byte.b	1,1,1,1,1,1,1,1,0,0,0,0,2,3,2,255
+------- FILE main.asm
+------- FILE tables.inc LEVEL 2 PASS 2
+      0  fa28					      include	"tables.inc"
+      1  fa28				   DXLow
+      2  fa28		       00 00 00 00*	      byte.b	0,0,0,0,0,181,181,0,0,75,75,0,0,0,0,0
+      3  fa38				   DXHigh
+      4  fa38		       00 00 00 00*	      byte.b	0,0,0,0,1,0,0,1,255,255,255,255,0,0,0,0
+      5  fa48				   DYLow
+      6  fa48		       00 00 00 00*	      byte.b	0,0,0,0,0,181,75,0,0,181,75,0,0,0,0,0
+      7  fa58				   DYHigh
+      8  fa58		       00 01 ff 00*	      byte.b	0,1,255,0,0,0,255,0,0,0,255,0,0,1,255,0
+      9  fa68				   FaceTable
+     10  fa68		       ff ff ff ff*	      byte.b	255,255,255,255,0,0,0,0,8,8,8,8,255,255,255,255
+------- FILE main.asm
+    299  fa78				   CodeEnd
+    300  fa78				  -	      if	* > $FF80
+    301  fa78				  -	      err
+    302  fa78					      endif
+    303  ff80					      org	$FF80
+    304  ff80		       ad f9 ff 	      lda	$FFF9
+    305  ff83		       4c 00 f0 	      jmp	$F000
+    306  ff90					      org	$FF90
+    307  ff90		       ad f8 ff 	      lda	$FFF8
+    308  ff93		       4c 00 f8 	      jmp	AfterRender
+    309  ffa0					      org	$FFA0
+    310  ffa0		       ad f8 ff 	      lda	$FFF8
+    311  ffa3		       4c 00 f0 	      jmp	$F000
+    312  fffa					      org	$FFFA
+    313  fffa		       00 f0 00 f0*	      word.w	Reset,Reset,Reset

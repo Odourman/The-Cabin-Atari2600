@@ -1,0 +1,36 @@
+name: R5 directed regression, whole phase and million CPU frames
+on:
+  push:
+    branches: [feature/mainxii-r5-20261201]
+    paths: ['fullgame/**', 'development/r5/**', '.github/workflows/r5-stress.yml']
+permissions:
+  contents: read
+jobs:
+  stress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash development/polish/install-tools.sh curl
+      - run: python3 -m pip install py65==1.2.0
+      - run: |
+          set -o pipefail
+          mkdir -p evidence
+          sh fullgame/build.sh
+          sha256sum fullgame/build/TheCabin_NTSC_F6.bin | tee evidence/hash.txt
+          for script in directed extended axis phase; do
+            python3 development/r5/$script.py | tee evidence/$script.log
+            cp "$script-results.json" evidence/
+          done
+          CABIN_SEEDS=64 CABIN_FRAMES=18000 python3 development/r5/audit.py | tee evidence/million.log
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          cp audit-results.json timing-witnesses.jsonl phase-witnesses.jsonl evidence/ 2>/dev/null || true
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r5-stress
+          path: evidence/

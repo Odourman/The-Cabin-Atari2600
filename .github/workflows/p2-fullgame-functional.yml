@@ -1,0 +1,32 @@
+name: Cabin F4 directed functional fixtures and source package
+on:
+  push:
+    branches: [feature/p2-full-game-integration-20261130]
+    paths: ['development/p2-integration-audit/functional.py', '.github/workflows/p2-fullgame-functional.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  functional:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq dasm
+      - run: python3 -m pip install py65==1.2.0
+      - name: Exact F4 native binary
+        run: |
+          sh fullgame/build.sh
+          echo 'e2b23f91ff48639f65924e4e404b0123930dbc31d806578c24e89b9ea5d2a78a  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c -
+          mkdir -p directed-evidence
+          git archive --format=zip --output=directed-evidence/full-source.zip HEAD fullgame development/p2-integration-audit .github/workflows game/ci/stella_patch.py
+      - name: Actual CPU fixtures
+        run: |
+          set -o pipefail
+          python3 development/p2-integration-audit/functional.py | tee directed-evidence/functional.log
+          cp functional-results.json directed-evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f4-directed
+          path: directed-evidence/

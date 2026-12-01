@@ -1,0 +1,124 @@
+; All values in RIOT, shared by banks. Stack $F0..$FF reserved.
+Base = $80
+Length = $82
+Limit = $84
+Partial = $86
+Timer = $88
+Safe = $8A
+GirlX = $8C
+GirlY = $8D
+MonX = $8E
+MonY = $8F
+MonDir = $90
+Captured = $91
+Edges = $92
+PrevFire = $93
+Cool = $94
+Rand = $95
+Tick = $96
+Aim = $97
+Cuts = $98
+Switches = $99
+Growth = $9A
+HitOwner = $9B
+HitIndex = $9C
+QX = $9D
+QY = $9E
+Owner = $9F
+TipCol = $A0
+OldLen = $B6
+OldBase = $BB
+Tmp = $A2
+Tmp2 = $A3
+Ptr = $A4
+Candidate = $A6
+LoX = $A7
+HiX = $A8
+LoY = $A9
+HiY = $AA
+Probe = $AB
+Dir = $AC
+MonHits = $AD
+RowIdx = $AE
+CodeA = $B0
+CodeB = $B1
+M0 = $B2
+N0 = $B7
+MonsterPtr = $BC
+RowCount = $BE
+SaveY = $BF
+InitFlag = $C0
+Dead = $C1
+MinBin = $C2
+SecBin = $C3
+FrameCnt = $C4
+HP = $C5
+MonsterX = $C7
+MonsterY = $C9
+DoorTimer = $CB
+DoorOpen = $CD
+Speed = $CF
+SpeedAcc = $D1
+Stun = $D3
+ChaseDir = $D5
+Knock = $D7
+XFrac = $D9
+YFrac = $DA
+Facing = $DB
+Walk = $DC
+Swing = $DD
+SndA = $DE
+SndB = $DF
+ObjectX = $E0
+ObjectY = $E1
+ObjectType = $E2
+GirlPose = $E3
+GirlPtr = $E4
+HudInk = $E6
+RectX = $E7
+RectY = $E8
+RectW = $E9
+RectH = $EA
+Actor = $EB
+NewX = $EC
+NewY = $ED
+Input = $EE
+SkipGrow = $EF
+RamEnd = $F0
+; aliases: phase-local scratch in original P2, not persistent actors.
+WallIndex = SaveY
+HudDigit = $A7
+RenderTmp = $AD
+RectLo = LoX
+RectHi = HiX
+RectTop = LoY
+RectBottom = HiY
+
+
+; Render-only aliases. TopBand after HUD until ToGame; no persistent state.
+TipRows = $A2
+TipLast = $9B
+TipZero = $9C
+TipUpper = $E7
+TipLower = $EB
+
+ObjectFlip = $EE
+
+; P7 render-only mask; RowCount was obsolete in F4's wall-index kernel.
+ObjectMask = $BE
+
+; MAIN XII lifetime: persistent across phases; former tip/capture slots.
+VineDamage = $8A
+MonsterDrag = $91
+VineHits = $A0
+MonsterHits = $A1
+ObjectTint = $9C
+
+; Phase overlay: joystick index during Game, P1 ink during visible bands.
+JoyIndex = $9D
+RenderInk = $9D
+RootUpper = $A2
+RootLower = $A3
+
+; R5: formerly unused Dir ($AC), attack aim retained for the whole displayed swing.
+SwingAim = $AC

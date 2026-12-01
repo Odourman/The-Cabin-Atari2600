@@ -1,0 +1,111 @@
+name: "The Cabin - MAIN V F6 blocked-vine turn experiment (NOT PROMOTED)"
+on:
+  push:
+    branches:
+      - "experiment/mainv-vine-obstacle-turn-20261108"
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  vine-obstacle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Preserve canon, older baselines and original ROM
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code b0955491d88bb7879630eb51f5594235c0f0bdd8 HEAD -- baselines/ docs/ experiments/alpha1-combat-sandbox/ GAME_DESIGN.md
+          cd experiments/alpha1-two-monsters
+          sha256sum --check SHA256SUMS
+          echo "Original locked ROM and frozen baselines unchanged"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install DASM and actual Stella emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y dasm stella xvfb xauth xdotool imagemagick
+          python -m pip install --disable-pip-version-check --no-input "py65==1.2.0" "Pillow==12.3.0"
+          command -v dasm
+          command -v stella
+      - name: Rebuild modified experiment and retain old checked-in binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci
+          cp experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin "$RUNNER_TEMP/original_F6.bin"
+          cd experiments/alpha1-two-monsters
+          sh build.sh 2>&1 | tee ../../ci/turn-build.log
+          test "$(wc -c < build/TheCabin_NTSC_F6.bin)" -eq 16384
+          sha256sum build/TheCabin_NTSC_F6.bin | tee ../../ci/turn-candidate-sha256.txt
+          test "$(sha256sum "$RUNNER_TEMP/original_F6.bin" | cut -d' ' -f1)" = "861c84220d1c398045fc839e00f48f2e613e95172711266f8505ec6984a6f94c"
+          if cmp -s build/TheCabin_NTSC_F6.bin "$RUNNER_TEMP/original_F6.bin"; then
+            echo "ERROR: experiment did not change ROM"
+            exit 1
+          fi
+          echo "Original checked-in ROM preserved; new version exists only in runner/artifact"
+      - name: Existing combat and monster/vine collision regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          python evidence/test_combat.py > ../../ci/turn-combat.log 2>&1
+          python evidence/test_monster_vine_direction_regression.py > ../../ci/turn-monster-collision.log 2>&1
+          python evidence/frame_timing.py > ../../ci/turn-short-timing.log 2>&1
+          echo "Prior existing CPU-level regression tests passed"
+      - name: Compare blocked-tip cases against original 6502 bank
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/old-bank"
+          git show b0955491d88bb7879630eb51f5594235c0f0bdd8:experiments/alpha1-two-monsters/build/bank2.bin > "$RUNNER_TEMP/old-bank/bank2.bin"
+          git show b0955491d88bb7879630eb51f5594235c0f0bdd8:experiments/alpha1-two-monsters/build/bank2.sym > "$RUNNER_TEMP/old-bank/bank2.sym"
+          cd experiments/alpha1-two-monsters
+          python evidence/test_vine_obstacle_turn.py --binary "$RUNNER_TEMP/old-bank/bank2.bin" --symbols "$RUNNER_TEMP/old-bank/bank2.sym" --expected baseline > ../../ci/turn-baseline.log
+          python evidence/test_vine_obstacle_turn.py --expected fixed > ../../ci/turn-regression.log
+          echo "Blocked tips: older CPU instructions reproduce lock; patched instructions turn"
+      - name: Bounded vine growth, cut and retraction property regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          python evidence/test_vine_retract_paths.py | tee ../../ci/turn-retract.log
+      - name: Long timing stress with both vine tips blocked
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          python evidence/test_vine_obstacle_timing.py | tee ../../ci/turn-stress.log
+      - name: Longer unmodified-world growth diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          python ci/mainv_vine_turn_probe.py --frames 650 | tee ci/turn-growth.log
+      - name: Actual Stella 6.7.1 GUI smoke, 15-second vine growth
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x ci/mainv_stella_vine_turn_smoke.sh
+          timeout 70s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_stella_vine_turn_smoke.sh > ci/turn-stella.log 2>&1
+          tail -30 ci/turn-stella.log | cut -c 1-180
+      - name: Export exact developer evidence, do not promote ROM
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mainv-f6-vine-obstacle-turn-experiment
+          path: |
+            experiments/alpha1-two-monsters/build/TheCabin_NTSC_F6.bin
+            experiments/alpha1-two-monsters/build/bank*.sym
+            experiments/alpha1-two-monsters/build/bank*.lst
+            ci/turn-*.log
+            ci/turn-candidate-sha256.txt
+            ci/mainv_vine_turn_probe_results.json
+            ci/stella-vine-turn/
+          if-no-files-found: warn

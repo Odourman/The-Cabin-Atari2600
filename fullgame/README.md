@@ -1,0 +1,2 @@
+# P2 full-game integration
+Exact parent 738e9567f85285a535f82a4e4f64e61f0e3cf7ad; preserve P2/G4. Native F6, same P2 catalogue and pair thresholds. Bank 0 P2 streamed raster; bank 1 actual pixel AABB against prefix spans and growth/cut service; bank 2 pair compatibility; bank 3 G4-derived sound/clock/combat and normalized 8.8 movement. First integration F1: renderer still provisional, diagnostic P1 object art, no final HUD or cabin walls. Timing and gameplay need measurement.

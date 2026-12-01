@@ -1,0 +1,26 @@
+name: R5 frozen R4 reproduction
+on:
+  push:
+    branches: [feature/mainxii-r5-20261201]
+    paths: ['.github/workflows/r5-baseline.yml']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash development/polish/install-tools.sh curl
+      - run: |
+          mkdir -p evidence
+          git archive 6c1d65380f6b7e465064324f79f4c8e9566018c7 fullgame | tar -x -C "$RUNNER_TEMP"
+          sh "$RUNNER_TEMP/fullgame/build.sh" | tee evidence/build.txt
+          echo 'e1f21309176f45ba726a52d3061c40ea8976951295c311ccdd66e9c697bd1662  '"$RUNNER_TEMP/fullgame/build/TheCabin_NTSC_F6.bin" | sha256sum -c - | tee evidence/identity.txt
+          cp "$RUNNER_TEMP/fullgame/build/"*.bin evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r5-r4-baseline
+          path: evidence/
