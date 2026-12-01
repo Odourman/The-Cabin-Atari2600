@@ -1,0 +1,87 @@
+name: The Cabin - CI-first F6 infrastructure smoke
+on:
+  push:
+    branches: [infra/full-game-development-20261130]
+    paths: ['.github/workflows/full-game-infrastructure-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-and-emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      REF: c2b9ef9023999687a647ca9e68a3ee3c2807c194
+      EXPECTED: 6811ced1b4f1ff140f61e6cb801117f00b3ba2a0bedb32e273330fe1d0322cc3
+      SOURCE: experiments/t2-vine-cut-stella
+      ROM: TheCabin_VineCut_Diagnostic_NTSC_F6.bin
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Native build dependencies and version evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p infra-evidence
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq dasm curl libsdl2-2.0-0 libsdl2-ttf-2.0-0 libgl1
+          python -m pip install Pillow==12.3.0
+          dpkg-query -W dasm | tee infra-evidence/dasm-version.txt
+          python --version | tee infra-evidence/python-version.txt
+          python -m pip show Pillow > infra-evidence/pillow-version.txt
+          git rev-parse HEAD > infra-evidence/workflow-commit.txt
+      - name: Two clean native builds of pinned historical F6 diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          git cat-file -e "$REF^{commit}" || git fetch --no-tags origin "$REF"
+          git rev-parse "$REF^{commit}" | tee infra-evidence/reference-commit.txt
+          for n in a b; do
+            d="$RUNNER_TEMP/cabin-$n"
+            mkdir -p "$d"
+            git archive "$REF" "$SOURCE" | tar -x -C "$d"
+            rm -rf "$d/$SOURCE/build"
+            (cd "$d/$SOURCE" && sh build.sh) 2>&1 | tee "infra-evidence/build-$n.log"
+            test "$(wc -c < "$d/$SOURCE/build/$ROM")" -eq 16384
+            printf '%s  %s\n' "$EXPECTED" "$d/$SOURCE/build/$ROM" | sha256sum -c | tee "infra-evidence/hash-$n.log"
+            cp "$d/$SOURCE/build/$ROM" "infra-evidence/$n.bin"
+          done
+          cmp infra-evidence/a.bin infra-evidence/b.bin
+          cp "$RUNNER_TEMP/cabin-a/$SOURCE/build/"*.lst "$RUNNER_TEMP/cabin-a/$SOURCE/build/"*.sym infra-evidence/
+          for i in 0 1 2 3; do
+            f="$RUNNER_TEMP/cabin-a/$SOURCE/build/bank$i.bin"
+            test "$(wc -c < "$f")" -eq 4096
+            sha256sum "$f"
+          done | tee infra-evidence/bank-sha256.txt
+          echo NATIVE_TWO_BUILD_IDENTITY_PASS > infra-evidence/native-verdict.txt
+      - name: Real Gopher2600 deterministic 600-frame reference regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          sha256sum "$RUNNER_TEMP/gopher2600" | tee infra-evidence/gopher-sha256.txt
+          "$RUNNER_TEMP/gopher2600" version | tee infra-evidence/gopher-version.txt
+          cp infra-evidence/a.bin "$RUNNER_TEMP/$ROM"
+          "$RUNNER_TEMP/gopher2600" regress add -frames 600 "$RUNNER_TEMP/$ROM" | tee infra-evidence/gopher-add.log
+          "$RUNNER_TEMP/gopher2600" regress run | tee infra-evidence/gopher-run.log
+          grep -Eiq '1 success' infra-evidence/gopher-run.log
+          grep -Eiq '0 fail' infra-evidence/gopher-run.log
+          echo INFRASTRUCTURE_SMOKE_PASS_NOT_GAMEPLAY_OR_RASTER_PASS > infra-evidence/verdict.txt
+      - name: Evidence manifest
+        if: always()
+        run: |
+          mkdir -p infra-evidence
+          (cd infra-evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cabin-ci-first-infrastructure-smoke
+          path: infra-evidence/
+          if-no-files-found: error
+          retention-days: 30
