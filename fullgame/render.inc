@@ -250,6 +250,9 @@ PrepUpperDone
         lda #2
 PrepLowerDone
         sta RootLower
+        ldx DoorOpen
+        lda BladeLeft,x
+        sta DoorBladeLeft
         lda #1
         sta PrepFlag
         jmp ToTop
@@ -432,6 +435,8 @@ MidOdd
 
 MidAdvance
         sta $02
+        cpy #56
+        beq LeftHingeSeam
         lda (GirlPtr),y
         sta $1B
         lda #0
@@ -441,8 +446,6 @@ MidAdvance
         inx
         cpx #9
         bcs StartLower
-        cpy #56
-        beq LeftHingeSeam
         cpy #40
         beq RightHingeSeam
 SetupMiddle
@@ -460,20 +463,26 @@ SetupMiddle
         sta $1C
         jmp MidOdd
 LeftHingeSeam
-        lda DoorOpen
-        beq LeftHingeClosed
-        lda #$3E
-        sta $0E
+        lda (GirlPtr),y
+        sta $1B
         lda #0
+        sta $0D
+        sta $0F
+        lda DoorBladeLeft
         sta $0E
-LeftHingeClosed
+        inx
         lda Mix2,x
         and #$0F
         asl
         sta RightWallNow
+        lda #0
+        sta $0E
         lda #64
         sta RowEnd
         iny
+        lda (MonsterPtr),y
+        and RenderMask
+        sta $1C
         jmp MidOdd
 RightHingeSeam
         lda DoorOpen+1
@@ -563,6 +572,8 @@ LastOdd
         iny
         jmp LastEven
 
+BladeLeft
+        byte 0,$3E
 WallLeft
         byte 224,192,224,192,224,32,32,192,224,192,224,192,224,192,224,192,224,192,224,192,224,0,0,192,224,192,224,192,224,192,224,192,224,192,224,192,224,32,32,192,224,192,224,192,224,192,224,192,224,192,224,192,224,0,0,192,224,192,224,192,224,192,224,192
 WallRightCode

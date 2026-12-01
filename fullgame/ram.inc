@@ -136,3 +136,5 @@ PrepFlag = $9F
 RenderMask = $E2
 RightWallNow = $E3
 RowEnd = $E4
+
+DoorBladeLeft = $BD ; render-only precomputed hinge mask
