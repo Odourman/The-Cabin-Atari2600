@@ -80,7 +80,7 @@ def raster(m):
             w=doors*16+lines//8
             wl=rom[0][S[0]['WallLeft']-0xf000+w];wr=rom[0][S[0]['WallRight']-0xf000+w]
             mid=rom[0][S[0]['WallRightMid']-0xf000+w]
-            assert [x[1] for x in writes]==[240,wl,0,0,mid,wr],(lines,writes)
+            assert [x[1] for x in writes]==[192,wl,0,0,mid,wr],(lines,writes)
             assert colors==[0x24]
         assert [x[0] for x in writes]==[13,14,15,13,14,15],(lines,writes)
         for (_,_,t),(lo,hi) in zip(writes,[(3,21),(5,28),(5,37),(30,48),(40,53),(49,64)]):
@@ -161,7 +161,7 @@ for joy,dx,dy in [(7,32,0),(11,-32,0),(13,0,32),(14,0,-32),(5,22,22),(6,22,-23),
     m=init()
     for _ in range(32):
         m.m[0x280]=(joy<<4)|15;m.call('MoveGirl',bank=3)
-    assert (m.get('GirlX'),m.get('GirlY'))==(48+dx,44+dy)
+    assert (m.get('GirlX'),m.get('GirlY'))==(48+dx,44+dy),(joy,dx,dy,m.get('GirlX'),m.get('GirlY'))
     stats['normal_motion_cases']+=1
 for i,p in enumerate(paths):
     rows={y:[x for x,b in p if b==y] for _,y in p}

@@ -118,6 +118,7 @@ MoveGirl
         lsr
         lsr
         tax
+        stx Input
         lda AimTable,x
         bmi NoNewAim
         sta Aim

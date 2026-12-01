@@ -80,7 +80,7 @@ def raster(m):
             w=doors*16+lines//8
             wl=rom[0][S[0]['WallLeft']-0xf000+w];wr=rom[0][S[0]['WallRight']-0xf000+w]
             mid=rom[0][S[0]['WallRightMid']-0xf000+w]
-            assert [x[1] for x in writes]==[240,wl,0,0,mid,wr],(lines,writes)
+            assert [x[1] for x in writes]==[192,wl,0,0,mid,wr],(lines,writes)
             assert colors==[0x24]
         assert [x[0] for x in writes]==[13,14,15,13,14,15],(lines,writes)
         for (_,_,t),(lo,hi) in zip(writes,[(3,21),(5,28),(5,37),(30,48),(40,53),(49,64)]):
