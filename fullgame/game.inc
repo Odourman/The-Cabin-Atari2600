@@ -821,6 +821,12 @@ ShowAxe
         lda RectX
         cmp #255
         bne ShowAxeValid
+        sta ObjectType
+        lda #0
+        sta ObjectY
+        sta ObjectX
+        jmp ToLogic
+ShowAxeValid
         ldx SwingAim
         lda GirlX
         clc

@@ -176,7 +176,7 @@ for i in range(8):
             m.m[12]=0;m.m[0x282]=191 if mode%2 else 255
             frame(m);stats['late_game_whole_phase_fixtures']+=1
 # All legal visible y indices for actor masks, including partially clipped axe.
-for i,ys,h in [(0,range(89),12),(1,range(89),12),(2,range(89),12),(3,range(89),12),(4,range(89),12),(5,range(89),12),(6,range(89),12),(7,range(-5,99),8),(8,range(2,91),8),(9,range(12,100),8),(10,range(-7,81),8),(11,[0],0)]:
+for i,ys,h in [(0,range(89),12),(1,range(89),12),(2,range(89),12),(3,range(89),12),(4,range(89),12),(5,range(89),12),(6,range(89),12),(7,range(-6,99),8),(8,range(2,91),8),(9,range(12,100),8),(10,range(-7,81),8),(11,[0],0)]:
     a=S[0]['Sprite'+str(i)]-0xf000
     for y in ys:
         for row in range(100):
