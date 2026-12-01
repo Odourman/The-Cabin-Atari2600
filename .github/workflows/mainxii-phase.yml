@@ -1,0 +1,28 @@
+name: MAIN XII full phase and sprite guard audit
+on:
+  push:
+    branches: [feature/mainxii-simplified-vines-final-20261201]
+    paths: ['fullgame/**', 'development/mainxii-phase/**', '.github/workflows/mainxii-phase.yml']
+permissions:
+  contents: read
+jobs:
+  phase:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash development/polish/install-tools.sh curl
+      - run: python3 -m pip install py65==1.2.0
+      - name: Exact candidate phase timing
+        run: |
+          set -o pipefail
+          sh fullgame/build.sh
+          python3 development/mainxii-phase/phase.py | tee phase.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mainxii-phase
+          path: |
+            phase.log
+            phase-results.json
+            phase-witnesses.jsonl

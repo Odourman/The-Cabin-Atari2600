@@ -1,0 +1,48 @@
+Loading config options ...
+Stella 7.0
+  Features: Sound Joystick Debugger Cheats Images ZIP
+  Build 8005, using SDL 2.32.4 [x86_64]
+
+Base directory:     '/tmp/alpha-final-up-run/'
+State directory:    '/tmp/alpha-final-up-run/state/'
+NVRam directory:    '/tmp/alpha-final-up-run/nvram/'
+Persistence:        '/tmp/alpha-final-up-run/stella.sqlite3'
+Cheat file:         '/tmp/alpha-final-up-run/stella.cht'
+Palette file:       '/tmp/alpha-final-up-run/stella.pal'
+
+FBBackendSDL2::FBBackendSDL2 SDL_Init()
+Supported video modes (1) for display 0 (0):
+  1024x 768: 60Hz* 
+Keyboard: QWERTY
+ALPHA virtual joystick index=0 handle=0x55d09e8e5c10
+EventHandlerSDL2::EventHandlerSDL2 SDL_INIT_JOYSTICK
+event version mismatch; dropping previous joystick mappings
+converting legacy combo mapping
+SoundSDL2::SoundSDL2 started ...
+Supported audio devices (1):
+  1: System audio output device
+SoundSDL2::SoundSDL2 initialized
+TheCabin_ALPHA1_NTSC_F8:
+'Joystick' detected for left port
+'Joystick' detected for right port
+Video system: dummy
+  Renderer: software
+  Flags: +vsync, -accel
+
+SoundSDL2::open started ...
+Sound disabled
+
+Game console created:
+  ROM file: experiments/alpha1-combat-sandbox/build/TheCabin_ALPHA1_NTSC_F8.bin
+
+  Cart Name:       TheCabin_ALPHA1_NTSC_F8
+  Cart MD5:        87cf3a4ccfd8622fe025cc80a06540d5
+  Controller 0:    Joystick in left port
+  Controller 1:    Joystick in right port
+  Display Format:  NTSC
+  Bankswitch Type: F8 (8K) 
+
+Starting main loop ...
+Added joystick 0:
+  'Virtual Joystick' in auto port with: 2 axes, 1 buttons, 0 hats
+

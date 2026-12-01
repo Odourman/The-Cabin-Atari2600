@@ -1,0 +1,40 @@
+[
+  {
+    "held_fire_swing_frames": [
+      0,
+      16,
+      32,
+      48
+    ]
+  },
+  {
+    "hit_direction": 0,
+    "alive": 0,
+    "dead": 0
+  },
+  {
+    "hit_direction": 1,
+    "alive": 0,
+    "dead": 0
+  },
+  {
+    "hit_direction": 2,
+    "alive": 0,
+    "dead": 0
+  },
+  {
+    "hit_direction": 3,
+    "alive": 0,
+    "dead": 0
+  },
+  {
+    "miss_preserves_monster": true
+  },
+  {
+    "contact_even_with_attack": true,
+    "freeze": true
+  },
+  {
+    "init_resets_combat": true
+  }
+]

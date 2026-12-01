@@ -1,0 +1,151 @@
+name: "The Cabin - MAIN V capture-immediate native TIA frame stability (NOT PROMOTED)"
+on:
+  push:
+    branches:
+      - experiment/mainv-capture-immediate-block-20261108
+    paths:
+      - ci/mainv_native_state_patch.py
+      - ci/mainv_native_state_run.sh
+      - .github/workflows/mainv-capture-native-tia.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-tia-frame-observation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Confirm candidate game code and frozen baselines unchanged
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code e17628597aa88edcd777d8ebd64bc2736caab1a8 HEAD -- baselines/ docs/ GAME_DESIGN.md experiments/alpha1-combat-sandbox/
+      - name: Install build dependencies for unmodified 6.7.1 Stella and F6 ROM
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y git g++ make pkg-config dasm xvfb xauth xdotool imagemagick \
+            libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev
+          python -m pip install --disable-pip-version-check --no-input "Pillow==12.3.0"
+      - name: Build pinned unmodified F6 ROM from sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd experiments/alpha1-two-monsters
+          sha256sum --check SHA256SUMS
+          sh build.sh 2>&1 | tee ../../ci/mainv-tia-native-rom-build.log
+          sha256sum build/TheCabin_NTSC_F6.bin | tee ../../ci/mainv-tia-native-rom-sha256.txt
+          test "$(sha256sum build/TheCabin_NTSC_F6.bin | awk '{print $1}')" = "e366973862ee1a6bd020465c787ec89287d23ce64234abc335cfb5cce3510a8e"
+      - name: Fetch exact original Stella 6.7.1 tag and instrument ONLY its frame-end logger
+        shell: bash
+        run: |
+          set -euo pipefail
+          STELLA_SRC="$RUNNER_TEMP/stella-6.7.1-native"
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$STELLA_SRC"
+          test "$(git -C "$STELLA_SRC" rev-parse HEAD)" = "bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94"
+          test "$(git -C "$STELLA_SRC" rev-parse HEAD^{tree})" = "c591171609d2d8fc86668b4077b64a5a626cbf0a"
+          git -C "$STELLA_SRC" rev-parse HEAD > ci/mainv-tia-native-upstream-commit.txt
+          python ci/mainv_native_state_patch.py "$STELLA_SRC"
+          git -C "$STELLA_SRC" diff > ci/mainv-tia-native-telemetry-only.patch
+          test "$(grep -c 'THECABIN_TIA_FRAME' ci/mainv-tia-native-telemetry-only.patch)" -ge 1
+          cd "$STELLA_SRC"
+          ./configure 2>&1 | tee "$GITHUB_WORKSPACE/ci/mainv-tia-native-configure.log"
+          make -j 5 2>&1 | tee "$GITHUB_WORKSPACE/ci/mainv-tia-native-compiler.log"
+          test -x ./stella
+          echo "$STELLA_SRC/stella" > "$GITHUB_WORKSPACE/ci/mainv-tia-native-executable.txt"
+      - name: Run REAL TIA native per-frame trace - idle/vines/monsters
+        shell: bash
+        run: |
+          set -euo pipefail
+          export STELLA_INSTRUMENTED="$(cat ci/mainv-tia-native-executable.txt)"
+          chmod +x ci/mainv_native_state_run.sh
+          timeout 70s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_native_state_run.sh idle_growth_monsters
+      - name: Run REAL TIA native per-frame trace - movement and attacks
+        shell: bash
+        run: |
+          set -euo pipefail
+          export STELLA_INSTRUMENTED="$(cat ci/mainv-tia-native-executable.txt)"
+          timeout 70s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_native_state_run.sh movement_attack
+      - name: Native TIA trace - movement only, no swings
+        shell: bash
+        run: |
+          set -euo pipefail
+          export STELLA_INSTRUMENTED="$(cat ci/mainv-tia-native-executable.txt)"
+          timeout 70s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_native_state_run.sh movement_only
+      - name: Native TIA trace - attacks only, no movement
+        shell: bash
+        run: |
+          set -euo pipefail
+          export STELLA_INSTRUMENTED="$(cat ci/mainv-tia-native-executable.txt)"
+          timeout 70s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_native_state_run.sh attack_only
+      - name: Run REAL TIA native per-frame trace - console GAME RESET
+        shell: bash
+        run: |
+          set -euo pipefail
+          export STELLA_INSTRUMENTED="$(cat ci/mainv-tia-native-executable.txt)"
+          timeout 70s xvfb-run -a -s "-screen 0 1280x900x24" bash ci/mainv_native_state_run.sh reset
+      - name: Correlate every completed TIA frame with RIOT state and user inputs
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          from collections import Counter
+          from pathlib import Path
+          import csv,json,re
+          root=Path('ci/mainv-tia-state')
+          cols=['dead','tick','swing','previous_fire','player_x','player_y',
+                'hp0','hp1','door_timer0','door_timer1','render_phase',
+                'tip_row0','tip_row1','captured']
+          results=[]
+          for path in root.glob('*/tia-frame-log.txt'):
+              raw=path.read_text(errors='replace')
+              frames=[(int(i),int(n)) for i,n in re.findall(r'^THECABIN_TIA_FRAME,(\d+),(\d+)$',raw,re.M)]
+              states={}
+              for row in re.findall(r'^THECABIN_FRAME_STATE,([0-9,]+)$',raw,re.M):
+                  values=[int(v) for v in row.split(',')]
+                  if len(values)==15: states[values[0]]=dict(zip(cols,values[1:]))
+              ev=[]
+              inputfile=path.parent/'input-events.csv'
+              if inputfile.exists():
+                  with inputfile.open() as f:
+                      for rec in list(csv.DictReader(f)):
+                          if rec.get('frame','').isdigit():
+                              ev.append({'frame':int(rec['frame']),'input':rec['input_event']})
+              bad=[{'frame':i,'scanlines':n,'state':states.get(i),
+                    'nearby_inputs':[v for v in ev if abs(v['frame']-i)<=5]}
+                   for i,n in frames if n!=262]
+              results.append({'scenario':path.parent.name,'frames':len(frames),
+                     'histogram':dict(sorted(Counter(n for _,n in frames).items())),
+                     'non262':len(bad),'non262_first60':bad[:60],
+                     'sample_frame_states':[{'frame':j,'state':states.get(j)} for j in (1,5,600,1100,1300,1400)],
+                     'input_events':ev,'matched_frame_states':len(states),
+                     'sequential':all(i==j for j,(i,n) in enumerate(frames,1))})
+          result={'status':'NATIVE_TIA_STATE_DIAGNOSTIC' if len(results)==5 and all(r['frames']>=350 and r['matched_frame_states']==r['frames'] and r['sequential'] for r in results) else 'PARTIAL_OR_BLOCKED',
+                  'rom_sha256':'e366973862ee1a6bd020465c787ec89287d23ce64234abc335cfb5cce3510a8e',
+                  'official_stella_upstream':'6.7.1 bbef85b3',
+                  'instrumented_only_at_frame_complete':'scanlinesLastFrame and read-only M6532 getRAM()',
+                  'scenarios':results,'evidence_level':'developer measurement; not independent Stella/hardware PASS'}
+          root.mkdir(parents=True,exist_ok=True)
+          (root/'TIA_STATE_REPORT.json').write_text(json.dumps(result,indent=2)+'\n')
+          print(json.dumps(result,indent=2)[:18000])
+          assert result['status']=='NATIVE_TIA_STATE_DIAGNOSTIC', 'Missing/incomplete native frame data'
+          assert all(q['non262']==1 and q['non262_first60'][0]['frame']==1 for q in results), 'Observed non-startup TIA frame-length defects; see full raw logs'
+          PY
+      - name: Save exact measurements, screenshots, emulator patch and build provenance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mainv-native-stella-immediate-capture-frames
+          path: |
+            ci/mainv-tia-state/
+            ci/mainv-tia-native-*.txt
+            ci/mainv-tia-native-*.log
+            ci/mainv-tia-native-*.patch
+          if-no-files-found: warn

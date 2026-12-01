@@ -1,0 +1,28 @@
+name: Cabin P2 integration native gameplay audit
+on:
+  push:
+    branches: [feature/p2-full-game-integration-20261130]
+    paths: ['fullgame/**', 'development/p2-integration-audit/**', '.github/workflows/p2-fullgame-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq dasm
+      - run: python3 -m pip install py65==1.2.0
+      - name: Actual assembled frame and collision audit
+        run: |
+          set -euo pipefail
+          sh fullgame/build.sh
+          sha256sum fullgame/build/TheCabin_NTSC_F6.bin | tee audit-hash.txt
+          python3 development/p2-integration-audit/audit.py | tee audit-results.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p2-fullgame-audit
+          path: |
+            audit-results.*
+            audit-hash.txt

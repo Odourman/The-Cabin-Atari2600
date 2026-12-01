@@ -1,0 +1,30 @@
+name: MAIN XII extended functional and audio audit
+on:
+  push:
+    branches: [feature/mainxii-simplified-vines-final-20261201]
+    paths: ['development/mainxii-extra/**', '.github/workflows/mainxii-extra.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash development/polish/install-tools.sh curl
+      - run: python3 -m pip install py65==1.2.0
+      - name: Native candidate and extended fixtures
+        run: |
+          set -o pipefail
+          mkdir -p extra-evidence
+          sh fullgame/build.sh
+          sha256sum fullgame/build/TheCabin_NTSC_F6.bin | tee extra-evidence/rom-hash.txt
+          git archive --format=zip --output=extra-evidence/full-source.zip HEAD fullgame development/mainxii development/mainxii-phase development/mainxii-extra development/polish/install-tools.sh game/ci/stella_patch.py .github/workflows
+          python3 development/mainxii-extra/extended.py | tee extra-evidence/extended.log
+          cp extended-results.json extra-evidence/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mainxii-extra
+          path: extra-evidence/
