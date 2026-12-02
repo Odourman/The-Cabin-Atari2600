@@ -1,0 +1,85 @@
+name: Cabin A2 zombie walk
+on:
+  push:
+    branches: [experiment/final-zombie-walk-20261203]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Native tooling
+        run: |
+          set -euxo pipefail
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          python3 -m pip install py65==1.2.0 numpy pillow
+      - name: Native double builds and bounding-box tests
+        run: |
+          set -euxo pipefail
+          python3 development/zombie/build_variants.py evidence
+          python3 development/zombie/geometry.py evidence
+          for variant in A2 Z1 Z2 Z3; do
+            cp "evidence/$variant/fullgame/build/"* fullgame/build/ 2>/dev/null || {
+              mkdir -p fullgame/build
+              cp "evidence/$variant/fullgame/build/"* fullgame/build/
+            }
+            cp "evidence/$variant/fullgame/catalog.json" fullgame/
+            cp "evidence/$variant/fullgame/monster_size.json" fullgame/
+            python3 development/r5/size_cpu.py > "evidence/$variant/size-cpu.log"
+            mv size-cpu-results.json "evidence/$variant/"
+          done
+      - name: Gopher2600 repeatability
+        run: |
+          set -euxo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" version | tee evidence/gopher-version.txt
+          for variant in A2 Z1 Z2 Z3; do
+            cp "evidence/$variant/TheCabin_NTSC_F6.bin" "$RUNNER_TEMP/cabin-$variant.bin"
+            "$RUNNER_TEMP/gopher2600" regress add -frames 600 -tv NTSC -mapping F6 "$RUNNER_TEMP/cabin-$variant.bin"
+          done | tee evidence/gopher-add.log
+          "$RUNNER_TEMP/gopher2600" regress run | tee evidence/gopher-run.log
+          grep -q 'regression tests: 4 success, 0 fail' evidence/gopher-run.log
+      - name: Native Stella with actual TIA player mask
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_monster_replay.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_size_fixtures.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: Matched complete directed graphics and timing regression
+        run: |
+          set -euxo pipefail
+          python3 development/r5/size_fixtures.py evidence/fixtures
+          export CABIN_FIXTURE_FILE="$PWD/evidence/fixtures/fixture-ram.bin"
+          export CABIN_FRAME_COUNT=$(cat evidence/fixtures/fixture-count.txt)
+          export CABIN_STOP_FRAME=$((CABIN_FRAME_COUNT+12)) CABIN_RECORD_LIMIT=$((CABIN_FRAME_COUNT+12))
+          export CABIN_SECONDS=120 CABIN_HOST_SPEED=8 CABIN_AGENT=development/r5/size_fixture_agent.py
+          for variant in A2 Z1 Z2 Z3; do
+            out="$PWD/evidence/$variant"
+            cp "$out/fullgame/build/"* fullgame/build/
+            cp "$out/fullgame/monster_size.json" "$out/"
+            cp "$out/fullgame/build/"*.sym "$out/"
+            CABIN_OUT="$out" CABIN_P1_MASK="$out/p1-mask.gz" xvfb-run -a bash development/r5/final_capture.sh
+            gzip -t "$out/native-frames.gz" "$out/p1-mask.gz"
+            grep -q CABIN_MASK_COMPLETE "$out/tia.log"
+            python3 development/r5/size_fixture_audit.py "$out" evidence/fixtures evidence/A2 --same-geometry
+            cmp evidence/A2/native-audio.s16 "$out/native-audio.s16"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cabin-zombie-validation
+          path: evidence/
