@@ -598,14 +598,30 @@ Sprite4
         byte 0,0,0,0,0,0,0,112,255,254,108,0
         ds 88,0
 Sprite5
-        ; C4 profile, right-facing: C3 head/shoulder/body proportions.
-        ; Head leans forward; trailing arm and separated feet.
-        byte $1E,$1E,$1E,$1E,$7E,$7E,$58,$58,$18,$18,$66,$66
+        ; MAIN XII C1 narrow forward-leaning short-arm step.
+        byte $0C,$0C,Sprite5
+0,Sprite5
+0,        ds 100,08,        ds 100,08
+        byte Sprite5
+4,Sprite5
+4,        ds 88,0
+Sprite6
+8,        ds 88,0
+Sprite6
+8,$44,$44
         ds 88,0
 Sprite6
-        ; C4 passing step: forward arm, raised forward knee, trailing foot.
-        ; Existing REFP1 reflects both poses for ChaseDir=1.
-        byte $1E,$1E,$1E,$1E,$3F,$3F,$1B,$1B,$1C,$1C,$30,$30
+        ; C1 passing step; existing REFP1 reflection and cadence.
+        byte $0C,$0C,Sprite5
+0,Sprite5
+0,        ds 100,08,        ds 100,08
+        byte         ds 100,00,        ds 100,00,Sprite5
+8,Sprite5
+8,        ds 88,0
+Sprite6
+8,        ds 88,0
+Sprite6
+8
         ds 100,0
 Sprite7
         ; Interleaved: down-right rows at even offsets, up-right at odd offsets.

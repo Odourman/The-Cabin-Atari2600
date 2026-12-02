@@ -97,6 +97,6 @@ m=init();settime(m,0,59);m.set('FrameCnt',59);step(m);assert (m.get('MinBin'),m.
 settime(m,99,59);m.set('FrameCnt',59);step(m);assert (m.get('MinBin'),m.get('SecBin'))==(99,59);counts['clock_cases']+=2
 # C4 supersedes only C3 sprite references; retain all control/result tests.
 rom=ns['rom'][0]
-for i,w in [(5,[0x1e,0x1e,0x7e,0x58,0x18,0x66]),(6,[0x1e,0x1e,0x3f,0x1b,0x1c,0x30])]:
+for i,w in [(5,[0x0c,0x10,0x38,0x14,0x28,0x44]),(6,[0x0c,0x10,0x38,0x30,0x18,0x28])]:
     a=S[0]['Sprite'+str(i)]-0xf000;assert rom[a:a+12]==bytes(b for x in w for b in (x,x));counts['sprite_reference_cases']+=1
 print(json.dumps(dict(counts),indent=2));Path('c3-controls-results.json').write_text(json.dumps(dict(counts),indent=2)+'\n')

@@ -1,0 +1,110 @@
+name: Final monster C1 native acceptance
+on:
+  push:
+    branches: [feature/final-monster-c1-20261202]
+  pull_request:
+    branches: [feature/c4-black-final-fix-20261202]
+    types: [opened, synchronize]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Native tools
+        run: |
+          set -euo pipefail
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=2 update -qq || true
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=2 install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          for t in dasm ffmpeg ffprobe Xvfb xdotool g++ make; do command -v "$t"; done
+          python3 -m pip install py65==1.2.0 numpy pillow
+      - name: Frozen C2 and native candidate double build
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/before evidence/after "$RUNNER_TEMP/c2"
+          git archive fa7c97197a54a0ebcdb145359d9370bcacbdb780 fullgame | tar -x -C "$RUNNER_TEMP/c2"
+          sh "$RUNNER_TEMP/c2/fullgame/build.sh" | tee evidence/base-build.log
+          cp "$RUNNER_TEMP/c2/fullgame/build/TheCabin_NTSC_F6.bin" evidence/c2.bin
+          sh fullgame/build.sh | tee evidence/build-a.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/a.bin
+          sh fullgame/build.sh | tee evidence/build-b.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/b.bin
+          cmp evidence/a.bin evidence/b.bin
+          python3 development/r5/final_monster_delta.py evidence/c2.bin evidence/a.bin | tee evidence/rom-delta.json
+          cp fullgame/build/*.sym fullgame/build/*.lst fullgame/catalog.json evidence/
+          cp evidence/a.bin evidence/TheCabin_NTSC_F6.bin
+          sha256sum evidence/a.bin > evidence/rom-sha256.txt
+          git rev-parse HEAD > evidence/source-head.txt
+      - name: Protected CPU and raster register regression
+        run: |
+          set -euo pipefail
+          python3 development/r5/strict_final.py evidence/c2.bin | tee evidence/strict.log
+          for script in directed extended axis c3_controls; do python3 development/r5/$script.py | tee evidence/$script.log; done
+          python3 development/render-repair/phase.py | tee evidence/phase.log
+          python3 development/r5/monster_deadlines.py evidence/c2.bin | tee evidence/monster-deadlines.log
+          cp *-results.json monster-deadlines.json evidence/
+      - name: Gopher2600 bounded emulator regression
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --connect-timeout 15 --max-time 120 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" version | tee evidence/gopher-version.txt
+          "$RUNNER_TEMP/gopher2600" regress add -frames 600 evidence/TheCabin_NTSC_F6.bin | tee evidence/gopher-add.log
+          "$RUNNER_TEMP/gopher2600" regress run | tee evidence/gopher-run.log
+      - name: Source-built Stella with matched controller replay and complete gzip
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_monster_replay.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/build-stella.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: Actual C2 gameplay capture and replay on C1 sprite ROM
+        run: |
+          set -euo pipefail
+          export CABIN_RECORD_LIMIT=18030 CABIN_STOP_FRAME=18030 CABIN_SECONDS=300 CABIN_FRAME_COUNT=18000 CABIN_HOST_SPEED=8 CABIN_AGENT=development/r5/final_agent.py
+          for stage in before after; do
+            if test "$stage" = before; then
+              cp evidence/c2.bin fullgame/build/TheCabin_NTSC_F6.bin
+              export CABIN_INPUT_RECORD="$PWD/evidence/controller-input.bin"
+              unset CABIN_INPUT_REPLAY
+            else
+              cp evidence/a.bin fullgame/build/TheCabin_NTSC_F6.bin
+              export CABIN_INPUT_REPLAY="$PWD/evidence/controller-input.bin"
+              unset CABIN_INPUT_RECORD
+            fi
+            out="$PWD/evidence/$stage"
+            cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json "$out/"
+            CABIN_OUT="$out" xvfb-run -a bash development/r5/final_capture.sh
+            gzip -t "$out/native-frames.gz"
+            grep -q CABIN_GZIP_COMPLETE "$out/tia.log"
+            grep -q CABIN_INPUT_COMPLETE "$out/tia.log"
+            python3 development/r5/final_native.py "$out" C
+          done
+          python3 development/r5/final_audio_audit.py evidence/after
+          python3 development/r5/final_result_audit.py evidence/after
+          python3 development/r5/final_monster_paired.py evidence/before evidence/after
+          python3 development/r5/final_monster_gif.py evidence/after
+      - name: Source archive
+        if: always()
+        run: git archive --format=zip --output=evidence/source.zip HEAD fullgame development/r5 development/render-repair game/ci/stella_patch.py .github/workflows/final-monster-c1.yml
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-monster-c1-native
+          path: evidence/
