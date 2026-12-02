@@ -52,7 +52,7 @@ GameSwing
         jsr Contact
         lda Dead
         bne GameEnd
-        jsr Fire
+        jsr FireSampled
 GameEnd
         jmp WaitOver
 InitGame
@@ -143,10 +143,12 @@ NoNewAim
         bmi NoNewFace
         sta Facing
 NoNewFace
-        ; Direction is sampled above even when movement is locked.
+        ; Sample FIRE once; lock and attack use the same latched input.
+        lda $0C
+        sta Input
         lda Swing
         bne GirlAttackLock
-        lda $0C
+        lda Input
         bmi GirlMayMove
         lda PrevFire
         beq GirlAttackLock
@@ -482,6 +484,9 @@ DoorNext
         rts
 Fire
         lda $0C
+        sta Input
+FireSampled
+        lda Input
         bpl Long422
         jmp FireReleased
 Long422

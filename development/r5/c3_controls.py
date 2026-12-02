@@ -54,6 +54,20 @@ for x,y in [(0,0),(96,88),(0,88),(96,0),(48,44)]:
         m=init();m.set('GirlX',x);m.set('GirlY',y);m.set('XFrac',127);m.set('YFrac',129)
         ns['setvine'](m,0,0,12);m.m[0x280]=(joy<<4)|15;m.m[12]=0;a=coords(m);step(m)
         assert coords(m)==a and m.get('Swing')==6;counts['border_vine_fraction_lock_cases']+=1
+# FIRE changing between CPU instructions must never permit a moved attack.
+class ChangingFire(M):
+    def __init__(self,first):
+        super().__init__();self.first=first;self.fire_reads=0;self.armed=False
+    def __getitem__(self,a):
+        if a==12 and self.armed:
+            self.fire_reads+=1
+            return self.first if self.fire_reads==1 else (128 if self.first==0 else 0)
+        return super().__getitem__(a)
+for first in (0,128):
+    m=ChangingFire(first);step(m);m.m[0x280]=0x7f;m.armed=True;a=coords(m);step(m)
+    assert m.fire_reads==1
+    assert bool(m.get('Swing'))==(first==0) and (coords(m)==a)==(first==0)
+    counts['asynchronous_fire_latch_cases']+=1
 # Actual cold reset clears all four records. Console reset preserves them.
 m=M();m.m[0xf0:0xf5]=b'\x11\x22\x33\x44\xc0';m.phase('Reset',0,'Frame',0);assert records(m)==(0,0,0,0);counts['cold_reset']+=1
 for mode in (0,64):
