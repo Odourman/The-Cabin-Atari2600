@@ -48,6 +48,8 @@ jobs:
             python3 development/r5/$script.py | tee evidence/$script.log
             cp "$script-results.json" evidence/
           done
+          python3 development/r5/c3_controls.py | tee evidence/c3-controls.log
+          cp c3-controls-results.json evidence/
           python3 development/render-repair/phase.py | tee evidence/phase.log
           cp phase-results.json evidence/
           CABIN_SEEDS=64 CABIN_FRAMES=18000 python3 development/render-repair/audit.py | tee evidence/million.log
