@@ -55,7 +55,8 @@ for kind,objects in targets.items():
                 totals[k].update(logical=int(legal.sum()),empty=int((legal&~hit).sum()),
                                  new_empty=int((legal&ref&~hit).sum()),
                                  recovered=int((legal&~ref&hit).sum()),
-                                 visual_outside_logic=int((~legal&hit).sum()))
+                                 visual_outside_logic=int((~legal&hit).sum()),
+                                 new_visual_outside_logic=int((~legal&hit&~ref).sum()))
     out[kind]={k:dict(v) for k,v in totals.items()}
 (root/'raster-geometry.json').write_text(json.dumps(out,indent=2)+'\n')
 print(json.dumps(out,indent=2))
