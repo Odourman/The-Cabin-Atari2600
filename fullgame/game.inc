@@ -846,7 +846,7 @@ MonsterFacingOK
         adc #5
         bne SetObject
 MonsterTints
-        byte $66,$66,$66,$68,$6A,$6A
+        byte $00,$00,$00,$00,$00,$00
 
 SetObject
         sta ObjectType
