@@ -2,6 +2,7 @@ name: Cabin A2 zombie walk
 on:
   push:
     branches: [experiment/final-zombie-walk-20261203]
+    paths: ['.github/workflows/zombie-walk.yml', 'development/zombie/poses.json', 'development/zombie/build_variants.py']
   workflow_dispatch:
     inputs:
       subset:
@@ -15,7 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      VARIANTS: ${{ github.event_name == 'workflow_dispatch' && inputs.subset || 'A2 Z5' }}
+      VARIANTS: ${{ github.event_name == 'workflow_dispatch' && inputs.subset || 'A2 Z2 Z3 Z4' }}
     steps:
       - uses: actions/checkout@v4
       - name: Native tooling

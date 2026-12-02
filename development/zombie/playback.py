@@ -1,4 +1,5 @@
 """Capture matched natural controller replays from a Stella libretro core."""
+from collections import Counter
 import ctypes as C
 import json
 from pathlib import Path
@@ -79,9 +80,10 @@ def get(r,k,i=0):
     return r[s[k]+i]
 def policy(n,r):
     dead=get(r,'Dead')
+    stress='stress' in output.name
     if dead:
-        # Ordinary fire-to-restart path on result screen, with releases.
-        return (8,) if dead>=72 and n%24>=12 else ()
+        # Keep the original media route and exercise the real reset switch in the stress route.
+        return ((3,) if stress else (8,)) if dead>=72 and n%24>=12 else ()
     x,y=get(r,'GirlX'),get(r,'GirlY')
     monsters=[(get(r,'MonsterX',i),get(r,'MonsterY',i)) for i in range(2) if get(r,'HP',i)]
     if not monsters:
@@ -95,6 +97,10 @@ def policy(n,r):
         target=targets[(n//145)%4]
         if abs(mx-x)<13 and abs(my-y)<16:
             target=(max(5,min(91,x+(22 if x>=mx else -22))),max(5,min(78,y+(22 if y>=my else -22))))
+    if stress:
+        sequence=((6,), (7,), (5,), (4,), (6,4), (7,5), (), (7,4), (6,5))
+        move=sequence[(n//31+n//311)%len(sequence)]
+        return move + ((0,) if n%23<5 else ())
     xx,yy=target
     return tuple([7 if x<xx else 6] * (abs(x-xx)>2) + [5 if y<yy else 4] * (abs(y-yy)>2))
 
@@ -119,6 +125,7 @@ samples.clear()
 rows=[]
 diff_frames=0
 worst_span=0
+coverage=Counter()
 with before_frames.open('wb' if key=='A2' else 'rb') as raw:
     for i in range(count):
         prior=C.string_at(ram_ptr,128)
@@ -140,6 +147,14 @@ with before_frames.open('wb' if key=='A2' else 'rb') as raw:
                 diff_frames+=1
                 worst_span=max(worst_span,int(max(yy)-min(yy)+1))
         hp=[get(prior,'HP',j) for j in range(2)]
+        if i>=12:
+            coverage['live']+=not get(prior,'Dead')
+            coverage['result']+=get(prior,'Dead')>=72
+            coverage['two_monsters']+=all(hp)
+            coverage['axe_swing']+=bool(get(prior,'Swing'))
+            coverage['reset_transitions']+=bool(get(prior,'Dead') and not get(ram,'Dead'))
+            doors=''.join(str(bool(get(prior,'DoorOpen',j))*1) for j in range(2))
+            coverage['doors_'+doors]+=1
         md=(get(prior,'MonDir')+1)&255
         state=None
         if get(prior,'Dead')==0 and not get(prior,'Swing') and sum(h>0 for h in hp)==1:
@@ -182,6 +197,6 @@ for direction,(_,seq) in best.items():
     np.savez_compressed(out/f'{direction}.npz',frames=np.array([row[2] for row in seq]),states=np.array([r[1] for r in seq]))
 print(key,'clips',clips,'changed frames',diff_frames,flush=True)
 report=dict(frames=count,framestate='RIOT 128 bytes matched A2 after 12 startup frames',video_geometry=list(image.shape[:2][::-1]),
-                  rgb_changed_frames=diff_frames,max_changed_height=worst_span,pcm_sha256=audio_hash,clips=clips)
+                  rgb_changed_frames=diff_frames,max_changed_height=worst_span,pcm_sha256=audio_hash,clips=clips,coverage=dict(coverage))
 (out/'state.json').write_text(json.dumps(rows))
 (out/'natural.json').write_text(json.dumps(report,indent=2)+'\n')
