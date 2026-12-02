@@ -1,0 +1,45 @@
+{
+  "height": 16,
+  "scale": 2,
+  "opaque_bounds": [
+    5,
+    12
+  ],
+  "max_x": 88,
+  "max_y": 83,
+  "door_aperture": 16,
+  "fit": true,
+  "poses": [
+    [
+      12,
+      12,
+      16,
+      56,
+      52,
+      24,
+      36,
+      36
+    ],
+    [
+      12,
+      12,
+      16,
+      56,
+      48,
+      24,
+      40,
+      36
+    ]
+  ],
+  "config": {
+    "MON_HEIGHT": 16,
+    "MON_SCALE": 2,
+    "MON_LEFT": 5,
+    "MON_RIGHT": 12,
+    "MON_MAX_X": 88,
+    "MON_MAX_Y": 83,
+    "MON_CENTER_X": 5,
+    "MON_CENTER_Y": 2,
+    "MON_SPAWN_Y": 40
+  }
+}

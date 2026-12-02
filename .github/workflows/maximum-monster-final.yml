@@ -1,0 +1,152 @@
+name: Maximum monster A1 final guarded campaign
+on:
+  push:
+    branches: [feature/maximum-stable-monster-size-20261202]
+    paths: ['.github/workflows/maximum-monster-final.yml']
+permissions:
+  contents: read
+env:
+  H: '16'
+  SCALE: '1'
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Native toolchain
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::https::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::https::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          for t in dasm ffmpeg ffprobe Xvfb xdotool g++ make python3; do command -v "$t"; done
+          python3 -m pip install py65==1.2.0 numpy pillow
+      - name: Reproduce frozen C1 and candidate double native build
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/before evidence/after "$RUNNER_TEMP/c1"
+          git archive 0b5a3ad601e3cac1fa7d721a6e10357de0cae3eb | tar -x -C "$RUNNER_TEMP/c1"
+          sh "$RUNNER_TEMP/c1/fullgame/build.sh" | tee evidence/base-build.log
+          cp "$RUNNER_TEMP/c1/fullgame/build/TheCabin_NTSC_F6.bin" evidence/c1.bin
+          echo '9ec5e3a23ac9e808d0ec8b7e0a79700664b8cbc277f4464ad52c8e610b5dbfd5  evidence/c1.bin' | sha256sum -c -
+          python3 development/r5/size_variant.py "$H" "$SCALE" | tee evidence/variant.json
+          sh fullgame/build.sh | tee evidence/build-a.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/a.bin
+          sh fullgame/build.sh | tee evidence/build-b.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/b.bin
+          cmp evidence/a.bin evidence/b.bin
+          cp fullgame/build/*.sym fullgame/build/*.lst fullgame/catalog.json fullgame/monster_size.json evidence/
+          cp evidence/a.bin evidence/TheCabin_NTSC_F6.bin
+          sha256sum evidence/a.bin > evidence/rom-sha256.txt
+          git rev-parse HEAD > evidence/source-head.txt
+          cp fullgame/monster_* evidence/
+          python3 - <<'PY'
+          import json,hashlib
+          a=open('evidence/c1.bin','rb').read();b=open('evidence/a.bin','rb').read()
+          assert len(a)==len(b)==16384 and a[4096:12288]==b[4096:12288]
+          d=[i for i in range(len(a)) if a[i]!=b[i]]
+          json.dump(dict(changed_bytes=len(d),bank_diffs=[sum(i//4096==j for i in d) for j in range(4)],offsets=d,sha256=hashlib.sha256(b).hexdigest()),open('evidence/rom-delta.json','w'),indent=2)
+          PY
+      - name: Build exact Stella 6.7.1 with P1 object telemetry
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_monster_replay.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_size_fixtures.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/build-stella.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: Matched directed emulator fixtures and complete native streams
+        run: |
+          set -euo pipefail
+          python3 development/r5/size_fixtures.py evidence/fixtures
+          export CABIN_FIXTURE_FILE="$PWD/evidence/fixtures/fixture-ram.bin" CABIN_FRAME_COUNT=$(cat evidence/fixtures/fixture-count.txt)
+          export CABIN_STOP_FRAME=$((CABIN_FRAME_COUNT+12)) CABIN_RECORD_LIMIT=$((CABIN_FRAME_COUNT+12)) CABIN_SECONDS=120 CABIN_HOST_SPEED=8 CABIN_AGENT=development/r5/size_fixture_agent.py
+          for stage in before after; do
+            out="$PWD/evidence/$stage"
+            if test "$stage" = before; then
+              cp evidence/c1.bin fullgame/build/TheCabin_NTSC_F6.bin
+              cp "$RUNNER_TEMP/c1/fullgame/build/"*.sym "$out/"
+            else
+              cp evidence/a.bin fullgame/build/TheCabin_NTSC_F6.bin
+              cp fullgame/build/*.sym "$out/"
+            fi
+            cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/catalog.json fullgame/monster_size.json "$out/"
+            CABIN_OUT="$out" CABIN_P1_MASK="$out/p1-mask.gz" xvfb-run -a bash development/r5/final_capture.sh
+            gzip -t "$out/native-frames.gz" "$out/p1-mask.gz"
+            grep -q CABIN_MASK_COMPLETE "$out/tia.log"
+          done
+          python3 development/r5/size_fixture_audit.py evidence/after evidence/fixtures evidence/before
+      - name: Natural 18000 consecutive frames, real TIA audio and P1 audit
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence/natural
+          cp evidence/a.bin fullgame/build/TheCabin_NTSC_F6.bin
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json evidence/natural/
+          export CABIN_OUT="$PWD/evidence/natural" CABIN_P1_MASK="$PWD/evidence/natural/p1-mask.gz" CABIN_RECORD_LIMIT=18030 CABIN_STOP_FRAME=18030 CABIN_SECONDS=300 CABIN_FRAME_COUNT=18000 CABIN_HOST_SPEED=8 CABIN_AGENT=development/r5/size_agent.py
+          export CABIN_INPUT_RECORD="$PWD/evidence/natural/controller-input.bin"
+          xvfb-run -a bash development/r5/final_capture.sh
+          gzip -t evidence/natural/native-frames.gz evidence/natural/p1-mask.gz
+          grep -q CABIN_MASK_COMPLETE evidence/natural/tia.log
+          python3 development/r5/size_natural_p1.py evidence/natural
+          python3 development/r5/size_native.py evidence/natural C
+          python3 development/r5/final_audio_audit.py evidence/natural
+          python3 development/r5/final_result_audit.py evidence/natural
+          ffprobe -v error -count_frames -show_streams -show_format -of json evidence/natural/gameplay-native.mp4 > evidence/natural/ffprobe.json
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: size-final-native
+          path: evidence/
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        profile: [balanced, door, open, vine, combat, evasion]
+        difficulty: [B, A]
+    env:
+      PROFILE: ${{ matrix.profile }}
+      DIFFICULTY: ${{ matrix.difficulty }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm
+          command -v dasm
+          python3 -m pip install py65==1.2.0
+          python3 development/r5/size_variant.py 16 1
+          sh fullgame/build.sh
+          export ROM_SHA=$(sha256sum fullgame/build/TheCabin_NTSC_F6.bin | cut -d' ' -f1)
+          echo "$ROM_SHA" > evidence/rom-hash.txt
+          git rev-parse HEAD > evidence/source-head.txt
+          python3 development/r5/size_campaign.py | tee evidence/cpu.log
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: size-cpu-${{ matrix.profile }}-${{ matrix.difficulty }}
+          path: evidence/
