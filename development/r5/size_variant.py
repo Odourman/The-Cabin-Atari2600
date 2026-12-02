@@ -11,7 +11,7 @@ rows=[[p[(i*8)//(H//2)] for i in range(H//2)] for p in poses]
 # Reflection union, measured color-clock envelope. Stella wide players start
 # one color clock later than normal; directed native pixel audit must confirm.
 L,R=(1,6) if scale==1 else (5,12)
-mx=100-R;my=100-H
+mx=100-R;my=99-H  # zero delayed P1 row before bottom wood/HUD transition
 cfg=dict(MON_HEIGHT=H,MON_SCALE=scale,MON_LEFT=L,MON_RIGHT=R,MON_MAX_X=mx,MON_MAX_Y=my,MON_CENTER_X=(L+R)//2-3,MON_CENTER_Y=(H-12)//2,MON_SPAWN_Y=48-H//2)
 (root/'monster_size_config.inc').write_text('; Generated size configuration.\n'+''.join(f'{k} = {v}\n' for k,v in cfg.items()))
 for i,p in enumerate(rows,5):
