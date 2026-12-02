@@ -53,20 +53,15 @@ for mode in (0,64):
     counts['direction_repress_cases']+=1
 # Byte-level preservation and matching event register sequences.
 base=Path(sys.argv[1]).read_bytes()
-assert hashlib.sha256(base).hexdigest()=='d7e45241458da5694184a27c5bc31c6b984138a0ab43c5d1b56a771cf6cb743a'
+assert hashlib.sha256(base).hexdigest()=='f0f695f60161c847aa8cb9a8302dac58acb2918aac6d5ac1c481bda65d208ed5'
 built=b''.join(rom);assert len(built)==16384
 gate=3*4096+0x10b
-assert base[gate:gate+8]==bytes.fromhex('a5 93 f0 04 a5 94 d0 01')
+assert base[gate:gate+8]==bytes.fromhex('10 06 ea ea ea ea ea ea')
 assert built[gate:gate+8]==bytes.fromhex('10 06 ea ea ea ea ea ea')
-allowed=set(range(gate,gate+8))
-# Optional panel checkpoints have only the two explicitly allowed table slices.
-for name in ('WallLeft','WallRightCode'):
-    a=S[0][name]-0xf000
-    for d in range(4):
-        for row in (5,6):allowed.add(a+16*d+row)
+allowed=set(range(0x6c3,0x6cf))|set(range(0x727,0x733))
 diff=[i for i,(a,b) in enumerate(zip(base,built)) if a!=b]
-allowed.update((0x34b,0x34e,0x351)) # cycle-identical right hinge masks and branch
-assert set(diff)<=allowed,diff
+assert set(diff)==allowed,diff
+assert hashlib.sha256(built).hexdigest()=='9ec5e3a23ac9e808d0ec8b7e0a79700664b8cbc277f4464ad52c8e610b5dbfd5'
 assert built[4096:12288]==base[4096:12288]
 class AudioMem(M):
     def __init__(self):super().__init__();self.audio=[]
