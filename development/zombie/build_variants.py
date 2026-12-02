@@ -12,8 +12,12 @@ BASE = 'b25a51763ea327c283b86261545b18e341b179a0b59087a3da99924a2249a99d'
 poses = json.loads((HERE / 'poses.json').read_text())
 out = Path(sys.argv[1]).resolve()
 source = HERE.parents[1] / 'fullgame'
+selected = set(sys.argv[2:] or poses) | {'A2'}
+assert selected <= poses.keys()
 results = {}
 for variant, raw in poses.items():
+    if variant not in selected:
+        continue
     dest = out / variant
     work = dest / 'fullgame'
     work.mkdir(parents=True, exist_ok=True)

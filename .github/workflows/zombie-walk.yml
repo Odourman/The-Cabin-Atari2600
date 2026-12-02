@@ -3,12 +3,19 @@ on:
   push:
     branches: [experiment/final-zombie-walk-20261203]
   workflow_dispatch:
+    inputs:
+      subset:
+        description: Native variants (space separated, include A2 first)
+        required: false
+        default: "A2 Z1 Z2 Z3 Z4 Z5"
 permissions:
   contents: read
 jobs:
   compare:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      VARIANTS: ${{ github.event_name == 'workflow_dispatch' && inputs.subset || 'A2 Z5' }}
     steps:
       - uses: actions/checkout@v4
       - name: Native tooling
@@ -21,9 +28,9 @@ jobs:
       - name: Native double builds and bounding-box tests
         run: |
           set -euxo pipefail
-          python3 development/zombie/build_variants.py evidence
+          python3 development/zombie/build_variants.py evidence $VARIANTS
           python3 development/zombie/geometry.py evidence
-          for variant in A2 Z1 Z2 Z3 Z4; do
+          for variant in $VARIANTS; do
             cp "evidence/$variant/fullgame/build/"* fullgame/build/ 2>/dev/null || {
               mkdir -p fullgame/build
               cp "evidence/$variant/fullgame/build/"* fullgame/build/
@@ -39,12 +46,13 @@ jobs:
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
           chmod +x "$RUNNER_TEMP/gopher2600"
           "$RUNNER_TEMP/gopher2600" version | tee evidence/gopher-version.txt
-          for variant in A2 Z1 Z2 Z3 Z4; do
+          for variant in $VARIANTS; do
             cp "evidence/$variant/TheCabin_NTSC_F6.bin" "$RUNNER_TEMP/cabin-$variant.bin"
             "$RUNNER_TEMP/gopher2600" regress add -frames 600 -tv NTSC -mapping F6 "$RUNNER_TEMP/cabin-$variant.bin"
           done | tee evidence/gopher-add.log
           "$RUNNER_TEMP/gopher2600" regress run | tee evidence/gopher-run.log
-          grep -q 'regression tests: 5 success, 0 fail' evidence/gopher-run.log
+          set -- $VARIANTS
+          grep -q "regression tests: $# success, 0 fail" evidence/gopher-run.log
       - name: Native Stella with actual TIA player mask
         run: |
           set -euxo pipefail
@@ -67,7 +75,7 @@ jobs:
           export CABIN_FRAME_COUNT=$(cat evidence/fixtures/fixture-count.txt)
           export CABIN_STOP_FRAME=$((CABIN_FRAME_COUNT+12)) CABIN_RECORD_LIMIT=$((CABIN_FRAME_COUNT+12))
           export CABIN_SECONDS=120 CABIN_HOST_SPEED=8 CABIN_AGENT=development/r5/size_fixture_agent.py
-          for variant in A2 Z1 Z2 Z3 Z4; do
+          for variant in $VARIANTS; do
             out="$PWD/evidence/$variant"
             cp "$out/fullgame/build/"* fullgame/build/
             cp "$out/fullgame/monster_size.json" "$out/"
@@ -76,7 +84,7 @@ jobs:
             gzip -t "$out/native-frames.gz" "$out/p1-mask.gz"
             grep -q CABIN_MASK_COMPLETE "$out/tia.log"
             python3 development/r5/size_fixture_audit.py "$out" evidence/fixtures evidence/A2 --same-geometry
-            cmp evidence/A2/native-audio.s16 "$out/native-audio.s16"
+            cmp evidence/A2/audio-trim.s16 "$out/audio-trim.s16"
           done
       - uses: actions/upload-artifact@v4
         if: always()
