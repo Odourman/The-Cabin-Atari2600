@@ -30,7 +30,7 @@ jobs:
           done
           cmp evidence/a.bin evidence/b.bin
           echo "1298438486d0f53e2885f2487ea0f8bf4b97b5a6f45d3a0ea42f725c81a49553  evidence/a.bin" | sha256sum -c -
-          cp "$RUNNER_TEMP/a/fullgame/build/"*.lst "$RUNNER_TEMP/a/fullgame/build/"*.sym "$RUNNER_TEMP/a/fullgame/build/"catalog.json evidence/
+          cp "$RUNNER_TEMP/a/fullgame/build/"*.lst "$RUNNER_TEMP/a/fullgame/build/"*.sym "$RUNNER_TEMP/a/fullgame/catalog.json" evidence/
           cp evidence/a.bin evidence/TheCabin_NTSC_F6.bin
       - name: Gopher regression
         run: |
