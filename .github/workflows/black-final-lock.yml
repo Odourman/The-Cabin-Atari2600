@@ -1,0 +1,52 @@
+name: C4 BLACK strict FIRE checkpoint
+on:
+  push:
+    branches: [feature/c4-black-final-fix-20261202]
+    paths: ['.github/workflows/black-final-lock.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq || true
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y -qq dasm
+          python3 -m pip install py65==1.2.0
+      - name: Reproduce baseline and build A twice
+        run: |
+          set -euo pipefail
+          mkdir -p evidence "$RUNNER_TEMP/base"
+          git archive 119d667a1bbb0f29253891f4639f9b366f968248 fullgame | tar -x -C "$RUNNER_TEMP/base"
+          sh "$RUNNER_TEMP/base/fullgame/build.sh"
+          cp "$RUNNER_TEMP/base/fullgame/build/TheCabin_NTSC_F6.bin" evidence/base.bin
+          sh fullgame/build.sh | tee evidence/build-a.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/a.bin
+          sh fullgame/build.sh | tee evidence/build-b.log
+          cmp evidence/a.bin fullgame/build/TheCabin_NTSC_F6.bin
+          sha256sum evidence/a.bin > evidence/rom-sha256.txt
+          git rev-parse HEAD > evidence/source-head.txt
+      - name: Strict FIRE and protected audio
+        run: |
+          set -euo pipefail
+          python3 development/r5/strict_final.py evidence/base.bin | tee evidence/strict.log
+          cp strict-results.json evidence/
+          python3 development/r5/c3_controls.py | tee evidence/controls.log
+          cp c3-controls-results.json evidence/
+          python3 development/render-repair/phase.py | tee evidence/phase.log
+          cp phase-results.json evidence/
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-final-A
+          path: evidence/
