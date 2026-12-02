@@ -25,33 +25,33 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p stella-evidence
-          for item in base:119d667a1bbb0f29253891f4639f9b366f968248 A:4682cec068c7013f2594a950e5c8d793f50b21da B:66473888aae6a1751df50da3d908dd9c09632f5d C:f91e54f232dc6699941160fdef9e983e55281c45; do
+          for item in base:119d667a1bbb0f29253891f4639f9b366f968248 A:4682cec068c7013f2594a950e5c8d793f50b21da B:66473888aae6a1751df50da3d908dd9c09632f5d C:f3c7f4f3255aee75ae14b8f1331d078c9393c27e; do
             n="${item%%:*}"; ref="${item#*:}"
             mkdir "$RUNNER_TEMP/$n"
             git archive "$ref" fullgame | tar -x -C "$RUNNER_TEMP/$n"
             sh "$RUNNER_TEMP/$n/fullgame/build.sh" | tee "stella-evidence/build-$n.log"
-            cp "$RUNNER_TEMP/$n/fullgame/build/TheCabin_NTSC_F6.bin" "stella-evidence/$n.bin"
+            cp "$RUNNER_TEMP/$n/fullgame/build/TheCabin_NTSC_F6.bin" "stella-evidence/checkpoint-$n.bin"
           done
           cd stella-evidence
-          printf '%s\n' 'd7e45241458da5694184a27c5bc31c6b984138a0ab43c5d1b56a771cf6cb743a  base.bin' '9854c78680042542a1b61ced42e56785c3cb909738d3c2752ed8997d0fb0bd64  A.bin' '6a21a4c5cb208f2318b235e4d903c2002152181c8046ff69af82d05775091390  B.bin' 'cc76015cb409b3d3c7b11f326ae49cb41172691e263432fd4c9b033fe08e3f81  C.bin' | sha256sum -c -
+          printf '%s\n' 'd7e45241458da5694184a27c5bc31c6b984138a0ab43c5d1b56a771cf6cb743a  checkpoint-base.bin' '9854c78680042542a1b61ced42e56785c3cb909738d3c2752ed8997d0fb0bd64  checkpoint-A.bin' '6a21a4c5cb208f2318b235e4d903c2002152181c8046ff69af82d05775091390  checkpoint-B.bin' 'f0f695f60161c847aa8cb9a8302dac58acb2918aac6d5ac1c481bda65d208ed5  checkpoint-C.bin' | sha256sum -c -
           cd ..
           sh fullgame/build.sh | tee stella-evidence/build-final-a.log
           cp fullgame/build/TheCabin_NTSC_F6.bin stella-evidence/a.bin
           sh fullgame/build.sh | tee stella-evidence/build-final-b.log
           cp fullgame/build/TheCabin_NTSC_F6.bin stella-evidence/b.bin
-          cmp stella-evidence/C.bin stella-evidence/a.bin
+          cmp stella-evidence/checkpoint-C.bin stella-evidence/a.bin
           cmp stella-evidence/a.bin stella-evidence/b.bin
-          python3 development/r5/final_panel_delta.py stella-evidence/A.bin stella-evidence/a.bin C | tee stella-evidence/panel-delta.json
+          python3 development/r5/final_panel_delta.py stella-evidence/checkpoint-A.bin stella-evidence/a.bin C | tee stella-evidence/panel-delta.json
           cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/build/*.lst fullgame/catalog.json stella-evidence/
           sha256sum stella-evidence/TheCabin_NTSC_F6.bin | tee stella-evidence/rom-sha256.txt
           git rev-parse HEAD > stella-evidence/source-head.txt
       - name: Strict FIRE, matched sound, all-path register deadlines, full phase
         run: |
           set -euo pipefail
-          python3 development/r5/strict_final.py stella-evidence/base.bin | tee stella-evidence/strict.log
+          python3 development/r5/strict_final.py stella-evidence/checkpoint-base.bin | tee stella-evidence/strict.log
           for script in directed extended axis c3_controls; do python3 development/r5/$script.py | tee stella-evidence/$script.log; done
           python3 development/render-repair/phase.py | tee stella-evidence/phase.log
-          python3 development/r5/panel_deadlines.py stella-evidence/base.bin | tee stella-evidence/panel-deadlines.log
+          python3 development/r5/panel_deadlines.py stella-evidence/checkpoint-base.bin | tee stella-evidence/panel-deadlines.log
           cp *-results.json panel-deadlines.json stella-evidence/
       - name: Gopher2600 bounded emulator regression
         run: |
@@ -77,16 +77,16 @@ jobs:
         run: |
           set -euo pipefail
           for stage in before after; do
-            if test "$stage" = before; then bin=base; test_stage=base; source=119d667a1bbb0f29253891f4639f9b366f968248; else bin=C; test_stage=C; source=f91e54f232dc6699941160fdef9e983e55281c45; fi
+            if test "$stage" = before; then bin=base; test_stage=base; source=119d667a1bbb0f29253891f4639f9b366f968248; else bin=C; test_stage=C; source=f3c7f4f3255aee75ae14b8f1331d078c9393c27e; fi
             out="$PWD/stella-evidence/control-$stage";mkdir -p "$out"
-            cp "stella-evidence/$bin.bin" fullgame/build/TheCabin_NTSC_F6.bin
+            cp "stella-evidence/checkpoint-$bin.bin" fullgame/build/TheCabin_NTSC_F6.bin
             cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json "$out/"
             echo "$source" > "$out/source-head.txt"
             sha256sum "$out/TheCabin_NTSC_F6.bin" > "$out/rom-sha256.txt"
             CABIN_OUT="$out" CABIN_AGENT=development/r5/strict_agent.py CABIN_HOST_SPEED=4 CABIN_STOP_FRAME=1430 CABIN_SECONDS=24 CABIN_FRAME_COUNT=1400 xvfb-run -a bash development/r5/final_capture.sh
             python3 development/r5/final_native.py "$out" "$test_stage" control
           done
-          cp stella-evidence/C.bin fullgame/build/TheCabin_NTSC_F6.bin
+          cp stella-evidence/checkpoint-C.bin fullgame/build/TheCabin_NTSC_F6.bin
       - name: Five-minute natural NTSC gameplay and full native audit
         run: |
           set -euo pipefail
