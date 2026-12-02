@@ -8,6 +8,8 @@ from PIL import Image
 D=Path(sys.argv[1]);F=Path(sys.argv[2]);before=Path(sys.argv[3])
 fixtures=json.loads((F/'fixtures.json').read_text())
 cfg=json.loads((D/'monster_size.json').read_text());H=cfg['height'];scale=cfg['scale']
+base_cfg=before/'monster_size.json'
+base_shape=json.loads(base_cfg.read_text()) if '--same-geometry' in sys.argv else {'height':12,'scale':1}
 base=(before/'TheCabin_NTSC_F6.bin').read_bytes();rom=(D/'TheCabin_NTSC_F6.bin').read_bytes()
 pal=np.array(json.loads((D/'palette.json').read_text()),np.uint8)
 def syms(d):return {m[1]:int(m[2],16)-0xf000 for m in re.finditer(r'^(\w+)\s+([0-9a-fA-F]+)',(d/'bank0.sym').read_text(),re.M)}
@@ -53,7 +55,7 @@ with (D/'size-fixture-frames.csv').open('w',newline='') as fo:
         if f['kind']=='axe':
             oldbad=newbad=0;C['axe_mask_diff']+=int((am!=bm).sum())
         else:
-            exp,ideal=expect(base,bs,f,12,1);exq,iq=expect(rom,cs,f,H,scale)
+            exp,ideal=expect(base,bs,f,base_shape['height'],base_shape['scale']);exq,iq=expect(rom,cs,f,H,scale)
             oldbad=int((am!=exp).sum());newbad=int((bm!=exq).sum())
             C['baseline_mask_mismatch_pixels']+=oldbad;C['candidate_mask_mismatch_pixels']+=newbad
             C['baseline_mask_mismatch_frames']+=oldbad>0;C['candidate_mask_mismatch_frames']+=newbad>0
