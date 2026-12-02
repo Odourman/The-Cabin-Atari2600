@@ -266,9 +266,17 @@ Chase
         and #15
         cmp Actor
         bne ChaseSpeed
+        lda MonsterX,x
+        clc
+        adc #MON_CENTER_X
+        sta NewX
+        lda MonsterY,x
+        clc
+        adc #MON_CENTER_Y
+        sta NewY
         lda GirlX
         sec
-        sbc MonsterX,x
+        sbc NewX
         bcs ChaseAbsX
         eor #255
         clc
@@ -277,7 +285,7 @@ ChaseAbsX
         sta Tmp
         lda GirlY
         sec
-        sbc MonsterY,x
+        sbc NewY
         bcs ChaseAbsY
         eor #255
         clc
@@ -286,14 +294,14 @@ ChaseAbsY
         cmp Tmp
         bcs ChaseV
         lda GirlX
-        cmp MonsterX,x
+        cmp NewX
         lda #0
         bcs ChaseSet
         lda #1
         bne ChaseSet
 ChaseV
         lda GirlY
-        cmp MonsterY,x
+        cmp NewY
         lda #2
         bcs ChaseSet
         lda #3
@@ -310,22 +318,24 @@ MonsterAdvance
         lda MonsterX,x
         clc
         adc DX,y
-        cmp #97
+        cmp #MON_MAX_X+1
         bcs MonsterBlocked
         sta NewX
+        clc
+        adc #MON_LEFT
         sta RectX
         lda MonsterY,x
         clc
         adc DY,y
-        cmp #89
+        cmp #MON_MAX_Y+1
         bcs MonsterBlocked
         sta NewY
         sta RectY
         lda Stun,x
         bne MonsterAccept
-        lda #7
+        lda #MON_RIGHT-MON_LEFT
         sta RectW
-        lda #11
+        lda #MON_HEIGHT-1
         sta RectH
         jsr ToRect
         ldx Actor
@@ -348,15 +358,23 @@ MonsterBlocked
         lda ChaseDir,x
         cmp #2
         bcs BlockH
+        lda MonsterY,x
+        clc
+        adc #MON_CENTER_Y
+        sta Tmp
         lda GirlY
-        cmp MonsterY,x
+        cmp Tmp
         lda #2
         bcs BlockSet
         lda #3
         bne BlockSet
 BlockH
+        lda MonsterX,x
+        clc
+        adc #MON_CENTER_X
+        sta Tmp
         lda GirlX
-        cmp MonsterX,x
+        cmp Tmp
         lda #0
         bcs BlockSet
         lda #1
@@ -399,9 +417,14 @@ HpReady
         sta SpeedAcc,x
         lda #1
         sta DoorOpen,x
-        lda DoorX,x
+        lda MonsterDoorX,x
         sta MonsterX,x
-        lda #44
+        lda #MON_SPAWN_Y
+        cpx #0
+        beq SpawnYReady
+        clc
+        adc #1
+SpawnYReady
         sta MonsterY,x
         txa
         sta ChaseDir,x
@@ -413,25 +436,20 @@ Contact
 ContactLoop
         lda HP,x
         beq ContactNext
+        ; Signed modular interval: overlap girl 8x12 and the shared opaque envelope.
         lda MonsterX,x
         sec
         sbc GirlX
-        bcs ContactAbsX
-        eor #255
         clc
-        adc #1
-ContactAbsX
-        cmp #8
+        adc #MON_RIGHT
+        cmp #MON_RIGHT+8-MON_LEFT
         bcs ContactNext
         lda MonsterY,x
         sec
         sbc GirlY
-        bcs ContactAbsY
-        eor #255
         clc
-        adc #1
-ContactAbsY
-        cmp #12
+        adc #MON_HEIGHT-1
+        cmp #MON_HEIGHT+11
         bcs ContactNext
         lda #1
         sta Dead
@@ -517,11 +535,14 @@ AttackMonster
         lda RectX
         clc
         adc RectW
-        cmp MonsterX,x
+        sec
+        sbc MonsterX,x
+        bcc AttackNext
+        cmp #MON_LEFT
         bcc AttackNext
         lda MonsterX,x
         clc
-        adc #8
+        adc #MON_RIGHT+1
         cmp RectX
         bcc AttackNext
         beq AttackNext
@@ -532,7 +553,7 @@ AttackMonster
         bcc AttackNext
         lda MonsterY,x
         clc
-        adc #12
+        adc #MON_HEIGHT
         cmp RectY
         bcc AttackNext
         beq AttackNext
@@ -917,6 +938,8 @@ WaitOver
         jmp ToFrame
 DoorX
         byte 0,96
+MonsterDoorX
+        byte 0,MON_MAX_X
 DX
         byte 1,255,0,0,1,1,255,255
 DY

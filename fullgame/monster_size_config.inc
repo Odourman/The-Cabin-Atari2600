@@ -1,0 +1,10 @@
+; Generated size configuration.
+MON_HEIGHT = 16
+MON_SCALE = 1
+MON_LEFT = 1
+MON_RIGHT = 6
+MON_MAX_X = 94
+MON_MAX_Y = 84
+MON_CENTER_X = 0
+MON_CENTER_Y = 2
+MON_SPAWN_Y = 40

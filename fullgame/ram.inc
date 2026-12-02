@@ -145,3 +145,6 @@ RowEnd = $E4
 DoorBladeLeft = $BD ; render-only precomputed hinge mask
 
 FinalGirlRow = $BE ; ObjectMask consumed before render; bank-0 row99 prefetch
+
+; Monster-size configuration (no RAM allocation).
+        include "monster_size_config.inc"

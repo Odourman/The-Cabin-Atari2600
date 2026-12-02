@@ -39,6 +39,16 @@ AfterLogic
         adc #28
         ldx #0
         jsr Position
+        if MON_SCALE = 2
+        jsr PrepareWideObject
+        nop
+        nop
+        ldx #1
+        jsr Position
+        lda #$20
+        nop
+        nop
+        else
         lda ObjectX
         clc
         adc #28
@@ -46,6 +56,7 @@ AfterLogic
         jsr Position
         lda #$20
         sta $05
+        endif
         sta $02
         sta $2A
         lda Facing
@@ -598,15 +609,9 @@ Sprite4
         byte 0,0,0,0,0,0,0,112,255,254,108,0
         ds 88,0
 Sprite5
-        ; MAIN XII C1 narrow forward-leaning short-arm step.
-        byte $0C,$0C,$10,$10,$38,$38
-        byte $14,$14,$28,$28,$44,$44
-        ds 88,0
+        include "monster_pose5.inc"
 Sprite6
-        ; C1 passing step; existing REFP1 reflection and cadence.
-        byte $0C,$0C,$10,$10,$38,$38
-        byte $30,$30,$18,$18,$28,$28
-        ds 100,0
+        include "monster_pose6.inc"
 Sprite7
         ; Interleaved: down-right rows at even offsets, up-right at odd offsets.
         byte 128,15,64,30,62,32,31,192,0,0,0,0
@@ -633,5 +638,23 @@ InitRootM1
         lda #0
         sta $23
         rts
+        if MON_SCALE = 2
+; Set width before RESP1, never during the visible kernel. Missile width
+; bits remain $20 for the fixed M1 root bridge; axe and empty use single width.
+PrepareWideObject
+        lda #$20
+        ldx ObjectType
+        cpx #5
+        bcc ObjectWidthReady
+        cpx #7
+        bcs ObjectWidthReady
+        lda #$25
+ObjectWidthReady
+        sta $05
+        lda ObjectX
+        clc
+        adc #28
+        rts
+        endif
         include "render_data.inc"
 RenderEnd
