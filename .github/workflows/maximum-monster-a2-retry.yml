@@ -1,0 +1,132 @@
+name: Maximum monster A2 bounded tool retry
+on:
+  push:
+    branches: [ci/maximum-monster-size-a2-retry-20261202]
+permissions:
+  contents: read
+jobs:
+  ladder:
+    strategy:
+      fail-fast: false
+      matrix:
+        height: [16]
+        scale: [2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      H: ${{ matrix.height }}
+      SCALE: ${{ matrix.scale }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Native toolchain
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::https::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::https::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          for t in dasm ffmpeg ffprobe Xvfb xdotool g++ make python3; do command -v "$t"; done
+          python3 -m pip install py65==1.2.0 numpy pillow
+      - name: Reproduce frozen C1 and candidate double native build
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/before evidence/after "$RUNNER_TEMP/c1"
+          git archive 0b5a3ad601e3cac1fa7d721a6e10357de0cae3eb | tar -x -C "$RUNNER_TEMP/c1"
+          sh "$RUNNER_TEMP/c1/fullgame/build.sh" | tee evidence/base-build.log
+          cp "$RUNNER_TEMP/c1/fullgame/build/TheCabin_NTSC_F6.bin" evidence/c1.bin
+          echo '9ec5e3a23ac9e808d0ec8b7e0a79700664b8cbc277f4464ad52c8e610b5dbfd5  evidence/c1.bin' | sha256sum -c -
+          python3 development/r5/size_variant.py "$H" "$SCALE" | tee evidence/variant.json
+          sh fullgame/build.sh | tee evidence/build-a.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/a.bin
+          sh fullgame/build.sh | tee evidence/build-b.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/b.bin
+          cmp evidence/a.bin evidence/b.bin
+          cp fullgame/build/*.sym fullgame/build/*.lst fullgame/catalog.json fullgame/monster_size.json evidence/
+          cp evidence/a.bin evidence/TheCabin_NTSC_F6.bin
+          sha256sum evidence/a.bin > evidence/rom-sha256.txt
+          git rev-parse HEAD > evidence/source-head.txt
+          cp fullgame/monster_* evidence/
+          python3 - <<'PY'
+          import json,hashlib
+          a=open('evidence/c1.bin','rb').read();b=open('evidence/a.bin','rb').read()
+          assert len(a)==len(b)==16384 and a[4096:12288]==b[4096:12288]
+          d=[i for i in range(len(a)) if a[i]!=b[i]]
+          json.dump(dict(changed_bytes=len(d),bank_diffs=[sum(i//4096==j for i in d) for j in range(4)],offsets=d,sha256=hashlib.sha256(b).hexdigest()),open('evidence/rom-delta.json','w'),indent=2)
+          PY
+      - name: Directed CPU, protected logic, all-Y phase and matched SFX
+        run: |
+          set -euo pipefail
+          python3 development/r5/size_strict.py | tee evidence/strict.log
+          cp size-strict-results.json evidence/
+          cp development/r5/size_strict.py "$RUNNER_TEMP/c1/development/r5/"
+          (cd "$RUNNER_TEMP/c1" && python3 development/r5/size_strict.py)
+          cp "$RUNNER_TEMP/c1/size-strict-results.json" evidence/base-strict-results.json
+          python3 - <<'PY'
+          import json
+          assert json.load(open('size-strict-results.json'))['audio']==json.load(open('evidence/base-strict-results.json'))['audio']
+          PY
+          python3 development/r5/size_cpu.py | tee evidence/size-cpu.log
+          cp size-cpu-results.json evidence/
+          python3 development/r5/directed.py | tee evidence/directed.log
+          python3 development/r5/size_extended.py | tee evidence/extended.log
+          python3 development/r5/axis.py | tee evidence/axis.log
+          python3 development/r5/size_controls.py | tee evidence/controls.log
+          python3 development/r5/size_phase.py | tee evidence/phase.log
+          cp *-results.json evidence/
+      - name: Gopher2600 bounded emulator
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --connect-timeout 15 --max-time 120 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" version | tee evidence/gopher-version.txt
+          "$RUNNER_TEMP/gopher2600" regress add -frames 600 evidence/a.bin | tee evidence/gopher-add.log
+          "$RUNNER_TEMP/gopher2600" regress run | tee evidence/gopher-run.log
+      - name: Build exact Stella 6.7.1 with P1 object telemetry
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_monster_replay.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_size_fixtures.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/build-stella.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: Matched directed emulator fixtures and complete native streams
+        run: |
+          set -euo pipefail
+          python3 development/r5/size_fixtures.py evidence/fixtures
+          export CABIN_FIXTURE_FILE="$PWD/evidence/fixtures/fixture-ram.bin" CABIN_FRAME_COUNT=$(cat evidence/fixtures/fixture-count.txt)
+          export CABIN_STOP_FRAME=$((CABIN_FRAME_COUNT+12)) CABIN_RECORD_LIMIT=$((CABIN_FRAME_COUNT+12)) CABIN_SECONDS=120 CABIN_HOST_SPEED=8 CABIN_AGENT=development/r5/size_fixture_agent.py
+          for stage in before after; do
+            out="$PWD/evidence/$stage"
+            if test "$stage" = before; then
+              cp evidence/c1.bin fullgame/build/TheCabin_NTSC_F6.bin
+              cp "$RUNNER_TEMP/c1/fullgame/build/"*.sym "$out/"
+            else
+              cp evidence/a.bin fullgame/build/TheCabin_NTSC_F6.bin
+              cp fullgame/build/*.sym "$out/"
+            fi
+            cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/catalog.json fullgame/monster_size.json "$out/"
+            CABIN_OUT="$out" CABIN_P1_MASK="$out/p1-mask.gz" xvfb-run -a bash development/r5/final_capture.sh
+            gzip -t "$out/native-frames.gz" "$out/p1-mask.gz"
+            grep -q CABIN_MASK_COMPLETE "$out/tia.log"
+          done
+          python3 development/r5/size_fixture_audit.py evidence/after evidence/fixtures evidence/before
+      - name: Source and manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          git diff > evidence/generated-config.diff
+          tar -czf evidence/candidate-source.tar.gz fullgame development/r5 development/render-repair game/ci/stella_patch.py .github/workflows/maximum-monster-size.yml
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: monster-size-16-x2-retry
+          path: evidence/
