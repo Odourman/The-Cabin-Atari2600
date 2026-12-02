@@ -1,0 +1,110 @@
+name: C4 BLACK final C and D native acceptance evidence
+on:
+  push:
+    branches: [feature/c4-black-final-fix-20261202]
+    paths: ['.github/workflows/black-final-C-D.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Bounded native toolchain install
+        run: |
+          set -euo pipefail
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=2 update -qq || true
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=2 install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          for t in dasm ffmpeg ffprobe Xvfb xdotool g++ make; do command -v "$t"; done
+      - run: python3 -m pip install py65==1.2.0 numpy pillow
+      - name: Frozen baseline and all native checkpoints
+        run: |
+          set -euo pipefail
+          mkdir -p stella-evidence
+          for item in base:119d667a1bbb0f29253891f4639f9b366f968248 A:4682cec068c7013f2594a950e5c8d793f50b21da B:66473888aae6a1751df50da3d908dd9c09632f5d C:f91e54f232dc6699941160fdef9e983e55281c45; do
+            n="${item%%:*}"; ref="${item#*:}"
+            mkdir "$RUNNER_TEMP/$n"
+            git archive "$ref" fullgame | tar -x -C "$RUNNER_TEMP/$n"
+            sh "$RUNNER_TEMP/$n/fullgame/build.sh" | tee "stella-evidence/build-$n.log"
+            cp "$RUNNER_TEMP/$n/fullgame/build/TheCabin_NTSC_F6.bin" "stella-evidence/$n.bin"
+          done
+          cd stella-evidence
+          printf '%s\n' 'd7e45241458da5694184a27c5bc31c6b984138a0ab43c5d1b56a771cf6cb743a  base.bin' '9854c78680042542a1b61ced42e56785c3cb909738d3c2752ed8997d0fb0bd64  A.bin' '6a21a4c5cb208f2318b235e4d903c2002152181c8046ff69af82d05775091390  B.bin' 'cc76015cb409b3d3c7b11f326ae49cb41172691e263432fd4c9b033fe08e3f81  C.bin' | sha256sum -c -
+          cd ..
+          sh fullgame/build.sh | tee stella-evidence/build-final-a.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin stella-evidence/a.bin
+          sh fullgame/build.sh | tee stella-evidence/build-final-b.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin stella-evidence/b.bin
+          cmp stella-evidence/C.bin stella-evidence/a.bin
+          cmp stella-evidence/a.bin stella-evidence/b.bin
+          python3 development/r5/final_panel_delta.py stella-evidence/A.bin stella-evidence/a.bin C | tee stella-evidence/panel-delta.json
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/build/*.lst fullgame/catalog.json stella-evidence/
+          sha256sum stella-evidence/TheCabin_NTSC_F6.bin | tee stella-evidence/rom-sha256.txt
+          git rev-parse HEAD > stella-evidence/source-head.txt
+      - name: Strict FIRE, matched sound, all-path register deadlines, full phase
+        run: |
+          set -euo pipefail
+          python3 development/r5/strict_final.py stella-evidence/base.bin | tee stella-evidence/strict.log
+          for script in directed extended axis c3_controls; do python3 development/r5/$script.py | tee stella-evidence/$script.log; done
+          python3 development/render-repair/phase.py | tee stella-evidence/phase.log
+          python3 development/r5/panel_deadlines.py stella-evidence/base.bin | tee stella-evidence/panel-deadlines.log
+          cp *-results.json panel-deadlines.json stella-evidence/
+      - name: Gopher2600 bounded emulator regression
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --connect-timeout 15 --max-time 120 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" version | tee stella-evidence/gopher-version.txt
+          "$RUNNER_TEMP/gopher2600" regress add -frames 600 stella-evidence/TheCabin_NTSC_F6.bin | tee stella-evidence/gopher-add.log
+          "$RUNNER_TEMP/gopher2600" regress run | tee stella-evidence/gopher-run.log
+      - name: Source-built Stella 6.7.1 with read-only native frame and audio registers
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > stella-evidence/readonly.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > stella-evidence/build-stella.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: Controlled eight-direction FIRE before and after
+        run: |
+          set -euo pipefail
+          for stage in before after; do
+            if test "$stage" = before; then bin=base; test_stage=base; source=119d667a1bbb0f29253891f4639f9b366f968248; else bin=C; test_stage=C; source=f91e54f232dc6699941160fdef9e983e55281c45; fi
+            out="$PWD/stella-evidence/control-$stage";mkdir -p "$out"
+            cp "stella-evidence/$bin.bin" fullgame/build/TheCabin_NTSC_F6.bin
+            cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json "$out/"
+            echo "$source" > "$out/source-head.txt"
+            sha256sum "$out/TheCabin_NTSC_F6.bin" > "$out/rom-sha256.txt"
+            CABIN_OUT="$out" CABIN_AGENT=development/r5/strict_agent.py CABIN_HOST_SPEED=4 CABIN_STOP_FRAME=1430 CABIN_SECONDS=24 CABIN_FRAME_COUNT=1400 xvfb-run -a bash development/r5/final_capture.sh
+            python3 development/r5/final_native.py "$out" "$test_stage" control
+          done
+          cp stella-evidence/C.bin fullgame/build/TheCabin_NTSC_F6.bin
+      - name: Five-minute natural NTSC gameplay and full native audit
+        run: |
+          set -euo pipefail
+          cmp fullgame/build/TheCabin_NTSC_F6.bin stella-evidence/a.bin
+          CABIN_AGENT=development/r5/final_agent.py CABIN_HOST_SPEED=8 CABIN_STOP_FRAME=18030 CABIN_SECONDS=300 CABIN_FRAME_COUNT=18000 xvfb-run -a bash development/r5/final_capture.sh
+          python3 development/r5/final_native.py stella-evidence C
+          python3 development/r5/final_audio_audit.py stella-evidence
+          python3 development/r5/final_result_audit.py stella-evidence
+      - name: Exact source and build archive
+        run: |
+          git archive --format=zip --output=stella-evidence/source.zip HEAD fullgame development/r5 development/render-repair development/polish/install-tools.sh game/ci/stella_patch.py .github/workflows/black-final-baseline.yml .github/workflows/black-final-lock.yml .github/workflows/black-final-B.yml .github/workflows/black-final-C-D.yml
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p stella-evidence
+          (cd stella-evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-final-C-D
+          path: stella-evidence/
