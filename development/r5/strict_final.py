@@ -65,6 +65,7 @@ for name in ('WallLeft','WallRightCode'):
     for d in range(4):
         for row in (5,6):allowed.add(a+16*d+row)
 diff=[i for i,(a,b) in enumerate(zip(base,built)) if a!=b]
+allowed.update((0x34b,0x34e,0x351)) # cycle-identical right hinge masks and branch
 assert set(diff)<=allowed,diff
 assert built[4096:12288]==base[4096:12288]
 class AudioMem(M):

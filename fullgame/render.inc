@@ -489,11 +489,11 @@ RightHingeSeam
         sta $0E
         lda #3
         sta $0F
-        lda #0
+        lda #$1C
         sta RightWallNow
-        beq RightHingeDone
+        bne RightHingeDone
 RightHingeClosed
-        lda #2
+        lda #$1E
         sta RightWallNow
 RightHingeDone
         lda #48

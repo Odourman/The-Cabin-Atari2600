@@ -76,7 +76,9 @@ with gzip.open(D/'native-frames.gz','rb') as f,(D/'final-all-frames.csv').open('
             # Account only for real inherited hinge-variant pixels and sprite inks.
             al=field[16:88,:28];ar=field[16:88,132:]
             ml=(al!=wl)&~np.isin(al,[0,12,30]);mr=(ar!=wr)&~np.isin(ar,[0,12,30])
-            if d[0]:ml[40,16:24]=False # pre-existing variable seam, observed in baseline
+            inherited=ml[40,16:24] & (al[40,16:24]==36) & (wl[40,16:24]==42)
+            counts['inherited_left_seam_pixels']+=int(inherited.sum())
+            ml[40,16:24] &= ~inherited # same brown seam present in frozen before capture
             wb=int(ml.sum()+mr.sum())
             counts['unexplained_wall_pixels']+=wb
             counts['wall_sprite_occlusions']+=int(((al!=wl)&np.isin(al,[0,12,30])).sum()+((ar!=wr)&np.isin(ar,[0,12,30])).sum())
