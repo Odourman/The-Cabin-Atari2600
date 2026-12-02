@@ -90,8 +90,8 @@ m.m[0x282]=0xBE;step(m);m.m[0x282]=0xBF;settime(m,99,59);m.set('Dead',71);m.m[0x
 # Clock cap and rollover.
 m=init();settime(m,0,59);m.set('FrameCnt',59);step(m);assert (m.get('MinBin'),m.get('SecBin'))==(1,0)
 settime(m,99,59);m.set('FrameCnt',59);step(m);assert (m.get('MinBin'),m.get('SecBin'))==(99,59);counts['clock_cases']+=2
-# Exact source glyphs: pose A unchanged, B has two raised pixels, connected shoulder band.
+# C4 supersedes only C3 sprite references; retain all control/result tests.
 rom=ns['rom'][0]
-for i,w in [(5,[0x3c,0x3c,0x7e,0xdb,0x18,0x66]),(6,[0x3c,0xbd,0xff,0x18,0x18,0x24])]:
+for i,w in [(5,[0x1e,0x1e,0x7e,0x58,0x18,0x66]),(6,[0x1e,0x1e,0x3f,0x1b,0x1c,0x30])]:
     a=S[0]['Sprite'+str(i)]-0xf000;assert rom[a:a+12]==bytes(b for x in w for b in (x,x));counts['sprite_reference_cases']+=1
 print(json.dumps(dict(counts),indent=2));Path('c3-controls-results.json').write_text(json.dumps(dict(counts),indent=2)+'\n')
