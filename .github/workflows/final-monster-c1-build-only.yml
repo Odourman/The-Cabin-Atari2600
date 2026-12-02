@@ -1,0 +1,63 @@
+name: Final monster C1 native build and CPU checkpoint
+on:
+  push:
+    branches: [ci/final-monster-c1-build-only-20261202]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Native DASM without full package install
+        run: |
+          set -euo pipefail
+          mkdir -p evidence "$RUNNER_TEMP/dasm"
+          curl -fsSL --retry 2 --connect-timeout 10 --max-time 60 https://github.com/dasm-assembler/dasm/releases/download/v2.20.18/dasm-v2.20.18-linux.zip -o "$RUNNER_TEMP/dasm.zip"
+          unzip -q "$RUNNER_TEMP/dasm.zip" -d "$RUNNER_TEMP/dasm"
+          exe="$(find "$RUNNER_TEMP/dasm" -type f -name dasm | head -1)"
+          test -n "$exe"
+          chmod +x "$exe"
+          echo "$(dirname "$exe")" >> "$GITHUB_PATH"
+          sha256sum "$exe" | tee evidence/dasm-executable-sha256.txt
+          "$exe" | head -5 || true
+      - name: Native double build and exact binary delta
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/c2"
+          git archive fa7c97197a54a0ebcdb145359d9370bcacbdb780 fullgame | tar -x -C "$RUNNER_TEMP/c2"
+          sh "$RUNNER_TEMP/c2/fullgame/build.sh" | tee evidence/base-build.log
+          cp "$RUNNER_TEMP/c2/fullgame/build/TheCabin_NTSC_F6.bin" evidence/c2.bin
+          sh fullgame/build.sh | tee evidence/build-a.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/a.bin
+          sh fullgame/build.sh | tee evidence/build-b.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/b.bin
+          cmp evidence/a.bin evidence/b.bin
+          python3 development/r5/final_monster_delta.py evidence/c2.bin evidence/a.bin | tee evidence/rom-delta.json
+          cp fullgame/build/*.sym fullgame/build/*.lst fullgame/catalog.json evidence/
+          cp evidence/a.bin evidence/TheCabin_NTSC_F6.bin
+          sha256sum evidence/a.bin > evidence/rom-sha256.txt
+          git rev-parse HEAD > evidence/source-head.txt
+      - name: Protected CPU and raster register regression
+        run: |
+          set -euo pipefail
+          python3 -m pip install py65==1.2.0
+          python3 development/r5/strict_final.py evidence/c2.bin | tee evidence/strict.log
+          for script in directed extended axis c3_controls; do python3 development/r5/$script.py | tee evidence/$script.log; done
+          python3 development/render-repair/phase.py | tee evidence/phase.log
+          python3 development/r5/monster_deadlines.py evidence/c2.bin | tee evidence/monster-deadlines.log
+          cp *-results.json monster-deadlines.json evidence/
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          git archive --format=zip --output=evidence/source.zip HEAD fullgame development/r5 development/render-repair game/ci/stella_patch.py .github/workflows/final-monster-c1.yml .github/workflows/final-monster-c1-build-only.yml
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-monster-c1-build-checkpoint
+          path: evidence/
