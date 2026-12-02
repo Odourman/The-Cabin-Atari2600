@@ -171,6 +171,6 @@ for hp0,hp1,swing in [(1,0,0),(0,1,0),(1,1,0),(1,0,6),(0,1,6),(1,1,6),(0,0,6),(0
 # Exact nominal growth timer values and 6-tick hit pause.
 for seed in range(1,256):
     m=init();m.set('Rand',seed);setvine(m,0,0,1);m.set('Owner',0);m.call('Grow')
-    assert m.get('Length')==2 and 4<=m.get('Timer')<=5
+    assert m.get('Length')==2 and 2<=m.get('Timer')<=3
     stats['growth_timer_cases']+=1
 print(json.dumps(dict(stats),indent=2));Path('axis-results.json').write_text(json.dumps(dict(stats),indent=2)+'\n')

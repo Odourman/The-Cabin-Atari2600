@@ -200,7 +200,7 @@ RankDestroy
         jsr ChooseAlternate
         jsr SyncTip
         ldx Owner
-        lda #36
+        lda #24
         sta Timer,x
         inc Cuts
         rts
@@ -340,7 +340,7 @@ GrowBlocked
         sta Timer,x
         rts
 GrowthDelay
-        byte 4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5
+        byte 2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3
 CheckPair
         jmp ToPair
 PairReturn
