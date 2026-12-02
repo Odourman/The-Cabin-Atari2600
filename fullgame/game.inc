@@ -15,10 +15,23 @@ GameReady
         cmp #255
         beq DeadHold
         inc Dead
+        lda Dead
+        cmp #72
+        bne DeadHold
+        jsr SaveBest
 DeadHold
         inc FrameCnt
         jmp WaitOver
 GameLive
+        lda $0282
+        eor RunMode
+        and #$40
+        beq ModeStable
+        lda $0282
+        and #$40
+        ora #$80
+        sta RunMode
+ModeStable
         inc Tick
         jsr ClockTick
         lda Cool
@@ -46,13 +59,16 @@ InitGame
         lda Rand
         pha
         lda #0
-        ldx #RamEnd-$80-1
+        ldx #BestNormalMin-$80-1
 InitLoop
         sta $80,x
         dex
         bpl InitLoop
         lda #1
         sta InitFlag
+        lda $0282
+        and #$40
+        sta RunMode
         pla
         eor $0284
         eor #$A7
@@ -127,6 +143,18 @@ NoNewAim
         bmi NoNewFace
         sta Facing
 NoNewFace
+        ; Direction is sampled above even when movement is locked.
+        lda Swing
+        bne GirlAttackLock
+        lda $0C
+        bmi GirlMayMove
+        lda PrevFire
+        beq GirlAttackLock
+        lda Cool
+        bne GirlMayMove
+GirlAttackLock
+        rts
+GirlMayMove
         lda DXHigh,x
         ora DXLow,x
         ora DYHigh,x
@@ -716,6 +744,11 @@ NextSecond
 ClockDone
         rts
 SelectRender
+        lda Dead
+        cmp #72
+        bcc SelectCabin
+        jmp ResultScreen
+SelectCabin
         lda #0
         sta GirlPose
         sta HudInk
@@ -922,3 +955,5 @@ AxeMask
 AxeMaskLow
         byte 1,3,7,15,31,63,127,255
 GameBankEnd
+
+        include "result.inc"

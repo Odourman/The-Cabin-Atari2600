@@ -1,0 +1,64 @@
+name: R5 C3 combat control and result screen regression
+on:
+  push:
+    branches: [feature/r5-c3-combat-results-20261202]
+    paths: ['fullgame/**', 'development/**', '.github/workflows/r5-c3.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: bash development/polish/install-tools.sh curl libsdl2-2.0-0 libsdl2-ttf-2.0-0 libgl1
+      - run: python3 -m pip install py65==1.2.0
+      - name: Reproduce frozen C2 and dual build C3
+        run: |
+          set -euo pipefail
+          mkdir -p evidence "$RUNNER_TEMP/b7"
+          git archive 560e01a72b6466074c5d3e09f3fd0850bebe2dbb fullgame | tar -x -C "$RUNNER_TEMP/b7"
+          sh "$RUNNER_TEMP/b7/fullgame/build.sh" | tee evidence/b7-build.log
+          echo "4130650241d7a7cdd12c3367d2bb929409b8046f70dc374a8aa4e2a6d41a2aa1  $RUNNER_TEMP/b7/fullgame/build/TheCabin_NTSC_F6.bin" | sha256sum -c -
+          for n in a b; do
+            mkdir -p "$RUNNER_TEMP/$n"
+            git archive HEAD fullgame | tar -x -C "$RUNNER_TEMP/$n"
+            sh "$RUNNER_TEMP/$n/fullgame/build.sh" | tee "evidence/build-$n.log"
+            cp "$RUNNER_TEMP/$n/fullgame/build/TheCabin_NTSC_F6.bin" "evidence/$n.bin"
+          done
+          cmp evidence/a.bin evidence/b.bin
+          echo "d4e67807680b2cb40936cd839324ab13268b9f215baa9f3aece3c959f9d82955  evidence/a.bin" | sha256sum -c -
+          cp "$RUNNER_TEMP/a/fullgame/build/"*.lst "$RUNNER_TEMP/a/fullgame/build/"*.sym "$RUNNER_TEMP/a/fullgame/catalog.json" evidence/
+          cp evidence/a.bin evidence/TheCabin_NTSC_F6.bin
+      - name: Gopher regression
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" version | tee evidence/gopher-version.txt
+          "$RUNNER_TEMP/gopher2600" regress add -frames 600 evidence/TheCabin_NTSC_F6.bin | tee evidence/gopher-add.log
+          "$RUNNER_TEMP/gopher2600" regress run | tee evidence/gopher-run.log
+      - name: Targeted and whole-phase CPU regression
+        run: |
+          set -euo pipefail
+          sh fullgame/build.sh
+          for script in directed extended axis; do
+            python3 development/r5/$script.py | tee evidence/$script.log
+            cp "$script-results.json" evidence/
+          done
+          python3 development/render-repair/phase.py | tee evidence/phase.log
+          cp phase-results.json evidence/
+          CABIN_SEEDS=64 CABIN_FRAMES=18000 python3 development/render-repair/audit.py | tee evidence/million.log
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          cp audit-results.json timing-witnesses.jsonl phase-witnesses.jsonl evidence/ 2>/dev/null || true
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r5-c3-native
+          path: evidence/

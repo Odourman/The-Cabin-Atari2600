@@ -108,7 +108,7 @@ def frame(m):
     m.bank=0;c=MPU(memory=m,pc=S[0]['Frame']);c.sp=255
     timer=None;vb=None;vblines=0;w=0;visible=False;lastws=None;visstart=None
     while not(m.bank==3 and c.pc==S[3]['WaitOver']):
-        if m.bank==0 and c.pc==S[0]['WaitBlank']:
+        if (m.bank==0 and c.pc==S[0]['WaitBlank']) or (m.bank==3 and c.pc==S[3]['ResultWaitBlank']):
             assert timer is not None
             vb=c.processorCycles-timer+4
             stats['max_vblank_timer_to_first_read']=max(stats['max_vblank_timer_to_first_read'],vb)
@@ -138,6 +138,14 @@ def frame(m):
     assert c.sp==255
     stats['whole_phase_stack_bytes']=max(stats['whole_phase_stack_bytes'],256-m.low)
     return vb,ov
+for mode in (0,64,128,192):
+    m=Mem();m.phase('Game',3,'WaitOver',3)
+    m.set('RunMode',mode);m.set('Dead',71);m.set('MinBin',99);m.set('SecBin',59)
+    for i in range(4):
+        frame(m)
+        stats['result_transition_frames']+=1
+    m.m[0x282]=254;frame(m);frame(m)
+    stats['result_reset_cases']+=1
 for seed in range(16):
     m=Mem();m.phase('Game',3,'WaitOver',3);m.set('Rand',seed+1)
     deadframes=0
