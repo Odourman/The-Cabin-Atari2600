@@ -150,10 +150,9 @@ NoNewFace
         bne GirlAttackLock
         lda Input
         bmi GirlMayMove
-        lda PrevFire
-        beq GirlAttackLock
-        lda Cool
-        bne GirlMayMove
+        ; Latched FIRE down: never move during the autorepeat gap.
+        bpl GirlAttackLock
+        ds 6,$EA ; preserve all following addresses, unreachable padding
 GirlAttackLock
         rts
 GirlMayMove

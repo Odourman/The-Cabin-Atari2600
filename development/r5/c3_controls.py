@@ -23,7 +23,12 @@ for joy,aim in [(7,0),(11,1),(13,2),(14,3),(5,4),(6,5),(9,6),(10,7)]:
             if not held:m.m[12]=128
             for n in range(5):
                 step(m);assert coords(m)==start and m.get('Walk')==0
-            step(m);assert coords(m)!=start and m.get('Swing')==0 and m.get('Walk')==1
+            step(m)
+            assert m.get('Swing')==0
+            if held:
+                assert coords(m)==start and m.get('Walk')==0
+                m.m[12]=128;step(m)
+            assert coords(m)!=start and m.get('Walk')==1
             counts['six_frame_lock_cases']+=1
         # All eight directions and neutral last aim across an active swing.
         m=init(mode);m.m[0x280]=(joy<<4)|15;m.m[12]=0;step(m);start=coords(m)
