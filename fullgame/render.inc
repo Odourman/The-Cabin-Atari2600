@@ -596,12 +596,12 @@ Sprite4
         byte 0,0,0,0,0,0,0,112,255,254,108,0
         ds 88,0
 Sprite5
-        ; Open jaw: three head rows, raised arms, split stride.
-        byte 126,126,96,96,127,127,219,219,60,60,195,195
+        ; Faceless creature: approved pose A.
+        byte $3C,$3C,$3C,$3C,$7E,$7E,$DB,$DB,$18,$18,$66,$66
         ds 88,0
 Sprite6
-        ; Closed jaw: lower arms and opposite stride.
-        byte 126,126,127,127,124,124,60,60,189,189,102,102
+        ; Faceless creature: approved pose B.
+        byte $3C,$3C,$3C,$3C,$DB,$DB,$7E,$7E,$18,$18,$24,$24
         ds 100,0
 Sprite7
         ; Interleaved: down-right rows at even offsets, up-right at odd offsets.
