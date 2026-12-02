@@ -11,23 +11,37 @@ from py65.devices.mpu6502 import MPU
 assert hashlib.sha256(b''.join(rom)).hexdigest()=='9ec5e3a23ac9e808d0ec8b7e0a79700664b8cbc277f4464ad52c8e610b5dbfd5'
 def step(m):
     m.bank=3;c=MPU(memory=m,pc=S[3]['Game']);c.sp=255
-    snap={}
+    snap={};hooks={S[3][name]:name for name in ('MoveGirl','MonsterStep','DoorTouch','Contact','FireSampled')}
     while not(m.bank==3 and c.pc==S[3]['WaitOver']):
-        if m.bank==3:
-            for name in ('MoveGirl','MonsterStep','DoorTouch','Contact','FireSampled'):
-                if c.pc==S[3][name]:snap[name]=bytes(m.m[128:256])
+        if m.bank==3 and c.pc in hooks:snap[hooks[c.pc]]=bytes(m.m[128:256])
         c.step()
         assert c.processorCycles<15000
     assert c.sp==255
     return snap,c.processorCycles
 def at(r,k,i=0):return r[S[3][k]-128+i]
+c2=bytearray(b''.join(rom))
+c2[0x6c3:0x6cf]=bytes.fromhex('1e1e1e1e7e7e585818186666')
+c2[0x727:0x733]=bytes.fromhex('1e1e1e1e3f3f1b1b1c1c3030')
+assert hashlib.sha256(c2).hexdigest()=='f0f695f60161c847aa8cb9a8302dac58acb2918aac6d5ac1c481bda65d208ed5'
+def pixels(r,which,i=None):
+    if i is None:
+        pose=1+((at(r,'Tick')>>3)&1) if at(r,'Walk') else 0
+        x,y=at(r,'GirlX'),at(r,'GirlY');flip=bool(at(r,'Facing')&8)
+    else:
+        pose=5+((at(r,'Tick')>>3)&1)
+        x,y=at(r,'MonsterX',i),at(r,'MonsterY',i);flip=at(r,'ChaseDir',i)==1
+    k=S[0]['Sprite'+str(pose)]-0xf000
+    return {(x+(7-col if flip else col),y+row) for row,z in enumerate(which[k:k+12]) for col in range(8) if z&(128>>col)}
+def gap(r,i,which):
+    a=pixels(r,which);b=pixels(r,which,i)
+    return min(max(abs(x-u),abs(y-v)) for x,y in a for u,v in b)
 def fixture():
     out=[]
     for diff in ('A','B'):
         for minute in list(range(14))+[99]:
             hp=collections.Counter();speed=collections.Counter();wait=collections.defaultdict(collections.Counter)
             for seed in range(1,256):
-                m=M();m.m[0x282]=0xbf if diff=='A' else 0xff
+                m=M();m.m[0x282]=0xff if diff=='A' else 0xbf
                 m.set('Rand',seed);m.set('MinBin',minute)
                 m.call('EnterMonster',x=0,bank=3)
                 assert 1<=m.get('HP')<=5 and 90+8*min(minute,12)<=m.get('Speed')<=153+8*min(minute,12)
@@ -37,7 +51,7 @@ def fixture():
                     m.call('SetDoorWait',x=0,bank=3)
                     val=m.get('DoorTimer')
                     lo=(4 if diff=='A' else 6) if opened else (12 if diff=='A' else 14)
-                    assert lo<=val<=lo+(7 if opened else 15)
+                    assert lo<=val<=lo+(7 if opened else 15),(diff,minute,seed,opened,val,lo)
                     wait[opened][val]+=1
             out.append(dict(difficulty=diff,minute=minute,hp=dict(hp),speed=dict(speed),wait=dict(wait)))
     for i in (0,1):
@@ -52,9 +66,10 @@ def fixture():
 def campaign():
     profile=os.environ['PROFILE'];diff=os.environ['DIFFICULTY'];results=[]
     for seed in (17,43,91,137,211):
-        rng=random.Random(seed);m=M();m.m[0x282]=0xbf if diff=='A' else 0xff;m.m[0x284]=seed
+        rng=random.Random(seed);m=M();m.m[0x282]=0xff if diff=='A' else 0xbf;m.m[0x284]=seed
         step(m);stats=collections.Counter();rounds=[];witness=[];spawns=[];roundstart=0;dead_age=0;last=0
         for f in range(18000):
+            growth_before=m.get('Growth');cuts_before=m.get('Cuts')
             m.phase('Logic',1,'AfterLogic',0)
             before=bytes(m.m[128:256]);dead=m.get('Dead')
             if dead:
@@ -72,6 +87,7 @@ def campaign():
                 if not m.get('Dead'):stats['reset']+=1;roundstart=f+1
                 continue
             stats['active']+=1
+            assert bool(m.get('RunMode')&64)==(diff=='A')
             assert m.get('GirlX')<=96 and m.get('GirlY')<=88
             assert all(m.get('HP',i)<=5 for i in (0,1))
             stats['occupancy_'+str(sum(m.get('HP',i)>0 for i in (0,1)))]+=1
@@ -98,13 +114,14 @@ def campaign():
                     if at(contact,'HP',i) and not at(after,'HP',i):
                         stats['kill']+=1
                         low=(4 if diff=='A' else 6) if at(after,'DoorOpen',i) else (12 if diff=='A' else 14)
-                        assert low<=at(after,'DoorTimer',i)<=low+(7 if at(after,'DoorOpen',i) else 15)
+                        assert low<=at(after,'DoorTimer',i)<=low+(7 if at(after,'DoorOpen',i) else 15),(seed,f,diff,i,low,at(after,'DoorTimer',i),contact.hex(),after.hex())
                 lethal=[i for i in (0,1) if at(contact,'HP',i) and abs(at(contact,'GirlX')-at(contact,'MonsterX',i))<8 and abs(at(contact,'GirlY')-at(contact,'MonsterY',i))<12]
                 assert bool(lethal)==bool(m.get('Dead'))
                 if lethal:
                     rounds.append(age);stats['deaths']+=1
-                    witness.append(dict(frame=f,joy=j,fire=fire,actors=lethal,before=before.hex(),move=snap['MoveGirl'].hex(),monster=pre.hex(),contact=contact.hex(),after=after.hex()))
-            stats['growth']+=(at(after,'Growth')-at(before,'Growth'))%256
+                    witness.append(dict(frame=f,joy=j,fire=fire,actors=lethal,mask_gaps=[dict(actor=i,C1=gap(contact,i,rom[0]),C2=gap(contact,i,c2)) for i in lethal],before=before.hex(),move=snap['MoveGirl'].hex(),monster=pre.hex(),contact=contact.hex(),after=after.hex()))
+            stats['growth']+=(at(after,'Growth')-growth_before)%256
+            stats['cuts']+=(at(after,'Cuts')-cuts_before)%256
             stats['rank_hits']+=(at(after,'VineHits')-at(before,'VineHits'))%256
         results.append(dict(seed=seed,profile=profile,difficulty=diff,stats=dict(stats),completed_round_seconds=rounds,censored_final_seconds=(None if m.get('Dead') else 60*m.get('MinBin')+m.get('SecBin')),spawn_events=spawns,contact_witnesses=witness))
         print(profile,diff,seed,dict(stats),flush=True)
