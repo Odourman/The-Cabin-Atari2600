@@ -48,7 +48,7 @@ with open(out,'w',newline='') as f:
                 apply(set());subprocess.run(['xdotool','key','F5' if ds else 'F6'],check=True);difficulty_stage=ds
             if dead:
                 if dead_at is None:dead_at=n
-                if n-dead_at>18 and n>=reset_hold:reset_hold=n+6;release_until=n+10
+                if n-dead_at>150 and n>=reset_hold:reset_hold=n+6;release_until=n+10
                 new={'F2'} if n<reset_hold else set()
             elif n<reset_hold:new={'F2'}
             elif n<release_until:new=set()

@@ -600,8 +600,8 @@ Sprite5
         byte $3C,$3C,$3C,$3C,$7E,$7E,$DB,$DB,$18,$18,$66,$66
         ds 88,0
 Sprite6
-        ; Faceless creature: approved pose B.
-        byte $3C,$3C,$3C,$3C,$DB,$DB,$7E,$7E,$18,$18,$24,$24
+        ; C3: upward arms connect at original shoulder row.
+        byte $3C,$3C,$BD,$BD,$FF,$FF,$18,$18,$18,$18,$24,$24
         ds 100,0
 Sprite7
         ; Interleaved: down-right rows at even offsets, up-right at odd offsets.

@@ -1,4 +1,4 @@
-; All values in RIOT, shared by banks. Stack $F0..$FF reserved.
+; All values in RIOT, shared by banks. Stack $F5..$FF reserved. C3 records are outside round clear.
 Base = $80
 Length = $82
 Limit = $84
@@ -84,7 +84,12 @@ NewX = $EC
 NewY = $ED
 Input = $EE
 SkipGrow = $EF
-RamEnd = $F0
+BestNormalMin = $F0
+BestNormalSec = $F1
+BestExpertMin = $F2
+BestExpertSec = $F3
+RunMode = $F4 ; bit 6 last live difficulty, bit 7 mixed-mode run
+RamEnd = $F5
 ; aliases: phase-local scratch in original P2, not persistent actors.
 WallIndex = SaveY
 HudDigit = $A7
