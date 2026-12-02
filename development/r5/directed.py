@@ -124,7 +124,7 @@ for i,p in enumerate(paths):
                 assert path(m,o)==p[:n] and m.get('VineDamage',o)==k+1
                 assert m.get('Timer',o)>=6
             else:
-                assert not path(m,o) and not m.get('VineDamage',o) and m.get('Timer',o)==90
+                assert not path(m,o) and not m.get('VineDamage',o) and m.get('Timer',o)==36
                 assert m.get('Partial',o)==0
                 assert m.get('Limit',o)==m.get('Base',o)+(12 if o else 0)
                 c=m.call('ToRect',bank=3) # no occupied rows when both empty

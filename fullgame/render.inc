@@ -596,10 +596,12 @@ Sprite4
         byte 0,0,0,0,0,0,0,112,255,254,108,0
         ds 88,0
 Sprite5
-        byte 120,120,224,224,252,252,90,90,24,24,195,195
+        ; Open jaw: three head rows, raised arms, split stride.
+        byte 126,126,96,96,127,127,219,219,60,60,195,195
         ds 88,0
 Sprite6
-        byte 120,120,252,252,248,248,165,165,60,60,102,102
+        ; Closed jaw: lower arms and opposite stride.
+        byte 126,126,127,127,124,124,60,60,189,189,102,102
         ds 100,0
 Sprite7
         ; Interleaved: down-right rows at even offsets, up-right at odd offsets.
