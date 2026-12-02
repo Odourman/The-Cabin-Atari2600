@@ -599,29 +599,13 @@ Sprite4
         ds 88,0
 Sprite5
         ; MAIN XII C1 narrow forward-leaning short-arm step.
-        byte $0C,$0C,Sprite5
-0,Sprite5
-0,        ds 100,08,        ds 100,08
-        byte Sprite5
-4,Sprite5
-4,        ds 88,0
-Sprite6
-8,        ds 88,0
-Sprite6
-8,$44,$44
+        byte $0C,$0C,$10,$10,$38,$38
+        byte $14,$14,$28,$28,$44,$44
         ds 88,0
 Sprite6
         ; C1 passing step; existing REFP1 reflection and cadence.
-        byte $0C,$0C,Sprite5
-0,Sprite5
-0,        ds 100,08,        ds 100,08
-        byte         ds 100,00,        ds 100,00,Sprite5
-8,Sprite5
-8,        ds 88,0
-Sprite6
-8,        ds 88,0
-Sprite6
-8
+        byte $0C,$0C,$10,$10,$38,$38
+        byte $30,$30,$18,$18,$28,$28
         ds 100,0
 Sprite7
         ; Interleaved: down-right rows at even offsets, up-right at odd offsets.
