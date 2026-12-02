@@ -26,7 +26,7 @@ unsigned cabinInput(unsigned tag, unsigned live)
   if (cabinReplay) {
     int t = std::fgetc(cabinInputFile), v = std::fgetc(cabinInputFile);
     if (t != static_cast<int>(tag) || v < 0) {
-      std::fprintf(stderr, "CABIN_INPUT_MISMATCH,%u,%d,%d\\n", tag,t,v);
+      std::fprintf(stderr, "CABIN_INPUT_MISMATCH,%u,%d,%d\n", tag,t,v);
       std::abort();
     }
     return static_cast<unsigned>(v);
@@ -39,14 +39,14 @@ void cabinStopInputs()
 {
   if (cabinInputFile) {
     if (cabinReplay && std::fgetc(cabinInputFile) != EOF) {
-      std::fprintf(stderr, "CABIN_INPUT_REPLAY_TRAILING_BYTES\\n");
+      std::fprintf(stderr, "CABIN_INPUT_REPLAY_TRAILING_BYTES\n");
       std::abort();
     }
     std::fclose(cabinInputFile);
     cabinInputFile = nullptr;
   }
   cabinInputsDone = true;
-  std::fprintf(stderr, "CABIN_INPUT_COMPLETE\\n");
+  std::fprintf(stderr, "CABIN_INPUT_COMPLETE\n");
 }
 '''+needle,1)
 # Use the original fire input latch, not a bypass of TIA input logic.
@@ -62,7 +62,7 @@ s=s.replace(a,r'''        if (cabinFrameIndex % 30 == 0) gzflush(out, Z_SYNC_FLU
           if (gzclose(out) != Z_OK) std::abort();
           out = nullptr;
           cabinStopInputs();
-          std::fprintf(stderr, "CABIN_GZIP_COMPLETE\\n");
+          std::fprintf(stderr, "CABIN_GZIP_COMPLETE\n");
         }''',1)
 # Functions are used by frame-completion callback; declare before any use.
 s=s.replace('#include "TIA.hxx"','void cabinStopInputs();\n#include "TIA.hxx"',1)

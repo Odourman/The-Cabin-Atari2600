@@ -47,7 +47,11 @@ for d in range(4):
                 assert ta==tb and len(a)==len(b),(d,i,k,pose)
                 for x,y in zip(a,b):
                     assert x[:2]==y[:2]
-                    if x!=y:assert x[1]==28,(d,i,k,pose,x,y);counts['changed_grp1_values']+=1
+                    if x!=y:
+                        # WSYNC is an address-triggered TIA strobe; written data has no effect.
+                        # Address, instruction trace, and cycle are still required identical.
+                        assert x[1] in (2,28),(d,i,k,pose,x,y)
+                        counts['changed_grp1_values' if x[1]==28 else 'changed_ignored_wsync_values']+=1
                     if x[1] in (8,13,14,15,28,12,7):counts['matched_graphics_deadlines']+=1
                 counts['matched_render_fixtures']+=1
                 counts['matched_instruction_steps']+=len(ta)
