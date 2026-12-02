@@ -54,7 +54,7 @@ GameSwing
         bne GameEnd
         jsr FireSampled
 GameEnd
-        jmp WaitOver
+        jmp MusicTail
 InitGame
         lda Rand
         pha
@@ -962,3 +962,4 @@ AxeMaskLow
 GameBankEnd
 
         include "result.inc"
+        include "music_b.inc"
