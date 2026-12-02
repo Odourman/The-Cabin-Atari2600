@@ -1,0 +1,31 @@
+name: C4 BLACK frozen native baseline
+on:
+  push:
+    branches: [feature/c4-black-final-fix-20261202]
+    paths: ['.github/workflows/black-final-baseline.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq || true
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y -qq dasm
+          command -v dasm
+          mkdir evidence
+          sh fullgame/build.sh | tee evidence/build-a.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/a.bin
+          sh fullgame/build.sh | tee evidence/build-b.log
+          cmp evidence/a.bin fullgame/build/TheCabin_NTSC_F6.bin
+          echo 'd7e45241458da5694184a27c5bc31c6b984138a0ab43c5d1b56a771cf6cb743a  evidence/a.bin' | sha256sum -c -
+          sha256sum evidence/a.bin | tee evidence/sha256.txt
+          git rev-parse HEAD > evidence/source-head.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: black-final-frozen-baseline
+          path: evidence/
