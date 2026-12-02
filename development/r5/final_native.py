@@ -116,7 +116,7 @@ with gzip.open(D/'native-frames.gz','rb') as f,(D/'final-all-frames.csv').open('
         else:counts['result_frames']+=1;previous_d=None
         if advancing and fire:
             if recent and recent[-1][0]!=n-1:recent=[]
-            recent.append((n,v(r,'Aim'),coords(r),a[:240].copy()))
+            recent.append((n,v(r,'Aim'),coords(r),a[:240].copy()));recent=recent[-42:]
             if len(recent)>=42 and len(set(z[1] for z in recent[-42:]))==1:
                 k=recent[-1][1]
                 if k not in clips:clips[k]=recent[-42:]
