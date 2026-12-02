@@ -139,7 +139,7 @@ for seed in range(int(os.getenv('CABIN_SEEDS','16'))):
             q=path(m,o)
             if len(q)<len(p):
                 assert pending and owner==o and not q
-                assert not m.get('VineDamage',o) and m.get('Timer',o)==90
+                assert not m.get('VineDamage',o) and m.get('Timer',o)==36
                 stats['destroyed']+=1
             elif pending and owner==o:
                 assert q==p and m.get('VineDamage',o)==damage[o]+1
