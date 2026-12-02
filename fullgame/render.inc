@@ -421,12 +421,14 @@ MidOdd
         sta $0E
         lda RightWallNow
         sta $0F
+        ; C4: postpone brown by three cycles (9 color clocks).
+        ; Keep the whole scanline budget and branch flags unchanged.
         bit $80
-        nop
         lda #$24
-        sta $08
         iny
         cpy RowEnd
+        sta $08
+        nop
         bne MidEven
 
 MidAdvance
@@ -596,12 +598,14 @@ Sprite4
         byte 0,0,0,0,0,0,0,112,255,254,108,0
         ds 88,0
 Sprite5
-        ; Faceless creature: approved pose A.
-        byte $3C,$3C,$3C,$3C,$7E,$7E,$DB,$DB,$18,$18,$66,$66
+        ; C4 profile, right-facing: C3 head/shoulder/body proportions.
+        ; Head leans forward; trailing arm and separated feet.
+        byte $1E,$1E,$1E,$1E,$7E,$7E,$58,$58,$18,$18,$66,$66
         ds 88,0
 Sprite6
-        ; C3: upward arms connect at original shoulder row.
-        byte $3C,$3C,$BD,$BD,$FF,$FF,$18,$18,$18,$18,$24,$24
+        ; C4 passing step: forward arm, raised forward knee, trailing foot.
+        ; Existing REFP1 reflects both poses for ChaseDir=1.
+        byte $1E,$1E,$1E,$1E,$3F,$3F,$1B,$1B,$1C,$1C,$30,$30
         ds 100,0
 Sprite7
         ; Interleaved: down-right rows at even offsets, up-right at odd offsets.
