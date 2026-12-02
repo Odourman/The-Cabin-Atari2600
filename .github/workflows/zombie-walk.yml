@@ -23,7 +23,7 @@ jobs:
           set -euxo pipefail
           python3 development/zombie/build_variants.py evidence
           python3 development/zombie/geometry.py evidence
-          for variant in A2 Z1 Z2 Z3; do
+          for variant in A2 Z1 Z2 Z3 Z4; do
             cp "evidence/$variant/fullgame/build/"* fullgame/build/ 2>/dev/null || {
               mkdir -p fullgame/build
               cp "evidence/$variant/fullgame/build/"* fullgame/build/
@@ -39,12 +39,12 @@ jobs:
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
           chmod +x "$RUNNER_TEMP/gopher2600"
           "$RUNNER_TEMP/gopher2600" version | tee evidence/gopher-version.txt
-          for variant in A2 Z1 Z2 Z3; do
+          for variant in A2 Z1 Z2 Z3 Z4; do
             cp "evidence/$variant/TheCabin_NTSC_F6.bin" "$RUNNER_TEMP/cabin-$variant.bin"
             "$RUNNER_TEMP/gopher2600" regress add -frames 600 -tv NTSC -mapping F6 "$RUNNER_TEMP/cabin-$variant.bin"
           done | tee evidence/gopher-add.log
           "$RUNNER_TEMP/gopher2600" regress run | tee evidence/gopher-run.log
-          grep -q 'regression tests: 4 success, 0 fail' evidence/gopher-run.log
+          grep -q 'regression tests: 5 success, 0 fail' evidence/gopher-run.log
       - name: Native Stella with actual TIA player mask
         run: |
           set -euxo pipefail
@@ -67,7 +67,7 @@ jobs:
           export CABIN_FRAME_COUNT=$(cat evidence/fixtures/fixture-count.txt)
           export CABIN_STOP_FRAME=$((CABIN_FRAME_COUNT+12)) CABIN_RECORD_LIMIT=$((CABIN_FRAME_COUNT+12))
           export CABIN_SECONDS=120 CABIN_HOST_SPEED=8 CABIN_AGENT=development/r5/size_fixture_agent.py
-          for variant in A2 Z1 Z2 Z3; do
+          for variant in A2 Z1 Z2 Z3 Z4; do
             out="$PWD/evidence/$variant"
             cp "$out/fullgame/build/"* fullgame/build/
             cp "$out/fullgame/monster_size.json" "$out/"
