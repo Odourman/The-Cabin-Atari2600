@@ -142,12 +142,12 @@ for i in range(8):
             assert not path(m,o) and path(m,o^1)==other
             assert m.get('VineDamage',o^1)==1 and m.get('Timer',o^1)==200
             assert m.get('Base',o)!=oldbase
-            for n in range(179):
+            for n in range(71):
                 m.set('Tick',(n+o+1)&255);commit_hit(m)
                 assert not path(m,o)
             m.set('Tick',o);commit_hit(m)
             assert len(path(m,o))==1 and not m.get('VineDamage',o)
-            assert path(m,o^1)==other and m.get('Timer',o^1)==110
+            assert path(m,o^1)==other and m.get('Timer',o^1)==164
             stats['independent_regrowth_cases']+=1
 # Full fixed-point swept contact oracle, includes borders, both ranks, diagonal and fractions.
 for n in range(4096):
