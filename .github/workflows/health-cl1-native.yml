@@ -1,0 +1,105 @@
+name: HEALTH CL1 v2 independent native archive audit
+on:
+  push:
+    branches: [analysis/health-cl1-v2-20261203]
+    paths: ['.github/workflows/health-cl1-native.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [B, C, Z7, A]
+    env:
+      VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: collision-lab-integrated
+          run-id: 47170868682
+          github-token: ${{ github.token }}
+          path: integrated
+      - uses: actions/download-artifact@v4
+        with:
+          name: collision-lab-native-A
+          run-id: 47171688502
+          github-token: ${{ github.token }}
+          path: failed
+      - name: Install tools and verify archived source
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          (cd integrated && sha256sum -c SHA256SUMS.txt)
+          (cd failed && sha256sum -c SHA256SUMS.txt)
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          python3 -m pip install numpy pillow py65==1.2.0
+      - name: Double ordinary DASM build from exact archive
+        run: |
+          set -euxo pipefail
+          if test "$VARIANT" != Z7; then
+            rm -rf fullgame
+            tar xzf integrated/"$VARIANT"/source.tar.gz
+          fi
+          sh fullgame/build.sh | tee evidence/build1.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/first.bin
+          sh fullgame/build.sh | tee evidence/build2.log
+          cmp evidence/first.bin fullgame/build/TheCabin_NTSC_F6.bin
+          case "$VARIANT" in
+            B) h=5a26b7b0b11e524fd67eece4a8d452445167eded3cf8b784a9dc32e4daad2b52;;
+            C) h=70289d3db039c9bba329a6924ffe6a5ce661b3eecc885a7611fc13681226bb09;;
+            A) h=f4be94bb7404d8ee6cead26943b4dee04e680b3a0fdfa4921a3c40e90cd207bd;;
+            Z7) h=87e3e2b07010f8c145726e1a0f35a86c1995d672ce2c7a08a592e6af0a7b049e;;
+          esac
+          echo "$h  evidence/first.bin" | sha256sum -c
+          if test "$VARIANT" != Z7; then cmp evidence/first.bin integrated/"$VARIANT"/TheCabin_CL1"$VARIANT".bin; fi
+          mkdir -p evidence/natural
+          cp fullgame/build/*.sym fullgame/build/*.lst evidence/
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json evidence/natural/
+      - name: Gopher regression
+        run: |
+          set -euxo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" version
+          "$RUNNER_TEMP/gopher2600" regress add -frames 1800 evidence/first.bin
+          "$RUNNER_TEMP/gopher2600" regress run | tee evidence/gopher.log
+      - name: Build Stella exact revision with diagnostic telemetry
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_monster_replay.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_size_fixtures.py "$RUNNER_TEMP/stella"
+          python3 development/collision_native/patch_latches.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: Directed positive latch and exact A-state raster replay
+        run: |
+          set -euxo pipefail
+          python3 analysis/health-cl1/fixtures.py make
+          cp -r fixtures evidence/
+          export CABIN_FIXTURE_FILE="$PWD/fixtures/fixture-ram.bin" CABIN_FRAME_COUNT=$(cat fixtures/count)
+          export CABIN_STOP_FRAME=$((CABIN_FRAME_COUNT+12)) CABIN_RECORD_LIMIT=$((CABIN_FRAME_COUNT+12)) CABIN_SECONDS=90 CABIN_HOST_SPEED=4 CABIN_AGENT=development/r5/size_fixture_agent.py
+          export CABIN_OUT="$PWD/evidence/natural" CABIN_P1_MASK="$PWD/evidence/natural/p1-mask.gz"
+          xvfb-run -a bash development/r5/final_capture.sh
+          python3 analysis/health-cl1/fixtures.py audit evidence/natural
+      - name: Manifest after process exit
+        if: always()
+        run: |
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: health-cl1-native-${{ matrix.variant }}
+          path: evidence/
