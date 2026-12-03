@@ -1,0 +1,93 @@
+name: Collision Lab I native gameplay and video
+on:
+  push:
+    branches: [experiment/collision-lab-i-z7-20261203]
+    paths: ['.github/workflows/collision-lab-native.yml','development/collision_lab/integrate.py','development/collision_native/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [A, B, C]
+    env:
+      VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native tools
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          python3 -m pip install py65==1.2.0 numpy pillow
+          for t in dasm ffmpeg ffprobe Xvfb xdotool g++ make python3; do command -v "$t"; done
+      - name: Build exact source candidate
+        run: |
+          set -euxo pipefail
+          sh fullgame/build.sh
+          echo '87e3e2b07010f8c145726e1a0f35a86c1995d672ce2c7a08a592e6af0a7b049e  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c
+          python3 development/collision_lab/integrate.py "$RUNNER_TEMP/cl1" || true
+          test -f "$RUNNER_TEMP/cl1/$VARIANT/TheCabin_CL1$VARIANT.bin"
+          cp "$RUNNER_TEMP/cl1/$VARIANT"/TheCabin_CL1*.bin evidence/
+          cp "$RUNNER_TEMP/cl1/$VARIANT"/{source.tar.gz,build.json,build.log} evidence/
+          cp "$RUNNER_TEMP/cl1/$VARIANT/fullgame/build/"{*.bin,*.sym,*.lst} fullgame/build/
+          mkdir -p evidence/natural
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json evidence/natural/
+          git rev-parse HEAD > evidence/source-head.txt
+          sha256sum evidence/TheCabin_CL1*.bin
+      - name: Gopher2600 native regression
+        run: |
+          set -euxo pipefail
+          curl -fsSL --retry 3 --connect-timeout 15 --max-time 120 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" version | tee evidence/gopher-version.txt
+          "$RUNNER_TEMP/gopher2600" regress add -frames 1800 fullgame/build/TheCabin_NTSC_F6.bin | tee evidence/gopher-add.log
+          "$RUNNER_TEMP/gopher2600" regress run | tee evidence/gopher-run.log
+      - name: Build Stella 6.7.1 with established telemetry and input logging
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_monster_replay.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_size_fixtures.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/build-stella.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: Natural 18000-frame input-only capture, recorded controller data
+        run: |
+          set -euxo pipefail
+          export CABIN_RECORD_LIMIT=18030 CABIN_STOP_FRAME=18030 CABIN_SECONDS=300 CABIN_FRAME_COUNT=18000 CABIN_HOST_SPEED=8 CABIN_AGENT=development/r5/size_agent.py
+          export CABIN_OUT="$PWD/evidence/natural" CABIN_P1_MASK="$PWD/evidence/natural/p1-mask.gz"
+          export CABIN_INPUT_RECORD="$PWD/evidence/natural/controller-input.bin"
+          xvfb-run -a bash development/r5/final_capture.sh
+          gzip -t evidence/natural/native-frames.gz evidence/natural/p1-mask.gz
+          grep -q CABIN_MASK_COMPLETE evidence/natural/tia.log
+          grep -q CABIN_INPUT_COMPLETE evidence/natural/tia.log
+          ffprobe -v error -count_frames -show_streams -show_format -of json evidence/natural/gameplay-native.mp4 > evidence/natural/ffprobe.json
+      - name: Native gameplay and pixel/audio oracle
+        run: |
+          set +e
+          python3 development/r5/z7_natural_p1.py evidence/natural > evidence/p1.log 2>&1; a=$?
+          python3 development/r5/size_native.py evidence/natural C > evidence/visual.log 2>&1; b=$?
+          python3 development/r5/final_audio_audit.py evidence/natural > evidence/audio.log 2>&1; c=$?
+          python3 development/r5/final_result_audit.py evidence/natural > evidence/result.log 2>&1; d=$?
+          echo "p1=$a visual=$b audio=$c result=$d" | tee evidence/audit-exit.txt
+          test $((a+b+c+d)) = 0
+      - name: Manifest
+        if: always()
+        run: |
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: collision-lab-native-${{ matrix.variant }}
+          path: evidence/
