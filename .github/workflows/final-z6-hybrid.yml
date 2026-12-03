@@ -1,0 +1,140 @@
+name: Z6 source lock and matched native gameplay
+on:
+  push:
+    branches: [feature/z6-final-hybrid-20261203]
+    paths: ['.github/workflows/final-z6-hybrid.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      VARIANT: Z6
+      EXPECTED_SHA: f1b5b9db5010ef62dc71b0e7864cc9458bc5041e0c629577d9ebf35f4eed9e4c
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: zombie-Z2-native
+          run-id: 46992186394
+          github-token: ${{ github.token }}
+          path: original
+      - name: Validate original evidence and native toolchain
+        run: |
+          set -euo pipefail
+          (cd original && sha256sum -c SHA256SUMS.txt)
+          mkdir -p evidence/natural evidence/after
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          python3 -m pip install py65==1.2.0 numpy pillow
+          for t in dasm ffmpeg ffprobe Xvfb xdotool g++ make python3; do command -v "$t"; done
+      - name: Reproduce identical candidate bytes
+        run: |
+          set -euo pipefail
+          sh fullgame/build.sh | tee evidence/build-a.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/a.bin
+          sh fullgame/build.sh | tee evidence/build-b.log
+          cmp evidence/a.bin fullgame/build/TheCabin_NTSC_F6.bin
+          echo "$EXPECTED_SHA  evidence/a.bin" | sha256sum -c -
+          python3 development/zombie/z6_lock.py | tee evidence/rom-delta.json
+          python3 development/zombie/geometry.py evidence/geometry
+          python3 development/zombie/raster_geometry.py evidence/geometry
+          git diff --exit-code -- fullgame/monster_pose5.inc fullgame/monster_pose6.inc fullgame/monster_size.json
+          git rev-parse HEAD > evidence/source-head.txt
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json evidence/natural/
+          cp fullgame/build/*.sym fullgame/build/*.lst fullgame/monster_* fullgame/catalog.json evidence/
+      - name: Directed CPU, collision geometry, protected controls and phase
+        run: |
+          set -euo pipefail
+          for script in size_strict size_cpu directed size_extended axis size_controls size_phase; do python3 development/r5/$script.py | tee evidence/$script.log; done
+          cp *-results.json evidence/
+          cp original/base-strict.json evidence/base-strict.json
+          python3 - <<'PY'
+          import json
+          assert json.load(open('size-strict-results.json'))['audio']==json.load(open('evidence/base-strict.json'))['audio']
+          r=json.load(open('size-cpu-results.json'))
+          assert r['geometry_visible_missed']==0
+          PY
+      - name: Gopher2600 bounded emulator
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --connect-timeout 15 --max-time 120 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" version | tee evidence/gopher-version.txt
+          "$RUNNER_TEMP/gopher2600" regress add -frames 600 evidence/a.bin | tee evidence/gopher-add.log
+          "$RUNNER_TEMP/gopher2600" regress run | tee evidence/gopher-run.log
+      - name: Build identical Stella 6.7.1 telemetry
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_monster_replay.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_size_fixtures.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          cmp original/test-harness.patch evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/build-stella.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: Matched full directed mask fixtures against archived A2
+        run: |
+          set -euo pipefail
+          python3 development/r5/size_fixtures.py evidence/fixtures
+          cmp evidence/fixtures/fixture-ram.bin original/fixtures/fixture-ram.bin
+          cmp evidence/fixtures/fixtures.json original/fixtures/fixtures.json
+          export CABIN_FIXTURE_FILE="$PWD/evidence/fixtures/fixture-ram.bin" CABIN_FRAME_COUNT=$(cat evidence/fixtures/fixture-count.txt)
+          export CABIN_STOP_FRAME=$((CABIN_FRAME_COUNT+12)) CABIN_RECORD_LIMIT=$((CABIN_FRAME_COUNT+12)) CABIN_SECONDS=120 CABIN_HOST_SPEED=8 CABIN_AGENT=development/r5/size_fixture_agent.py
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json evidence/after/
+          CABIN_OUT="$PWD/evidence/after" CABIN_P1_MASK="$PWD/evidence/after/p1-mask.gz" xvfb-run -a bash development/r5/final_capture.sh
+          gzip -t evidence/after/native-frames.gz evidence/after/p1-mask.gz
+          grep -q CABIN_MASK_COMPLETE evidence/after/tia.log
+          python3 development/r5/zombie_fixture_audit.py evidence/after evidence/fixtures original/before
+      - name: Replay original archived controller inputs, not a new random play
+        run: |
+          set -euo pipefail
+          export CABIN_RECORD_LIMIT=18030 CABIN_STOP_FRAME=18030 CABIN_SECONDS=300 CABIN_FRAME_COUNT=18000 CABIN_HOST_SPEED=8 CABIN_AGENT=development/r5/size_agent.py
+          export CABIN_INPUT_REPLAY="$PWD/original/controller-input.bin"
+          export CABIN_OUT="$PWD/evidence/natural" CABIN_P1_MASK="$PWD/evidence/natural/p1-mask.gz"
+          sha256sum original/controller-input.bin > evidence/replayed-input.sha256
+          xvfb-run -a bash development/r5/final_capture.sh
+          gzip -t evidence/natural/native-frames.gz evidence/natural/p1-mask.gz
+          grep -q CABIN_MASK_COMPLETE evidence/natural/tia.log
+          grep -q CABIN_INPUT_COMPLETE evidence/natural/tia.log
+          python3 development/r5/size_natural_p1.py evidence/natural
+          python3 development/r5/size_native.py evidence/natural C
+          python3 development/r5/final_audio_audit.py evidence/natural
+          python3 development/r5/final_result_audit.py evidence/natural
+          python3 development/r5/zombie_residual.py original/base-natural evidence/natural
+          python3 development/r5/zombie_paired.py original/base-natural evidence/natural
+          cp evidence/geometry/Z5/TheCabin_NTSC_F6.bin fullgame/build/TheCabin_NTSC_F6.bin
+          mkdir -p evidence/z5-natural
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json evidence/z5-natural/
+          cp evidence/geometry/Z5/monster_size.json evidence/z5-natural/
+          CABIN_OUT="$PWD/evidence/z5-natural" CABIN_P1_MASK="$PWD/evidence/z5-natural/p1-mask.gz" xvfb-run -a bash development/r5/final_capture.sh
+          gzip -t evidence/z5-natural/native-frames.gz evidence/z5-natural/p1-mask.gz
+          grep -q CABIN_MASK_COMPLETE evidence/z5-natural/tia.log
+          grep -q CABIN_INPUT_COMPLETE evidence/z5-natural/tia.log
+          python3 development/r5/size_natural_p1.py evidence/z5-natural
+          python3 development/r5/zombie_residual.py evidence/z5-natural evidence/natural
+          cp evidence/natural/zombie-paired.json evidence/a2-z6-paired.json
+          cp evidence/natural/zombie-paired.csv evidence/a2-z6-paired.csv
+          python3 development/r5/zombie_paired.py evidence/z5-natural evidence/natural
+          cp evidence/a.bin fullgame/build/TheCabin_NTSC_F6.bin
+          ffprobe -v error -count_frames -show_streams -show_format -of json evidence/natural/gameplay-native.mp4 > evidence/natural/ffprobe.json
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          git diff > evidence/generated-config.diff
+          tar -czf evidence/candidate-source.tar.gz fullgame development/r5 development/zombie development/render-repair game/ci/stella_patch.py .github/workflows/final-z6-hybrid.yml
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zombie-Z6-native
+          path: evidence/
