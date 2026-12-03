@@ -1,0 +1,54 @@
+name: CL1-B v3 native audit recovery (no ROM changes)
+on:
+  push:
+    branches: [experiment/cl1-b-v3-timing-20261203]
+    paths: ['development/cl1_v3_final/native_audit.py', '.github/workflows/cl1-b-v3-native-recovery.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recovery:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cl1-b-v3-native
+          run-id: 47194936717
+          github-token: ${{ github.token }}
+          path: v3a
+      - uses: actions/download-artifact@v4
+        with:
+          name: cl1-b-v3-native
+          run-id: 47195699837
+          github-token: ${{ github.token }}
+          path: v3b
+      - uses: actions/download-artifact@v4
+        with:
+          name: collision-lab-native-B
+          run-id: 47171688502
+          github-token: ${{ github.token }}
+          path: baseline
+      - name: Validate immutable inputs
+        run: |
+          for d in v3a v3b baseline; do (cd "$d" && sha256sum -c SHA256SUMS.txt); done
+          echo '066a2569992643e9f74d2bfad0ce0b15ace817599e8fa2850dcb690301b81367  v3a/natural/TheCabin_NTSC_F6.bin' | sha256sum -c
+          echo '2dd544bad233ce9dc58ef1341b63f6063b853b7b7c9c849f9d2fb402ff20220b  v3b/natural/TheCabin_NTSC_F6.bin' | sha256sum -c
+          echo '5a26b7b0b11e524fd67eece4a8d452445167eded3cf8b784a9dc32e4daad2b52  baseline/natural/TheCabin_NTSC_F6.bin' | sha256sum -c
+      - name: Audit archived native telemetry and raw frames using RIOT bit 7 only
+        run: |
+          mkdir -p evidence
+          for d in v3a v3b; do
+            python development/cl1_v3_final/native_audit.py witness "$d/timing"
+            python development/cl1_v3_final/native_audit.py natural "$d/natural" baseline/natural
+            mkdir -p "evidence/$d"
+            cp "$d/timing/v3-witness-audit"{,-corrected}.json "$d/natural/v3-native-compare"{,-corrected}.json "$d/natural/ffprobe.json" "$d/latches/health-fixtures.json" "evidence/$d/"
+          done
+          cp development/cl1_v3_final/native_audit.py evidence/
+          printf '%s\n' 'Original native runs retained: 47194936717 and 47195699837.' 'PA7 bit 6 is an edge flag; timer underflow is bit 7. Stella 6.7.1 src/emucore/M6532.hxx: TimerBit = 0x80, PA7Bit = 0x40.' 'No emulator rerun, ROM change, timing limit relaxation or omitted measured frame.' > evidence/README.txt
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cl1-b-v3-native-recovery
+          path: evidence
