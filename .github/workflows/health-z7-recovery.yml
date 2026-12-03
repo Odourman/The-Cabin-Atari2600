@@ -1,0 +1,68 @@
+name: HEALTH Z7 P0 native recovery
+on:
+  push:
+    branches: [analysis/health-z7-readonly-20261203]
+    paths: ['.github/workflows/health-z7-recovery.yml']
+permissions:
+  contents: read
+jobs:
+  frozen-native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install and verify toolchain
+        run: |
+          set -euxo pipefail
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool curl libsdl2-ttf-2.0-0 libgl1
+          mkdir -p health-evidence
+          git rev-parse HEAD | tee health-evidence/test-source.txt
+          git diff --exit-code 5902dab5410c95fee889c3b1d5330c2fea30b20b -- fullgame/
+          echo 5902dab5410c95fee889c3b1d5330c2fea30b20b > health-evidence/source.txt
+          command -v dasm python3 g++ make Xvfb xdotool
+      - name: Independently double-build exact frozen ROM
+        run: |
+          set -euxo pipefail
+          sh fullgame/build.sh | tee health-evidence/build1.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin health-evidence/frozen.bin
+          sh fullgame/build.sh | tee health-evidence/build2.log
+          cmp health-evidence/frozen.bin fullgame/build/TheCabin_NTSC_F6.bin
+          test "$(wc -c < health-evidence/frozen.bin)" = 16384
+          echo '87e3e2b07010f8c145726e1a0f35a86c1995d672ce2c7a08a592e6af0a7b049e  health-evidence/frozen.bin' | sha256sum -c
+          git diff --exit-code -- fullgame/
+          cp fullgame/build/*.sym fullgame/build/*.lst health-evidence/
+      - name: Gopher2600 bounded new execution
+        run: |
+          set -euxo pipefail
+          curl -fsSL --retry 3 --connect-timeout 15 --max-time 120 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" version | tee health-evidence/gopher-version.txt
+          "$RUNNER_TEMP/gopher2600" regress add -frames 1800 health-evidence/frozen.bin | tee health-evidence/gopher-add.log
+          "$RUNNER_TEMP/gopher2600" regress run | tee health-evidence/gopher-run.log
+      - name: Build Stella with read-only telemetry
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 analysis/health-z7-recovery/trace_input.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > health-evidence/telemetry.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > health-evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+      - name: Run five isolated native scenarios, retain all frames
+        run: xvfb-run -a python3 analysis/health-z7-recovery/native_recovery.py
+      - name: Immutable manifest after all children joined
+        if: always()
+        run: |
+          mkdir -p health-evidence
+          if test -d recovery; then mv recovery health-evidence/; fi
+          (cd health-evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: health-z7-p0-recovery
+          path: health-evidence/
