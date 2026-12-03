@@ -1,0 +1,78 @@
+name: HEALTH v3b exact archive CPU re-audit
+on:
+  push:
+    branches: [analysis/health-cl1-v3b-20261203]
+    paths: ['.github/workflows/health-v3b-cpu.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [proof, stress, supplemental]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cl1-b-v3-native
+          run-id: 47195699837
+          github-token: ${{ github.token }}
+          path: frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: collision-lab-integrated
+          run-id: 47170868682
+          github-token: ${{ github.token }}
+          path: integrated
+      - uses: actions/download-artifact@v4
+        with:
+          name: collision-lab-v2-targeted
+          run-id: 47172754154
+          github-token: ${{ github.token }}
+          path: targeted
+      - name: Validate artifacts and actual ROM identity
+        run: |
+          set -euxo pipefail
+          for d in frozen integrated targeted; do (cd "$d" && sha256sum -c SHA256SUMS.txt); done
+          echo '2dd544bad233ce9dc58ef1341b63f6063b853b7b7c9c849f9d2fb402ff20220b  frozen/B/TheCabin_CL1B.bin' | sha256sum -c
+          echo '5a26b7b0b11e524fd67eece4a8d452445167eded3cf8b784a9dc32e4daad2b52  frozen/v2/fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c
+          mkdir -p evidence
+          python3 -m pip install py65==1.2.0
+      - name: Rebuild reference Z7 for independent pixel oracle
+        if: matrix.suite == 'proof'
+        run: |
+          set -euxo pipefail
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq dasm
+          sh fullgame/build.sh
+          echo '87e3e2b07010f8c145726e1a0f35a86c1995d672ce2c7a08a592e6af0a7b049e  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c
+      - name: Actual instructions all normalized body/axe, clip, rank and door
+        if: matrix.suite == 'proof'
+        run: |
+          set -o pipefail
+          python3 -u development/cl1_v3_native/proof.py frozen | tee evidence/proof.log
+          cp frozen/proof-results.json evidence/
+      - name: Exact 7132 paired whole phases
+        if: matrix.suite == 'stress'
+        run: |
+          set -o pipefail
+          python3 -u development/cl1_v3/stress.py integrated targeted frozen | tee evidence/stress.log
+          cp frozen/stress-{cases,results}.json evidence/
+      - name: 4608 joint fixtures and progression/protected
+        if: matrix.suite == 'supplemental'
+        run: |
+          set -o pipefail
+          python3 -u development/cl1_v3_final/supplemental.py integrated targeted frozen evidence | tee evidence/supplemental.log
+      - name: Manifest
+        if: always()
+        run: |
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: health-v3b-cpu-${{ matrix.suite }}
+          path: evidence/
