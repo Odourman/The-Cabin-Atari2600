@@ -1,0 +1,41 @@
+name: Collision Lab I integrated source builds and CPU
+on:
+  push:
+    branches: [experiment/collision-lab-i-z7-20261203]
+    paths: ['development/collision_lab/integrate.py','development/collision_lab/live_test.py','.github/workflows/collision-lab-integrated.yml']
+permissions:
+  contents: read
+jobs:
+  integrated:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Native toolchain and exact Z7 build
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm
+          python3 -m pip install py65==1.2.0
+          sh fullgame/build.sh | tee evidence/frozen-build.log
+          echo '87e3e2b07010f8c145726e1a0f35a86c1995d672ce2c7a08a592e6af0a7b049e  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c
+          git rev-parse HEAD > evidence/source.txt
+      - name: Build all live variants from source
+        run: |
+          set -o pipefail
+          python3 -u development/collision_lab/integrate.py evidence | tee evidence/integrate.log
+      - name: CPU live entry and whole frame regression
+        if: always()
+        run: |
+          set -o pipefail
+          python3 -u development/collision_lab/live_test.py evidence | tee evidence/live-test.log
+      - name: Manifest
+        if: always()
+        run: |
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: collision-lab-integrated
+          path: evidence/
