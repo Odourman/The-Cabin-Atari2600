@@ -2,7 +2,7 @@ name: Collision Lab I integrated source builds and CPU
 on:
   push:
     branches: [experiment/collision-lab-i-z7-20261203]
-    paths: ['development/collision_lab/integrate.py','development/collision_lab/live_test.py','.github/workflows/collision-lab-integrated.yml']
+    paths: ['development/collision_lab/integrate.py','development/collision_lab/integrate2.py','development/collision_lab/live_test.py','.github/workflows/collision-lab-integrated.yml']
 permissions:
   contents: read
 jobs:
@@ -15,7 +15,8 @@ jobs:
         run: |
           set -euxo pipefail
           mkdir -p evidence
-          sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          sudo sed -i 's|https\\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
           timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm
           python3 -m pip install py65==1.2.0
           sh fullgame/build.sh | tee evidence/frozen-build.log
@@ -24,7 +25,7 @@ jobs:
       - name: Build all live variants from source
         run: |
           set -o pipefail
-          python3 -u development/collision_lab/integrate.py evidence | tee evidence/integrate.log
+          python3 -u development/collision_lab/integrate2.py evidence | tee evidence/integrate.log
       - name: CPU live entry and whole frame regression
         if: always()
         run: |

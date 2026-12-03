@@ -2,7 +2,7 @@ name: Collision Lab I native gameplay and video
 on:
   push:
     branches: [experiment/collision-lab-i-z7-20261203]
-    paths: ['.github/workflows/collision-lab-native.yml','development/collision_lab/integrate.py','development/collision_native/**']
+    paths: ['.github/workflows/collision-lab-native.yml','development/collision_lab/integrate.py','development/collision_lab/integrate2.py','development/collision_native/**']
 permissions:
   contents: read
 jobs:
@@ -31,7 +31,7 @@ jobs:
           set -euxo pipefail
           sh fullgame/build.sh
           echo '87e3e2b07010f8c145726e1a0f35a86c1995d672ce2c7a08a592e6af0a7b049e  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c
-          python3 development/collision_lab/integrate.py "$RUNNER_TEMP/cl1" || true
+          python3 development/collision_lab/integrate2.py "$RUNNER_TEMP/cl1" || true
           test -f "$RUNNER_TEMP/cl1/$VARIANT/TheCabin_CL1$VARIANT.bin"
           cp "$RUNNER_TEMP/cl1/$VARIANT"/TheCabin_CL1*.bin evidence/
           cp "$RUNNER_TEMP/cl1/$VARIANT"/{source.tar.gz,build.json,build.log} evidence/

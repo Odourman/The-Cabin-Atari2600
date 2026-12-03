@@ -2,7 +2,7 @@ name: Collision Lab I - isolated Z7 mask and cycle bench
 on:
   push:
     branches: [experiment/collision-lab-i-z7-20261203]
-    paths: ['development/collision_lab/**','.github/workflows/collision-lab-i.yml']
+    paths: ['development/collision_lab/bench.py']
 permissions:
   contents: read
 jobs:

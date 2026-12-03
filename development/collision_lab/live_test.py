@@ -2,7 +2,7 @@
 """Live callsite + actual assembled whole CPU phase tests. No TIA simulation claim."""
 from pathlib import Path
 from py65.devices.mpu6502 import MPU
-import sys, re, json, collections, itertools, random, subprocess, hashlib
+import sys, re, json, collections, itertools, random, subprocess, hashlib, functools
 ROOT=Path(__file__).resolve().parents[2]; OUT=Path(sys.argv[1]).resolve()
 # Approved geometry oracle from frozen baseline, not candidate data.
 sys.argv=[str(ROOT/'development/collision_lab/bench.py'),str(ROOT/'fullgame/build'),str(OUT/'oracle')]
@@ -28,8 +28,8 @@ def call(m,s,k,x=0):
   c.step();assert c.processorCycles<10000,(k,hex(c.pc))
  assert m.bank==3 and c.sp==255,(k,m.bank,c.sp)
  return c
-def expected(kind,c,my,dy,dx):
- if not -12<=dx<=2:return False
+@functools.lru_cache(None)
+def expected_mask(kind,c,my,dy):
  i,r=oracle(c,my,dy)
  if kind=='A':v=i
  elif kind=='B':v=i|r
@@ -38,7 +38,9 @@ def expected(kind,c,my,dy,dx):
   for y in range(24,38):
    a,b=oracle(c,y,dy);v|=a|b
  else:v=I[c].get(dy,0)|(I[c].get(dy+1,0) if not my%2 else 0)
- return bool(v&(1<<(dx+12)))
+ return v
+def expected(kind,c,my,dy,dx):
+ return -12<=dx<=2 and bool(expected_mask(kind,c,my,dy)&(1<<(dx+12)))
 def prep(m,s,gx,gy,mx,my,slot,tick,walk,face,flip):
  m.m[0x80:0xf5]=bytes(0x75);m.m[0x280]=m.m[0x282]=255;m.m[12]=0
  for k,v in [('GirlX',gx),('GirlY',gy),('Tick',tick),('Walk',walk),('Facing',8*face)]:m.m[s[k]]=v
