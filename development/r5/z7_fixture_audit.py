@@ -7,6 +7,7 @@ import numpy as np
 from PIL import Image
 D=Path(sys.argv[1]);F=Path(sys.argv[2]);before=Path(sys.argv[3])
 fixtures=json.loads((F/'fixtures.json').read_text())
+basecfg=json.loads((before/'monster_size.json').read_text())
 cfg=json.loads((D/'monster_size.json').read_text());H=cfg['height'];scale=cfg['scale']
 base=(before/'TheCabin_NTSC_F6.bin').read_bytes();rom=(D/'TheCabin_NTSC_F6.bin').read_bytes()
 pal=np.array(json.loads((D/'palette.json').read_text()),np.uint8)
@@ -22,8 +23,8 @@ def streams(d):
         n,c,s=struct.unpack('<QQQ',t);assert n==struct.unpack('<Q',u)[0]
         raw=a.read(sz);mask=b.read(sz);assert len(raw)==len(mask)==sz
         yield n,np.frombuffer(raw,np.uint8).reshape(320,160),np.frombuffer(mask,np.uint8).reshape(320,160).astype(bool)
-def expect(r,sym,f,h,sc):
-    x,y=f['x']+31+sc-1,f['y'];off=sym['Sprite'+str(([5,6,12,6] if 'Sprite12' in sym else [5,6,5,6])[f['pose']])]
+def expect(r,sym,f,h,sc,config):
+    x,y=f['x']+31+sc-1,f['y'];off=sym['Sprite'+str(config.get('sprite_ids',[5,6])[config.get('gait',[0,1,0,1])[f['pose']]])]
     q=r[off:off+h];bm=np.array([[bool(v&(128>>i)) for i in range(8)] for v in q])
     if f['flip']:bm=bm[:,::-1]
     bm=np.repeat(bm,sc,axis=1)
@@ -53,7 +54,7 @@ with (D/'size-fixture-frames.csv').open('w',newline='') as fo:
         if f['kind']=='axe':
             oldbad=newbad=0;C['axe_mask_diff']+=int((am!=bm).sum())
         else:
-            exp,ideal=expect(base,bs,f,16,2);exq,iq=expect(rom,cs,f,H,scale)
+            exp,ideal=expect(base,bs,f,16,2,basecfg);exq,iq=expect(rom,cs,f,H,scale,cfg)
             oldbad=int((am!=exp).sum());newbad=int((bm!=exq).sum())
             C['baseline_mask_mismatch_pixels']+=oldbad;C['candidate_mask_mismatch_pixels']+=newbad
             C['baseline_mask_mismatch_frames']+=oldbad>0;C['candidate_mask_mismatch_frames']+=newbad>0

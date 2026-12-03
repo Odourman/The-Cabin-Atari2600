@@ -14,6 +14,7 @@ S=symbols(A,3,128);S0=[symbols(d,0,0xf000) for d in (A,B)]
 T={int(n):bytes.fromhex(h) for _,n,sc,h in (l.split(',') for l in (A/'tia.log').read_text().splitlines() if l.startswith('CABIN_FRAME,'))}
 manifest={int(r['frame']) for r in csv.DictReader((A/'frame-manifest.csv').open())}
 rom=[(d/'TheCabin_NTSC_F6.bin').read_bytes() for d in (A,B)]
+configs=[json.loads((d/'monster_size.json').read_text()) for d in (A,B)]
 pal=np.array(json.loads((B/'palette.json').read_text()),np.uint8)
 def streams(d):
     with gzip.open(d/'native-frames.gz','rb') as f,gzip.open(d/'p1-mask.gz','rb') as g:
@@ -35,7 +36,7 @@ def classify(p):
     return ('monster',(v('MonsterX',i),v('MonsterY',i),(v('Tick')>>3)&3,v('ChaseDir',i)==1)) if v('HP',i) else ('axe' if sw else 'empty',None)
 def expected(z,info):
     x,y,p,flip=info;px=x+32
-    off=S0[z]['Sprite'+str(([5,6,5,6] if z==0 else [5,6,12,6])[p])];q=rom[z][off:off+16]
+    off=S0[z]['Sprite'+str(configs[z].get('sprite_ids',[5,6])[configs[z].get('gait',[0,1,0,1])[p]])];q=rom[z][off:off+16]
     bm=np.array([[bool(v&(128>>i)) for i in range(8)] for v in q])
     bm=np.repeat(bm[:,::-1] if flip else bm,2,axis=1)
     out=np.zeros((320,160),bool)

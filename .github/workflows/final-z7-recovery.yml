@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           name: zombie-Z7-native
@@ -50,6 +52,7 @@ jobs:
           python3 development/r5/final_audio_audit.py recovered/natural
           python3 development/r5/final_result_audit.py recovered/natural
           python3 development/r5/z7_fixture_audit.py recovered/after evidence/fixtures evidence/before --same-geometry
+          python3 development/r5/z7_geometry.py evidence original original/z5-natural recovered/geometry.json
           ffprobe -v error -count_frames -show_streams -show_format -of json recovered/natural/gameplay-native.mp4 > recovered/natural/ffprobe.json
       - name: Manifest
         if: always()
