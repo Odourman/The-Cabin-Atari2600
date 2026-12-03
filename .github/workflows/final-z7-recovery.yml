@@ -37,6 +37,11 @@ jobs:
           cmp evidence/a.bin evidence/natural/TheCabin_NTSC_F6.bin
           gzip -t evidence/natural/native-frames.gz evidence/natural/p1-mask.gz
           python3 -m pip install numpy pillow
+          if ! command -v ffprobe; then
+            sudo sed -i 's|https\\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+            timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+            timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq ffmpeg
+          fi
           command -v ffprobe
           mkdir recovered
           cp -a evidence/natural recovered/natural
