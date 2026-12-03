@@ -2,7 +2,7 @@ name: CL1-B v3 native witnesses and paired natural replay
 on:
   push:
     branches: [experiment/cl1-b-v3-timing-20261203]
-    paths: ['development/cl1_v3_native/**','.github/workflows/cl1-b-v3-native.yml']
+    paths: ['development/cl1_v3/build_v3.py','development/cl1_v3_native/**','.github/workflows/cl1-b-v3-native.yml']
 permissions:
   contents: read
   actions: read

@@ -261,8 +261,8 @@ s1=syms(B,1);s3=syms(B,3);q1=syms(dst,1);q3=syms(dst,3)
 for k in ('CutService','LogicEnd','FullRows','SpanLo','SpanHi'):assert s1[k]==q1[k],k
 for k in ('Game','DoorTouch','Contact','FireSampled','UpdateSound','SelectRender','MonsterGait','CLAxeGroup','WaitOver'):assert s3[k]==q3[k],k
 changes=[i for i,(a,z) in enumerate(zip(b,v)) if a!=z]
-allowed=lambda i: (4096+s1['RectRow']-0xf000<=i<4096+s1['CutService']-0xf000) or (4096+s1['CLService']-0xf000<=i<4096+0xf70) or (12288<=i<12288+s3['InitGame']-0xf000) or (12288+q3['CLDoorFast']-0xf000<=i<12288+0xf70)
-assert all(allowed(i) for i in changes)
+allowed=lambda i: (4096+s1['RectService']-0xf000<=i<4096+s1['CutService']-0xf000) or (4096+s1['CLService']-0xf000<=i<4096+0xf70) or (12288<=i<12288+s3['InitGame']-0xf000) or (12288+q3['CLDoorFast']-0xf000<=i<12288+0xf70)
+assert all(allowed(i) for i in changes),[hex(i) for i in changes if not allowed(i)]
 assert v[4096+s1['CutService']-0xf000:4096+s1['LogicEnd']-0xf000]==b[4096+s1['CutService']-0xf000:4096+s1['LogicEnd']-0xf000]
 (E/'B/TheCabin_CL1B.bin').write_bytes(v)
 with tarfile.open(E/'B/source.tar.gz','w:gz') as t:
