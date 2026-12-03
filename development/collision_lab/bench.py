@@ -165,7 +165,7 @@ Hinge
         adc GirlBase,x
         tay
         lda GUnion,y
-        bne HProject
+        jmp HProject
 HAxe
         cmp #9
         bcs ReturnMiss
@@ -463,3 +463,6 @@ for spec in variants:
     (OUT/'summary.json').write_text(json.dumps(summary,indent=2))
     # No self-approval: diagnostic-only service, not called from live gameplay.
 print('DONE',json.dumps(summary),flush=True)
+assert any(v.get('result')=='PASS' and not v['core_only'] for v in summary['variants']), 'No passing full diagnostic variant'
+assert any(v.get('result')=='PASS' and v['core_only'] and v['direct'] for v in summary['variants'])
+assert any(v.get('result')=='PASS' and v['core_only'] and not v['direct'] for v in summary['variants'])
