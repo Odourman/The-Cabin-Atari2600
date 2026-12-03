@@ -1,0 +1,47 @@
+name: Collision Lab I - isolated Z7 mask and cycle bench
+on:
+  push:
+    branches: [experiment/collision-lab-i-z7-20261203]
+    paths: ['development/collision_lab/**','.github/workflows/collision-lab-i.yml']
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: |
+          set -euxo pipefail
+          mkdir -p collision-evidence
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm
+          python3 -m pip install py65==1.2.0
+          command -v dasm
+          git rev-parse HEAD | tee collision-evidence/source.txt
+          git diff --exit-code 5902dab5410c95fee889c3b1d5330c2fea30b20b HEAD -- fullgame/
+      - name: Native DASM double build and frozen identity
+        run: |
+          set -euxo pipefail
+          sh fullgame/build.sh | tee collision-evidence/build1.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin collision-evidence/frozen.bin
+          sh fullgame/build.sh | tee collision-evidence/build2.log
+          cmp collision-evidence/frozen.bin fullgame/build/TheCabin_NTSC_F6.bin
+          echo '87e3e2b07010f8c145726e1a0f35a86c1995d672ce2c7a08a592e6af0a7b049e  collision-evidence/frozen.bin' | sha256sum -c
+          cp fullgame/build/*.sym fullgame/build/*.lst collision-evidence/
+      - name: Native overlay build and CPU semantic and cycle bench
+        run: |
+          set -o pipefail
+          python3 -u development/collision_lab/bench.py fullgame/build collision-evidence | tee collision-evidence/bench.log
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p collision-evidence
+          (cd collision-evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: collision-lab-i-diagnostic
+          path: collision-evidence/
