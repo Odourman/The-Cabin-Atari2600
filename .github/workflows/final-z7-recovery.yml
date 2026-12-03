@@ -1,0 +1,71 @@
+name: Z7 final verification recovery (archived native evidence)
+on:
+  push:
+    branches: [feature/z7-three-pose-20261203]
+    paths: ['.github/workflows/final-z7-recovery.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: zombie-Z7-native
+          run-id: 47108937593
+          github-token: ${{ github.token }}
+          path: evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: zombie-Z6-native
+          run-id: 47065372066
+          github-token: ${{ github.token }}
+          path: original
+      - name: Validate archived source and exact ROMs
+        run: |
+          set -euo pipefail
+          (cd evidence && sha256sum -c SHA256SUMS.txt)
+          (cd original && sha256sum -c SHA256SUMS.txt)
+          echo '87e3e2b07010f8c145726e1a0f35a86c1995d672ce2c7a08a592e6af0a7b049e  evidence/a.bin' | sha256sum -c -
+          echo 'f1b5b9db5010ef62dc71b0e7864cc9458bc5041e0c629577d9ebf35f4eed9e4c  original/a.bin' | sha256sum -c -
+          git diff --exit-code c7b5b362e2f229728afd6807143518fd9e8fd75a HEAD -- fullgame
+          cmp evidence/a.bin evidence/natural/TheCabin_NTSC_F6.bin
+          gzip -t evidence/natural/native-frames.gz evidence/natural/p1-mask.gz
+          python3 -m pip install numpy pillow
+          if ! command -v ffprobe; then
+            sudo sed -i 's|https\\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+            timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+            timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq ffmpeg
+          fi
+          command -v ffprobe
+          mkdir recovered
+          cp -a evidence/natural recovered/natural
+          cp -a evidence/after recovered/after
+          git rev-parse HEAD > recovered/recovery-head.txt
+      - name: All three poses and matched natural hardware masks
+        run: |
+          set -euo pipefail
+          python3 development/r5/z7_natural_p1.py recovered/natural
+          python3 development/r5/z7_native.py recovered/natural C
+          python3 development/r5/z7_residual.py original/natural recovered/natural
+          python3 development/r5/z7_paired.py original/natural recovered/natural
+          python3 development/r5/final_audio_audit.py recovered/natural
+          python3 development/r5/final_result_audit.py recovered/natural
+          python3 development/r5/z7_fixture_audit.py recovered/after evidence/fixtures evidence/before --same-geometry
+          python3 development/r5/z7_geometry.py evidence original original/z5-natural recovered/geometry.json
+          ffprobe -v error -count_frames -show_streams -show_format -of json recovered/natural/gameplay-native.mp4 > recovered/natural/ffprobe.json
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p recovered
+          (cd recovered && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zombie-Z7-recovered-native
+          path: recovered/

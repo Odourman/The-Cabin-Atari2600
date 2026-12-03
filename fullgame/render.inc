@@ -66,10 +66,10 @@ AfterLogic
         lda ObjectFlip
         sta $0C
         ldx ObjectType
+        cpx #12
+        bcs MonsterInk
         cpx #7
         bcc MonsterInk
-        cpx #255
-        beq MonsterInk
         lda #$0C
         bne ObjectInk
 MonsterInk
@@ -86,7 +86,7 @@ ObjectInk
         sbc #0
         sta GirlPtr+1
         ldx ObjectType
-        cpx #11
+        cpx #13
         bcc ObjectValid
         ldx #11
 ObjectValid
@@ -589,10 +589,10 @@ WallRightCode
         byte 15,7,15,7,15,15,15,7,15,7,15,7,15,7,15,7,15,7,15,7,15,15,15,7,15,7,15,7,15,7,15,7,15,7,15,7,15,14,14,7,15,7,15,7,15,7,15,7,15,7,15,7,15,14,14,7,15,7,15,7,15,7,15,7
 
 SpriteLo
-        byte <Sprite0,<Sprite1,<Sprite2,<Sprite3,<Sprite4,<Sprite5,<Sprite6,<Sprite7,<Sprite8,<Sprite9,<Sprite10,<Sprite11
+        byte <Sprite0,<Sprite1,<Sprite2,<Sprite3,<Sprite4,<Sprite5,<Sprite6,<Sprite7,<Sprite8,<Sprite9,<Sprite10,<Sprite11,<Sprite12
 SpriteHi
-        byte >Sprite0,>Sprite1,>Sprite2,>Sprite3,>Sprite4,>Sprite5,>Sprite6,>Sprite7,>Sprite8,>Sprite9,>Sprite10,>Sprite11
-        ds 100,0
+        byte >Sprite0,>Sprite1,>Sprite2,>Sprite3,>Sprite4,>Sprite5,>Sprite6,>Sprite7,>Sprite8,>Sprite9,>Sprite10,>Sprite11,>Sprite12
+        ds 98,0
 Sprite0
         byte 56,60,60,24,60,90,90,24,60,126,36,102
         ds 88,0
@@ -644,10 +644,11 @@ InitRootM1
 PrepareWideObject
         lda #$20
         ldx ObjectType
-        cpx #5
-        bcc ObjectWidthReady
         cpx #7
-        bcs ObjectWidthReady
+        bcc WideMonster
+        cpx #12
+        bne ObjectWidthReady
+WideMonster
         lda #$25
 ObjectWidthReady
         sta $05
@@ -657,4 +658,9 @@ ObjectWidthReady
         rts
         endif
         include "render_data.inc"
+; Isolated third pose, all signed pointer offsets protected by zero guards.
+        ds 100,0
+Sprite12
+        include "monster_pose12.inc"
+        ds 100,0
 RenderEnd
