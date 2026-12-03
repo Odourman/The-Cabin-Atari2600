@@ -1,0 +1,46 @@
+name: Z6 independent new native contact phase (wave 2)
+on:
+  push:
+    branches: [test/z6-independent-stress-20261203]
+    paths: ['.github/workflows/z6-contact-wave2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [vine, combat, evasion]
+        difficulty: [B, A]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: z6-av-${{ matrix.profile }}-${{ matrix.difficulty }}
+          run-id: 47078453686
+          github-token: ${{ github.token }}
+          path: original
+      - run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          (cd original && sha256sum -c SHA256SUMS.txt)
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          timeout 180 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm
+          python3 -m pip install py65==1.2.0
+          sh fullgame/build.sh
+          echo 'f1b5b9db5010ef62dc71b0e7864cc9458bc5041e0c629577d9ebf35f4eed9e4c  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c -
+          cmp original/TheCabin_NTSC_F6.bin fullgame/build/TheCabin_NTSC_F6.bin
+          python3 verification/z6_stress/contact_replay.py original | tee evidence/replay.log
+      - if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: z6-contact-${{ matrix.profile }}-${{ matrix.difficulty }}
+          path: evidence/
