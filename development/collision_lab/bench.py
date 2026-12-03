@@ -226,7 +226,7 @@ BroadMiss
 ''')
     # CMP returns carry SET for outside; invert at callsite or implement range polarity.
     # Both return paths below are explicit, avoid complementing C with a RMW trick.
-    src[-1]=src[-1].replace('        cmp #30\n        rts','        cmp #30\n        bcs BroadMiss\n        sec\n        rts').replace('        cmp #26\n        rts','        cmp #26\n        bcs BroadMiss\n        sec\n        rts').replace('BroadMiss\n        sec','BroadMiss\n        clc')
+    src[-1]=src[-1].replace('        cmp #30\n        rts','        cmp #30\n        bcs BroadMiss\n        sec\n        rts').replace('        cmp #26\n        rts','        cmp #26\n        bcs BroadMiss\n        sec\n        rts').replace('\nBroadMiss\n        sec','\nBroadMiss\n        clc')
     # Modular broad phase includes the two extended hinge rows.
     src.append('''Ideal
         clc
@@ -442,6 +442,8 @@ for spec in variants:
         got,cost,s,key=test(c,my,dy,dx,want,addr,kind)
         tests+=1;stack=max(stack,s);cy[key]+=cost
         if key not in maxima or cost>maxima[key]['cycles']:maxima[key]={'cycles':cost,'ctx':c,'my':my,'dy':dy,'dx':dx,'hit':want}
+        kh=key+('-hit' if want else '-miss')
+        if kh not in maxima or cost>maxima[kh]['cycles']:maxima[kh]={'cycles':cost,'ctx':c,'my':my,'dy':dy,'dx':dx,'hit':want}
         if got!=want:
             bad+=1
             if len(examples)<10:examples.append([c,my,dy,dx,want,got])
