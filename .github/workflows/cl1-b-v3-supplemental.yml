@@ -1,0 +1,53 @@
+name: CL1-B v3b original four-lookup, progression and protected regressions
+on:
+  push:
+    branches: [experiment/cl1-b-v3-timing-20261203]
+    paths: ['development/cl1_v3_final/supplemental.py','.github/workflows/cl1-b-v3-supplemental.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  supplemental:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cl1-b-v3-proof
+          run-id: 47195699837
+          github-token: ${{ github.token }}
+          path: candidate
+      - uses: actions/download-artifact@v4
+        with:
+          name: collision-lab-integrated
+          run-id: 47170868682
+          github-token: ${{ github.token }}
+          path: integrated
+      - uses: actions/download-artifact@v4
+        with:
+          name: collision-lab-v2-targeted
+          run-id: 47172754154
+          github-token: ${{ github.token }}
+          path: targeted
+      - name: Validate exact artifacts and CPU tools
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          for d in candidate integrated targeted; do (cd "$d" && sha256sum -c SHA256SUMS.txt); done
+          echo '2dd544bad233ce9dc58ef1341b63f6063b853b7b7c9c849f9d2fb402ff20220b  candidate/B/TheCabin_CL1B.bin' | sha256sum -c
+          python3 -m pip install py65==1.2.0
+      - name: Original joint four-lookup and vine stress; directed progression and protected tests
+        run: |
+          set -o pipefail
+          python3 -u development/cl1_v3_final/supplemental.py integrated targeted candidate evidence | tee evidence/supplemental.log
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cl1-b-v3b-supplemental
+          path: evidence/
