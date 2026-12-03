@@ -105,3 +105,5 @@ jobs:
         with:
           name: health-cl1-timing-${{ matrix.variant }}
           path: evidence/
+
+# Retry with validated 128-byte witness encoding.
