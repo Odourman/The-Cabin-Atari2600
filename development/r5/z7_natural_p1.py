@@ -20,7 +20,7 @@ def gif(seq,name):
     imgs=[Image.fromarray(pal[q[1]]).resize((160,104),Image.Resampling.NEAREST) for q in seq]
     t=[round(i*131/7850*100)*10 for i in range(len(imgs)+1)]
     imgs[0].save(D/name,save_all=True,append_images=imgs[1:],duration=[b-a for a,b in zip(t,t[1:])],loop=0,disposal=2,optimize=False)
-c=collections.Counter();recent=collections.deque(maxlen=48);best={};witness={}
+c=collections.Counter();recent=collections.deque(maxlen=32);best={};witness={}
 with gzip.open(D/'native-frames.gz','rb') as f,gzip.open(D/'p1-mask.gz','rb') as g,(D/'size-p1-natural.csv').open('w',newline='') as fo:
     assert struct.unpack('<I',f.read(4))[0]==51200
     w=csv.writer(fo);w.writerow(['frame','scheduled','x','y','pose','flip','actual_pixels','mask_bad','outside_floor','ideal_bad','scanlines','sha256'])
@@ -66,7 +66,7 @@ with gzip.open(D/'native-frames.gz','rb') as f,gzip.open(D/'p1-mask.gz','rb') as
                 crop=a[cy-13:cy+13,cx-10:cx+10].copy()
                 if recent and (recent[-1][0]!=n-1 or recent[-1][2]!=d or recent[-1][5]!=i):recent.clear()
                 recent.append((n,crop,d,pose,x,i))
-                if len(recent)==48 and len({q[3] for q in recent})==3:
+                if len(recent)==32 and len({q[3] for q in recent})==3:
                     delta=recent[-1][4]-recent[0][4]
                     if (delta>0 if d=='R' else delta<0) and (d not in best or abs(delta)>abs(best[d][-1][4]-best[d][0][4])):best[d]=list(recent)
             else:recent.clear()

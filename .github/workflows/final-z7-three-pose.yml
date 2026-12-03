@@ -43,6 +43,7 @@ jobs:
           cp fullgame/build/TheCabin_NTSC_F6.bin evidence/a.bin
           sh fullgame/build.sh | tee evidence/build-b.log
           cmp evidence/a.bin fullgame/build/TheCabin_NTSC_F6.bin
+          cp fullgame/build/*.sym fullgame/build/*.lst evidence/
           python3 development/r5/z7_lock.py | tee evidence/rom-delta.json
           git rev-parse HEAD > evidence/source-head.txt
           cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json evidence/natural/
