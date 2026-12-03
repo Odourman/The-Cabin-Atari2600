@@ -1,0 +1,67 @@
+name: Z6 replay inherited A2 residual outliers
+on:
+  push:
+    branches: [test/z6-independent-stress-20261203]
+    paths: ['.github/workflows/z6-a2-residual.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [Z1, Z3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: zombie-${{ matrix.source }}-native
+          run-id: 46992186394
+          github-token: ${{ github.token }}
+          path: original
+      - run: |
+          set -euxo pipefail
+          (cd original && sha256sum -c SHA256SUMS.txt)
+          mkdir -p evidence
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          python3 -m pip install numpy pillow
+          for t in dasm ffmpeg ffprobe Xvfb xdotool g++ make; do command -v "$t"; done
+          sh fullgame/build.sh
+          echo 'f1b5b9db5010ef62dc71b0e7864cc9458bc5041e0c629577d9ebf35f4eed9e4c  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c -
+          echo 'b25a51763ea327c283b86261545b18e341b179a0b59087a3da99924a2249a99d  original/base-natural/TheCabin_NTSC_F6.bin' | sha256sum -c -
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json evidence/
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_monster_replay.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_size_fixtures.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          cmp original/test-harness.patch evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/build-stella.log 2>&1
+          export STELLA="$RUNNER_TEMP/stella/stella" STELLA_SRC="$RUNNER_TEMP/stella"
+          export CABIN_RECORD_LIMIT=18030 CABIN_STOP_FRAME=18030 CABIN_SECONDS=300 CABIN_FRAME_COUNT=18000 CABIN_HOST_SPEED=8 CABIN_AGENT=development/r5/size_agent.py
+          export CABIN_INPUT_REPLAY="$PWD/original/controller-input.bin"
+          export CABIN_OUT="$PWD/evidence" CABIN_P1_MASK="$PWD/evidence/p1-mask.gz"
+          sha256sum original/controller-input.bin > evidence/replayed-input.sha256
+          xvfb-run -a bash development/r5/final_capture.sh
+          gzip -t evidence/native-frames.gz evidence/p1-mask.gz
+          grep -q CABIN_MASK_COMPLETE evidence/tia.log
+          grep -q CABIN_INPUT_COMPLETE evidence/tia.log
+          python3 development/r5/zombie_residual.py original/base-natural evidence
+          python3 development/r5/zombie_paired.py original/base-natural evidence
+      - if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: z6-residual-${{ matrix.source }}
+          path: evidence/
