@@ -13,7 +13,9 @@ rom=(D/'TheCabin_NTSC_F6.bin').read_bytes();pal=np.array(json.loads((D/'palette.
 assert not any(l.startswith('CABIN_FIXTURE,') for l in (D/'tia.log').read_text().splitlines())
 def v(r,k,i=0):return r[S[k]+i]
 def bitmap(pose,flip):
-    q=rom[B['Sprite'+str(cfg.get('sprite_ids',[5,6])[pose])]:B['Sprite'+str(5+pose)]+H]
+    off=B['Sprite'+str(cfg['sprite_ids'][pose])]
+    q=rom[off:off+H]
+    assert len(q)==H
     a=np.array([[bool(z&(128>>i)) for i in range(8)] for z in q])
     return np.repeat(a[:,::-1] if flip else a,SC,axis=1)
 def gif(seq,name):
