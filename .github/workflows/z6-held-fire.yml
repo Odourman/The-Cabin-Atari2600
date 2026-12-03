@@ -1,0 +1,104 @@
+name: Z6 complementary sustained FIRE native controls
+on:
+  push:
+    branches: [test/z6-independent-stress-20261203]
+    paths: ['.github/workflows/z6-held-fire.yml']
+permissions:
+  contents: read
+env:
+  Z6: f1b5b9db5010ef62dc71b0e7864cc9458bc5041e0c629577d9ebf35f4eed9e4c
+jobs:
+  av:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        profile: [sustained]
+        difficulty: [B, A]
+    env:
+      PROFILE: ${{ matrix.profile }}
+      DIFFICULTY: ${{ matrix.difficulty }}
+      SEED: '17'
+      CABIN_RECORD_LIMIT: '3630'
+      CABIN_STOP_FRAME: '3630'
+      CABIN_SECONDS: '61'
+      CABIN_FRAME_COUNT: '3600'
+      CABIN_HOST_SPEED: '1.0'
+      CABIN_AGENT: verification/z6_stress/hold_agent.py
+    steps:
+      - uses: actions/checkout@v4
+      - name: Native capture dependencies
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          timeout 180 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          for t in dasm ffmpeg ffprobe Xvfb xdotool g++ make; do command -v "$t"; done
+          python3 -m pip install numpy pillow
+          ffmpeg -version > evidence/ffmpeg-version.txt
+          ffprobe -version > evidence/ffprobe-version.txt
+      - name: Exact candidate
+        run: |
+          set -euxo pipefail
+          sh fullgame/build.sh
+          echo "$Z6  fullgame/build/TheCabin_NTSC_F6.bin" | sha256sum -c -
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json evidence/
+          git rev-parse HEAD > evidence/test-head.txt
+      - name: Pinned source-built Stella
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_monster_replay.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_size_fixtures.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 4) > evidence/build-stella.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: Native consecutive gameplay and authentic PCM
+        run: |
+          set -euxo pipefail
+          export CABIN_OUT="$PWD/evidence"
+          export CABIN_INPUT_RECORD="$PWD/evidence/controller-input.bin"
+          export CABIN_P1_MASK="$PWD/evidence/p1-mask.gz"
+          unset CABIN_FIXTURE_FILE CABIN_INPUT_REPLAY
+          xvfb-run -a bash development/r5/final_capture.sh
+          gzip -t evidence/native-frames.gz evidence/p1-mask.gz
+          grep -q CABIN_MASK_COMPLETE evidence/tia.log
+          grep -q CABIN_GZIP_COMPLETE evidence/tia.log
+          grep -q CABIN_INPUT_COMPLETE evidence/tia.log
+          # Test-only shortened capture adapters; original scripts are unchanged.
+          mkdir -p "$RUNNER_TEMP/audits"
+          for audit in native_audit p1 wall audio result; do sed -e 's/18000/3600/g' -e 's/18011/3611/g' verification/z6_stress/$audit.py > "$RUNNER_TEMP/audits/$audit.py"; done
+          python3 "$RUNNER_TEMP/audits/native_audit.py" evidence
+          python3 verification/z6_stress/hold_audit.py evidence
+          failures=0
+          for audit in p1 wall audio result; do
+            if ! python3 "$RUNNER_TEMP/audits/$audit.py" evidence C > evidence/$audit.log 2>&1; then failures=1; fi
+            tail -80 evidence/$audit.log
+          done
+          ffprobe -v error -count_frames -show_streams -show_format -of json evidence/gameplay-native.mp4 > evidence/ffprobe.json
+          python3 -c 'import json; d=json.load(open("evidence/ffprobe.json")); v=next(x for x in d["streams"] if x["codec_type"]=="video"); a=next(x for x in d["streams"] if x["codec_type"]=="audio"); assert int(v["nb_read_frames"])==3600 and float(v["duration"])>=60 and abs(float(v["duration"])-float(a["duration"]))<.1'
+          python3 - <<'PY'
+          import json,os
+          d=json.load(open('evidence/independent-av.json'))
+          want='1' if os.environ['DIFFICULTY']=='A' else '0'
+          assert d['difficulty'].get(want,0)>.95*sum(d['difficulty'].values()),d['difficulty']
+          PY
+          test "$failures" = 0
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: z6-held-fire-${{ matrix.difficulty }}
+          path: evidence/
