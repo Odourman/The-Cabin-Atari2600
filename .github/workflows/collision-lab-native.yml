@@ -1,4 +1,4 @@
-name: Collision Lab I native gameplay and video
+name: Collision Lab I v2 native gameplay, TIA diagnostics and video
 on:
   push:
     branches: [experiment/collision-lab-i-z7-20261203]
@@ -58,6 +58,7 @@ jobs:
           python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
           python3 development/r5/patch_monster_replay.py "$RUNNER_TEMP/stella"
           python3 development/r5/patch_size_fixtures.py "$RUNNER_TEMP/stella"
+          python3 development/collision_native/patch_latches.py "$RUNNER_TEMP/stella"
           git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
           (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/build-stella.log 2>&1
           echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
@@ -80,8 +81,9 @@ jobs:
           python3 development/r5/size_native.py evidence/natural C > evidence/visual.log 2>&1; b=$?
           python3 development/r5/final_audio_audit.py evidence/natural > evidence/audio.log 2>&1; c=$?
           python3 development/r5/final_result_audit.py evidence/natural > evidence/result.log 2>&1; d=$?
-          echo "p1=$a visual=$b audio=$c result=$d" | tee evidence/audit-exit.txt
-          test $((a+b+c+d)) = 0
+          python3 development/collision_native/latch_audit.py evidence/natural > evidence/latches.log 2>&1; e=$?
+          echo "p1=$a visual=$b audio=$c result=$d latches=$e" | tee evidence/audit-exit.txt
+          test $((a+b+c+d+e)) = 0
       - name: Manifest
         if: always()
         run: |
