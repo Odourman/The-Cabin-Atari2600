@@ -1,0 +1,45 @@
+# MAIN XII ← ROM DEVELOPMENT II — CL1-B v3 EXACT COLLISION TIMING RECOVERY
+2026-12-03
+
+**Disposition: CL1_B_V3_DEVELOPMENT_TIMING_RECOVERY_PASS (tested domain only).**
+Candidate v3b, NTSC F6, 16,384 bytes.
+SHA-256: `2dd544bad233ce9dc58ef1341b63f6063b853b7b7c9c849f9d2fb402ff20220b`.
+Source/ROM implementation commit: `7505dea8ea5a1f49901d4c4183dc3558d6d021d5`; supplemental evidence commit 2fe33674b98b40da6ae5f4a9ea5e231e08c49b15; native audit correction 8d3d931463e8955a9164a4aa02c3617f824d16cf (test-only).
+Authority: [MAIN order](https://github.com/Odourman/The-Cabin-Atari2600/pull/46#issuecomment-7390704563); [HEALTH report](https://github.com/Odourman/The-Cabin-Atari2600/blob/54c105badf11f352d754337216baa44f7e35d3c3/analysis/health-cl1/HEALTH_TO_MAIN_XII.md).
+B v2 baseline SHA-256 5a26b7b0b11e524fd67eece4a8d452445167eded3cf8b784a9dc32e4daad2b52, recovered from integrated/B/source.tar.gz, independently rebuilt twice byte-identically. C v2 and Z7/Z6/Z5 preserved; original experiment/HEALTH refs and PR46 not modified. No merge, PAL, production promotion or independent verification claimed.
+
+## Implementation and complete loaded path
+- Exact B body ideal-or-projected-raster truth table transposed into 14 classes over 84 origins, 45 shared 12-context vectors and 31 masks. All 30,240 table reconstruction cases checked. Eliminates dynamic hinge work; context shared across slots. Body service scratch/return paths preserve ABI, carry/priority and F6 switching. No permanent RAM allocated.
+- Rank RectService keeps row in Y, uses X for spans and equivalent inclusive comparisons, preserving row order, lower-owner-first tie handling, QY/HitOwner and all caller-visible RAM. Pad to original CutService address. Door prefilter mathematically excludes x=3..93; edge path invokes original DoorTouch. v3b shares unclipped axe origin between clipping and attack, leaving original public axe and render entries unchanged.
+- Complete worst cross-witness C on B: Game→MonsterStep 235→235 cycles; MonsterStep→door entry 588→567; door→Contact 96→23; Contact→FireSampled 730→410; FireSampled→AttackVine 457→417; remainder to first OS poll 367→359. Total 2473→2011, savings 462. Exact traces in stress-cases.json. No omission of collision checks, no timer extension, no extra multiplexing. Renderer banks 0/2 byte identical to B v2; bank1 logic after RectService unchanged; sound, original axe and render routines/labels guarded. 1626 changed bytes, all within authorized code/data ranges.
+- Banks end FF04/FEEA/FEEF/FF2E, free before FF70: 108/134/129/66 bytes. Whole-phase stack high-water 6 of 11 bytes, isolated live ABI max5. No new scratch. 16 nominal lines, 8 color-clock opaque width, NUSIZ1 double, sprite IDs5/6/12, A-B-C-B preserved.
+
+## Timing results
+|Witness|B v2 OS|v3a OS|v3b OS|v3b native raster|
+|---|---:|---:|---:|---:|
+|B|2465|2051|2011|262|
+|C on B|2473|2051|2011|262|
+|Bclock|2437|2023|1983|262|
+|Cclock on B|2445|2023|1983|262|
+All 96 native timing repeats pass; no timer underflow, no VB/OS limit breach. Hard OS margin139, stretch margin39. Clock-consistent max1983. Prior B/C clock matrices 1378/1385, unrestricted 1378/1385; six witness/targeted +1600 expanded =7132 paired whole-frame cases, 0 persistent state/audio-event mismatches, 0 over2050/2150. Original counts reproduced before optimization (119/41 clock,122/47 unrestricted original B/C >2150). CPU VB max2396, visible max76, OS max2011 overall measured. Formal global WCET not proved; fixture reachability not established.
+
+## Exact paired proof and regression
+425340 body,98235 axe (98145 prepared,90 direct fallback in empty clipped domain),69064 clipped axes,30000 paired rank rectangle full RAM,34532 door =657171 cases, zero mismatches. Isolated body max465→252 cycles incl JSR, rect477→459, stack7→3. Additional live 482052 body,50000 Fire,5000 two body =537052, zero errors. 3840 near-hinge whole-phase cases OS max1521. Whole phase: 4096 natural CPU,356 door Y,512 late-game,16 result transition,4 reset,106900 sprite guard reads. Supplemental exact original 4608 joint cases: 100 full four-lookup+vine,76 hits unchanged; max OS1557; 104 minute,288 spawn (212 immediate fatal,168 reclosed),80 reset; all paired state/audio equal and no budget breach. Protected controller, axis, directed and strict regression scripts pass; obsolete rectangle-monster assertions replaced by exact B proof, not treated as current contract.
+
+## Native capture, audit correction, limits
+Gopher regression and native Stella executed in Actions. HEALTH latch fixtures 124/124 262; 80 positive/36 negative classified, zero mismatches (8 unclassified by fixture definition). Six inherited A residual outside-P1 pixels on three frames remain, unchanged scope; HUD/vine inherited observations not silently redesigned.
+Same archived real input tape: 18000 actual framebuffer hashes identical B v2/v3b; zero protected persistent state or audio register event sequence mismatches. 19013/19013 post-startup frames 262, no OS/VB guard breach or timer underflow; max native VB2145/OS1548. Startup frame1=29 lines; first 3 excluded consistently, retained in evidence. 300.383s MP4, 18000 frames, actual TIA audio mono AAC. PCM is NOT byte-identical: 1,290,882 of 19,928,870 common bytes differ; intra-frame write timing changes despite identical audio event values/order, no audible-equivalence guarantee. Natural trace: 16102 strict active frames, both monsters849, both vines11697, swing2804, rank hits304, monster hits62, cuts81, kills35, doors28, 12 death resets, 1036 result frames pixel mismatches0, 3 record updates.
+Original native jobs report FAILURE for final audit only: timer status erroneously tested as nonzero instead of bit7. Stella 6.7.1 src/emucore/M6532.hxx defines TimerBit=0x80 and PA7Bit=0x40. v3a123/v3b128 PA7 edge flag frames, not timer underflows. Corrected read-only audit reran against exact original immutable captures, manifests and baseline, no new emulator run/ROM changes or timer limit relaxation; recovery run SUCCESS. Both originals and correction retained. Earlier v3a build guard failed on three legitimate RectService branch operands outside too-narrow guard; corrected full routine range, no renderer relaxation. v3a preserved SHA 066a2569992643e9f74d2bfad0ce0b15ace817599e8fa2850dcb690301b81367, OS2051; v3b selected as development candidate based on stretch margin.
+
+## Evidence and reproduction
+All final archives locally SHA-256 manifest checked, Drive metadata checksum verified. Source archive B/source.tar.gz contains complete fullgame, Python3 generate.py and native DASM build.sh. Extract into clean directory, run `sh fullgame/build.sh`, verify output `fullgame/build/TheCabin_NTSC_F6.bin` hash above. Root fullgame in repository is original frozen Z7, not candidate; use generated archive or exact builder against original B archive. All tests/profiles/logs and source are in linked evidence.
+| Evidence | Actions | Drive | SHA256 |
+|---|---|---|---|
+| v3b CPU (95/95) | [47195699615](https://github.com/Odourman/The-Cabin-Atari2600/actions/runs/47195699615) | [CPU](https://drive.google.com/file/d/1bb6BzXuBBCy9Tp_BEqDiwLhWViWhJbv6/view) | 8fe698808855d99d3111da8ee92229be3124f5bf296b0835d765428c1e2fd109 |
+| v3b proof (85/85) | [47195699837](https://github.com/Odourman/The-Cabin-Atari2600/actions/runs/47195699837) | [Proof](https://drive.google.com/file/d/1Y3U982ozLmZuPIdZbzzdG8n_GzRKZ5nr/view) | a3c4aefc0a365289fe404975229624e65b6ef5fdfc294cd897fd33cc0ec962a3 |
+| v3b native original (187/187), ROM/video | [47195699837](https://github.com/Odourman/The-Cabin-Atari2600/actions/runs/47195699837) | [Native](https://drive.google.com/file/d/1Q7bzEBM2yk6iMbiLRyXW3PWS7dwFgRKI/view) | 1108c85d600596e959d55d0a1cfa99b4cd6658ab2be94656475ce6bf65c90074 |
+| supplemental (6/6) | [47196585428](https://github.com/Odourman/The-Cabin-Atari2600/actions/runs/47196585428) | [Supplemental](https://drive.google.com/file/d/1RZhvZEJ6gV8GjiDCCCVk5YxNOGQ_pXP3/view) | 75495d4a0804668eb9493c733733588fe7661553d5b80cd7704cef4a111850bc |
+| corrected native audit (14/14) | [47197266877](https://github.com/Odourman/The-Cabin-Atari2600/actions/runs/47197266877) | [Recovery](https://drive.google.com/file/d/112pVvGafxT6qXBCDDEOJo6uamuj4S_Kb/view) | af3f610e987722e2ee5a11c04c4349eef697c5d79472635e9ca24ad98e761ff6 |
+v3a preserved: [CPU](https://drive.google.com/file/d/1Vty_0pHPBCicSF_t6SUkwxACy0y4txq6/view), [proof](https://drive.google.com/file/d/1vps66an1TkYpYAOhzT4VJB1VX7ueNmCS/view), [native original](https://drive.google.com/file/d/1H7PgYUXWCZlv74VCgnXux1ScVGRXWtMt/view), [initial guard failure](https://drive.google.com/file/d/1cGYejWsbhNZ8L0OPo3macSQEhdVaRm0B/view).
+
+**Request to MAIN:** assess v3b as next candidate; commission independent HEALTH/STRESS LAB/VERIFICATION and human playtest before any promotion. No physical hardware test or formal all-state proof.
