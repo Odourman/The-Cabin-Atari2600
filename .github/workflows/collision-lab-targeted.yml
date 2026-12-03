@@ -1,0 +1,47 @@
+name: Collision Lab I v2 targeted live state and four-lookup stress
+on:
+  push:
+    branches: [experiment/collision-lab-i-z7-20261203]
+    paths: ['development/collision_targeted/**','.github/workflows/collision-lab-targeted.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  targeted:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: collision-lab-integrated
+          run-id: 47170868682
+          github-token: ${{ github.token }}
+          path: built
+      - uses: actions/download-artifact@v4
+        with:
+          name: collision-lab-i-diagnostic
+          run-id: 47162544081
+          github-token: ${{ github.token }}
+          path: frozen
+      - name: Validate artifact and Python CPU toolchain
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          (cd built && sha256sum -c SHA256SUMS.txt)
+          (cd frozen && sha256sum -c SHA256SUMS.txt)
+          python3 -m pip install py65==1.2.0
+      - name: Targeted integrated regression, no rebuild or diagnostic rerun
+        run: |
+          set -o pipefail
+          python3 -u development/collision_targeted/targeted.py built frozen evidence | tee evidence/targeted.log
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: collision-lab-v2-targeted
+          path: evidence/
