@@ -107,3 +107,5 @@ jobs:
           path: evidence/
 
 # Retry with validated 128-byte witness encoding.
+
+# Include clock-consistent witnesses, no production changes.
