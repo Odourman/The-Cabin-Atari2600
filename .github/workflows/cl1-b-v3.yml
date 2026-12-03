@@ -1,0 +1,64 @@
+name: CL1-B v3 exact timing recovery
+on:
+  push:
+    branches: [experiment/cl1-b-v3-timing-20261203]
+    paths: ['development/cl1_v3/**','.github/workflows/cl1-b-v3.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: collision-lab-integrated
+          run-id: 47170868682
+          github-token: ${{ github.token }}
+          path: integrated
+      - uses: actions/download-artifact@v4
+        with:
+          name: collision-lab-v2-targeted
+          run-id: 47172754154
+          github-token: ${{ github.token }}
+          path: targeted
+      - name: Native DASM and frozen archive validation
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          (cd integrated && sha256sum -c SHA256SUMS.txt)
+          (cd targeted && sha256sum -c SHA256SUMS.txt)
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm
+          python3 -m pip install py65==1.2.0
+          sh fullgame/build.sh
+          echo '87e3e2b07010f8c145726e1a0f35a86c1995d672ce2c7a08a592e6af0a7b049e  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c
+          git rev-parse HEAD > evidence/source-head.txt
+      - name: Double source rebuild exact B v2 and optimized v3
+        run: |
+          set -o pipefail
+          python3 -u development/cl1_v3/build_v3.py integrated evidence | tee evidence/build-v3.log
+      - name: Reproduce independent HEALTH stress, cross replay and expanded state equality
+        run: |
+          set -o pipefail
+          python3 -u development/cl1_v3/stress.py integrated targeted evidence | tee evidence/stress.log
+      - name: Exhaustive body, sampled axe, full phase and original four-lookup fixtures
+        if: always()
+        run: |
+          set -euxo pipefail
+          test -f evidence/B/TheCabin_CL1B.bin
+          sed -e "s/for kind in 'ABC':/for kind in 'B':/" -e 's/len(results)==3/len(results)==1/' development/collision_lab/live_test.py > development/cl1_v3/live_test_v3.py
+          python3 -u development/cl1_v3/live_test_v3.py evidence | tee evidence/live.log
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cl1-b-v3-cpu
+          path: evidence/
