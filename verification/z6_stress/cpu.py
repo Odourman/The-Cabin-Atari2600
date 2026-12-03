@@ -37,10 +37,10 @@ def projected(name,gp,gf,mp,mf,gx,gy,mx,my,raster):
     # Pose and position sampled at actual Contact; optional renderer phase sampling, not current displayed frame.
     def points(p,flip,x,y,scale,h):
         k=S[0]['Sprite'+str(p)]-0xf000
-        a=roms[name][k:k+h];res=set()
-        for line in (range(100) if raster else range(y,y+h)):
-            src=(39 if line in (41,42) else (line-1)//2*2+1) if raster else line
-            if (raster and line==0) or not 0<=src-y<h:continue
+        a=roms[name][k:k+h];res=set();sampled=raster and scale>1
+        for line in (range(100) if sampled else range(y,y+h)):
+            src=(39 if line in (41,42) else (line-1)//2*2+1) if sampled else line
+            if (sampled and line==0) or not 0<=src-y<h:continue
             for col in range(8):
                 if a[src-y]&(128>>(7-col if flip else col)):
                     for dx in range(scale):res.add((x+scale-1+col*scale+dx,line))
