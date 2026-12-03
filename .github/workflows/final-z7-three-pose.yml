@@ -109,7 +109,7 @@ jobs:
           export CABIN_RECORD_LIMIT=18030 CABIN_STOP_FRAME=18030 CABIN_SECONDS=300 CABIN_FRAME_COUNT=18000 CABIN_HOST_SPEED=8 CABIN_AGENT=development/r5/size_agent.py
           export CABIN_INPUT_REPLAY="$PWD/tape/controller-input.bin"
           export CABIN_OUT="$PWD/evidence/natural" CABIN_P1_MASK="$PWD/evidence/natural/p1-mask.gz"
-          sha256sum original/controller-input.bin > evidence/replayed-input.sha256
+          sha256sum tape/controller-input.bin > evidence/replayed-input.sha256
           xvfb-run -a bash development/r5/final_capture.sh
           gzip -t evidence/natural/native-frames.gz evidence/natural/p1-mask.gz
           grep -q CABIN_MASK_COMPLETE evidence/natural/tia.log
