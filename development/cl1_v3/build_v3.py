@@ -251,6 +251,81 @@ CLDoorFast
 CLDoorSlow
         jmp DoorTouch
 '''
+# V3 second iteration: preserve original renderer's AxeRect/AxeRectX and
+# original public CLAxeGroup. Fire alone uses the equivalent preparation
+# entry; retain exact unclipped origin through clipping, then skip duplicate work.
+game=replace(game,'        jsr AxeRect\n        lda RectX','        jsr CLAttackRect\n        lda RectX')
+game=replace(game,'        jsr CLAxeGroup\n        bcc AttackNoMonster','        jsr CLAxePrepared\n        bcc AttackNoMonster')
+game=replace(game,'        sta Tmp2\n        lda Tick\n        and #24','        sta Tmp2\nCLAxePrepared\n        lda Tick\n        and #24')
+game+=r'''
+; Same AxeRect outputs, but common fully-in-bounds case first.
+; Tmp/Tmp2 retain unclipped origin until CLAxePrepared; existing scratch.
+CLAttackRect
+        ldx Aim
+        lda #7
+        sta RectW
+        sta RectH
+        lda GirlX
+        clc
+        adc AxeDX,x
+        sta Tmp
+        cmp #97
+        bcc CLAXOK
+        cmp #248
+        bcs CLAXNeg
+        cmp #104
+        bcs CLAEmpty
+        pha
+        eor #255
+        clc
+        adc #104
+        sta RectW
+        pla
+        jmp CLAXOK
+CLAXNeg
+        clc
+        adc #8
+        beq CLAEmpty
+        sec
+        sbc #1
+        sta RectW
+        lda #0
+CLAXOK
+        sta RectX
+        lda GirlY
+        clc
+        adc AxeDY,x
+        sta Tmp2
+        cmp #93
+        bcc CLAYOK
+        cmp #248
+        bcs CLAYNeg
+        cmp #100
+        bcs CLAEmpty
+        pha
+        eor #255
+        clc
+        adc #100
+        sta RectH
+        pla
+        jmp CLAYOK
+CLAYNeg
+        clc
+        adc #8
+        beq CLAEmpty
+        sec
+        sbc #1
+        sta RectH
+        lda #0
+CLAYOK
+        sta RectY
+        rts
+CLAEmpty
+        lda #255
+        sta RectX
+        sta RectY
+        rts
+'''
 (dst/'game.inc').write_text(game)
 build(dst,E/'B/build1.log');v=(dst/'build/TheCabin_NTSC_F6.bin').read_bytes()
 build(dst,E/'B/build2.log');assert v==(dst/'build/TheCabin_NTSC_F6.bin').read_bytes() and len(v)==16384
@@ -261,12 +336,12 @@ s1=syms(B,1);s3=syms(B,3);q1=syms(dst,1);q3=syms(dst,3)
 for k in ('CutService','LogicEnd','FullRows','SpanLo','SpanHi'):assert s1[k]==q1[k],k
 for k in ('Game','DoorTouch','Contact','FireSampled','UpdateSound','SelectRender','MonsterGait','CLAxeGroup','WaitOver'):assert s3[k]==q3[k],k
 changes=[i for i,(a,z) in enumerate(zip(b,v)) if a!=z]
-allowed=lambda i: (4096+s1['RectService']-0xf000<=i<4096+s1['CutService']-0xf000) or (4096+s1['CLService']-0xf000<=i<4096+0xf70) or (12288<=i<12288+s3['InitGame']-0xf000) or (12288+q3['CLDoorFast']-0xf000<=i<12288+0xf70)
+allowed=lambda i: (4096+s1['RectService']-0xf000<=i<4096+s1['CutService']-0xf000) or (4096+s1['CLService']-0xf000<=i<4096+0xf70) or (12288<=i<12288+s3['InitGame']-0xf000) or (12288+s3['Attack']-0xf000<=i<12288+s3['AttackNoMonster']-0xf000) or (12288+q3['CLDoorFast']-0xf000<=i<12288+0xf70)
 assert all(allowed(i) for i in changes),[hex(i) for i in changes if not allowed(i)]
 assert v[4096+s1['CutService']-0xf000:4096+s1['LogicEnd']-0xf000]==b[4096+s1['CutService']-0xf000:4096+s1['LogicEnd']-0xf000]
 (E/'B/TheCabin_CL1B.bin').write_bytes(v)
 with tarfile.open(E/'B/source.tar.gz','w:gz') as t:
  for p in dst.iterdir():
   if p.name!='build':t.add(p,arcname='fullgame/'+p.name)
-meta={'baseline_sha256':sha(b),'candidate_sha256':sha(v),'bytes':len(v),'classes':len(classes),'vectors':len(vecs),'masks':len(masks),'model_reconstruction_cases':84*30*12,'changed_bytes':len(changes),'renderer_banks_exact':True,'bank1_logic_after_rect_exact':True,'bank3_game_audio_axe_render_labels_unchanged':True,'new_scratch':0}
+meta={'baseline_sha256':sha(b),'candidate_sha256':sha(v),'bytes':len(v),'classes':len(classes),'vectors':len(vecs),'masks':len(masks),'model_reconstruction_cases':84*30*12,'changed_bytes':len(changes),'renderer_banks_exact':True,'bank1_logic_after_rect_exact':True,'bank3_game_audio_axe_render_labels_unchanged':True,'new_scratch':0,'shared_attack_origin':True}
 (E/'B/build.json').write_text(json.dumps(meta,indent=2));print('V3_BUILD',json.dumps(meta),flush=True)

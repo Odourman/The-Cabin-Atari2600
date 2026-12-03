@@ -39,7 +39,12 @@ def union(c,y,dy):
  i,r=oracle(c,y,dy);return i|r
 def paired(k,want,slot,tag):
  for m,name in [(old,'v2'),(new,'v3')]:
-  got,x,cy=m.call(k)
+  entry=k
+  if name=='v3' and k=='CLAxeGroup':
+   m.call('CLAttackRect')
+   if m.get('RectX')!=255:
+    entry='CLAxePrepared';stats['prepared_axe_cases']+=1
+  got,x,cy=m.call(entry)
   assert got==want and (not got or x==slot),(tag,name,got,want,x,slot)
   assert m.writes<=set(range(0xa2,0xa7))|set(range(0xf5,0x100)),(tag,name,m.writes)
   if k=='ToCollision':assert m.hotspots==[0xfff7,0xfff9],(name,m.hotspots)
@@ -71,7 +76,7 @@ for p,my,dy in itertools.product(range(3),range(84),range(-18,8)):
 assert stats['axe']==98235,stats
 for gx,gy,aim in itertools.product(range(97),range(89),range(8)):
  setup(gx,gy,0,0,0,0,0,0,0,aim)
- for m in (old,new):m.call('AxeRect')
+ old.call('AxeRect');new.call('CLAttackRect')
  a,b=(tuple(m.get(k) for k in ('RectX','RectY','RectW','RectH')) for m in (old,new))
  assert a==b
  stats['clipped_axes']+=1
