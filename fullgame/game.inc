@@ -858,12 +858,11 @@ MonsterFacingOK
         lda MonsterTints,y
         sta ObjectTint
         lda Tick
-        and #8
-        lsr
-        lsr
-        lsr
-        clc
-        adc #5
+        and #31
+        tay
+        lda MonsterGait,y
+        nop
+        nop
         bne SetObject
 MonsterTints
         byte $00,$00,$00,$00,$00,$00
@@ -984,3 +983,8 @@ AxeMaskLow
 GameBankEnd
 
         include "result.inc"
+
+; Four phases, eight game ticks each. Three unique P1 images.
+MonsterGait
+        byte 5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6
+        byte 12,12,12,12,12,12,12,12,6,6,6,6,6,6,6,6
