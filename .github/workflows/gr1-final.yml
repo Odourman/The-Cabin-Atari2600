@@ -1,4 +1,4 @@
-name: GAMEPLAY REVISION I G5 split-phase native qualification
+name: GAMEPLAY REVISION I G6 corrected RAM native qualification
 on:
   push:
     branches: [experiment/gameplay-revision-i-20261204]
@@ -37,7 +37,7 @@ jobs:
           sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
           sudo apt-get install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
           python3 -m pip install numpy pillow py65==1.2.0
-          python3 -u development/gr1/build.py exact/source.tar.gz assembled 5
+          python3 -u development/gr1/build.py exact/source.tar.gz assembled 6
           rm -rf fullgame
           tar xzf assembled/source.tar.gz
           mkdir -p evidence
@@ -45,7 +45,7 @@ jobs:
           cp fullgame/build/TheCabin_NTSC_F6.bin evidence/first.bin
           sh fullgame/build.sh | tee evidence/build2.log
           cmp evidence/first.bin fullgame/build/TheCabin_NTSC_F6.bin
-          cmp evidence/first.bin assembled/TheCabin_G5_NTSC_F6.bin
+          cmp evidence/first.bin assembled/TheCabin_G6_NTSC_F6.bin
           cp assembled/build.json assembled/source.tar.gz evidence/
           cp fullgame/build/*.sym fullgame/build/*.lst evidence/
       - name: Gopher regression
@@ -122,5 +122,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: gr1-G5-native-${{ matrix.difficulty }}
+          name: gr1-G6-native-${{ matrix.difficulty }}
           path: evidence/

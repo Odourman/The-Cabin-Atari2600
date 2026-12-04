@@ -533,6 +533,16 @@ if stage>=5:
  # Use the logical tick's already latched difficulty for deferred kill wait.
  s=once(s,'SetDoorWait\n        jsr NextRand\n        bit $0282','SetDoorWait\n        jsr NextRand\n        bit RunMode')
 
+# G6: Edges ($92) is MonsterDrag+1, NOT unused. Keep both monster drag
+# counters intact. GRFlags overlays render-only Mix2+4, dead during
+# Game and until PrepRows. Clear on every Game entry, even dead/reset.
+if stage>=6:
+ ram=D/'ram.inc'
+ ram.write_text(ram.read_text()+'\n; GR6: temporary between Game and SelectRender, dead before PrepRows.\nGRFlags = $B8\n')
+ s=s.replace('Edges','GRFlags')
+ s=once(s,'Game\n        jsr UpdateSound','Game\n        lda #0\n        sta GRFlags\n        jsr UpdateSound')
+ s=once(s,'        beq ExpertLong\n        lda Rand\n        lda #1','        beq ExpertLong\n        lda #1')
+
 p.write_text(s)
 v=build(D,'candidate-build1.log');assert v==build(D,'candidate-build2.log')
 assert len(v)==16384

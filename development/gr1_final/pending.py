@@ -17,6 +17,6 @@ class Bus(M):
 raw=Path(sys.argv[1]).read_bytes();assert len(raw)%117==0
 out=bytearray()
 for i in range(0,len(raw),117):
- r=raw[i:i+117];m=Bus();m.m[128:245]=r;m.m[0x280]=255;m.m[0x282]=255
+ r=bytearray(raw[i:i+117]);r[0x38]=0;m=Bus();m.m[128:245]=r;m.m[0x280]=255;m.m[0x282]=255
  out.extend(r);frame(m);out.extend(m.m[128:245])
 Path(sys.argv[2]).write_bytes(out)

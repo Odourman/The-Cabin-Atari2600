@@ -1,4 +1,4 @@
-name: GAMEPLAY REVISION I G5 exact rank-span optimization
+name: GAMEPLAY REVISION I G6 separate temporary flags from monster drag
 on:
   push:
     branches: [experiment/gameplay-revision-i-20261204]
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stage: [5]
+        stage: [6]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

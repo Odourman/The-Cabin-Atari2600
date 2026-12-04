@@ -151,7 +151,7 @@ for joy,dx,dy in [(7,2,0),(11,-2,0),(13,0,2),(14,0,-2)]:
   m=init();setp(m,GirlX=48,GirlY=42,HP=1,MonsterX=mx,MonsterY=my,ChaseDir=0,Tick=0,XFrac=255 if dx>0 else 0,YFrac=255 if dy>0 else 0)
   m.m[0x280]=(joy<<4)|15;m.call('MoveGirl',bank=3)
   assert (m.get('GirlX'),m.get('GirlY'))==(48+dx,42+dy)
-  flag=bool(m.get('Edges'));m.set('GirlX',48+dx//2);m.set('GirlY',42+dy//2);c=m.call('ToCollision',bank=3);assert flag==bool(c.p&1)
+  flag=bool(m.get('GRFlags' if 'GRFlags' in S[3] else 'Edges'));m.set('GirlX',48+dx//2);m.set('GirlY',42+dy//2);c=m.call('ToCollision',bank=3);assert flag==bool(c.p&1)
   m.set('GirlX',48+dx);m.set('GirlY',42+dy);c=m.call('ToCollision',bank=3)
   C['sweep_midpoint_cases']+=1;C['midpoint_only']+=flag and not bool(c.p&1)
 # Actual speed distribution and HP identity for every RNG seed, min 0/12.
@@ -227,7 +227,9 @@ def timed(m,tag):
   if len(bad)<30:bad.append({'tag':tag,'os':o,'vb':v,'ram':before.hex(),'joy':m.m[0x280],'switch':m.m[0x282],'fire':m.fire})
 raw=(F/'timing.bin').read_bytes();assert len(raw)==96*117
 for i in range(96):
- m=init(64);m.m[128:245]=raw[117*i:117*(i+1)];m.fire=0;timed(m,'old96')
+ m=init(64);m.m[128:245]=raw[117*i:117*(i+1)];m.fire=0
+ if 'GRFlags' in S[3]:m.set('GRFlags',0)
+ timed(m,'old96')
 for i,j,aim,fire in itertools.product(range(8),range(8,16),range(8),(0,128)):
  m=init(64);setvine(m,0,i,len(P[i]));setvine(m,1,j,len(P[j]))
  setp(m,GirlX=48,GirlY=42,Tick=(aim*8-1)&255,Aim=aim,SwingAim=aim,MinBin=99,SecBin=59,FrameCnt=59,XFrac=255,YFrac=255)
