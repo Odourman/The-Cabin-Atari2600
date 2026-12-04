@@ -10,6 +10,15 @@ def env(path):
  exec(src.replace("root=Path(__file__).resolve().parents[2]/'fullgame'","root=Path("+repr(str(path))+")"),ns)
  return ns
 a,b=env(G3),env(G5);P=b['paths'];S=b['S'][3]
+# Test-only corrected unsplit G3 reference: isolate flag from MonsterDrag+1.
+# Exactly three zero-page operands, no other byte changes; archived G3 untouched.
+ref=bytearray(a['rom'][3]);sy=a['S'][3]
+for start,end,op in [('MoveGirl','MonsterStep',0x85),('Contact','CLContactDone',0xa5),('GRSweep',None,0xe6)]:
+ lo=sy[start]-0xf000;hi=sy[end]-0xf000 if end else 0xf70
+ sites=[i for i in range(lo,hi-1) if ref[i:i+2]==bytes((op,0x92))]
+ assert len(sites)==1,(start,sites)
+ ref[sites[0]+1]=0xb8
+a['rom'][3]=bytes(ref)
 class B3(a['Mem']):
  def __getitem__(self,x):
   if x==12:return self.fire
@@ -42,11 +51,11 @@ for i,j in itertools.product(range(8),range(8,16)):
    C['rectangle_cases']+=1
 # Compare logical state, not scratch or pending flag. G3 transaction commits
 # in OS; G5 commits the identical operations before selecting next image.
-persist=[x for x in list(range(0x80,0x9b))+[0xa0,0xa1]+list(range(0xc0,0xe0))+[0xee,0xef]+list(range(0xf0,0xf5)) if x!=S['Edges']]
+persist=[x for x in list(range(0x80,0x9b))+[0xa0,0xa1]+list(range(0xc0,0xe0))+[0xee,0xef]+list(range(0xf0,0xf5))]
 def check(raw,joy,sw,fire):
  m,n=B3(),B5()
  for q in (m,n):
-  q.m[128:245]=raw;q.m[0x280]=joy;q.m[0x282]=sw;q.fire=fire
+  q.m[128:245]=raw;q.m[0xb8]=0;q.m[0x280]=joy;q.m[0x282]=sw;q.fire=fire
  m.phase('Game',3,'WaitOver',3);n.phase('Game',3,'WaitOver',3)
  n.phase('SelectRender',3,'GRNoPending',3)
  bad=[(hex(x),m.m[x],n.m[x]) for x in persist if m.m[x]!=n.m[x]]
