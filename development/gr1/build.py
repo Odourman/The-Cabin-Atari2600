@@ -457,6 +457,11 @@ GRNoSweepHit
         sta GirlX,x
         rts
 '''
+if stage>=2:
+ # FaceTable is just the active-low horizontal switch pair. Preserve every
+ # original value/keep-facing case while reclaiming ten bytes.
+ s=once(s,'        lda FaceTable,x\n        bmi NoNewFace\n        sta Facing','        txa\n        and #12\n        beq NoNewFace\n        cmp #12\n        beq NoNewFace\n        and #8\n        sta Facing')
+ i=s.index('\nFaceTable\n');j=s.index('\nAimTable\n',i);s=s[:i]+s[j:]
 if stage>=3:
  # Move corpse-only nonvisible setup into obsolete PairCheck entry. Its
  # 35-byte allocation is large enough; all original PairData and visible

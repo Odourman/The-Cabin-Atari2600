@@ -1,4 +1,4 @@
-name: GAMEPLAY REVISION I speed and corpse build recovery
+name: GAMEPLAY REVISION I combined G3 fit
 on:
   push:
     branches: [experiment/gameplay-revision-i-20261204]
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stage: [2,3]
+        stage: [3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -42,5 +42,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: gameplay-revision-G${{ matrix.stage }}-v2
+          name: gameplay-revision-G${{ matrix.stage }}-v3
           path: evidence/
