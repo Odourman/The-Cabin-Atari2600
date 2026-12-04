@@ -4,7 +4,8 @@ rank-prefix/door/pose/aim/clip matrix from the unmodified rank service."""
 from pathlib import Path
 import sys,hashlib,itertools,json,collections
 R=Path(__file__).resolve().parents[2];E=Path(sys.argv[1]).resolve();E.mkdir(exist_ok=True,parents=True)
-seed=bytes.fromhex('70f0000070fc000014180000302c00000000000000df0001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101000000000000000000ffff00000000000000000000000000000000000000000000000000000000000000000000000000000040')
+p=R/'development/r5/z7_phase.py';ns={'__file__':str(p)};exec(p.read_text().split('for mode in (0,64,128,192):')[0],ns);M=ns['Mem'];setvine=ns['setvine'];cat=ns['j']
+m=M();m.phase('Game',3,'WaitOver',3);seed=bytes(m.m[128:245])
 # Exact byte offsets and all payloads verified against independent archive SHA.
 assert len(seed)==117
 glyph=[]
@@ -14,7 +15,7 @@ for panel,m,s in itertools.product((1,72),range(100),range(60)):
  glyph.append(b)
 raw=b''.join(glyph);assert hashlib.sha256(raw).hexdigest()=='eb83e8b540524ef40faec71f5f2f91d3c61a76e9972161bb21873692002d2ca4'
 (E/'glyphs.bin').write_bytes(raw)
-p=R/'development/r5/z7_phase.py';ns={'__file__':str(p)};exec(p.read_text().split('for mode in (0,64,128,192):')[0],ns);M=ns['Mem'];setvine=ns['setvine'];cat=ns['j'];rows=[];data=[]
+rows=[];data=[]
 for door,i,j,phase in itertools.product(range(4),range(8),range(8,16),range(4)):
  t=cat['thresholds'][i*8+j-8];na=max(range(len(t)),key=lambda a:a+t[a]);nb=t[na]
  m=M();m.phase('Game',3,'WaitOver',3);setvine(m,0,i,na);setvine(m,1,j,nb)
