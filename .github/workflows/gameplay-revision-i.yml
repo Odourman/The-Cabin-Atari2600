@@ -1,4 +1,4 @@
-name: GAMEPLAY REVISION I combined G3 fit
+name: GAMEPLAY REVISION I G4 split timing candidate
 on:
   push:
     branches: [experiment/gameplay-revision-i-20261204]
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        stage: [3]
+        stage: [4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -22,6 +22,12 @@ jobs:
           run-id: 47357060816
           github-token: ${{ github.token }}
           path: exact
+      - uses: actions/download-artifact@v4
+        with:
+          name: health-rc1b-native-B
+          run-id: 47350214605
+          github-token: ${{ github.token }}
+          path: reference
       - name: Native DASM double builds and donor leg table generation
         run: |
           set -euxo pipefail
@@ -33,7 +39,7 @@ jobs:
       - name: Focused CPU gameplay and high-load fixtures
         run: |
           set -o pipefail
-          python3 -u development/gr1/cpu.py evidence ${{ matrix.stage }} | tee evidence/gameplay-cpu.log
+          python3 -u development/gr1_play/focused.py evidence reference/fixtures | tee evidence/focused.log
       - name: Preserve source, listings, ROM and all failures
         if: always()
         run: |
@@ -42,5 +48,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: gameplay-revision-G${{ matrix.stage }}-v3
+          name: gameplay-revision-G${{ matrix.stage }}-timing
           path: evidence/
