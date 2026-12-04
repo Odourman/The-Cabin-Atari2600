@@ -1,0 +1,45 @@
+name: GAMEPLAY REVISION I G5 targeted equivalence
+on:
+  push:
+    branches: [experiment/gameplay-revision-i-20261204]
+    paths: ['development/gr1_delta/**','.github/workflows/gr1-delta.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  delta:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameplay-revision-G3-v3
+          run-id: 47444223803
+          github-token: ${{ github.token }}
+          path: g3
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameplay-revision-G5-timing
+          run-id: 47446722167
+          github-token: ${{ github.token }}
+          path: g5
+      - uses: actions/download-artifact@v4
+        with:
+          name: health-rc1b-native-B
+          run-id: 47350214605
+          github-token: ${{ github.token }}
+          path: reference
+      - name: Exact source machine-code delta
+        run: |
+          set -euxo pipefail
+          echo '45a625dc9b2b05e8361eaecf3393551041fc993f0f4bed478650433a8ad7192d  g3/TheCabin_G3_NTSC_F6.bin' | sha256sum -c
+          echo 'b67234d0cae70ad53da8d9aa53e60f048e4398eecdbb2fae94cfff4f834a2d0c  g5/TheCabin_G5_NTSC_F6.bin' | sha256sum -c
+          python3 -m pip install py65==1.2.0
+          mkdir -p evidence
+          python3 development/gr1_delta/delta.py g3/candidate/fullgame g5/candidate/fullgame reference/fixtures | tee evidence/delta.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gr1-G5-delta
+          path: evidence/
