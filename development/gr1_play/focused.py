@@ -196,7 +196,11 @@ for slot,mode in itertools.product((0,1),(0,64)):
 # fixtures. Correct external INPT4 read vs REFP1 write separation.
 def timed(m,tag):
  global maxos,maxvb
- before=bytes(m.m[128:256]);v,o=frame(m);maxvb=max(maxvb,v);maxos=max(maxos,o)
+ before=bytes(m.m[128:256]);v,o=frame(m)
+ if 'GRNoPending' in S[3]:
+  # The first OS prepares pending transaction; next VBLANK completes it.
+  v2,o2=frame(m);v,o=max(v,v2),max(o,o2)
+ maxvb=max(maxvb,v);maxos=max(maxos,o)
  C[tag]+=1
  if o>worst.get(tag,{}).get('os',0):worst[tag]={'os':o,'vb':v,'ram':before.hex(),'joy':m.m[0x280],'switch':m.m[0x282],'fire':m.fire}
  if v>2600 or o>2150:
