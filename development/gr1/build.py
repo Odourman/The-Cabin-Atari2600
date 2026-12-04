@@ -492,6 +492,36 @@ GRCorpseMask
         ds $F023-*,$EA
 '''+q[j:];pp.write_text(q)
 
+# G4: defer the final collision/attack transaction into next VBLANK.
+# Pending high bit in Edges, low bit holds midpoint witness.
+# OS still samples input and updates both monsters, then next VBLANK
+# commits door/contact/FIRE in original order before any render selection.
+if stage>=4:
+ s=once(s,'''        jsr CLDoorFast
+        jsr Contact
+        lda Dead
+        bne GameEnd
+        jsr FireSampled
+GameEnd
+        jmp WaitOver''','''        sec
+        ror Edges
+GameEnd
+        jmp WaitOver''')
+ s=once(s,'        inc Edges\nGRNoSweepHit','        inc Edges\n        inc Edges\nGRNoSweepHit')
+ s=once(s,'SelectRender\n        lda Dead','''SelectRender
+        bit Edges
+        bpl GRNoPending
+        asl Edges
+        jsr CLDoorFast
+        jsr Contact
+        lda Dead
+        bne GRNoPending
+        jsr FireSampled
+GRNoPending
+        lda Dead''')
+ s=once(s,'AxeRect\n        ldx Aim\nAxeRectX\n        jmp CLAttackRectX','AxeRect = CLAttackRect\nAxeRectX = CLAttackRectX')
+ s=once(s,'        lda MonsterGait,y\n        nop\n        nop\n        bne SetObject','        lda MonsterGait,y\n        bne SetObject')
+
 p.write_text(s)
 v=build(D,'candidate-build1.log');assert v==build(D,'candidate-build2.log')
 assert len(v)==16384
