@@ -42,7 +42,7 @@ with open(out,'w',newline='') as f:
                 k={'F2'} if n<reset_end else set()
             elif n<reset_end:k={'F2'}
             else:
-                dead_at=None;j,fire=choose(v,paths,profile,n,rng);k=set(joy[j])
+                dead_at=None;j,fire=choose(v,paths,'combat' if profile=='longcombat' else profile,n,rng);k=set(joy[j])
                 if fire:k.add('space')
             apply(k);w.writerow([n,sc,'+'.join(sorted(k)),profile,os.environ['DIFFICULTY'],v('GirlX'),v('GirlY'),v('HP'),v('HP',1),v('DoorOpen'),v('DoorOpen',1),v('Dead'),v('MinBin'),v('SecBin')]);f.flush()
     finally:apply(set())
