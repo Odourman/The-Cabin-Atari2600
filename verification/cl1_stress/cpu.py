@@ -52,7 +52,7 @@ def step(m):
     assert c.sp==255 and 256-m.low<=11
     return snap,c.processorCycles,cnt
 profile=os.environ['PROFILE'];diff=os.environ['DIFFICULTY'];long=profile in ('adaptive','longcombat');results=[]
-for seed in ((313,) if long else (17,43,91,137,211)):
+for seed in (tuple(map(int,os.environ.get('EXTENDED_SEEDS','313').split(','))) if long else (17,43,91,137,211)):
     rng=random.Random(seed);m=M();switch=255 if diff=='A' else 191;m.m[0x282]=switch;m.m[0x284]=seed&255
     step(m);stats=collections.Counter();rounds=[];witness=[];spawns=[];worst={};dead_age=0;bad=[]
     with gzip.open(f'evidence/input-{seed}.csv.gz','wt') as f:
