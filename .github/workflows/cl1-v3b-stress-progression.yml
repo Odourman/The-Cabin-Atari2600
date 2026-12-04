@@ -1,0 +1,59 @@
+name: CL1-B v3b STRESS LAB III fresh progression diagnostics
+on:
+  push:
+    branches: [test/cl1-v3b-stress-iii-20261204]
+    paths: ['.github/workflows/cl1-v3b-stress-progression.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  CL1: 2dd544bad233ce9dc58ef1341b63f6063b853b7b7c9c849f9d2fb402ff20220b
+jobs:
+  cpu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cl1-b-v3-native
+          run-id: 47195699837
+          github-token: ${{ github.token }}
+          path: frozen
+      - name: Preflight and exact archive rebuild twice
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          (cd frozen && sha256sum -c SHA256SUMS.txt)
+          sudo sed -i 's|https\?://security.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list.d/ubuntu.sources
+          timeout 90 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 update -qq || true
+          timeout 240 sudo apt-get -o Acquire::http::Timeout=10 -o Acquire::Retries=1 install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          python3 -m pip install py65==1.2.0 numpy pillow
+          for t in dasm ffmpeg ffprobe Xvfb xdotool g++ make python3; do command -v "$t"; done
+          rm -rf fullgame
+          tar xzf frozen/B/source.tar.gz
+          sha256sum frozen/B/source.tar.gz > evidence/source-archive.sha256
+          sh fullgame/build.sh | tee evidence/build1.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/first.bin
+          rm -rf fullgame/build
+          sh fullgame/build.sh | tee evidence/build2.log
+          cmp evidence/first.bin fullgame/build/TheCabin_NTSC_F6.bin
+          cmp evidence/first.bin frozen/B/TheCabin_CL1B.bin
+          echo "$CL1  evidence/first.bin" | sha256sum -c -
+          test "$(wc -c < evidence/first.bin)" = 16384
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/build/*.lst fullgame/catalog.json fullgame/monster_size.json evidence/
+          git rev-parse HEAD > evidence/test-head.txt
+      - name: New input-driven logical runs
+        run: |
+          set -euxo pipefail
+          python3 -u verification/cl1_stress/progression.py | tee evidence/progression.log
+      - name: Manifest after process exit
+        if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cl1-stress-progression
+          path: evidence/
