@@ -11,7 +11,7 @@ assert len(seed)==117
 glyph=[]
 for panel,m,s in itertools.product((1,72),range(100),range(60)):
  b=bytearray(seed)
- for a,v in [(0xc1,panel),(0xc2,m),(0xc3,s),(0xf2,m),(0xf3,s)]:b[a-128]=v
+ for a,v in [(0xc1,panel),(0xc2,m),(0xc3,s),(0xf4,64),(0xf2,m),(0xf3,s),(0xc5,0),(0xc6,0),(0xcb,255),(0xcc,255),(0xc4,0)]:b[a-128]=v
  glyph.append(b)
 raw=b''.join(glyph);assert hashlib.sha256(raw).hexdigest()=='eb83e8b540524ef40faec71f5f2f91d3c61a76e9972161bb21873692002d2ca4'
 (E/'glyphs.bin').write_bytes(raw)
