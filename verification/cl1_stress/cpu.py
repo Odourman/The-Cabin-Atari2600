@@ -53,7 +53,7 @@ def step(m):
     return snap,c.processorCycles,cnt
 profile=os.environ['PROFILE'];diff=os.environ['DIFFICULTY'];long=profile in ('adaptive','longcombat');results=[]
 for seed in ((313,) if long else (17,43,91,137,211)):
-    rng=random.Random(seed);m=M();switch=255 if diff=='A' else 191;m.m[0x282]=switch;m.m[0x284]=seed
+    rng=random.Random(seed);m=M();switch=255 if diff=='A' else 191;m.m[0x282]=switch;m.m[0x284]=seed&255
     step(m);stats=collections.Counter();rounds=[];witness=[];spawns=[];worst={};dead_age=0;bad=[]
     with gzip.open(f'evidence/input-{seed}.csv.gz','wt') as f:
         w=csv.writer(f);w.writerow(['frame','swcha','swchb','fire'])
