@@ -88,7 +88,8 @@ def masks(cells):
  z=[]
  for off in (0,20):
   b=bits[off:off+20];z += [sum(b[i]<<(i+4) for i in range(4)),sum(b[i+4]<<(7-i) for i in range(8)),sum(b[i+12]<<i for i in range(8))]
- return z[1:]
+ assert z[0]==0 and z[5]==0
+ return z[1:5]
 for i,j in itertools.product(range(8),range(8,16)):
  m=init()
  for slot,k in enumerate((i,j)):
