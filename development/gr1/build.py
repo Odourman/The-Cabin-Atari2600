@@ -14,8 +14,8 @@ def extract(d):
  with tarfile.open(src) as t:t.extractall(d,filter='data')
  return d/'fullgame'
 def build(d,name):
- with (E/name).open('w') as f:subprocess.run(['sh','build.sh'],cwd=d,stdout=f,stderr=subprocess.STDOUT,check=True)
- print((E/name).read_text(),flush=True)
+ with (E/name).open('w') as f:q=subprocess.run(['sh','build.sh'],cwd=d,stdout=f,stderr=subprocess.STDOUT)
+ print((E/name).read_text(),flush=True);q.check_returncode()
  return (d/'build/TheCabin_NTSC_F6.bin').read_bytes()
 def sym(d,n):return {m[1]:int(m[2],16) for m in re.finditer(r'^(\w+)\s+([0-9a-fA-F]+)',(d/f'build/bank{n}.sym').read_text(),re.M)}
 def once(s,a,b):
@@ -319,6 +319,174 @@ ShowMonster
 ''')
  for a,z in [('byte 0,0,0,1,1,1,0,1','byte 0,0,0,1,1,1,0,1,0'),('byte 8,4,12,3,2,12,8,4','byte 8,4,12,3,2,12,8,4,15'),('byte 2,12,18,28,6,4,10,20','byte 2,12,18,28,6,4,10,20,23'),('byte 4,6,12,18,4,48,6,10','byte 4,6,12,18,4,48,6,10,12')]:
   s=once(s,a,z)
+if stage>=2:
+ # Correct out-of-range branch and compress the 64-byte HP table into exact
+ # thresholds (28/21/12/2/1 entries), preserving RNG consumption.
+ s=once(s,'        cmp Actor\n        bne MonsterDone\n        dec Stun,x','        cmp Actor\n        beq GRStunService\n        rts\nGRStunService\n        dec Stun,x')
+ s=once(s,'''        and #63
+        tay
+        lda HpTable,y
+        sta HP,x''','''        and #63
+        ldy #1
+        cmp #28
+        bcc GRHp
+        iny
+        cmp #49
+        bcc GRHp
+        iny
+        cmp #61
+        bcc GRHp
+        iny
+        cmp #63
+        bcc GRHp
+        iny
+GRHp
+        tya
+        sta HP,x''')
+ i=s.index('\nHpTable\n');j=s.index('\nSfxChan\n',i);s=s[:i]+s[j:]
+ # Expert has additional 16/256 movement probability; maximum249.
+ s=once(s,'        adc #154\n        sta Speed,x','        adc #154\n        bit $0282\n        bvc GRSpeedReady\n        clc\n        adc #16\nGRSpeedReady\n        sta Speed,x')
+ # Exact prospective step (including carry from the fraction), not an
+ # unconditional two-pixel box. Overlap OR: at most one drag effect.
+ i=s.index('        lda DXHigh,x\n        bmi ProbeLeft');j=s.index('\nGirlProbe\n',i)
+ s=s[:i]+'''        lda XFrac
+        clc
+        adc DXLow,x
+        lda DXHigh,x
+        adc #0
+        beq ProbeY
+        bmi ProbeLeft
+        clc
+        adc RectW
+        sta RectW
+        jmp ProbeY
+ProbeLeft
+        tay
+GRProbeLeft
+        lda RectX
+        beq ProbeY
+        dec RectX
+        inc RectW
+        iny
+        bne GRProbeLeft
+ProbeY
+        lda YFrac
+        clc
+        adc DYLow,x
+        lda DYHigh,x
+        adc #0
+        beq GirlProbe
+        bmi ProbeUp
+        clc
+        adc RectH
+        sta RectH
+        jmp GirlProbe
+ProbeUp
+        tay
+GRProbeUp
+        lda RectY
+        beq GirlProbe
+        dec RectY
+        inc RectH
+        iny
+        bne GRProbeUp'''+s[j:]
+ # Game-only scratch OldLen/OldLen+1, previously used only in Logic
+ # or visible PrepRows. Edges ($92) was unused. Clear on every MoveGirl.
+ s=once(s,'MoveGirl\n        lda #0\n        sta Walk','MoveGirl\n        lda #0\n        sta Walk\n        sta Edges')
+ s=once(s,'        sta OldBase\n        sta RectY','        sta OldLen+1\n        sta RectY')
+ s=once(s,'        cmp OldBase\n        beq MoveDone','        cmp OldLen+1\n        beq MoveDone')
+ s=once(s,'''GRMoving
+        inc Walk
+MoveDone
+        rts''','''GRMoving
+        inc Walk
+        ldx #0
+        lda GirlX
+        sec
+        sbc OldLen
+        bne GRDelta
+        inx
+        lda GirlY
+        sec
+        sbc OldLen+1
+GRDelta
+        cmp #2
+        beq GRDoSweep
+        cmp #254
+        bne MoveDone
+GRDoSweep
+        jmp GRSweep
+MoveDone
+        rts''')
+ # Final contact and midpoint contact use same exact new body table.
+ # Sequential model: girl moves first, then each monster moves <=1.
+ # DoorTouch still precedes death resolution, death still precedes FIRE.
+ s=once(s,'''Contact
+        jsr ToCollision
+        bcc CLContactDone
+        lda #1''','''Contact
+        jsr ToCollision
+        bcs GRLethal
+        lda Edges
+        beq CLContactDone
+GRLethal
+        lda #1''')
+ # Reclaim duplicate diagnostic origin preamble (no runtime callers).
+ i=s.index('\nCLAxeGroup\n');j=s.index('\nCLAxePrepared\n',i)
+ s=s[:i]+'\nCLAxeGroup\n        jsr CLAttackRect'+s[j:]
+ s+='''
+; For a two-pixel axial move, test the actual intermediate position
+; against both pre-move monsters, using the same body oracle. Store only
+; the resulting lethal flag; restore destination before MonsterStep.
+GRSweep
+        lda GirlX,x
+        sta NewX
+        clc
+        adc OldLen,x
+        lsr
+        sta GirlX,x
+        txa
+        pha
+        jsr ToCollision
+        bcc GRNoSweepHit
+        inc Edges
+GRNoSweepHit
+        pla
+        tax
+        lda NewX
+        sta GirlX,x
+        rts
+'''
+if stage>=3:
+ # Move corpse-only nonvisible setup into obsolete PairCheck entry. Its
+ # 35-byte allocation is large enough; all original PairData and visible
+ # bank2 bytes remain identical. Former growth callsite was removed.
+ i=s.index('\nGRCorpse\n');j=s.index('\nShowMonster\n',i)
+ s=s[:i]+'\nGRCorpseJump\n        jmp ToPair'+s[j:]
+ s=s.replace('bne GRCorpse\n','bne GRCorpseJump\n')
+ pp=D/'pair.inc';q=pp.read_text();i=q.index('PairCheck\n');j=q.index('        include "pair_data.inc"',i)
+ q=q[:i]+'''PairCheck
+GRCorpse
+        lda MonsterX,x
+        sta ObjectX
+        lda MonsterY,x
+        sta ObjectY
+        ldy #$3C
+        lda Stun,x
+        cmp #9
+        lda #$18
+        bcs GRCorpseMask
+        ldy #$18
+        lda #$06
+GRCorpseMask
+        sty ObjectMask
+        sta ObjectTint
+        lda #5
+        sta ObjectType
+        jmp ToLogic
+        ds $F023-*,$EA
+'''+q[j:];pp.write_text(q)
+
 p.write_text(s)
 v=build(D,'candidate-build1.log');assert v==build(D,'candidate-build2.log')
 assert len(v)==16384
@@ -326,11 +494,11 @@ assert len(v)==16384
 # including RC1 corrections, axe masks and all bank2 HUD/wood kernels.
 diff0=[i for i in range(4096) if b[i]!=v[i]]
 assert all(any(S['Sprite'+str(k)]-0xf000+10<=i<S['Sprite'+str(k)]-0xf000+12 for k in range(3)) for i in diff0)
-assert b[8192:12288]==v[8192:12288]
+assert b[8192+(0x23 if stage>=3 else 0):12288]==v[8192+(0x23 if stage>=3 else 0):12288]
 sb,sv=sym(B,3),sym(D,3)
 assert all(sb[k]==sv[k] for k in ['ResultScreen','ResultWaitBlank','ResultEnd','MonsterGait'])
 assert b[12288+sb['ResultScreen']-0xf000:12288+sb['ResultEnd']-0xf000]==v[12288+sv['ResultScreen']-0xf000:12288+sv['ResultEnd']-0xf000]
-out={'stage':stage,'baseline_sha256':sha(b),'sha256':sha(v),'bytes':len(v),'old_poses':poses,'new_poses':new,'body_classes':len(classes),'body_vectors':len(vecs),'body_masks':len(masks),'body_model_cases':84*30*12,'bank0_changed_bytes':len(diff0),'bank2_identical':True,'result_kernel_identical':True,'changed_bytes':sum(a!=z for a,z in zip(b,v))}
+out={'stage':stage,'baseline_sha256':sha(b),'sha256':sha(v),'bytes':len(v),'old_poses':poses,'new_poses':new,'body_classes':len(classes),'body_vectors':len(vecs),'body_masks':len(masks),'body_model_cases':84*30*12,'bank0_changed_bytes':len(diff0),'bank2_visible_identical':True,'bank2_corpse_helper':stage>=3,'result_kernel_identical':True,'changed_bytes':sum(a!=z for a,z in zip(b,v))}
 (E/'build.json').write_text(json.dumps(out,indent=2));print('GR_BUILD',json.dumps(out),flush=True)
 (E/f'TheCabin_G{stage}_NTSC_F6.bin').write_bytes(v)
 with tarfile.open(E/'source.tar.gz','w:gz') as t:
