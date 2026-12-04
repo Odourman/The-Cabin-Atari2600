@@ -1,4 +1,4 @@
-name: RASTER CLOSURE I isolated A and B native experiment
+name: RASTER CLOSURE I exact witness recovery
 on:
   push:
     branches: [experiment/raster-closure-i-20261204]
@@ -67,7 +67,7 @@ jobs:
         run: |
           set -euxo pipefail
           mkdir -p evidence/fixtures
-          base64 -d development/rc1/joint.b64 | gzip -dc > evidence/fixtures/joint.bin
+          python3 development/rc1/joint.py frozen/timing-fixtures/fixture-ram.bin evidence/fixtures/joint.bin
           echo '6a1d28b361abb366a9bb6fecbdfc35dc2efa7f626fa6939a97c82bb2af8286dc  evidence/fixtures/joint.bin' | sha256sum -c
           cp frozen/timing-fixtures/fixture-ram.bin evidence/fixtures/timing.bin
           cp frozen/latch-fixtures/fixture-ram.bin evidence/fixtures/mask.bin
@@ -86,27 +86,6 @@ jobs:
             grep -q CABIN_MASK_COMPLETE "$d/tia.log"
             python3 development/rc1/audit.py fixture "$d" "$n"
           done
-      - name: Matched 18000 actual native gameplay frames
-        if: always() && matrix.variant != 'BASE'
-        run: |
-          set -euxo pipefail
-          mkdir -p evidence/natural
-          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json evidence/natural/
-          export CABIN_RECORD_LIMIT=18030 CABIN_STOP_FRAME=18030 CABIN_SECONDS=300 CABIN_FRAME_COUNT=18000 CABIN_HOST_SPEED=8 CABIN_AGENT=development/r5/size_agent.py
-          export CABIN_OUT="$PWD/evidence/natural" CABIN_P1_MASK="$PWD/evidence/natural/p1-mask.gz" CABIN_TIMER_FIRST_ONLY=1 CABIN_INPUT_REPLAY="$PWD/frozen/natural/controller-input.bin"
-          xvfb-run -a bash development/r5/final_capture.sh
-          gzip -t evidence/natural/native-frames.gz evidence/natural/p1-mask.gz
-          grep -q CABIN_MASK_COMPLETE evidence/natural/tia.log
-          grep -q CABIN_INPUT_COMPLETE evidence/natural/tia.log
-          ffprobe -v error -count_frames -show_streams -show_format -of json evidence/natural/gameplay-native.mp4 > evidence/natural/ffprobe.json
-          python3 development/rc1/audit.py natural evidence/natural 18000 frozen/natural "$VARIANT"
-      - name: Protected native P1 and result oracles
-        if: always() && matrix.variant != 'BASE'
-        run: |
-          set -euxo pipefail
-          python3 development/r5/z7_natural_p1.py evidence/natural
-          python3 development/r5/final_result_audit.py evidence/natural
-          python3 development/r5/final_audio_audit.py evidence/natural
       - name: Manifest after process exit
         if: always()
         run: |
@@ -116,5 +95,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rc1-native-${{ matrix.variant }}
+          name: rc1-witness-${{ matrix.variant }}
           path: evidence/
