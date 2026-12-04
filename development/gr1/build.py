@@ -522,6 +522,17 @@ GRNoPending
  s=once(s,'AxeRect\n        ldx Aim\nAxeRectX\n        jmp CLAttackRectX','AxeRect = CLAttackRect\nAxeRectX = CLAttackRectX')
  s=once(s,'        lda MonsterGait,y\n        nop\n        nop\n        bne SetObject','        lda MonsterGait,y\n        bne SetObject')
 
+# G5: SyncTip sets empty upper to Base and empty lower to Base+12,
+# Partial=0; row indices are clamped 0..12. Thus individual Length
+# checks inside each row are redundant. Preserve row-major/lower-first.
+if stage>=5:
+ p5=D/'logic.inc';l5=p5.read_text()
+ l5=once(l5,'RectRow\n        sty QY\n        lda Length+1\n        beq RectUpper','RectRow\n        sty QY')
+ l5=once(l5,'RectUpper\n        lda Length\n        beq RectNextRow','RectUpper')
+ p5.write_text(l5)
+ # Use the logical tick's already latched difficulty for deferred kill wait.
+ s=once(s,'SetDoorWait\n        jsr NextRand\n        bit $0282','SetDoorWait\n        jsr NextRand\n        bit RunMode')
+
 p.write_text(s)
 v=build(D,'candidate-build1.log');assert v==build(D,'candidate-build2.log')
 assert len(v)==16384
