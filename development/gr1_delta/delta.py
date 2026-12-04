@@ -51,7 +51,26 @@ def check(raw,joy,sw,fire):
  n.phase('SelectRender',3,'GRNoPending',3)
  bad=[(hex(x),m.m[x],n.m[x]) for x in persist if m.m[x]!=n.m[x]]
  if m.get('SkipGrow'):assert m.get('HitOwner')==n.get('HitOwner')
- assert not bad,bad
+ if bad:
+  print('MISMATCH',raw.hex(),joy,sw,fire,bad,flush=True)
+  def trace(cls,ns,label):
+   from py65.devices.mpu6502 import MPU
+   q=cls();q.m[128:245]=raw;q.m[0x280]=joy;q.m[0x282]=sw;q.fire=fire
+   sy=ns['S'];watch={sy[3][k]:k for k in ('MoveGirl','MonsterStep','CLDoorFast','Contact','GRLethal','CLContactDone','FireSampled','Attack','WaitOver')}
+   if label=='G5':watch.update({sy[3][k]:k for k in ('SelectRender','GRNoPending')})
+   q.bank=3;c=MPU(memory=q,pc=sy[3]['Game']);c.sp=255
+   def step(end):
+    while not(q.bank==3 and c.pc==sy[3][end]):
+     if q.bank==3 and c.pc in watch:
+      print(label,watch[c.pc],c.processorCycles,c.a,c.x,c.y,c.p,[(k,q.get(k)) for k in ('GirlX','GirlY','HP','MonsterX','MonsterY','Tick','Walk','Facing','Edges','Input','Dead')],q.get('HP',1),q.get('MonsterX',1),q.get('MonsterY',1),flush=True)
+     c.step();assert c.processorCycles<15000
+   step('WaitOver')
+   print(label,'OS end',[(k,q.get(k)) for k in ('GirlX','GirlY','HP','MonsterX','MonsterY','Tick','Walk','Facing','Edges','Input','Dead')],q.get('HP',1),q.get('MonsterX',1),q.get('MonsterY',1),flush=True)
+   if label=='G5':
+    q.bank=3;c=MPU(memory=q,pc=sy[3]['SelectRender']);c.sp=255
+    step('GRNoPending')
+  trace(B3,a,'G3');trace(B5,b,'G5')
+  raise AssertionError(bad)
  assert m.m[0x15:0x1b]==n.m[0x15:0x1b]
  C['transaction_cases']+=1
 raw=(F/'timing.bin').read_bytes()
