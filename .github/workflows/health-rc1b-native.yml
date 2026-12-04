@@ -1,0 +1,187 @@
+name: HEALTH RC1-B targeted independent native raster
+on:
+  push:
+    branches: [analysis/health-rc1b-20261204]
+    paths: ['.github/workflows/health-rc1b-native.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [B, BASE]
+    env:
+      VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cl1-b-v3-native
+          run-id: 47195699837
+          github-token: ${{ github.token }}
+          path: frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc1-cpu-B
+          run-id: 47344594396
+          github-token: ${{ github.token }}
+          path: exact
+      - uses: actions/download-artifact@v4
+        with:
+          name: collision-lab-native-B
+          run-id: 47171688502
+          github-token: ${{ github.token }}
+          path: tape
+      - name: Toolchain and exact archive
+        run: |
+          set -euxo pipefail
+          (cd frozen && sha256sum -c SHA256SUMS.txt)
+          (cd exact && sha256sum -c SHA256SUMS.txt)
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          python3 -m pip install numpy pillow py65==1.2.0
+      - name: Exact double source builds
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          rm -rf fullgame
+          if test "$VARIANT" = B; then
+            echo 'dec057f8b8ac9d1f33c5e4aa0e72461fd036e7d4dbcfcfc5786f8cb5b4ac62d2  exact/source.tar.gz' | sha256sum -c
+            tar xzf exact/source.tar.gz
+            h=8040a7f6923254b5f9bd08343ee15fafafdca63ec898e3b664d1b29b423f2340
+          else
+            tar xzf frozen/B/source.tar.gz
+            h=2dd544bad233ce9dc58ef1341b63f6063b853b7b7c9c849f9d2fb402ff20220b
+          fi
+          sh fullgame/build.sh | tee evidence/build1.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/first.bin
+          sh fullgame/build.sh | tee evidence/build2.log
+          cmp evidence/first.bin fullgame/build/TheCabin_NTSC_F6.bin
+          echo "$h  evidence/first.bin" | sha256sum -c
+          cp fullgame/build/*.sym fullgame/build/*.lst evidence/
+          git rev-parse HEAD > evidence/source-head.txt
+          mkdir -p evidence/calibrated
+          cp -a exact/base exact/candidate evidence/calibrated/
+          python3 development/rc1_supplement/calibrated.py evidence/calibrated
+          cp evidence/calibrated/rc1-calibrated32.json evidence/
+          rm -rf evidence/calibrated
+      - name: Gopher regression
+        run: |
+          set -euxo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" regress add -frames 1800 fullgame/build/TheCabin_NTSC_F6.bin
+          "$RUNNER_TEMP/gopher2600" regress run | tee evidence/gopher.log
+      - name: Native Stella with exact updated TIA write clocks and first RIOT poll
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_monster_replay.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_size_fixtures.py "$RUNNER_TEMP/stella"
+          python3 development/collision_native/patch_latches.py "$RUNNER_TEMP/stella"
+          python3 analysis/health-cl1/patch_timer.py "$RUNNER_TEMP/stella"
+          python3 development/cl1_v3_native/first_poll.py "$RUNNER_TEMP/stella"
+          python3 development/rc1/observer.py "$RUNNER_TEMP/stella"
+          python3 analysis/health-rc1b/filter.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: Exact 512 VERIFICATION joint states, 96 HEALTH and 124 mask fixtures
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence/fixtures
+          python3 development/rc1/joint.py frozen/timing-fixtures/fixture-ram.bin evidence/fixtures/joint.bin
+          echo '6a1d28b361abb366a9bb6fecbdfc35dc2efa7f626fa6939a97c82bb2af8286dc  evidence/fixtures/joint.bin' | sha256sum -c
+          cp frozen/timing-fixtures/fixture-ram.bin evidence/fixtures/timing.bin
+          cp frozen/latch-fixtures/fixture-ram.bin evidence/fixtures/mask.bin
+          echo '0ea81a5a96e3b54c677ebeef520c5ab0f773e25192d203d706c475da6bce4c8f  evidence/fixtures/mask.bin' | sha256sum -c
+          sed -e '/^python3 fullgame\/stella_summary.py/d' -e '/^python3 development\/render-repair\/encode_native.py/d' development/r5/final_capture.sh > evidence/short.sh
+          # Each capture in its own display/process; exact same input and prestate.
+          for spec in joint:A:256 joint:B:256 timing:A:96 mask:A:124; do
+            IFS=: read -r type diff n <<< "$spec"
+            d="$PWD/evidence/$type-$diff"; mkdir -p "$d"
+            cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json "$d"
+            export CABIN_FIXTURE_FILE="$PWD/evidence/fixtures/$type.bin" CABIN_FRAME_COUNT="$n" CABIN_STOP_FRAME=$((n+12)) CABIN_RECORD_LIMIT=$((n+12)) CABIN_SECONDS=90 CABIN_HOST_SPEED=4 CABIN_AGENT=development/r5/size_fixture_agent.py CABIN_TIMER_FIRST_ONLY=1 CABIN_OUT="$d" CABIN_P1_MASK="$d/p1-mask.gz" RC1_REGISTERS=1
+            if test "$type" = mask; then unset RC1_HELD_FIRE; else export RC1_HELD_FIRE=1; fi
+            sed "s/-ld B/-ld $diff/" evidence/short.sh > evidence/run-short.sh
+            xvfb-run -a bash evidence/run-short.sh
+            gzip -t "$d/native-frames.gz" "$d/p1-mask.gz"
+            grep -q CABIN_MASK_COMPLETE "$d/tia.log"
+            python3 development/rc1/audit.py fixture "$d" "$n"
+          done
+      - name: Four door states, all 16 paths, phases, aims, clipping
+        run: |
+          set -euxo pipefail
+          python3 development/rc1_supplement/generate.py evidence/fixtures
+          d="$PWD/evidence/coverage"; mkdir -p "$d"
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json "$d"
+          sed -e '/^python3 fullgame\/stella_summary.py/d' -e '/^python3 development\/render-repair\/encode_native.py/d' -e 's/-ld B/-ld A/' development/r5/final_capture.sh > evidence/short.sh
+          export CABIN_FIXTURE_FILE="$PWD/evidence/fixtures/coverage.bin" CABIN_FRAME_COUNT=1024 CABIN_STOP_FRAME=1036 CABIN_RECORD_LIMIT=1036 CABIN_SECONDS=90 CABIN_HOST_SPEED=4 CABIN_AGENT=development/r5/size_fixture_agent.py CABIN_TIMER_FIRST_ONLY=1 CABIN_OUT="$d" CABIN_P1_MASK="$d/p1-mask.gz" RC1_REGISTERS=1
+          xvfb-run -a bash evidence/short.sh
+          gzip -t "$d/native-frames.gz" "$d/p1-mask.gz"
+          grep -q CABIN_MASK_COMPLETE "$d/tia.log"
+          python3 development/rc1/audit.py fixture "$d" 1024
+      - name: Exact 6000 HUD plus 6000 result values
+        if: success() || (failure() && true)
+        run: |
+          set -euxo pipefail
+          d="$PWD/evidence/glyphs"; mkdir -p "$d"
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json "$d"
+          export CABIN_FIXTURE_FILE="$PWD/evidence/fixtures/glyphs.bin" CABIN_FRAME_COUNT=12000 CABIN_STOP_FRAME=12012 CABIN_RECORD_LIMIT=12012 CABIN_SECONDS=300 CABIN_HOST_SPEED=8 CABIN_AGENT=development/r5/size_fixture_agent.py CABIN_TIMER_FIRST_ONLY=1 CABIN_OUT="$d" CABIN_P1_MASK="$d/p1-mask.gz"
+          xvfb-run -a bash evidence/short.sh
+          gzip -t "$d/native-frames.gz" "$d/p1-mask.gz"
+          grep -q CABIN_MASK_COMPLETE "$d/tia.log"
+          python3 development/rc1/audit.py fixture "$d" 12000
+          python3 development/rc1_supplement/glyph.py "$d" "$VARIANT"
+      - name: Fresh ordinary input trials both modes (no injected state)
+        if: (success() || failure()) && true && matrix.variant == 'B'
+        run: |
+          set -euxo pipefail
+          for spec in A:adaptive B:door; do
+            IFS=: read -r diff profile <<< "$spec"
+            d="$PWD/evidence/fresh-$diff"; mkdir -p "$d"
+            cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json "$d"
+            export CABIN_RECORD_LIMIT=1230 CABIN_STOP_FRAME=1230 CABIN_SECONDS=60 CABIN_FRAME_COUNT=1200 CABIN_HOST_SPEED=2 CABIN_AGENT=development/rc1_supplement/agent.py PROFILE="$profile" DIFFICULTY="$diff" SEED=7413672
+            export CABIN_OUT="$d" CABIN_P1_MASK="$d/p1-mask.gz" CABIN_INPUT_RECORD="$d/controller-input.bin" CABIN_TIMER_FIRST_ONLY=1
+            sed "s/-ld B/-ld $diff/" development/r5/final_capture.sh > evidence/fresh.sh
+            xvfb-run -a bash evidence/fresh.sh
+            gzip -t "$d/native-frames.gz" "$d/p1-mask.gz"
+            grep -q CABIN_MASK_COMPLETE "$d/tia.log"
+            python3 development/rc1/audit.py natural "$d" 1200
+            ffprobe -v error -count_frames -show_streams -show_format -of json "$d/gameplay-native.mp4" > "$d/ffprobe.json"
+          done
+      - name: Targeted natural witness register trace on same tape
+        if: success()
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence/natural
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json evidence/natural/
+          export CABIN_RECORD_LIMIT=18030 CABIN_STOP_FRAME=18030 CABIN_SECONDS=300 CABIN_FRAME_COUNT=18000 CABIN_HOST_SPEED=8 CABIN_AGENT=development/rc1_replay/wait.py
+          export CABIN_OUT="$PWD/evidence/natural" CABIN_P1_MASK="$PWD/evidence/natural/p1-mask.gz" CABIN_TIMER_FIRST_ONLY=1 RC1_REGISTERS=1 HEALTH_TRACE_FILTER=1 CABIN_INPUT_REPLAY="$PWD/tape/natural/controller-input.bin"
+          echo "4597acece0b06f88629a8574cd6c00c10c91fe22094ddb0ebf64a8fd3e53e6ee  $CABIN_INPUT_REPLAY" | sha256sum -c
+          timeout 360 xvfb-run -a bash development/r5/final_capture.sh
+          gzip -t evidence/natural/native-frames.gz evidence/natural/p1-mask.gz
+          grep -q CABIN_MASK_COMPLETE evidence/natural/tia.log
+          grep -q CABIN_INPUT_COMPLETE evidence/natural/tia.log
+          ffprobe -v error -count_frames -show_streams -show_format -of json evidence/natural/gameplay-native.mp4 > evidence/natural/ffprobe.json
+          python3 development/rc1/audit.py natural evidence/natural 18000
+      - name: Manifest after process exit
+        if: always()
+        run: |
+          mkdir -p evidence
+          find evidence -name tia.log -exec gzip -k -f {} \;
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: health-rc1b-native-${{ matrix.variant }}
+          path: evidence/
