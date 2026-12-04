@@ -1,0 +1,159 @@
+name: GAMEPLAY REVISION I G3 targeted qualification and actual gameplay
+on:
+  push:
+    branches: [experiment/gameplay-revision-i-20261204]
+    paths: ['development/gr1_play/**','.github/workflows/gr1-play.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameplay-revision-G3-v3
+          run-id: 47444223803
+          github-token: ${{ github.token }}
+          path: exact
+      - uses: actions/download-artifact@v4
+        with:
+          name: health-rc1b-native-B
+          run-id: 47350214605
+          github-token: ${{ github.token }}
+          path: reference
+      - name: Validate exact native build and focused new tests
+        run: |
+          set -euxo pipefail
+          (cd exact && sha256sum -c SHA256SUMS.txt)
+          (cd reference && sha256sum -c SHA256SUMS.txt)
+          echo '45a625dc9b2b05e8361eaecf3393551041fc993f0f4bed478650433a8ad7192d  exact/TheCabin_G3_NTSC_F6.bin' | sha256sum -c
+          python3 -m pip install py65==1.2.0
+          mkdir -p evidence
+          cp -a exact/base exact/candidate evidence/
+          python3 -u development/gr1_play/focused.py evidence reference/fixtures | tee evidence/focused.log
+      - name: Manifest
+        if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gr1-G3-focused
+          path: evidence/
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        difficulty: [A,B]
+    env:
+      DIFFICULTY: ${{ matrix.difficulty }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameplay-revision-G3-v3
+          run-id: 47444223803
+          github-token: ${{ github.token }}
+          path: exact
+      - uses: actions/download-artifact@v4
+        with:
+          name: health-rc1b-native-B
+          run-id: 47350214605
+          github-token: ${{ github.token }}
+          path: reference
+      - name: Toolchain and exact double source build
+        run: |
+          set -euxo pipefail
+          (cd exact && sha256sum -c SHA256SUMS.txt)
+          echo 'd73babe48ccd9d19cb2733c12f59ad064b7fc1937421b9d789f8bf61b166b4d9  exact/source.tar.gz' | sha256sum -c
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          python3 -m pip install numpy pillow py65==1.2.0
+          rm -rf fullgame
+          tar xzf exact/source.tar.gz
+          mkdir -p evidence
+          sh fullgame/build.sh | tee evidence/build1.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/first.bin
+          sh fullgame/build.sh | tee evidence/build2.log
+          cmp evidence/first.bin fullgame/build/TheCabin_NTSC_F6.bin
+          echo '45a625dc9b2b05e8361eaecf3393551041fc993f0f4bed478650433a8ad7192d  evidence/first.bin' | sha256sum -c
+          cp fullgame/build/*.sym fullgame/build/*.lst evidence/
+      - name: Gopher regression
+        run: |
+          set -euxo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" regress add -frames 1800 fullgame/build/TheCabin_NTSC_F6.bin
+          "$RUNNER_TEMP/gopher2600" regress run | tee evidence/gopher.log
+      - name: Native Stella with exact updated TIA write clocks and first RIOT poll
+        id: stella
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_monster_replay.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_size_fixtures.py "$RUNNER_TEMP/stella"
+          python3 development/collision_native/patch_latches.py "$RUNNER_TEMP/stella"
+          python3 analysis/health-cl1/patch_timer.py "$RUNNER_TEMP/stella"
+          python3 development/cl1_v3_native/first_poll.py "$RUNNER_TEMP/stella"
+          python3 development/rc1/observer.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+
+      - name: Genuine ordinary input gameplay, FIRE restart and varied strategy
+        run: |
+          set -euxo pipefail
+          d="$PWD/evidence/natural"; mkdir -p "$d"
+          cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json "$d"
+          export CABIN_RECORD_LIMIT=6030 CABIN_STOP_FRAME=6030 CABIN_SECONDS=150 CABIN_FRAME_COUNT=6000 CABIN_HOST_SPEED=1 CABIN_AGENT=development/gr1_play/agent.py PROFILE=varied SEED=7426374
+          export CABIN_OUT="$d" CABIN_P1_MASK="$d/p1-mask.gz" CABIN_INPUT_RECORD="$d/controller-input.bin" CABIN_TIMER_FIRST_ONLY=1
+          sed "s/-ld B/-ld $DIFFICULTY/" development/r5/final_capture.sh > evidence/play.sh
+          timeout 240 xvfb-run -a bash evidence/play.sh
+          gzip -t "$d/native-frames.gz" "$d/p1-mask.gz"
+          grep -q CABIN_MASK_COMPLETE "$d/tia.log"
+          ffprobe -v error -count_frames -show_streams -show_format -of json "$d/gameplay-native.mp4" > "$d/ffprobe.json"
+          ffmpeg -v error -i "$d/gameplay-native.mp4" -f null -
+          python3 development/gr1_play/native.py "$d" 6000 natural
+      - name: Original 96 timing witnesses and new full-overlap branch coverage
+        if: always() && steps.stella.conclusion == 'success' && matrix.difficulty == 'A'
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence/fixtures
+          cp reference/fixtures/timing.bin evidence/fixtures/timing.bin
+          python3 development/gr1_play/fixtures.py evidence/fixtures/overlap.bin
+          sed -e '/^python3 fullgame\/stella_summary.py/d' -e '/^python3 development\/render-repair\/encode_native.py/d' -e 's/-ld B/-ld A/' development/r5/final_capture.sh > evidence/short.sh
+          for spec in timing:96 overlap:256; do
+            IFS=: read -r type n <<< "$spec"
+            d="$PWD/evidence/$type"; mkdir -p "$d"
+            cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json "$d"
+            export CABIN_FIXTURE_FILE="$PWD/evidence/fixtures/$type.bin" CABIN_FRAME_COUNT="$n" CABIN_STOP_FRAME=$((n+12)) CABIN_RECORD_LIMIT=$((n+12)) CABIN_SECONDS=90 CABIN_HOST_SPEED=4 CABIN_AGENT=development/r5/size_fixture_agent.py CABIN_TIMER_FIRST_ONLY=1 CABIN_OUT="$d" CABIN_P1_MASK="$d/p1-mask.gz" RC1_REGISTERS=1 RC1_HELD_FIRE=1
+            unset CABIN_INPUT_RECORD
+            xvfb-run -a bash evidence/short.sh
+            gzip -t "$d/native-frames.gz" "$d/p1-mask.gz"
+            grep -q CABIN_MASK_COMPLETE "$d/tia.log"
+            python3 development/rc1/audit.py fixture "$d" "$n"
+            python3 development/gr1_play/native.py "$d" "$n" fixture "$CABIN_FIXTURE_FILE"
+            python3 -c 'import json,sys;x=json.load(open(sys.argv[1]));assert x["late"]==0 and x["min_slack"]>0,x' "$d/actual-bit-deadlines.json"
+          done
+      - name: Manifest and preserve original captures even after rejection
+        if: always()
+        run: |
+          mkdir -p evidence
+          find evidence -name tia.log -exec gzip -f {} \;
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gr1-G3-native-${{ matrix.difficulty }}
+          path: evidence/
