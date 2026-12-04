@@ -126,6 +126,25 @@ for i,j in itertools.product(range(8),range(8,16)):
    c=m.call('ToRect',bank=3);assert c.p&1 and m.get('HitOwner')==0
    C['shared_retained_after_cut']+=1
  C['full_path_pairs']+=1
+
+# Check the optimized span routine on legal empty/partial/full prefix states.
+# Deterministic diverse rectangle coordinates; direct independent cell oracle.
+if 'GRNoPending' in S[3]:
+ rng=random.Random(7414538)
+ for i,j in itertools.product(range(8),range(8,16)):
+  for l0,l1 in itertools.product((0,1,len(P[i])//2,len(P[i])),(0,1,len(P[j])//2,len(P[j]))):
+   m=init()
+   setvine(m,0,i,l0);setvine(m,1,j,l1)
+   for k in range(8):
+    x,y=rng.randrange(104),rng.randrange(100);w,h=rng.choice((1,8,9,10)),rng.choice((1,8,12,16,18))
+    setp(m,RectX=x,RectY=y,RectW=w-1,RectH=h-1)
+    matches=[(b,o) for o,(path,length) in enumerate(((P[i],l0),(P[j],l1))) for a,b in path[:length] if x<a*4+4 and x+w>a*4 and y<b*8+8 and y+h>b*8]
+    c=m.call('ToRect',bank=3)
+    assert bool(c.p&1)==bool(matches),(i,j,l0,l1,x,y,w,h)
+    if matches:
+     row=min(b for b,o in matches)
+     assert m.get('HitOwner')==max(o for b,o in matches if b==row)
+    C['optimized_rect_cases']+=1
 # Axial two-step sweep against real midpoint, original final contact retained.
 for joy,dx,dy in [(7,2,0),(11,-2,0),(13,0,2),(14,0,-2)]:
  for mx,my in itertools.product(range(36,51),range(24,56,2)):
