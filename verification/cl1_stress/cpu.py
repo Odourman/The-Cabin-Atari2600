@@ -59,7 +59,8 @@ for seed in ((313,) if long else (17,43,91,137,211)):
         w=csv.writer(f);w.writerow(['frame','swcha','swchb','fire'])
         for n in range(72000 if long else 18000):
             prev=bytes(m.m[128:256]);growth=m.get('Growth');cuts=m.get('Cuts');rh=m.get('VineHits')
-            m.phase('SelectRender',3,'AfterLogic',0);before=bytes(m.m[128:256]);dead=m.get('Dead')
+            if m.get('Dead')<72:m.phase('SelectRender',3,'AfterLogic',0)
+            before=bytes(m.m[128:256]);dead=m.get('Dead')
             m.m[0x282]=switch
             if dead:
                 dead_age+=1;j,fire=15,False
