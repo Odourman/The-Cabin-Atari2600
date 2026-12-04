@@ -56,7 +56,7 @@ for k,w in t['worst'].items():
     n=w['frame'];p,r=T[n-1],T[n]
     m=M();m.m[128:256]=p;m.m[0x282]=255 if at(r,'RunMode')&64 else 191;m.m[0x280]=(at(r,'JoyIndex')<<4)|15;m.m[12]=at(r,'Input')
     try:
-        vb,ov=ns['frame'](m)
+        vb,ov=ns['ns']['frame'](m)
         worst.append(dict(kind=k,frame=n,model_vb=vb,model_os=ov,actual_vb=w['polls'][0][1],actual_os=w['polls'][1][1],stack=256-m.low,persistent_match=persistent(bytes(m.m[128:256]))==persistent(r),before=p.hex(),input=[m.m[0x280],m.m[0x282],m.m[12]]))
     except AssertionError as e:worst.append(dict(kind=k,frame=n,model_error=str(e),before=p.hex()))
 out=dict(counts=dict(C),witnesses=W,replay_mismatches=bad,whole_frame_worst=worst)
