@@ -32,13 +32,19 @@ def system(s):
     dump("cpu",myM6502); dump("riot",myM6532); dump("tia",myTIA); dump("cart",myCart); dump("random",myRandom);
     std::fprintf(stderr,"RR_RESET_AFTER,%u,%u,%u,%u,%llu\\n",rrReset,myRandom.rrValue(),unsigned(myCart.getBank(0xf000)),unsigned(myDataBusState),(unsigned long long)myCycles);
   }''')
- s=once(s,'  const PageAccess& access = getPageAccess(addr);','''  const unsigned rrBank=rrTracing?myCart.getBank(addr):0;
+ s=once(s,'uInt8 System::peek(uInt16 addr, Device::AccessFlags flags)\n{\n  const PageAccess& access = getPageAccess(addr);','''uInt8 System::peek(uInt16 addr, Device::AccessFlags flags)
+{
+  const unsigned rrBank=rrTracing?myCart.getBank(addr):0;
   const unsigned rrOldBus=rrTracing?myDataBusState:0;
   const PageAccess& access = getPageAccess(addr);''')
- s=once(s,'  return result;\n}', '''  if(rrTracing) std::fprintf(stderr,"RR_R,%llu,%04x,%02x,%u,%u,%u,%02x,%02x\\n",(unsigned long long)myCycles,unsigned(addr),unsigned(result),rrBank,unsigned(myCart.getBank(addr)),unsigned(flags),rrOldBus,unsigned(myDataBusState));
+ s=once(s,'    myDataBusState = result;\n\n  return result;\n}', '''    myDataBusState = result;
+
+  if(rrTracing) std::fprintf(stderr,"RR_R,%llu,%04x,%02x,%u,%u,%u,%02x,%02x\\n",(unsigned long long)myCycles,unsigned(addr),unsigned(result),rrBank,unsigned(myCart.getBank(addr)),unsigned(flags),rrOldBus,unsigned(myDataBusState));
   return result;
 }''')
- s=once(s,'  const uInt16 page = (addr & ADDRESS_MASK) >> PAGE_SHIFT;','''  const unsigned rrBank=rrTracing?myCart.getBank(addr):0;
+ s=once(s,'void System::poke(uInt16 addr, uInt8 value, Device::AccessFlags flags)\n{\n  const uInt16 page = (addr & ADDRESS_MASK) >> PAGE_SHIFT;','''void System::poke(uInt16 addr, uInt8 value, Device::AccessFlags flags)
+{
+  const unsigned rrBank=rrTracing?myCart.getBank(addr):0;
   const unsigned rrOldBus=rrTracing?myDataBusState:0;
   const uInt16 page = (addr & ADDRESS_MASK) >> PAGE_SHIFT;''')
  s=once(s,'    myDataBusState = value;\n}', '''    myDataBusState = value;
@@ -61,6 +67,7 @@ def cpu(s):
  return s
 modify('M6502.cxx',cpu)
 def riot(s):
+ s=once(s,'#include "M6532.hxx"','#include "M6532.hxx"\n#include <cstdio>\n#include <cstdlib>')
  s=once(s,'  myTimer = mySystem->randGenerator().next() & 0xff;','''  myTimer = mySystem->randGenerator().next() & 0xff;
   if(std::getenv("RR_START_DIR")) {
     std::fprintf(stderr,"RR_RIOT_RESET,%u,%u,",unsigned(myTimer),mySystem->randGenerator().rrValue());
