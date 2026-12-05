@@ -1,0 +1,20 @@
+name: RR1 STOP report archive
+on:
+  push:
+    branches: [experiment/g6-rr1-20261205]
+    paths: ['.github/workflows/rr1-report-archive.yml']
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p evidence
+          cp development/rr1/REPORT_TO_MAIN_XIII.md development/rr1/README.md development/rr1/prepare.py evidence/
+          (cd evidence && sha256sum * > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RR1_STOP_REPORT
+          path: evidence
