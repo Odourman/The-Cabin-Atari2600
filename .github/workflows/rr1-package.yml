@@ -25,8 +25,9 @@ jobs:
           python3 development/rr1/prepare.py frozen/source.tar.gz candidate
           python3 candidate/fullgame/generate.py
           mkdir -p evidence
+          chmod g-s candidate/fullgame
           tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner --exclude=fullgame/build -C candidate -cf - fullgame | gzip -n > evidence/TheCabin_G6_RR1_source.tar.gz
-          echo '9cc469221226a0c662cd1b56accc0e5605cabfb9257e91f62c3af527cc9de3b6  evidence/TheCabin_G6_RR1_source.tar.gz' | sha256sum -c
+          echo '7287136f0f30b280e8a85c43e47c89af0fb2c1b84d746e5004a305900890bae2  evidence/TheCabin_G6_RR1_source.tar.gz' | sha256sum -c
           python3 - <<'PY'
           import hashlib
           from pathlib import Path
