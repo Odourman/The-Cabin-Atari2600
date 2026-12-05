@@ -8,8 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: 3a817dccba82b9a8bbcab851458b8176a3ee518b
       - uses: actions/download-artifact@v4
         with:
           artifact-ids: 15899424414
@@ -30,11 +28,12 @@ jobs:
           mkdir -p health
           src=$(find frozen -path '*/candidate/fullgame/build.sh' -print -quit)
           test -f "$src"
-          cp -a "$(dirname "$src")/." fullgame/
-          bash fullgame/build.sh >health/build1.log
-          cp fullgame/build/TheCabin_NTSC_F6.bin health/first.bin
-          bash fullgame/build.sh >health/build2.log
-          cmp health/first.bin fullgame/build/TheCabin_NTSC_F6.bin
+          mkdir -p health-source/fullgame
+          cp -a "$(dirname "$src")/." health-source/fullgame/
+          bash health-source/fullgame/build.sh >health/build1.log
+          cp health-source/fullgame/build/TheCabin_NTSC_F6.bin health/first.bin
+          bash health-source/fullgame/build.sh >health/build2.log
+          cmp health/first.bin health-source/fullgame/build/TheCabin_NTSC_F6.bin
           echo 'e2d4a7de308a8dd18d84c30acbe95e93820352a66c2ff5dcfd9351ec1a68a796  health/first.bin' | sha256sum -c
           git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
           test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
@@ -47,7 +46,6 @@ jobs:
         run: |
           set -euxo pipefail
           cp "$(find prior -name legal-witness.bin -print -quit)" health/legal-witness.bin
-          sed '/^python3 fullgame\/stella_summary.py/d' development/r5/final_capture.sh > health/short-capture.sh
           python3 - <<'PY'
           from pathlib import Path
           b=Path("health/legal-witness.bin").read_bytes()
@@ -56,23 +54,17 @@ jobs:
               a=bytearray(b);a[20]=c;a[93]=s;a[75:77]=bytes([door,door])
               Path(f'health/{name}.bin').write_bytes(a)
           PY
-          export DIFFICULTY=A PACH_WITNESS_INPUT=1 CABIN_RECORD_LIMIT=14 CABIN_STOP_FRAME=14 CABIN_SECONDS=60 CABIN_FRAME_COUNT=2 CABIN_HOST_SPEED=1 CABIN_AGENT=development/r5/size_fixture_agent.py CABIN_TIMER_FIRST_ONLY=1
           for case in original release press zero-live-door-timers; do
-            unset PACH_WITNESS_PRESS
-            if test "$case" = press; then export PACH_WITNESS_PRESS=1; fi
-            export CABIN_FIXTURE_FILE="$PWD/health/$case.bin"
-            export CABIN_OUT="$PWD/health/$case" CABIN_P1_MASK="$PWD/health/$case/p1-mask.gz" CABIN_INPUT_RECORD="$PWD/health/$case/controller-input.bin"
-            mkdir -p "$CABIN_OUT"
-            cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json "$CABIN_OUT"
-            xvfb-run -a bash health/short-capture.sh
+            args=()
+            if test "$case" = press; then args=(--press); fi
+            python3 analysis/health-g6/stella_observe.py "$STELLA" health/first.bin "health/$case" --fixture "health/$case.bin" "${args[@]}"
           done
           python3 - <<'PY'
           import gzip, json
           from pathlib import Path
           results={}
           for case,expected in [('original',2145),('release',2153),('press',1340),('zero-live-door-timers',2153)]:
-              logfile=Path(f'health/{case}/tia.log.gz')
-              lines=(gzip.open(logfile,'rt').read() if logfile.exists() else logfile.with_suffix('').read_text()).splitlines()
+              lines=Path(f'health/{case}/tia.log').read_text().splitlines()
               pending=[];selected={}
               for l in lines:
                   if l.startswith('HEALTH_TIMINT,'):pending.append([int(x) for x in l.split(',')[1:]])
