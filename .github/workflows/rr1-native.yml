@@ -1,0 +1,95 @@
+name: RR1 bounded native exact differential
+on:
+  push:
+    branches: [test/g6-rr1-differential-20261205]
+    paths: ['development/rr1test/**','.github/workflows/rr1-native.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [A,B,reachable,diag]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameplay-revision-G6-timing
+          run-id: 47447626946
+          github-token: ${{ github.token }}
+          path: frozen
+      - uses: actions/download-artifact@v4
+        if: matrix.lane != 'diag'
+        with:
+          name: gr1-G6-native-${{ matrix.lane == 'A' && 'A' || 'B' }}
+          run-id: 47447626931
+          github-token: ${{ github.token }}
+          path: reference
+      - uses: actions/download-artifact@v4
+        if: matrix.lane == 'diag'
+        with:
+          name: g6-closure-legal-witness
+          run-id: 47511649631
+          github-token: ${{ github.token }}
+          path: diagnostic
+      - name: Seal original input and exact candidate identity
+        run: |
+          set -euxo pipefail
+          (cd frozen && sha256sum -c SHA256SUMS.txt)
+          if test -d reference; then (cd reference && sha256sum -c SHA256SUMS.txt); fi
+          if test -d diagnostic; then (cd diagnostic && sha256sum -c SHA256SUMS.txt); fi
+          echo 'fe7de3ee5f084e41db3a314b2c8e545c6ef17fd0b7bdad06e85378f09e309386  frozen/source.tar.gz' | sha256sum -c
+          rm -rf fullgame
+          tar xzf frozen/source.tar.gz
+          mkdir -p fullgame/build
+          cp frozen/candidate/fullgame/build/*.sym fullgame/build/
+          python3 development/rr1test/prepare.py ${{ matrix.lane }}
+      - name: Separately build Stella instrumentation with actual cartridge guard
+        run: |
+          set -euxo pipefail
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick libsdl2-ttf-2.0-0 libgl1
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          for p in game/ci/stella_patch.py development/render-repair/patch_native.py development/r5/patch_final_audio.py development/r5/patch_monster_replay.py development/r5/patch_size_fixtures.py development/collision_native/patch_latches.py analysis/health-cl1/patch_timer.py development/cl1_v3_native/first_poll.py development/rc1/observer.py development/gr1_final/patch_visible.py development/rr1test/patch_guard.py; do python3 "$p" "$RUNNER_TEMP/stella"; done
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: Exact matched received input replay on both ROMs
+        run: |
+          set -euxo pipefail
+          lane=${{ matrix.lane }}
+          n=6030; mode=natural; diff=B
+          if test "$lane" = A; then diff=A; fi
+          if test "$lane" = reachable; then n=3665; fi
+          if test "$lane" = diag; then n=14; mode=fixture; diff=A; export CABIN_FIXTURE_FILE="$PWD/evidence/fixture.bin"; fi
+          export CABIN_RECORD_LIMIT=$n CABIN_STOP_FRAME=$n CABIN_SECONDS=150 CABIN_FRAME_COUNT=$n CABIN_HOST_SPEED=8 CABIN_AGENT=development/rc1_replay/wait.py CABIN_TIMER_FIRST_ONLY=1 CABIN_INPUT_REPLAY="$PWD/evidence/tape.bin" RC1_REGISTERS=1
+          sed -e '/^python3 fullgame\/stella_summary.py/d' -e '/^python3 development\/render-repair\/encode_native.py/d' -e "s/-ld B/-ld $diff/" development/r5/final_capture.sh > evidence/capture.sh
+          for arm in original candidate; do
+            d="$PWD/evidence/$arm"; mkdir -p "$d/home"
+            if test "$arm" = original; then cp evidence/G6.bin fullgame/build/TheCabin_NTSC_F6.bin; else cp evidence/G6-RR1.bin fullgame/build/TheCabin_NTSC_F6.bin; fi
+            export HOME="$d/home" CABIN_OUT="$d" CABIN_P1_MASK="$d/p1-mask.gz" RR_LOADED_ROM="$d/loaded.bin" RR_INPUT_RECEIPT="$d/receipt.bin"
+            timeout 240 xvfb-run -a bash evidence/capture.sh
+            cmp "$d/loaded.bin" fullgame/build/TheCabin_NTSC_F6.bin
+            cmp "$d/receipt.bin" evidence/tape.bin
+          done
+          python3 development/rr1test/compare.py evidence "$n" "$mode"
+          if test "$lane" = B; then python3 -c 'import json;assert json.load(open("evidence/result.json"))["original"]["max_os"]==1912'; fi
+          if test "$lane" = reachable; then python3 -c 'import json;assert json.load(open("evidence/result.json"))["original"]["max_os"]==2023'; fi
+      - name: Preserve complete captured evidence including red diagnostic
+        if: always()
+        run: |
+          mkdir -p evidence
+          find evidence -name tia.log -exec gzip -f {} \;
+          find evidence -type d -name home -prune -exec rm -rf {} +
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr1-native-${{ matrix.lane }}
+          path: evidence/
