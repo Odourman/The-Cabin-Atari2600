@@ -1,4 +1,4 @@
-name: RR1 monitored differential: classify actual ghost reads
+name: RR1 monitored differential - classify actual ghost reads
 on:
   push:
     branches: [test/g6-rr1-differential-20261205]
