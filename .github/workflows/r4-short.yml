@@ -1,0 +1,125 @@
+name: R4-SAFE short native probe and diagnostic anchors
+on:
+  push:
+    branches: [experiment/rr1-safe-r4-20261205]
+    paths: ['development/r4short/**','.github/workflows/r4-short.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [short]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameplay-revision-G6-timing
+          run-id: 47447626946
+          github-token: ${{ github.token }}
+          path: frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: rr1-delivery
+          run-id: 47526094695
+          github-token: ${{ github.token }}
+          path: rr1
+      - uses: actions/download-artifact@v4
+        with:
+          name: rr1-safe-short-closure
+          run-id: 47540836131
+          github-token: ${{ github.token }}
+          path: safe
+      - name: Seal original input and exact candidate identity
+        run: |
+          set -euxo pipefail
+          (cd frozen && sha256sum -c SHA256SUMS.txt)
+          if test -d reference; then (cd reference && sha256sum -c SHA256SUMS.txt); fi
+          if test -d diagnostic; then (cd diagnostic && sha256sum -c SHA256SUMS.txt); fi
+          echo 'fe7de3ee5f084e41db3a314b2c8e545c6ef17fd0b7bdad06e85378f09e309386  frozen/source.tar.gz' | sha256sum -c
+          rm -rf fullgame
+          tar xzf frozen/source.tar.gz
+          mkdir -p fullgame/build
+          cp frozen/candidate/fullgame/build/*.sym fullgame/build/
+          (cd rr1 && sha256sum -c SHA256SUMS.txt)
+          (cd safe && sha256sum -c SHA256SUMS.txt)
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          e=Path("evidence");e.mkdir(exist_ok=True)
+          a=Path("safe/TheCabin_G6_RR1_SAFE_NTSC_F6.bin").read_bytes()
+          assert hashlib.sha256(a).hexdigest()=="e68b9858d9837077f84c4cbcda27980917c4b71530e2b7ee20e7249a46d734f8"
+          b=bytearray(a);p=bytes.fromhex(Path("development/r4safe/r4-body.hex").read_text());b[0x1027:0x10d8]=p+bytes([0xea])*(0x10d8-0x1027-len(p))
+          assert hashlib.sha256(b).hexdigest()=="3b1e73ce2704b161fb31c471b32afac94b8368fcdf5452a852dbcb320b31a033"
+          (e/"SAFE.bin").write_bytes(a);(e/"R4.bin").write_bytes(b)
+          (e/"surrogate.bin").write_bytes(bytes.fromhex("2080272b2a82847d01010000302a05050f00000009df0f0200020000000d000100002a0070f800000000000000000000000000000000000080000000000000000100633b3b0505323a242800000101f9f9ffff000000010000ffff0000010000000000000000000000000000000080000000000040"))
+          (e/"late.bin").write_bytes(bytes.fromhex("00b0111805b21201090702002d210301cff9ef0000f5cf030b038275f50e07011a69e5c7e3c3c60f110507ff00000300000000ff1f072d2280070f071f3e000001000c3b3b0301173a282900000101e9e9d85e000000010104d0000801000000fef6ff1e0200003f29070f013a298c000002000000"))
+          assert all((e/f).stat().st_size==117 for f in ("surrogate.bin","late.bin"))
+          PY
+      - name: Separately build Stella instrumentation with actual cartridge guard
+        run: |
+          set -euxo pipefail
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick libsdl2-ttf-2.0-0 libgl1
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          for p in game/ci/stella_patch.py development/render-repair/patch_native.py development/r5/patch_final_audio.py development/r5/patch_monster_replay.py development/r5/patch_size_fixtures.py development/collision_native/patch_latches.py analysis/health-cl1/patch_timer.py development/cl1_v3_native/first_poll.py development/rc1/observer.py development/gr1_final/patch_visible.py development/r4safe/patch_observer.py development/r4short/patch_probe.py; do python3 "$p" "$RUNNER_TEMP/stella"; done
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: All 150 index values at old and new exact instruction sites
+        run: |
+          set -euxo pipefail
+          for arm in original candidate; do
+            d="$PWD/evidence/probe-$arm"; mkdir -p "$d/home"
+            unset R4_CANDIDATE
+            if test "$arm" = original; then rom="$PWD/evidence/SAFE.bin"; else export R4_CANDIDATE=1; rom="$PWD/evidence/R4.bin"; fi
+            export RR_SEED=12345 R4_PROBE=1 RR_START_DIR="$d" RR_LOADED_ROM="$d/loaded.bin" HOME="$d/home" SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy
+            timeout 45 xvfb-run -a "$STELLA" -fullscreen 0 -vsync 0 -video software -autopause 0 -bs F6 -format NTSC -audio.enabled 0 "$rom" > "$d/probe.log" 2>&1
+            cmp "$rom" "$d/loaded.bin"
+            grep -q '^RR_PROBE_DONE,300$' "$d/probe.log"
+          done
+      - name: Synthetic repaired and late anchor replay (explicit fixture)
+        run: |
+          set -euxo pipefail
+          unset R4_PROBE
+          export RR_SEED=12345 CABIN_RECORD_LIMIT=14 CABIN_STOP_FRAME=14 CABIN_SECONDS=20 CABIN_FRAME_COUNT=14 CABIN_HOST_SPEED=1 CABIN_AGENT=development/rc1_replay/wait.py CABIN_TIMER_FIRST_ONLY=1 RC1_REGISTERS=1 R4_FIXTURE_INPUT=1
+          sed -e '/^python3 fullgame\/stella_summary.py/d' -e '/^python3 development\/render-repair\/encode_native.py/d' development/r5/final_capture.sh > evidence/capture.sh
+          for lane in surrogate late; do
+            export CABIN_FIXTURE_FILE="$PWD/evidence/$lane.bin"
+            if test "$lane" = surrogate; then export R4_JOY=223 R4_SWITCH=255; else export R4_JOY=239 R4_SWITCH=191; fi
+            mkdir -p "evidence/$lane"
+            for arm in original candidate; do
+              d="$PWD/evidence/$lane/$arm"; mkdir -p "$d/home"
+              unset CABIN_INPUT_RECORD CABIN_INPUT_REPLAY R4_CANDIDATE
+              if test "$arm" = original; then
+                cp evidence/SAFE.bin fullgame/build/TheCabin_NTSC_F6.bin
+                export CABIN_INPUT_RECORD="$PWD/evidence/$lane/tape.bin"
+              else
+                cp evidence/R4.bin fullgame/build/TheCabin_NTSC_F6.bin
+                export CABIN_INPUT_REPLAY="$PWD/evidence/$lane/tape.bin" R4_CANDIDATE=1
+              fi
+              export HOME="$d/home" CABIN_OUT="$d" CABIN_P1_MASK="$d/p1-mask.gz" RR_START_DIR="$d" RR_LOADED_ROM="$d/loaded.bin" RR_INPUT_RECEIPT="$d/receipt.bin"
+              timeout 45 xvfb-run -a bash evidence/capture.sh
+              cmp "$d/loaded.bin" fullgame/build/TheCabin_NTSC_F6.bin
+              grep -q '^CABIN_FIXTURE,11$' "$d/tia.log"
+              if test "$arm" = candidate; then cmp "$d/receipt.bin" "evidence/$lane/tape.bin"; else cp "evidence/$lane/tape.bin" "$d/receipt.bin"; fi
+            done
+          done
+      - name: Preserve complete captured evidence including red diagnostic
+        if: always()
+        run: |
+          mkdir -p evidence
+          find evidence -name tia.log -exec gzip -f {} \;
+          find evidence -type d -name home -prune -exec rm -rf {} +
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r4-safe-short
+          path: evidence/
