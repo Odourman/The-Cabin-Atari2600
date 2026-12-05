@@ -1,0 +1,89 @@
+name: G6 HEALTH native reproduction
+on:
+  push:
+    branches: [analysis/health-g6-timing-20261205]
+    paths: [.github/workflows/health-g6-timing.yml]
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a817dccba82b9a8bbcab851458b8176a3ee518b
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 15899424414
+          run-id: 47447626946
+          github-token: ${{ github.token }}
+          path: frozen
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 15929585137
+          run-id: 47511649631
+          github-token: ${{ github.token }}
+          path: prior
+      - name: Pinned Stella and frozen build
+        run: |
+          set -euxo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg
+          mkdir -p health
+          src=$(find frozen -path '*/candidate/fullgame/build.sh' -print -quit)
+          test -f "$src"
+          cp -a "$(dirname "$src")/." fullgame/
+          bash fullgame/build.sh >health/build1.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin health/first.bin
+          bash fullgame/build.sh >health/build2.log
+          cmp health/first.bin fullgame/build/TheCabin_NTSC_F6.bin
+          echo 'e2d4a7de308a8dd18d84c30acbe95e93820352a66c2ff5dcfd9351ec1a68a796  health/first.bin' | sha256sum -c
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          patch=$(find prior -name test-harness.patch -print -quit)
+          git -C "$RUNNER_TEMP/stella" apply "$PWD/$patch"
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j8) >health/stella-build.log 2>&1
+          cp "$RUNNER_TEMP/stella/stella" health/stella-observer
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+      - name: Independent native execution
+        run: |
+          set -euxo pipefail
+          cp "$(find prior -name legal-witness.bin -print -quit)" health/legal-witness.bin
+          sed '/^python3 fullgame\/stella_summary.py/d' development/r5/final_capture.sh > health/short-capture.sh
+          python3 - <<'PY'
+          from pathlib import Path
+          b=Path("health/legal-witness.bin").read_bytes()
+          assert len(b)==117
+          for name,c,s,door in [('original',0,0,1),('release',9,1,1),('press',9,1,1),('zero-live-door-timers',9,1,0)]:
+              a=bytearray(b);a[20]=c;a[93]=s;a[75:77]=bytes([door,door])
+              Path(f'health/{name}.bin').write_bytes(a)
+          PY
+          export DIFFICULTY=A PACH_WITNESS_INPUT=1 CABIN_RECORD_LIMIT=14 CABIN_STOP_FRAME=14 CABIN_SECONDS=60 CABIN_FRAME_COUNT=2 CABIN_HOST_SPEED=1 CABIN_AGENT=development/r5/size_fixture_agent.py CABIN_TIMER_FIRST_ONLY=1
+          for case in original release press zero-live-door-timers; do
+            unset PACH_WITNESS_PRESS
+            if test "$case" = press; then export PACH_WITNESS_PRESS=1; fi
+            export CABIN_FIXTURE_FILE="$PWD/health/$case.bin"
+            export CABIN_OUT="$PWD/health/$case" CABIN_P1_MASK="$PWD/health/$case/p1-mask.gz" CABIN_INPUT_RECORD="$PWD/health/$case/controller-input.bin"
+            mkdir -p "$CABIN_OUT"
+            cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json "$CABIN_OUT"
+            xvfb-run -a bash health/short-capture.sh
+          done
+          python3 - <<'PY'
+          import gzip, json
+          from pathlib import Path
+          results={}
+          for case,expected in [('original',2145),('release',2153),('press',1340),('zero-live-door-timers',2153)]:
+              logfile=Path(f'health/{case}/tia.log.gz')
+              lines=(gzip.open(logfile,'rt').read() if logfile.exists() else logfile.with_suffix('').read_text()).splitlines()
+              pending=[];selected={}
+              for l in lines:
+                  if l.startswith('HEALTH_TIMINT,'):pending.append([int(x) for x in l.split(',')[1:]])
+                  if l.startswith('CABIN_FRAME,'):
+                      _,n,sc,_=l.split(',');selected[int(n)]={'scanlines':int(sc),'polls':pending};pending=[]
+              assert selected[11]['scanlines']==262 and selected[11]['polls'][-1][1]==expected and selected[11]['polls'][-1][-1]==0,(case,selected.get(11))
+              results[case]={n:selected[n] for n in (11,12)}
+          Path('health/native-p0.json').write_text(json.dumps(results,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: health-g6-native-evidence
+          path: health
