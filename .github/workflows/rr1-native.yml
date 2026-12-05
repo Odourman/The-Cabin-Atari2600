@@ -1,4 +1,4 @@
-name: RR1 bounded native exact differential
+name: RR1 monitored differential: classify actual ghost reads
 on:
   push:
     branches: [test/g6-rr1-differential-20261205]
@@ -91,5 +91,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rr1-native-${{ matrix.lane }}
+          name: rr1-monitor-${{ matrix.lane }}
           path: evidence/
