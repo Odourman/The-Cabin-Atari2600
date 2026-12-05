@@ -1,0 +1,46 @@
+name: G6 final bounded causal PC controls (no native runs)
+on:
+  push:
+    branches: [test/g6-pachinko-ii-20261205]
+    paths: ['.github/workflows/pachinko-g6-final-control.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameplay-revision-G6-timing
+          run-id: 47447626946
+          github-token: ${{ github.token }}
+          path: frozen
+      - name: Frozen ROM and exact py65 controls (8 phase frames)
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          (cd frozen && sha256sum -c SHA256SUMS.txt)
+          echo 'fe7de3ee5f084e41db3a314b2c8e545c6ef17fd0b7bdad06e85378f09e309386  frozen/source.tar.gz' | sha256sum -c -
+          echo 'e2d4a7de308a8dd18d84c30acbe95e93820352a66c2ff5dcfd9351ec1a68a796  frozen/TheCabin_G6_NTSC_F6.bin' | sha256sum -c -
+          rm -rf fullgame
+          cp -a frozen/candidate/fullgame fullgame
+          cmp fullgame/build/TheCabin_NTSC_F6.bin frozen/TheCabin_G6_NTSC_F6.bin
+          python3 -m pip install py65==1.2.0
+          python3 -m pip freeze | grep -i py65 > evidence/versions.txt
+          cp frozen/focused.json evidence/archived-reference.json
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/first.bin
+          cp verification/pachinko_g6/final_control.py development/r5/z7_phase.py evidence/
+          python3 -u verification/pachinko_g6/final_control.py | tee evidence/control.log
+      - name: Seal controls
+        if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g6-final-causal-controls
+          path: evidence/
