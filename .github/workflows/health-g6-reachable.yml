@@ -1,0 +1,72 @@
+name: HEALTH G6 one-input reachable witness
+on:
+  push:
+    branches: [analysis/health-g6-wcet-20261205]
+    paths: ['.github/workflows/health-g6-reachable.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameplay-revision-G6-timing
+          run-id: 47447626946
+          github-token: ${{ github.token }}
+          path: frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: gr1-G6-native-B
+          run-id: 47447626931
+          github-token: ${{ github.token }}
+          path: reference
+      - name: Validate exact artifacts and prepare tape
+        run: |
+          set -euxo pipefail
+          (cd frozen && sha256sum -c SHA256SUMS.txt)
+          (cd reference && sha256sum -c SHA256SUMS.txt)
+          echo 'fe7de3ee5f084e41db3a314b2c8e545c6ef17fd0b7bdad06e85378f09e309386  frozen/source.tar.gz' | sha256sum -c
+          mkdir -p evidence
+          rm -rf fullgame
+          tar xzf frozen/source.tar.gz
+          mkdir -p fullgame/build
+          cp frozen/TheCabin_G6_NTSC_F6.bin fullgame/build/TheCabin_NTSC_F6.bin
+          cp reference/natural/*.sym fullgame/build/
+          echo 'e2d4a7de308a8dd18d84c30acbe95e93820352a66c2ff5dcfd9351ec1a68a796  fullgame/build/TheCabin_NTSC_F6.bin' | sha256sum -c
+          python3 analysis/health_g6/reachable_native.py prepare
+      - name: Build separately qualified project Stella instrumentation
+        run: |
+          set -euxo pipefail
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick libsdl2-ttf-2.0-0 libgl1
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          for p in game/ci/stella_patch.py development/render-repair/patch_native.py development/r5/patch_final_audio.py development/r5/patch_monster_replay.py development/r5/patch_size_fixtures.py development/collision_native/patch_latches.py analysis/health-cl1/patch_timer.py development/cl1_v3_native/first_poll.py development/rc1/observer.py development/gr1_final/patch_visible.py; do python3 "$p" "$RUNNER_TEMP/stella"; done
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: Replay one exact natural prefix and change one joystick sample
+        run: |
+          set -euxo pipefail
+          export CABIN_RECORD_LIMIT=3665 CABIN_STOP_FRAME=3665 CABIN_SECONDS=150 CABIN_FRAME_COUNT=3655 CABIN_HOST_SPEED=8 CABIN_AGENT=development/rc1_replay/wait.py
+          export CABIN_OUT="$PWD/evidence/natural" CABIN_P1_MASK="$PWD/evidence/natural/p1-mask.gz" CABIN_INPUT_REPLAY="$PWD/evidence/alternate.bin" CABIN_TIMER_FIRST_ONLY=1
+          sed -e '/^python3 fullgame\/stella_summary.py/d' -e '/^python3 development\/render-repair\/encode_native.py/d' development/r5/final_capture.sh > evidence/capture.sh
+          timeout 240 xvfb-run -a bash evidence/capture.sh
+          gzip -t "$CABIN_OUT/native-frames.gz" "$CABIN_OUT/p1-mask.gz"
+          python3 analysis/health_g6/reachable_native.py verify
+      - name: Preserve evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          find evidence -name tia.log -exec gzip -f {} \;
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: health-g6-reachable
+          path: evidence/
