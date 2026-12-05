@@ -1,0 +1,47 @@
+name: RR1 exact delivery package
+on:
+  push:
+    branches: [experiment/g6-rr1-20261205]
+    paths: ['.github/workflows/rr1-package.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameplay-revision-G6-timing
+          run-id: 47447626946
+          github-token: ${{ github.token }}
+          path: frozen
+      - name: Reproduce exact locally built source package and ROM identity
+        run: |
+          set -euxo pipefail
+          (cd frozen && sha256sum -c SHA256SUMS.txt)
+          python3 development/rr1/prepare.py frozen/source.tar.gz candidate
+          python3 candidate/fullgame/generate.py
+          mkdir -p evidence
+          tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner --exclude=fullgame/build -C candidate -cf - fullgame | gzip -n > evidence/TheCabin_G6_RR1_source.tar.gz
+          echo '9cc469221226a0c662cd1b56accc0e5605cabfb9257e91f62c3af527cc9de3b6  evidence/TheCabin_G6_RR1_source.tar.gz' | sha256sum -c
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          a=Path('frozen/TheCabin_G6_NTSC_F6.bin').read_bytes()
+          assert len(a)==16384 and hashlib.sha256(a).hexdigest()=='e2d4a7de308a8dd18d84c30acbe95e93820352a66c2ff5dcfd9351ec1a68a796'
+          b=bytearray(a);b[0x143c:0x153c]=bytes(256);b[0x2023:0x2ba3]=bytes(2944)
+          assert hashlib.sha256(b).hexdigest()=='55c27a232e360de1e398155a4df8f60d42d7a614ce4be3f6c3dc16935ab3bb3b'
+          assert sum(x!=y for x,y in zip(a,b))==2944
+          Path('evidence/TheCabin_G6_RR1_NTSC_F6.bin').write_bytes(b)
+          Path('evidence/changed-bytes.csv').write_text('bank,address,old,new\n'+'\n'.join(f'{i//4096},F{i%4096:03X},{x:02X},{y:02X}' for i,(x,y) in enumerate(zip(a,b)) if x!=y)+'\n')
+          Path('evidence/README.md').write_text('Exact transfer package; ROM hash matches the two locally source-built native DASM RR1 binaries. No active byte edits. Not an additional native build. No promotion or merge.\n')
+          PY
+          (cd evidence && sha256sum * > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr1-delivery
+          path: evidence/
