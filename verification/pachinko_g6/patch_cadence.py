@@ -36,6 +36,12 @@ s=s.replace(a,a+r'''
       live = n < start ? 1 : (period == 0 ? 0 : ((n-start)%period == 0 ? 0 : 1));
     }
   }
+  if (const char* gate = std::getenv("PACH_GATE_J"))
+  {
+    if (tag == 83) live = 191;
+    if (tag == 74) live = std::strtoul(gate,nullptr,10);
+    if (tag == 70) live = std::getenv("PACH_GATE_PRESS") ? 0 : 1;
+  }
   if (std::getenv("PACH_WITNESS_INPUT"))
   {
     if (tag == 83) live = 255;
