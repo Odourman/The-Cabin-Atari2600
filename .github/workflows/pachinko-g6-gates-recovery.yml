@@ -1,0 +1,118 @@
+name: G6 Pachinko II bounded native reachable gate recovery
+on:
+  push:
+    branches: [test/g6-pachinko-ii-20261205]
+    paths: ['.github/workflows/pachinko-g6-gates-recovery.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        difficulty: [B]
+    env:
+      DIFFICULTY: ${{ matrix.difficulty }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameplay-revision-G6-timing
+          run-id: 47447626946
+          github-token: ${{ github.token }}
+          path: frozen
+      - name: Exact source and toolchain preflight
+        run: |
+          set -euxo pipefail
+          (cd frozen && sha256sum -c SHA256SUMS.txt)
+          echo 'fe7de3ee5f084e41db3a314b2c8e545c6ef17fd0b7bdad06e85378f09e309386  frozen/source.tar.gz' | sha256sum -c -
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          python3 -m pip install numpy pillow py65==1.2.0
+          mkdir -p evidence
+          rm -rf fullgame
+          tar xzf frozen/source.tar.gz
+          sh fullgame/build.sh | tee evidence/build1.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/first.bin
+          rm -rf fullgame/build
+          sh fullgame/build.sh | tee evidence/build2.log
+          cmp evidence/first.bin fullgame/build/TheCabin_NTSC_F6.bin
+          cmp evidence/first.bin frozen/TheCabin_G6_NTSC_F6.bin
+          echo 'e2d4a7de308a8dd18d84c30acbe95e93820352a66c2ff5dcfd9351ec1a68a796  evidence/first.bin' | sha256sum -c -
+          cp fullgame/build/*.sym fullgame/build/*.lst evidence/
+      - name: Gopher regression
+        run: |
+          set -euxo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" regress add -frames 600 fullgame/build/TheCabin_NTSC_F6.bin
+          "$RUNNER_TEMP/gopher2600" regress run | tee evidence/gopher.log
+      - name: Native Stella with exact updated TIA write clocks and first RIOT poll
+        id: stella
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_monster_replay.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_size_fixtures.py "$RUNNER_TEMP/stella"
+          python3 development/collision_native/patch_latches.py "$RUNNER_TEMP/stella"
+          python3 analysis/health-cl1/patch_timer.py "$RUNNER_TEMP/stella"
+          python3 development/cl1_v3_native/first_poll.py "$RUNNER_TEMP/stella"
+          python3 development/rc1/observer.py "$RUNNER_TEMP/stella"
+          python3 development/gr1_final/patch_visible.py "$RUNNER_TEMP/stella"
+          python3 verification/pachinko_g6/patch_cadence.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+
+      - name: Exact snapshot gate counterfactuals
+        run: |
+          set -euxo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          # Original G6 native B, frame394 pre-door approach; frame3163 before overlap cut.
+          d={'door':'20900304229a595a060a01005d2b00018900000000e089000000076cf50706010102e0c0e0e0e0171905060000000000000000001f075c2b80070f073f00000001000002110000004f00290701000100a600ba00000001000092c20001000000e2f8ff1e0200005c2b080b0100008c00000200000000000000005a6097f17af0',
+          'overlap':'60b030186ab23b0102030300442902025a9bef0001a05a000a0071a6f40f00011759e4c6e2c2c6c4e4c7e1ff0101ff80000000ff1f070f0e80070f07ff3e0000010000301a0000334d282901010101a6ada038000500010100ade900000000009af6181e0200000000f80801f8808c000002000000000000000056f197f37af0'}
+          for k,v in d.items():
+           q=bytes.fromhex(v);assert len(q)==128;Path('evidence/'+k+'.bin').write_bytes(q[:117])
+          PY
+          export CABIN_RECORD_LIMIT=150 CABIN_STOP_FRAME=150 CABIN_SECONDS=60 CABIN_FRAME_COUNT=120 CABIN_HOST_SPEED=1 CABIN_AGENT=development/r5/size_fixture_agent.py CABIN_TIMER_FIRST_ONLY=1
+          sed '/^python3 fullgame\/stella_summary.py/d' development/r5/final_capture.sh > evidence/short-capture.sh
+          for name in door-close overlap-control overlap-fire; do
+            unset PACH_GATE_PRESS
+            case "$name" in
+             door-control) export PACH_GATE_J=255;;
+             door-close) export PACH_GATE_J=127;;
+             overlap-control) export PACH_GATE_J=127;;
+             overlap-fire) export PACH_GATE_J=127 PACH_GATE_PRESS=1;;
+            esac
+            export CABIN_FIXTURE_FILE="$PWD/evidence/${name%-*}.bin"
+            export CABIN_OUT="$PWD/evidence/$name" CABIN_P1_MASK="$PWD/evidence/$name/p1-mask.gz" CABIN_INPUT_RECORD="$PWD/evidence/$name/controller-input.bin"
+            mkdir -p "$CABIN_OUT"
+            cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json "$CABIN_OUT"
+            xvfb-run -a bash evidence/short-capture.sh
+            gzip -t "$CABIN_OUT/native-frames.gz" "$CABIN_OUT/p1-mask.gz"
+            grep -q CABIN_INPUT_COMPLETE "$CABIN_OUT/tia.log"
+            ffprobe -v error -count_frames -show_streams -show_format -of json "$CABIN_OUT/gameplay-native.mp4" > "$CABIN_OUT/ffprobe.json"
+            # Immutable one-shot fixture recording; separate fixture oracle in postprocessing.
+          done
+          test ! -f evidence/audit-failures.txt
+      - name: Preserve original evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          find evidence -name tia.log -exec gzip -f {} \;
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g6-closure-gates-recovery
+          path: evidence/
+
