@@ -1,0 +1,118 @@
+name: G6 Pachinko II bounded directed target and native timing witness
+on:
+  push:
+    branches: [test/g6-pachinko-ii-20261205]
+    paths: ['.github/workflows/pachinko-g6-directed.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        difficulty: [A,B]
+    env:
+      DIFFICULTY: ${{ matrix.difficulty }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameplay-revision-G6-timing
+          run-id: 47447626946
+          github-token: ${{ github.token }}
+          path: frozen
+      - name: Exact source and toolchain preflight
+        run: |
+          set -euxo pipefail
+          (cd frozen && sha256sum -c SHA256SUMS.txt)
+          echo 'fe7de3ee5f084e41db3a314b2c8e545c6ef17fd0b7bdad06e85378f09e309386  frozen/source.tar.gz' | sha256sum -c -
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq dasm g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick ffmpeg curl libsdl2-ttf-2.0-0 libgl1
+          python3 -m pip install numpy pillow py65==1.2.0
+          mkdir -p evidence
+          rm -rf fullgame
+          tar xzf frozen/source.tar.gz
+          sh fullgame/build.sh | tee evidence/build1.log
+          cp fullgame/build/TheCabin_NTSC_F6.bin evidence/first.bin
+          rm -rf fullgame/build
+          sh fullgame/build.sh | tee evidence/build2.log
+          cmp evidence/first.bin fullgame/build/TheCabin_NTSC_F6.bin
+          cmp evidence/first.bin frozen/TheCabin_G6_NTSC_F6.bin
+          echo 'e2d4a7de308a8dd18d84c30acbe95e93820352a66c2ff5dcfd9351ec1a68a796  evidence/first.bin' | sha256sum -c -
+          cp fullgame/build/*.sym fullgame/build/*.lst evidence/
+      - name: Gopher regression
+        run: |
+          set -euxo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/gopher2600" https://github.com/JetSetIlly/Gopher2600/releases/download/v0.55.0/gopher2600_linux_amd64
+          chmod +x "$RUNNER_TEMP/gopher2600"
+          "$RUNNER_TEMP/gopher2600" regress add -frames 600 fullgame/build/TheCabin_NTSC_F6.bin
+          "$RUNNER_TEMP/gopher2600" regress run | tee evidence/gopher.log
+      - name: Native Stella with exact updated TIA write clocks and first RIOT poll
+        id: stella
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          python3 game/ci/stella_patch.py "$RUNNER_TEMP/stella"
+          python3 development/render-repair/patch_native.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_final_audio.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_monster_replay.py "$RUNNER_TEMP/stella"
+          python3 development/r5/patch_size_fixtures.py "$RUNNER_TEMP/stella"
+          python3 development/collision_native/patch_latches.py "$RUNNER_TEMP/stella"
+          python3 analysis/health-cl1/patch_timer.py "$RUNNER_TEMP/stella"
+          python3 development/cl1_v3_native/first_poll.py "$RUNNER_TEMP/stella"
+          python3 development/rc1/observer.py "$RUNNER_TEMP/stella"
+          python3 development/gr1_final/patch_visible.py "$RUNNER_TEMP/stella"
+          python3 verification/pachinko_g6/patch_cadence.py "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+
+      - name: Directed native paired target and single injected timing witness
+        run: |
+          set -euxo pipefail
+          if test "$DIFFICULTY" = A; then export PACH_EXPERT=1; fi
+          python3 verification/pachinko_g6/directed.py
+          for period in 0 14 7 2; do
+            export PACH_CADENCE="$period"
+            export CABIN_FIXTURE_FILE="$PWD/evidence/target-$DIFFICULTY.bin"
+            export CABIN_RECORD_LIMIT=510 CABIN_STOP_FRAME=510 CABIN_SECONDS=60 CABIN_FRAME_COUNT=480 CABIN_HOST_SPEED=1 CABIN_AGENT=development/r5/size_fixture_agent.py CABIN_TIMER_FIRST_ONLY=1
+            export CABIN_OUT="$PWD/evidence/target-$period" CABIN_P1_MASK="$PWD/evidence/target-$period/p1-mask.gz" CABIN_INPUT_RECORD="$PWD/evidence/target-$period/controller-input.bin"
+            mkdir -p "$CABIN_OUT"
+            cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json "$CABIN_OUT"
+            xvfb-run -a bash development/r5/final_capture.sh
+            gzip -t "$CABIN_OUT/native-frames.gz" "$CABIN_OUT/p1-mask.gz"
+            grep -q CABIN_INPUT_COMPLETE "$CABIN_OUT/tia.log"
+            ffprobe -v error -count_frames -show_streams -show_format -of json "$CABIN_OUT/gameplay-native.mp4" > "$CABIN_OUT/ffprobe.json"
+            # Injected starting snapshot, no subsequent game RAM injection; native audit checks raster/P1.
+            python3 development/gr1_final/native.py "$CABIN_OUT" 480 natural || echo "$period absolute native audit FAIL; preserve all data" >> evidence/audit-failures.txt
+          done
+          if test "$DIFFICULTY" = A; then
+            unset PACH_CADENCE
+            export PACH_WITNESS_INPUT=1 CABIN_FIXTURE_FILE="$PWD/evidence/timing-witness.bin"
+            export CABIN_RECORD_LIMIT=150 CABIN_STOP_FRAME=150 CABIN_FRAME_COUNT=120
+            export CABIN_OUT="$PWD/evidence/timing-witness" CABIN_P1_MASK="$PWD/evidence/timing-witness/p1-mask.gz" CABIN_INPUT_RECORD="$PWD/evidence/timing-witness/controller-input.bin"
+            mkdir -p "$CABIN_OUT"
+            cp fullgame/build/TheCabin_NTSC_F6.bin fullgame/build/*.sym fullgame/catalog.json fullgame/monster_size.json "$CABIN_OUT"
+            xvfb-run -a bash development/r5/final_capture.sh
+            grep -q CABIN_INPUT_COMPLETE "$CABIN_OUT/tia.log"
+            ffprobe -v error -count_frames -show_streams -show_format -of json "$CABIN_OUT/gameplay-native.mp4" > "$CABIN_OUT/ffprobe.json"
+            python3 development/gr1_final/native.py "$CABIN_OUT" 120 natural || echo "timing witness absolute native audit FAIL" >> evidence/audit-failures.txt
+          fi
+          test ! -f evidence/audit-failures.txt
+      - name: Preserve original evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          find evidence -name tia.log -exec gzip -f {} \;
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g6-closure-directed-${{ matrix.difficulty }}
+          path: evidence/
+
