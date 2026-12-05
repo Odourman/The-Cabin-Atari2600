@@ -1,0 +1,63 @@
+name: RR1 all-index native LDA and next CMP probe
+on:
+  push:
+    branches: [test/g6-rr1-differential-20261205]
+    paths: ['development/rr1bus/**','.github/workflows/rr1-bus.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameplay-revision-G6-timing
+          run-id: 47447626946
+          github-token: ${{ github.token }}
+          path: frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: rr1-delivery
+          run-id: 47526094695
+          github-token: ${{ github.token }}
+          path: rr1
+      - name: Native test observer build
+        run: |
+          set -euxo pipefail
+          (cd frozen && sha256sum -c SHA256SUMS.txt)
+          (cd rr1 && sha256sum -c SHA256SUMS.txt)
+          mkdir -p evidence
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth libsdl2-ttf-2.0-0 libgl1
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          cp "$RUNNER_TEMP/stella/src/emucore/"{System.cxx,M6502.ins,CartEnhanced.cxx,CartF6.cxx} evidence/
+          for p in game/ci/stella_patch.py development/render-repair/patch_native.py development/r5/patch_final_audio.py development/r5/patch_monster_replay.py development/r5/patch_size_fixtures.py development/collision_native/patch_latches.py analysis/health-cl1/patch_timer.py development/cl1_v3_native/first_poll.py development/rc1/observer.py development/gr1_final/patch_visible.py development/rr1closure/patch_start.py development/rr1bus/patch_probe.py; do python3 "$p" "$RUNNER_TEMP/stella"; done
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+      - name: All 150 indices at each actual PC in both exact ROMs
+        run: |
+          set -euxo pipefail
+          for name in G6 RR1; do
+            d="$PWD/evidence/$name"; mkdir -p "$d/home"
+            if test "$name" = G6; then rom="$PWD/frozen/TheCabin_G6_NTSC_F6.bin"; else rom="$PWD/rr1/TheCabin_G6_RR1_NTSC_F6.bin"; fi
+            export RR_SEED=12345 RR_PROBE=1 RR_START_DIR="$d" RR_LOADED_ROM="$d/loaded.bin" HOME="$d/home" SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy
+            timeout 45 xvfb-run -a "$STELLA" -fullscreen 0 -vsync 0 -video software -autopause 0 -bs F6 -format NTSC -audio.enabled 0 "$rom" > "$d/stdout.log" 2> "$d/probe.log"
+            cmp "$rom" "$d/loaded.bin"
+          done
+          python3 development/rr1bus/check_probe.py evidence
+      - name: Seal evidence
+        if: always()
+        run: |
+          mkdir -p evidence
+          find evidence -type d -name home -prune -exec rm -rf {} +
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr1-index-probe
+          path: evidence/
