@@ -46,7 +46,7 @@ s=s.replace(a,a+r'''
   {
     if (tag == 83) live = 255;
     if (tag == 74) live = 223;
-    if (tag == 70) live = 1;
+    if (tag == 70) live = (std::getenv("PACH_WITNESS_PRESS") && pachFrame == 10) ? 0 : 1;
   }
 ''',1)
 p.write_text(s)
