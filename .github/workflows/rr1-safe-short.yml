@@ -1,0 +1,124 @@
+name: RR1 SAFE short startup and scratch closure
+on:
+  push:
+    branches: [experiment/rr1-safe-20261205]
+    paths: ['development/rr1safe_short/**','.github/workflows/rr1-safe-short.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  startup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameplay-revision-G6-timing
+          run-id: 47447626946
+          github-token: ${{ github.token }}
+          path: frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: rr1-delivery
+          run-id: 47526094695
+          github-token: ${{ github.token }}
+          path: rr1
+      - uses: actions/download-artifact@v4
+        with:
+          name: rr1-historical-prefix
+          run-id: 47530672895
+          github-token: ${{ github.token }}
+          path: prefix
+      - name: Exact frozen identities
+        run: |
+          set -euxo pipefail
+          (cd frozen && sha256sum -c SHA256SUMS.txt)
+          (cd rr1 && sha256sum -c SHA256SUMS.txt)
+          echo 'e2d4a7de308a8dd18d84c30acbe95e93820352a66c2ff5dcfd9351ec1a68a796  frozen/TheCabin_G6_NTSC_F6.bin' | sha256sum -c
+          echo '55c27a232e360de1e398155a4df8f60d42d7a614ce4be3f6c3dc16935ab3bb3b  rr1/TheCabin_G6_RR1_NTSC_F6.bin' | sha256sum -c
+          mkdir -p evidence
+          rm -rf fullgame
+          tar xzf frozen/source.tar.gz
+          mkdir -p fullgame/build
+          cp frozen/candidate/fullgame/build/*.sym fullgame/build/
+          (cd prefix && sha256sum -c SHA256SUMS.txt)
+          python3 development/rr1safe/prepare_source.py rr1/TheCabin_G6_RR1_source.tar.gz source-safe
+          python3 source-safe/fullgame/generate.py
+          chmod g-s source-safe/fullgame
+          tar --sort=name --mtime="@0" --owner=0 --group=0 --numeric-owner --exclude=fullgame/build -C source-safe -cf - fullgame | gzip -n > evidence/TheCabin_G6_RR1_SAFE_source.tar.gz
+          echo "5d2f37329bbd46b5c72e910ddb5abf4d74aa902075eec08571c1548cb2da3ce8  evidence/TheCabin_G6_RR1_SAFE_source.tar.gz" | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          b=bytearray(Path("rr1/TheCabin_G6_RR1_NTSC_F6.bin").read_bytes());assert b[0x1209:0x120c]==bytes.fromhex("204bf1");b[0x120a:0x120c]=bytes.fromhex("2af2")
+          assert hashlib.sha256(b).hexdigest()=="e68b9858d9837077f84c4cbcda27980917c4b71530e2b7ee20e7249a46d734f8"
+          Path("evidence/TheCabin_G6_RR1_SAFE_NTSC_F6.bin").write_bytes(b)
+          Path("evidence/fixture.bin").write_bytes(bytes.fromhex("60b030186ab23b0107010200462904028b53d30000f18b010a0171a6f40b00011651e4c6e2c2c6c4e4c7e1ff0101ff80000000ff1f070f0e80070f07ff3e00000100002c3b0100344c282900010101afb859b0030000010100ade90800000000fff6ff1e0200000000f80801f8800c000002000000"))
+          PY
+      - name: Build separate native observer on exact Stella 6.7.1
+        run: |
+          set -euxo pipefail
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick libsdl2-ttf-2.0-0 libgl1
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          for p in game/ci/stella_patch.py development/render-repair/patch_native.py development/r5/patch_final_audio.py development/r5/patch_monster_replay.py development/r5/patch_size_fixtures.py development/collision_native/patch_latches.py analysis/health-cl1/patch_timer.py development/cl1_v3_native/first_poll.py development/rc1/observer.py development/gr1_final/patch_visible.py development/rr1safe/patch_safe.py development/rr1safe_short/patch_ab.py; do python3 "$p" "$RUNNER_TEMP/stella"; done
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+          echo "STELLA_SRC=$RUNNER_TEMP/stella" >> "$GITHUB_ENV"
+      - name: Short cold starts with matched received input and exact AB fixture
+        run: |
+          set -euxo pipefail
+          export CABIN_RECORD_LIMIT=4 CABIN_STOP_FRAME=4 CABIN_SECONDS=20 CABIN_FRAME_COUNT=4 CABIN_HOST_SPEED=1 CABIN_AGENT=development/rc1_replay/wait.py CABIN_TIMER_FIRST_ONLY=1 RC1_REGISTERS=1
+          sed -e '/^python3 fullgame\/stella_summary.py/d' -e '/^python3 development\/render-repair\/encode_native.py/d' development/r5/final_capture.sh > evidence/capture.sh
+          cp prefix/B/tape.bin evidence/start-tape.bin
+          export CABIN_INPUT_REPLAY="$PWD/evidence/start-tape.bin"
+          for seed in 12345 98765 normal; do
+            for arm in RR1a RR1b SAFEa SAFEb; do
+              d="$PWD/evidence/$seed-$arm"; mkdir -p "$d/home"
+              if [[ "$arm" = RR1* ]]; then cp rr1/TheCabin_G6_RR1_NTSC_F6.bin fullgame/build/TheCabin_NTSC_F6.bin; else cp evidence/TheCabin_G6_RR1_SAFE_NTSC_F6.bin fullgame/build/TheCabin_NTSC_F6.bin; fi
+              unset RR_SEED
+              if test "$seed" != normal; then export RR_SEED=$seed; fi
+              export HOME="$d/home" CABIN_OUT="$d" CABIN_P1_MASK="$d/p1-mask.gz" RR_START_DIR="$d" RR_LOADED_ROM="$d/loaded.bin" RR_INPUT_RECEIPT="$d/receipt.bin"
+              timeout 45 xvfb-run -a bash evidence/capture.sh
+              cmp "$d/loaded.bin" fullgame/build/TheCabin_NTSC_F6.bin
+              cmp "$d/receipt.bin" evidence/start-tape.bin
+              grep -q '^RR_BOUNDARY,4$' "$d/tia.log"
+              gzip -t "$d/native-frames.gz" "$d/p1-mask.gz"
+              gzip "$d/tia.log"
+            done
+          done
+          export RR_SEED=12345 CABIN_RECORD_LIMIT=14 CABIN_STOP_FRAME=14 CABIN_FRAME_COUNT=14 CABIN_FIXTURE_FILE="$PWD/evidence/fixture.bin"
+          for arm in original candidate; do
+            d="$PWD/evidence/fixture-$arm"; mkdir -p "$d/home"
+            unset CABIN_INPUT_RECORD CABIN_INPUT_REPLAY
+            if test "$arm" = original; then
+              cp rr1/TheCabin_G6_RR1_NTSC_F6.bin fullgame/build/TheCabin_NTSC_F6.bin
+              export CABIN_INPUT_RECORD="$PWD/evidence/fixture-tape.bin"
+            else
+              cp evidence/TheCabin_G6_RR1_SAFE_NTSC_F6.bin fullgame/build/TheCabin_NTSC_F6.bin
+              export CABIN_INPUT_REPLAY="$PWD/evidence/fixture-tape.bin"
+            fi
+            export HOME="$d/home" CABIN_OUT="$d" CABIN_P1_MASK="$d/p1-mask.gz" RR_START_DIR="$d" RR_LOADED_ROM="$d/loaded.bin" RR_INPUT_RECEIPT="$d/receipt.bin"
+            timeout 45 xvfb-run -a bash evidence/capture.sh
+            cmp "$d/loaded.bin" fullgame/build/TheCabin_NTSC_F6.bin
+            grep -q '^CABIN_FIXTURE,11$' "$d/tia.log"
+            grep -q '^SAFE_GROW_RETURN,' "$d/tia.log"
+            grep -Eq '^SAFE_SCRATCH_OVERWRITE,[0-9]+,[0-9a-f]+,00ab$' "$d/tia.log"
+            if test "$arm" = candidate; then cmp "$d/receipt.bin" evidence/fixture-tape.bin; else cp evidence/fixture-tape.bin "$d/receipt.bin"; fi
+            gzip "$d/tia.log"
+          done
+      - name: Seal all evidence including failures
+        if: always()
+        run: |
+          mkdir -p evidence
+          find evidence -name tia.log -exec gzip -f {} \;
+          find evidence -type d -name home -prune -exec rm -rf {} +
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rr1-safe-short-closure
+          path: evidence/
