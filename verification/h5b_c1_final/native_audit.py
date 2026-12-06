@@ -9,6 +9,11 @@ expected=dict(zip(arms,('2f580c04dc607fd5d2760a34bf135ef178fd9d54563bf90c2ce6ceb
 for arm in arms:
  assert hashlib.sha256((E/arm/'loaded.bin').read_bytes()).hexdigest()==expected[arm]
  independent[arm]=collections.Counter()
+receipt_errors=[];reset_errors=[]
+for source,repeat in (('h5b','h5b-repeat'),('c1','c1-repeat')):
+ if (E/source/'input.bin').read_bytes()!=(E/repeat/'receipt.bin').read_bytes():receipt_errors.append(source)
+ resets=sorted(x.name for x in (E/source).glob('reset-*.bin'))
+ if not resets or any(not (E/repeat/x).exists() or (E/source/x).read_bytes()!=(E/repeat/x).read_bytes() for x in resets):reset_errors.append(source)
 for frames in zip(*(m.captured(E/a,N) for a in arms),strict=True):
  a,ar,b,br=frames;i=b['id'];assert all(f['id']==i for f in frames)
  for arm,f in zip(arms,frames):
@@ -33,6 +38,8 @@ for frames in zip(*(m.captured(E/a,N) for a in arms),strict=True):
   authorized=bool(hp) and set(delta)<=allowed
   first={'frame':i,'RAM_delta':delta,'authorized_HP_delta':authorized,'differences':c['failures'],'baseline_ram':a['ram'].hex(),'candidate_ram':b['ram'].hex()}
   if not authorized:prefix_errors.append(first)
- if first is None and a['tia']!=b['tia']:prefix_errors.append([i,'strict_TIA_before_HP_delta'])
-out={'lane':lane,'native_frames_per_arm':N,'candidate_actual_frames':2*N,'negative_controls':negative,'same_ROM_errors':same_errors,'predivergence_errors':prefix_errors,'first_divergence':first,'timing_error_samples':timing_errors,'arms':independent,'scope':'Natural controller tape; after first HP difference cross-ROM frame equivalence is not asserted. All same-ROM repeats remain exact. Stock observer qualification is separate.'}
+ if first is None:
+  for field in ('tia','reads','riot','poll','resume','stack'):
+   if a[field]!=b[field]:prefix_errors.append([i,'strict_before_HP_delta',field])
+out={'lane':lane,'native_frames_per_arm':N,'candidate_actual_frames':2*N,'negative_controls':negative,'same_ROM_errors':same_errors,'receipt_errors':receipt_errors,'reset_errors':reset_errors,'predivergence_errors':prefix_errors,'first_divergence':first,'timing_error_samples':timing_errors,'arms':independent,'scope':'Natural controller tape; after first HP difference cross-ROM frame equivalence is not asserted. All same-ROM repeats remain exact. Stock observer qualification is separate.'}
 (E/'native-audit.json').write_text(json.dumps(out,indent=2));print(json.dumps(out,default=dict))
