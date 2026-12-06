@@ -1,0 +1,147 @@
+name: H5B C1 directed timing and bus witnesses
+on:
+  push:
+    branches: [verification/h5b-c1-final-20261206]
+    paths: ['.github/workflows/h5b-c1-directed.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: atari2600-official-binary-toolchain-linux-amd64
+          run-id: 47496574273
+          github-token: ${{ github.token }}
+          path: toolchain
+      - name: Hash-sealed ROMs and official shared binary kit
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          t=$(find toolchain -name atari2600-official-binary-toolchain-linux-amd64.tar.gz | head -1)
+          if test -z "$t"; then
+            z=$(find toolchain -name atari2600-official-binary-toolchain-linux-amd64.zip | head -1)
+            echo "b33c322b4671e0b8343373d859f60b34105e1941a2d64c29c8a41dd44e36794b  $z" | sha256sum -c
+            unzip -q "$z" -d toolchain/extracted
+            t=$(find toolchain -name atari2600-official-binary-toolchain-linux-amd64.tar.gz | head -1)
+          fi
+          echo "ae8b407a53457589d302ed493bcbf1e5bcadb5631d758c9396be9ca2331561c3  $t" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/kitpack"
+          tar xzf "$t" -C "$RUNNER_TEMP/kitpack"
+          kit=$(dirname "$(find "$RUNNER_TEMP/kitpack" -name bootstrap.sh | head -1)")
+          (cd "$kit" && sha256sum -c SHA256SUMS.txt) > evidence/kit-check.log
+          echo "KIT=$kit" >> "$GITHUB_ENV"
+      - name: Native observer dependencies and official smoke
+        run: |
+          set -euxo pipefail
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick libsdl2-ttf-2.0-0 libgl1
+          cp verification/h5b_c1_final/atari2600-x11-bootstrap.sh evidence/x11-bootstrap.sh
+          echo "9f9ea24ba4455e2def84802a656775fabded7c90c19975fad296593804427c37  evidence/x11-bootstrap.sh" | sha256sum -c
+          if ! command -v magick >/dev/null; then
+            mkdir -p "$RUNNER_TEMP/im6-compat"
+            printf '%s\n' '#!/bin/sh' 'if [ "$1" = import ]; then shift; exec /usr/bin/import-im6.q16 "$@"; fi' 'exec /usr/bin/convert-im6.q16 "$@"' > "$RUNNER_TEMP/im6-compat/magick"
+            chmod +x "$RUNNER_TEMP/im6-compat/magick"
+            export PATH="$RUNNER_TEMP/im6-compat:$PATH"
+          fi
+          bash evidence/x11-bootstrap.sh "$KIT" "$RUNNER_TEMP/smoke-c1" > evidence/smoke.log 2>&1
+          grep -Fx SMOKE_PASS evidence/smoke.log
+      - uses: actions/download-artifact@v4
+        with:
+          name: h5b-c1-tool-qualification
+          run-id: 47698753613
+          github-token: ${{ github.token }}
+          path: observer
+      - name: Independent frozen source builds
+        run: |
+          export PATH="$KIT/bin:$PATH" LD_LIBRARY_PATH="$KIT/lib"
+          python3 verification/h5b_c1_final/prepare_native.py
+          (cd observer && sha256sum --ignore-missing -c SHA256SUMS.txt) > evidence/observer-manifest.log
+          (cd observer && grep -E "  ./stella-observer$|  ./test-harness.patch$" SHA256SUMS.txt | sha256sum -c) > evidence/observer-required-files.log
+          printf "%s\\n" "Artifact upload omits hidden smoke home cache/config files. Original full manifest is preserved; all delivered files and required binary/patch verified. No missing file is reported verified." > evidence/observer-transport-limit.txt
+          chmod +x observer/stella-observer
+      - name: Four-arm native campaign
+        run: |
+          set -euxo pipefail
+          n=14
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          for name,f in json.loads(Path("verification/h5b_c1_final/fixtures.json").read_text()).items():
+              d=Path("evidence")/name;d.mkdir(exist_ok=True)
+              raw=bytes.fromhex(f["raw"])[:117];assert len(raw)==117
+              (d/"fixture.bin").write_bytes(raw)
+              (d/"controls.tape").write_bytes(bytes([f["joy"]>>4,0 if f["fire"]&128 else 1])*20)
+              (d/"fixture.json").write_text(json.dumps(f))
+          PY
+          for fixture in evidence/*/fixture.json; do
+          fixture=$(basename "$(dirname "$fixture")")
+          mode=$(python3 -c 'import json,sys; print("expert" if json.load(open(sys.argv[1]))["sw"]&64 else "normal")' "evidence/$fixture/fixture.json")
+          diff=B; if test "$mode" = expert; then diff=A; fi
+          export CABIN_FIXTURE_FILE="$PWD/evidence/$fixture/fixture.bin"
+          lane="$mode"
+          export STELLA="$PWD/observer/stella-observer" LD_LIBRARY_PATH="$KIT/lib"
+          export QUAL_MODE="$lane" QUAL_H5=1 H5_RECORD_GUARD_FAILURE=1
+          export H5_TAPE="$PWD/evidence/$fixture/controls.tape" H5_TAPE_TICK=0
+          export RR_SEED=12345 CABIN_RECORD_LIMIT=$n CABIN_TIMER_FIRST_ONLY=1 RC1_REGISTERS=1 THECABIN_TIA_TRACE=1 SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy
+          for arm in h5b h5b-repeat c1 c1-repeat; do
+            d="$PWD/evidence/$fixture/$arm"; mkdir -p "$d/home"
+            export H5_DONE="$d/complete.marker" HOME="$d/home" XDG_CONFIG_HOME="$d/home/.config" CABIN_NATIVE_FRAMES="$d/native-frames.gz" CABIN_NATIVE_AUDIO="$d/native-audio.s16" CABIN_P1_MASK="$d/p1-mask.gz" RR_LOADED_ROM="$d/loaded.bin" RR_START_DIR="$d"
+            unset CABIN_INPUT_RECORD CABIN_INPUT_REPLAY RR_INPUT_RECEIPT
+            base=h5b; if [[ "$arm" = c1* ]]; then base=c1; fi
+            rom="$PWD/evidence/$base.bin"
+            if [[ "$arm" = *-repeat ]]; then
+              export CABIN_INPUT_REPLAY="$PWD/evidence/$fixture/$base/input.bin" RR_INPUT_RECEIPT="$d/receipt.bin"
+            else
+              export CABIN_INPUT_RECORD="$d/input.bin"
+            fi
+            export QUAL_ROM="$rom" QUAL_DIR="$d" QUAL_DIFF="$diff"
+            timeout 1200 xvfb-run -a bash -c '
+              set -euo pipefail
+              mkfifo "$QUAL_DIR/trace.pipe"
+              gzip -1 < "$QUAL_DIR/trace.pipe" > "$QUAL_DIR/tia.log.gz" & z=$!
+              "$STELLA" -fullscreen 0 -vsync 0 -speed 8 -turbo 0 -video software -autopause 0 -plr.stats 0 -bs F6 -ld "$QUAL_DIFF" -format NTSC -audio.enabled 1 "$QUAL_ROM" > "$QUAL_DIR/stella.stdout" 2> "$QUAL_DIR/trace.pipe" &
+              p=$!; trap "kill $p 2>/dev/null || true; wait $p 2>/dev/null || true; wait $z 2>/dev/null || true; rm -f \"$QUAL_DIR/trace.pipe\"" EXIT
+              while ! test -s "$H5_DONE"; do kill -0 "$p"; sleep .3; done
+              kill "$p" 2>/dev/null || true
+              wait "$p" 2>/dev/null || true
+              wait "$z"
+              rm -f "$QUAL_DIR/trace.pipe"
+              trap - EXIT
+            '
+            cmp "$d/loaded.bin" "$rom"
+            gzip -t "$d/tia.log.gz"
+            rm -rf "$d/home"
+          done
+          python3 verification/h5b_c1_final/native_audit.py "evidence/$fixture" "$n" "$fixture" > "evidence/$fixture/native-audit.stdout"
+          cp evidence/c1.bin "evidence/$fixture/c1.bin"
+          python3 verification/h5b_c1_final/bus_audit.py "evidence/$fixture" > "evidence/$fixture/bus-audit.stdout"
+          done
+      - name: Seal all observations
+        if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h5b-c1-directed-summary
+          path: |
+            evidence/*/native-audit.json
+            evidence/*/bus-audit.json
+            evidence/*/native-audit.stdout
+            evidence/SHA256SUMS.txt
+            evidence/smoke.log
+            evidence/kit-check.log
+            evidence/observer-manifest.log
+            evidence/build-*.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h5b-c1-directed-raw
+          compression-level: 0
+          path: evidence/
