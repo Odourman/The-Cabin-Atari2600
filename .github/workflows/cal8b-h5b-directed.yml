@@ -1,0 +1,130 @@
+name: H5B targeted partial-row, late-minute and door coverage
+on:
+  push:
+    branches: [verification/cal8b-h5b-20261206]
+    paths: ['.github/workflows/cal8b-h5b-directed.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [partial, late, normal-door]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: gameplay-revision-G6-timing
+          run-id: 47447626946
+          github-token: ${{ github.token }}
+          path: frozen
+      - uses: actions/download-artifact@v4
+        with:
+          name: atari2600-official-binary-toolchain-linux-amd64
+          run-id: 47496574273
+          github-token: ${{ github.token }}
+          path: toolchain
+      - name: Hash-sealed ROMs and official shared binary kit
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          python3 development/cal8b_health_h5/prepare.py
+          t=$(find toolchain -name atari2600-official-binary-toolchain-linux-amd64.tar.gz | head -1)
+          if test -z "$t"; then
+            z=$(find toolchain -name atari2600-official-binary-toolchain-linux-amd64.zip | head -1)
+            echo "b33c322b4671e0b8343373d859f60b34105e1941a2d64c29c8a41dd44e36794b  $z" | sha256sum -c
+            unzip -q "$z" -d toolchain/extracted
+            t=$(find toolchain -name atari2600-official-binary-toolchain-linux-amd64.tar.gz | head -1)
+          fi
+          echo "ae8b407a53457589d302ed493bcbf1e5bcadb5631d758c9396be9ca2331561c3  $t" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/kitpack"
+          tar xzf "$t" -C "$RUNNER_TEMP/kitpack"
+          kit=$(dirname "$(find "$RUNNER_TEMP/kitpack" -name bootstrap.sh | head -1)")
+          (cd "$kit" && sha256sum -c SHA256SUMS.txt) > evidence/kit-check.log
+          echo "KIT=$kit" >> "$GITHUB_ENV"
+      - name: Native observer dependencies and official smoke
+        run: |
+          set -euxo pipefail
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick libsdl2-ttf-2.0-0 libgl1
+          bash "$KIT/bootstrap.sh" "$RUNNER_TEMP/smoke-h4" > evidence/smoke.log 2>&1
+          grep -Fx SMOKE_PASS evidence/smoke.log
+      - name: Separately build native Stella observer
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          for p in game/ci/stella_patch.py development/render-repair/patch_native.py development/r5/patch_final_audio.py development/r5/patch_monster_replay.py development/r5/patch_size_fixtures.py development/collision_native/patch_latches.py analysis/health-cl1/patch_timer.py development/cl1_v3_native/first_poll.py development/rc1/observer.py development/gr1_final/patch_visible.py development/rr1safe/patch_safe.py development/cal8b_health_h5/adapt_observer.py verification/cal8b_h5b/closure/observer.py verification/cal8b_h5b/closure/directed.py; do python3 "$p" "$RUNNER_TEMP/stella"; done
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+      - name: Native matched replay and same-ROM repeat
+        run: |
+          set -euxo pipefail
+          n=3600; lane=${{ matrix.lane }}; diff=B
+          python3 verification/cal8b_h5b/closure/tapes.py
+          export H5_RECORD_GUARD_FAILURE=1
+          python3 verification/cal8b_h5b/closure/functional_compare.py --selftest --out evidence/negative-controls.json
+          mode=$lane
+          if test "$lane" = normal-door; then n=10000; fi
+          if test "$lane" = partial; then n=14; diff=A; mode=diag; export H5_DIAG_JOY=223 H5_DIAG_SWITCH=255; python3 -c 'from pathlib import Path; Path("evidence/fixture.bin").write_bytes(bytes.fromhex("00e0250409ea93500202000060560505ff00000000dfff0200020000000f000100002a0070f8000000000000000000000000000000000000000000800000000000000001000f3b3b05050000434b00000101e1e1ffff000000010000ffff000000000000000000000000000000000000000008000000000004000000000000000f0f00202")[:117])'; export CABIN_FIXTURE_FILE="$PWD/evidence/fixture.bin"; fi
+          if test "$lane" = late; then n=14; diff=B; mode=diag; export H5_DIAG_JOY=127 H5_DIAG_SWITCH=191; python3 -c 'from pathlib import Path; Path("evidence/fixture.bin").write_bytes(bytes.fromhex("70d02f317ad2620a0202000025220505ff00000000dfff0200020000000f000100002a0070f8000000000000000000000000000000000000000000800000000000000001000f3b3b04052646262300000101ede8c0fe000000010000ffff000000000000000000000000000000000000000008000000000004000000000000000f0f00202")[:117])'; export CABIN_FIXTURE_FILE="$PWD/evidence/fixture.bin"; fi
+          export QUAL_MODE=$mode RR_SEED=12345 CABIN_RECORD_LIMIT=$n CABIN_TIMER_FIRST_ONLY=1 RC1_REGISTERS=1 THECABIN_TIA_TRACE=1 SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy
+          for arm in original repeat candidate; do
+            d="$PWD/evidence/$arm"; mkdir -p "$d/home"
+            export H5_DONE="$d/complete.marker" HOME="$d/home" XDG_CONFIG_HOME="$d/home/.config" CABIN_NATIVE_FRAMES="$d/native-frames.gz" CABIN_NATIVE_AUDIO="$d/native-audio.s16" CABIN_P1_MASK="$d/p1-mask.gz" RR_LOADED_ROM="$d/loaded.bin" RR_START_DIR="$d"
+            unset CABIN_INPUT_RECORD CABIN_INPUT_REPLAY RR_INPUT_RECEIPT QUAL_H5
+            rom="$PWD/evidence/base.bin"
+            if test "$arm" = original; then export CABIN_INPUT_RECORD="$d/input.bin"; else export CABIN_INPUT_REPLAY="$PWD/evidence/original/input.bin" RR_INPUT_RECEIPT="$d/receipt.bin"; fi
+            if test "$arm" = candidate; then rom="$PWD/evidence/h5.bin"; export QUAL_H5=1; fi
+            export QUAL_ROM="$rom" QUAL_DIR="$d" QUAL_DIFF="$diff"
+            timeout 900 xvfb-run -a bash -c '
+              set -euo pipefail
+              mkfifo "$QUAL_DIR/trace.pipe"
+              gzip -1 < "$QUAL_DIR/trace.pipe" > "$QUAL_DIR/tia.log.gz" & z=$!
+              "$STELLA" -fullscreen 0 -vsync 0 -speed 8 -turbo 0 -video software -autopause 0 -plr.stats 0 -bs F6 -ld "$QUAL_DIFF" -format NTSC -audio.enabled 1 "$QUAL_ROM" > "$QUAL_DIR/stella.stdout" 2> "$QUAL_DIR/trace.pipe" &
+              p=$!; trap "kill $p 2>/dev/null || true; wait $p 2>/dev/null || true; wait $z 2>/dev/null || true; rm -f \"$QUAL_DIR/trace.pipe\"" EXIT
+              while ! test -s "$H5_DONE"; do kill -0 "$p"; sleep .3; done
+              kill "$p" 2>/dev/null || true
+              wait "$p" 2>/dev/null || true
+              wait "$z"
+              rm -f "$QUAL_DIR/trace.pipe"
+              trap - EXIT
+            '
+            cmp "$d/loaded.bin" "$rom"
+            if test "$arm" != original; then cmp "$d/receipt.bin" evidence/original/input.bin; fi
+            gzip -t "$d/tia.log.gz"
+            rm -rf "$d/home"
+          done
+          python3 verification/cal8b_h5b/closure/functional_compare.py evidence "$n" "$lane" --out evidence/closure-result.json
+          # Exit status of this workflow certifies evidence completion only. Read the separate dispositions in closure-result.json.
+      - name: Preserve raw evidence, including failures
+        if: always()
+        run: |
+          mkdir -p evidence
+          find evidence -name tia.log -exec gzip -f {} \;
+          find evidence -type d -name home -prune -exec rm -rf {} +
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h5b-directed-summary-${{ matrix.lane }}
+          path: |
+            evidence/closure-result.json
+            evidence/negative-controls.json
+            evidence/smoke.log
+            evidence/kit-check.log
+            evidence/stella-build.log
+            evidence/SHA256SUMS.txt
+            evidence/test-harness.patch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h5b-directed-raw-${{ matrix.lane }}
+          path: evidence/
+
+# Independent native observation; preserve every failing lane.
