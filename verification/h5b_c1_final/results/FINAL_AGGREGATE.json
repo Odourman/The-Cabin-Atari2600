@@ -1,0 +1,4701 @@
+{
+  "stress": {
+    "c1-final-reanalysis-evade-12345": {
+      "rom_sha256": "fd09e1de7392fdd85a28d97d989ed5b9299b436a5704935ea3435d491b6b3b32",
+      "counts": {
+        "actual_frames": 150000,
+        "stack_max": 6,
+        "pcm_samples": 78599533,
+        "max_minute": 0,
+        "both_full_vines": 0,
+        "full_vines_dual": 0,
+        "late_full_vines_dual": 0,
+        "dual_frames": 0,
+        "late_active_frames": 0,
+        "late_dual_frames": 0,
+        "late_1hp_frames": 0,
+        "stable_262_frames": 149999,
+        "VB_max": 1726,
+        "OS_max": 1371,
+        "minute_transitions": 0,
+        "dual_minute_transitions": 0,
+        "natural_arrivals": 325,
+        "natural_1hp_arrivals_min8plus": 0,
+        "natural_1hp_arrivals_after_min14": 0,
+        "PC_3_f877": 122825
+      },
+      "witnesses": {
+        "last_VB_max": 107510,
+        "last_OS_max": 52405
+      },
+      "timing_error_samples": [],
+      "guard_samples": [],
+      "scope": "Natural native external controller policy. No synthetic fixture or RAM injection. Observed maxima, not universal WCET.",
+      "bus": {
+        "observed_bus_cycles": 76853,
+        "classified": 76853,
+        "unexplained": [],
+        "negative_controls": {},
+        "classes": [
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63019,
+            "dummy": 62763,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 12697
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63022,
+            "dummy": 62766,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 212
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63023,
+            "dummy": 62767,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 275
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63024,
+            "dummy": 62768,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 246
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63025,
+            "dummy": 62769,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 119
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63026,
+            "dummy": 62770,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 5
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63019,
+            "dummy": 62763,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 30690
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62995,
+            "dummy": 62739,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 2758
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62990,
+            "dummy": 62734,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 3426
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62985,
+            "dummy": 62729,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 4071
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62976,
+            "dummy": 62720,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 4013
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63003,
+            "dummy": 62747,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 975
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63010,
+            "dummy": 62754,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 812
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63003,
+            "dummy": 62747,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 955
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62995,
+            "dummy": 62739,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1664
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62990,
+            "dummy": 62734,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1743
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62985,
+            "dummy": 62729,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 2118
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62976,
+            "dummy": 62720,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 2322
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63023,
+            "dummy": 62767,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 852
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63024,
+            "dummy": 62768,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1132
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63025,
+            "dummy": 62769,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 936
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63026,
+            "dummy": 62770,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 711
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63027,
+            "dummy": 62771,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 312
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63029,
+            "dummy": 62773,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 169
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63030,
+            "dummy": 62774,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 355
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63031,
+            "dummy": 62775,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 263
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63020,
+            "dummy": 62764,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 703
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63032,
+            "dummy": 62776,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 229
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63020,
+            "dummy": 62764,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 443
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63021,
+            "dummy": 62765,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 472
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63022,
+            "dummy": 62766,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 762
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63021,
+            "dummy": 62765,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 21
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63010,
+            "dummy": 62754,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 354
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63028,
+            "dummy": 62772,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 38
+          }
+        ],
+        "scope": "Exact observed branch or two specifically qualified LDA abs,X sites, actual X, bank, dummy address, ROM byte, and fourth bus cycle; no blanket read exemption. Original guard results remain unchanged."
+      },
+      "journal_frames": 150000,
+      "distinct_RAM117_snapshots": 149382,
+      "active_frames": 123150,
+      "raw_guard_counts": {},
+      "all_timing_errors_accounted_for_by_guard": true,
+      "forbidden_reads_equal_individually_qualified_branch_reads": true,
+      "media_versions": {
+        "ffmpeg-version.txt": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "ffprobe-version.txt": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers"
+      }
+    },
+    "c1-final-reanalysis-evade-54321": {
+      "rom_sha256": "fd09e1de7392fdd85a28d97d989ed5b9299b436a5704935ea3435d491b6b3b32",
+      "counts": {
+        "actual_frames": 150000,
+        "stack_max": 6,
+        "pcm_samples": 78599533,
+        "max_minute": 0,
+        "both_full_vines": 0,
+        "full_vines_dual": 0,
+        "late_full_vines_dual": 0,
+        "dual_frames": 0,
+        "late_active_frames": 0,
+        "late_dual_frames": 0,
+        "late_1hp_frames": 0,
+        "stable_262_frames": 149999,
+        "VB_max": 1726,
+        "OS_max": 1371,
+        "minute_transitions": 0,
+        "dual_minute_transitions": 0,
+        "natural_arrivals": 325,
+        "natural_1hp_arrivals_min8plus": 0,
+        "natural_1hp_arrivals_after_min14": 0,
+        "PC_3_f877": 122825
+      },
+      "witnesses": {
+        "last_VB_max": 107510,
+        "last_OS_max": 52405
+      },
+      "timing_error_samples": [],
+      "guard_samples": [],
+      "scope": "Natural native external controller policy. No synthetic fixture or RAM injection. Observed maxima, not universal WCET.",
+      "bus": {
+        "observed_bus_cycles": 76853,
+        "classified": 76853,
+        "unexplained": [],
+        "negative_controls": {},
+        "classes": [
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63019,
+            "dummy": 62763,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 12697
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63022,
+            "dummy": 62766,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 212
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63023,
+            "dummy": 62767,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 275
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63024,
+            "dummy": 62768,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 246
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63025,
+            "dummy": 62769,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 119
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63026,
+            "dummy": 62770,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 5
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63019,
+            "dummy": 62763,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 30690
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62995,
+            "dummy": 62739,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 2758
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62990,
+            "dummy": 62734,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 3426
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62985,
+            "dummy": 62729,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 4071
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62976,
+            "dummy": 62720,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 4013
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63003,
+            "dummy": 62747,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 975
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63010,
+            "dummy": 62754,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 812
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63003,
+            "dummy": 62747,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 955
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62995,
+            "dummy": 62739,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1664
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62990,
+            "dummy": 62734,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1743
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62985,
+            "dummy": 62729,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 2118
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62976,
+            "dummy": 62720,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 2322
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63023,
+            "dummy": 62767,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 852
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63024,
+            "dummy": 62768,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1132
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63025,
+            "dummy": 62769,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 936
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63026,
+            "dummy": 62770,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 711
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63027,
+            "dummy": 62771,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 312
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63029,
+            "dummy": 62773,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 169
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63030,
+            "dummy": 62774,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 355
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63031,
+            "dummy": 62775,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 263
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63020,
+            "dummy": 62764,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 703
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63032,
+            "dummy": 62776,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 229
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63020,
+            "dummy": 62764,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 443
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63021,
+            "dummy": 62765,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 472
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63022,
+            "dummy": 62766,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 762
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63021,
+            "dummy": 62765,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 21
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63010,
+            "dummy": 62754,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 354
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63028,
+            "dummy": 62772,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 38
+          }
+        ],
+        "scope": "Exact observed branch or two specifically qualified LDA abs,X sites, actual X, bank, dummy address, ROM byte, and fourth bus cycle; no blanket read exemption. Original guard results remain unchanged."
+      },
+      "journal_frames": 150000,
+      "distinct_RAM117_snapshots": 149382,
+      "active_frames": 123150,
+      "raw_guard_counts": {},
+      "all_timing_errors_accounted_for_by_guard": true,
+      "forbidden_reads_equal_individually_qualified_branch_reads": true,
+      "media_versions": {
+        "ffmpeg-version.txt": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "ffprobe-version.txt": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers"
+      }
+    },
+    "c1-final-reanalysis-expert-12345": {
+      "rom_sha256": "fd09e1de7392fdd85a28d97d989ed5b9299b436a5704935ea3435d491b6b3b32",
+      "counts": {
+        "actual_frames": 150000,
+        "stack_max": 7,
+        "pcm_samples": 78599533,
+        "max_minute": 7,
+        "both_full_vines": 126972,
+        "full_vines_dual": 4399,
+        "late_full_vines_dual": 0,
+        "dual_frames": 4555,
+        "late_active_frames": 0,
+        "late_dual_frames": 0,
+        "late_1hp_frames": 0,
+        "stable_262_frames": 149999,
+        "VB_max": 1965,
+        "OS_max": 1644,
+        "minute_transitions": 45,
+        "dual_minute_transitions": 3,
+        "natural_arrivals": 1391,
+        "natural_1hp_arrivals_min8plus": 0,
+        "natural_1hp_arrivals_after_min14": 0,
+        "PC_3_f877": 148546,
+        "PC_2_f023": 4321,
+        "PC_2_f037": 4321,
+        "PC_2_f12c": 8642,
+        "PC_2_f154": 6005,
+        "PC_2_f139": 1409,
+        "PC_2_f23d": 4786,
+        "PC_2_f289": 7000,
+        "PC_2_f151": 298,
+        "timing_errors": 62,
+        "guard_events": 104,
+        "PC_2_f309": 66,
+        "PC_2_f221": 7,
+        "PC_1_f43c": 7,
+        "PC_2_f31d": 38
+      },
+      "witnesses": {
+        "last_VB_max": 42298,
+        "last_OS_max": 83877
+      },
+      "timing_error_samples": [
+        [
+          16883,
+          "bus_or_scratch_guard"
+        ],
+        [
+          16885,
+          "bus_or_scratch_guard"
+        ],
+        [
+          16886,
+          "bus_or_scratch_guard"
+        ],
+        [
+          16888,
+          "bus_or_scratch_guard"
+        ],
+        [
+          16889,
+          "bus_or_scratch_guard"
+        ],
+        [
+          16890,
+          "bus_or_scratch_guard"
+        ],
+        [
+          16891,
+          "bus_or_scratch_guard"
+        ],
+        [
+          16892,
+          "bus_or_scratch_guard"
+        ],
+        [
+          16893,
+          "bus_or_scratch_guard"
+        ],
+        [
+          16894,
+          "bus_or_scratch_guard"
+        ],
+        [
+          16895,
+          "bus_or_scratch_guard"
+        ],
+        [
+          16896,
+          "bus_or_scratch_guard"
+        ],
+        [
+          16897,
+          "bus_or_scratch_guard"
+        ],
+        [
+          16898,
+          "bus_or_scratch_guard"
+        ],
+        [
+          16899,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25290,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25291,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25292,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25293,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25294,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25295,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25296,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25515,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25517,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25518,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25520,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25521,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25523,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25524,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25526,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25527,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25529,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25530,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25532,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25533,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25535,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25536,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25538,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25539,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25541,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25542,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25544,
+          "bus_or_scratch_guard"
+        ],
+        [
+          25545,
+          "bus_or_scratch_guard"
+        ],
+        [
+          35262,
+          "bus_or_scratch_guard"
+        ],
+        [
+          35263,
+          "bus_or_scratch_guard"
+        ],
+        [
+          35265,
+          "bus_or_scratch_guard"
+        ],
+        [
+          66049,
+          "bus_or_scratch_guard"
+        ],
+        [
+          66050,
+          "bus_or_scratch_guard"
+        ],
+        [
+          66052,
+          "bus_or_scratch_guard"
+        ],
+        [
+          66053,
+          "bus_or_scratch_guard"
+        ],
+        [
+          66054,
+          "bus_or_scratch_guard"
+        ],
+        [
+          66056,
+          "bus_or_scratch_guard"
+        ],
+        [
+          66057,
+          "bus_or_scratch_guard"
+        ],
+        [
+          113883,
+          "bus_or_scratch_guard"
+        ],
+        [
+          113884,
+          "bus_or_scratch_guard"
+        ],
+        [
+          113885,
+          "bus_or_scratch_guard"
+        ],
+        [
+          113887,
+          "bus_or_scratch_guard"
+        ],
+        [
+          113888,
+          "bus_or_scratch_guard"
+        ],
+        [
+          113889,
+          "bus_or_scratch_guard"
+        ],
+        [
+          129639,
+          "bus_or_scratch_guard"
+        ],
+        [
+          129640,
+          "bus_or_scratch_guard"
+        ],
+        [
+          129641,
+          "bus_or_scratch_guard"
+        ]
+      ],
+      "guard_samples": [
+        [
+          16883,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          16885,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          16886,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          16888,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          16889,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          16890,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          16891,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          16892,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          16893,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          16894,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          16895,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          16896,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          16897,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          16898,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          16899,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25290,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25291,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25292,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25293,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25294,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25295,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25296,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25515,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25517,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25518,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25520,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25521,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25523,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25524,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25526,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25527,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25529,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25530,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25532,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25533,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25535,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25536,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25538,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25539,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25541,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25542,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25544,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          25545,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          35262,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          35263,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          35265,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          66049,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          66050,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          66052,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          66053,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          66054,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          66056,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          66057,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          113883,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          113884,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          113885,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          113887,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          113888,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          113889,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          129639,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          129640,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          129641,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ]
+      ],
+      "scope": "Natural native external controller policy. No synthetic fixture or RAM injection. Observed maxima, not universal WCET.",
+      "bus": {
+        "observed_bus_cycles": 33055,
+        "classified": 33055,
+        "unexplained": [],
+        "negative_controls": {
+          "wrong_cycle": true,
+          "wrong_bank": true,
+          "hotspot_address": true,
+          "wrong_value": true,
+          "wrong_instruction_start": true
+        },
+        "classes": [
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63011,
+            "dummy": 62755,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 28
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63012,
+            "dummy": 62756,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 37
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63013,
+            "dummy": 62757,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 57
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63021,
+            "dummy": 62765,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 7309
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63016,
+            "dummy": 62760,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 48
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63017,
+            "dummy": 62761,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 17
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63018,
+            "dummy": 62762,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 11746
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62982,
+            "dummy": 62726,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 20
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62983,
+            "dummy": 62727,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 9
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62984,
+            "dummy": 62728,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 3
+          },
+          {
+            "bank": 2,
+            "pc": 62235,
+            "opcode": 176,
+            "target": 62171,
+            "dummy": 62427,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 24
+          },
+          {
+            "bank": 2,
+            "pc": 62226,
+            "opcode": 144,
+            "target": 62175,
+            "dummy": 62431,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 13
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62989,
+            "dummy": 62733,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 197
+          },
+          {
+            "bank": 2,
+            "pc": 62253,
+            "opcode": 144,
+            "target": 62207,
+            "dummy": 62463,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 29
+          },
+          {
+            "bank": 2,
+            "pc": 62233,
+            "opcode": 144,
+            "target": 62175,
+            "dummy": 62431,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 29
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62976,
+            "dummy": 62720,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 64
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62977,
+            "dummy": 62721,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 6
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62978,
+            "dummy": 62722,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 12
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62981,
+            "dummy": 62725,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 10
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63028,
+            "dummy": 62772,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 10498
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63019,
+            "dummy": 62763,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 206
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63010,
+            "dummy": 62754,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 47
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63003,
+            "dummy": 62747,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62995,
+            "dummy": 62739,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 10
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62990,
+            "dummy": 62734,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 52
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62985,
+            "dummy": 62729,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 5
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63014,
+            "dummy": 62758,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 7
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63020,
+            "dummy": 62764,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 42
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63024,
+            "dummy": 62768,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 17
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63025,
+            "dummy": 62769,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 6
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63026,
+            "dummy": 62770,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 21
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63027,
+            "dummy": 62771,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 29
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63015,
+            "dummy": 62759,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 5
+          },
+          {
+            "bank": 2,
+            "pc": 62255,
+            "opcode": 176,
+            "target": 62199,
+            "dummy": 62455,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 7
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63009,
+            "dummy": 62753,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 19
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63010,
+            "dummy": 62754,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 12
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63006,
+            "dummy": 62750,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 31
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62998,
+            "dummy": 62742,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 2
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62979,
+            "dummy": 62723,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 2238
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63028,
+            "dummy": 62772,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 79
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63003,
+            "dummy": 62747,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63022,
+            "dummy": 62766,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 20
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63023,
+            "dummy": 62767,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 22
+          },
+          {
+            "bank": 2,
+            "pc": 62246,
+            "opcode": 144,
+            "target": 62207,
+            "dummy": 62463,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 2
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62976,
+            "dummy": 62720,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 18
+          }
+        ],
+        "scope": "Exact observed branch or two specifically qualified LDA abs,X sites, actual X, bank, dummy address, ROM byte, and fourth bus cycle; no blanket read exemption. Original guard results remain unchanged."
+      },
+      "journal_frames": 150000,
+      "distinct_RAM117_snapshots": 150000,
+      "active_frames": 148565,
+      "raw_guard_counts": {
+        "guard_frames": 62,
+        "SAFE_FORBIDDEN_READ": 104
+      },
+      "all_timing_errors_accounted_for_by_guard": true,
+      "forbidden_reads_equal_individually_qualified_branch_reads": true,
+      "media_versions": {
+        "ffmpeg-version.txt": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "ffprobe-version.txt": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers"
+      }
+    },
+    "c1-final-reanalysis-expert-54321": {
+      "rom_sha256": "fd09e1de7392fdd85a28d97d989ed5b9299b436a5704935ea3435d491b6b3b32",
+      "counts": {
+        "actual_frames": 150000,
+        "stack_max": 7,
+        "pcm_samples": 78599533,
+        "max_minute": 39,
+        "both_full_vines": 139827,
+        "full_vines_dual": 2224,
+        "late_full_vines_dual": 1296,
+        "dual_frames": 2311,
+        "late_active_frames": 87348,
+        "late_dual_frames": 1296,
+        "late_1hp_frames": 18799,
+        "stable_262_frames": 149999,
+        "VB_max": 2085,
+        "OS_max": 1594,
+        "minute_transitions": 42,
+        "dual_minute_transitions": 0,
+        "natural_arrivals": 1504,
+        "natural_1hp_arrivals_min8plus": 14,
+        "natural_1hp_arrivals_after_min14": 10,
+        "PC_3_f877": 149918,
+        "PC_2_f023": 2158,
+        "PC_2_f037": 2158,
+        "PC_2_f12c": 4316,
+        "PC_2_f154": 3430,
+        "PC_2_f23d": 3392,
+        "PC_2_f139": 463,
+        "PC_2_f289": 7418,
+        "PC_2_f151": 148,
+        "timing_errors": 36,
+        "guard_events": 41,
+        "PC_2_f309": 41,
+        "PC_2_f221": 89,
+        "PC_1_f43c": 89
+      },
+      "witnesses": {
+        "last_VB_max": 22766,
+        "last_OS_max": 26718,
+        "first_after_min14": 62653,
+        "first_late_dual": 63342,
+        "first_late_full_vines_dual": 63342,
+        "first_late_1hp_arrival": 74733
+      },
+      "timing_error_samples": [
+        [
+          9295,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9296,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9297,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9298,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9299,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9300,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9301,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9302,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9303,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9305,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9306,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9308,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9309,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9310,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9312,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9313,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9315,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9316,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9317,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9319,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9320,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9322,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9323,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9324,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9326,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9327,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9329,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9330,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9331,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9333,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9334,
+          "bus_or_scratch_guard"
+        ],
+        [
+          9336,
+          "bus_or_scratch_guard"
+        ],
+        [
+          10799,
+          "bus_or_scratch_guard"
+        ],
+        [
+          10800,
+          "bus_or_scratch_guard"
+        ],
+        [
+          10801,
+          "bus_or_scratch_guard"
+        ],
+        [
+          10802,
+          "bus_or_scratch_guard"
+        ]
+      ],
+      "guard_samples": [
+        [
+          9295,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9296,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9297,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9298,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9299,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9300,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9301,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9302,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9303,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9305,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9306,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9308,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9309,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9310,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9312,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9313,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9315,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9316,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9317,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9319,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9320,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9322,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9323,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9324,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9326,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9327,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9329,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9330,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9331,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9333,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9334,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          9336,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          10799,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          10800,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          10801,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          10802,
+          [
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ]
+      ],
+      "scope": "Natural native external controller policy. No synthetic fixture or RAM injection. Observed maxima, not universal WCET.",
+      "bus": {
+        "observed_bus_cycles": 813,
+        "classified": 813,
+        "unexplained": [],
+        "negative_controls": {
+          "wrong_cycle": true,
+          "wrong_bank": true,
+          "hotspot_address": true,
+          "wrong_value": true,
+          "wrong_instruction_start": true
+        },
+        "classes": [
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63011,
+            "dummy": 62755,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 26
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63012,
+            "dummy": 62756,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 14
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63021,
+            "dummy": 62765,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 274
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63016,
+            "dummy": 62760,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 17
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63017,
+            "dummy": 62761,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 17
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63022,
+            "dummy": 62766,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 16
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63023,
+            "dummy": 62767,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 19
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63019,
+            "dummy": 62763,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 72
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63020,
+            "dummy": 62764,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 20
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63023,
+            "dummy": 62767,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 4
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63025,
+            "dummy": 62769,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 21
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63026,
+            "dummy": 62770,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 19
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63027,
+            "dummy": 62771,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63028,
+            "dummy": 62772,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 90
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63020,
+            "dummy": 62764,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 10
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63024,
+            "dummy": 62768,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 19
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63025,
+            "dummy": 62769,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 15
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63028,
+            "dummy": 62772,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 44
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63031,
+            "dummy": 62775,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 15
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62998,
+            "dummy": 62742,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 25
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62993,
+            "dummy": 62737,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 2
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62988,
+            "dummy": 62732,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1
+          },
+          {
+            "bank": 2,
+            "pc": 62226,
+            "opcode": 144,
+            "target": 62175,
+            "dummy": 62431,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 37
+          },
+          {
+            "bank": 2,
+            "pc": 62233,
+            "opcode": 144,
+            "target": 62175,
+            "dummy": 62431,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 4
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63029,
+            "dummy": 62773,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 31
+          }
+        ],
+        "scope": "Exact observed branch or two specifically qualified LDA abs,X sites, actual X, bank, dummy address, ROM byte, and fourth bus cycle; no blanket read exemption. Original guard results remain unchanged."
+      },
+      "journal_frames": 150000,
+      "distinct_RAM117_snapshots": 150000,
+      "active_frames": 149920,
+      "raw_guard_counts": {
+        "guard_frames": 36,
+        "SAFE_FORBIDDEN_READ": 41
+      },
+      "all_timing_errors_accounted_for_by_guard": true,
+      "forbidden_reads_equal_individually_qualified_branch_reads": true,
+      "media_versions": {
+        "ffmpeg-version.txt": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "ffprobe-version.txt": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers"
+      },
+      "video": {
+        "source": "evidence/c1",
+        "frames": 18000,
+        "first": [
+          62653,
+          1247528783,
+          32829705,
+          "3602e140aa757fa721a9adab2190dead3509c00d10f8cd9ca62b95629a25bae6"
+        ],
+        "last": [
+          80652,
+          1605924871,
+          42261181,
+          "1b6c1819b15947f14ec5fa3667efa92ada21157771244d8c0f692171eaec62cd"
+        ],
+        "pcm_samples": 9432000,
+        "pcm_sha256": "f9459cc4c00dcb62655a22fc5d8363fb032361fce64cb65e7b2fde50a949ad5c",
+        "video_sha256": "59885286f1aa67754fd809f4c70ac769581c494fbe48df70abb5fbbe897e8593",
+        "probe": {
+          "programs": [],
+          "streams": [
+            {
+              "codec_type": "video",
+              "avg_frame_rate": "7850/131",
+              "duration": "300.382166",
+              "nb_read_frames": "18000"
+            },
+            {
+              "codec_type": "audio",
+              "avg_frame_rate": "0/0",
+              "duration": "300.383000",
+              "nb_read_frames": "9387"
+            }
+          ]
+        }
+      }
+    },
+    "c1-final-reanalysis-normal-12345": {
+      "rom_sha256": "fd09e1de7392fdd85a28d97d989ed5b9299b436a5704935ea3435d491b6b3b32",
+      "counts": {
+        "actual_frames": 150000,
+        "stack_max": 6,
+        "pcm_samples": 78599533,
+        "max_minute": 12,
+        "both_full_vines": 141639,
+        "full_vines_dual": 915,
+        "late_full_vines_dual": 0,
+        "dual_frames": 948,
+        "late_active_frames": 0,
+        "late_dual_frames": 0,
+        "late_1hp_frames": 2795,
+        "stable_262_frames": 149999,
+        "VB_max": 2030,
+        "OS_max": 1521,
+        "minute_transitions": 43,
+        "dual_minute_transitions": 0,
+        "natural_arrivals": 671,
+        "natural_1hp_arrivals_min8plus": 1,
+        "natural_1hp_arrivals_after_min14": 0,
+        "PC_3_f877": 149679,
+        "PC_2_f023": 907,
+        "PC_2_f037": 907,
+        "PC_2_f23d": 996,
+        "PC_2_f289": 1696,
+        "PC_2_f12c": 1814,
+        "PC_2_f139": 296,
+        "PC_2_f154": 1259,
+        "PC_2_f151": 66
+      },
+      "witnesses": {
+        "last_VB_max": 120330,
+        "last_OS_max": 137005
+      },
+      "timing_error_samples": [],
+      "guard_samples": [],
+      "scope": "Natural native external controller policy. No synthetic fixture or RAM injection. Observed maxima, not universal WCET.",
+      "bus": {
+        "observed_bus_cycles": 20242,
+        "classified": 20242,
+        "unexplained": [],
+        "negative_controls": {},
+        "classes": [
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63021,
+            "dummy": 62765,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 6026
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63018,
+            "dummy": 62762,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 6020
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63022,
+            "dummy": 62766,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 4
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63027,
+            "dummy": 62771,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63019,
+            "dummy": 62763,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 87
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63028,
+            "dummy": 62772,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 5805
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63009,
+            "dummy": 62753,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 28
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63010,
+            "dummy": 62754,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 5
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63011,
+            "dummy": 62755,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63026,
+            "dummy": 62770,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 10
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63027,
+            "dummy": 62771,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 25
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63028,
+            "dummy": 62772,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 2196
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62976,
+            "dummy": 62720,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 18
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62977,
+            "dummy": 62721,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 14
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63021,
+            "dummy": 62765,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62978,
+            "dummy": 62722,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1
+          }
+        ],
+        "scope": "Exact observed branch or two specifically qualified LDA abs,X sites, actual X, bank, dummy address, ROM byte, and fourth bus cycle; no blanket read exemption. Original guard results remain unchanged."
+      },
+      "journal_frames": 150000,
+      "distinct_RAM117_snapshots": 150000,
+      "active_frames": 149684,
+      "raw_guard_counts": {},
+      "all_timing_errors_accounted_for_by_guard": true,
+      "forbidden_reads_equal_individually_qualified_branch_reads": true,
+      "media_versions": {
+        "ffmpeg-version.txt": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "ffprobe-version.txt": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers"
+      }
+    },
+    "c1-final-reanalysis-normal-54321": {
+      "rom_sha256": "fd09e1de7392fdd85a28d97d989ed5b9299b436a5704935ea3435d491b6b3b32",
+      "counts": {
+        "actual_frames": 150000,
+        "stack_max": 6,
+        "pcm_samples": 78599533,
+        "max_minute": 15,
+        "both_full_vines": 177,
+        "full_vines_dual": 0,
+        "late_full_vines_dual": 0,
+        "dual_frames": 18,
+        "late_active_frames": 2588,
+        "late_dual_frames": 0,
+        "late_1hp_frames": 1869,
+        "stable_262_frames": 149999,
+        "VB_max": 2041,
+        "OS_max": 1514,
+        "minute_transitions": 43,
+        "dual_minute_transitions": 0,
+        "natural_arrivals": 351,
+        "natural_1hp_arrivals_min8plus": 3,
+        "natural_1hp_arrivals_after_min14": 0,
+        "PC_3_f877": 149759,
+        "PC_2_f023": 17,
+        "PC_2_f037": 17,
+        "PC_2_f23d": 30,
+        "PC_2_f12c": 34,
+        "PC_2_f139": 4,
+        "PC_2_f154": 27,
+        "timing_errors": 12,
+        "guard_events": 24,
+        "PC_2_f31d": 12,
+        "PC_2_f309": 12
+      },
+      "witnesses": {
+        "last_VB_max": 125921,
+        "last_OS_max": 126533,
+        "first_after_min14": 87037
+      },
+      "timing_error_samples": [
+        [
+          128296,
+          "bus_or_scratch_guard"
+        ],
+        [
+          128297,
+          "bus_or_scratch_guard"
+        ],
+        [
+          128298,
+          "bus_or_scratch_guard"
+        ],
+        [
+          128300,
+          "bus_or_scratch_guard"
+        ],
+        [
+          128301,
+          "bus_or_scratch_guard"
+        ],
+        [
+          128302,
+          "bus_or_scratch_guard"
+        ],
+        [
+          128304,
+          "bus_or_scratch_guard"
+        ],
+        [
+          128305,
+          "bus_or_scratch_guard"
+        ],
+        [
+          128306,
+          "bus_or_scratch_guard"
+        ],
+        [
+          128308,
+          "bus_or_scratch_guard"
+        ],
+        [
+          128309,
+          "bus_or_scratch_guard"
+        ],
+        [
+          128310,
+          "bus_or_scratch_guard"
+        ]
+      ],
+      "guard_samples": [
+        [
+          128296,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          128297,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          128298,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          128300,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          128301,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          128302,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          128304,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          128305,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          128306,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          128308,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          128309,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ],
+        [
+          128310,
+          [
+            "SAFE_FORBIDDEN_READ",
+            "SAFE_FORBIDDEN_READ"
+          ]
+        ]
+      ],
+      "scope": "Natural native external controller policy. No synthetic fixture or RAM injection. Observed maxima, not universal WCET.",
+      "bus": {
+        "observed_bus_cycles": 12450,
+        "classified": 12450,
+        "unexplained": [],
+        "negative_controls": {
+          "wrong_cycle": true,
+          "wrong_bank": true,
+          "hotspot_address": true,
+          "wrong_value": true,
+          "wrong_instruction_start": true
+        },
+        "classes": [
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63019,
+            "dummy": 62763,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 572
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63019,
+            "dummy": 62763,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 2060
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63021,
+            "dummy": 62765,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 598
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62985,
+            "dummy": 62729,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 232
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62976,
+            "dummy": 62720,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 383
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63010,
+            "dummy": 62754,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 172
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63003,
+            "dummy": 62747,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 129
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62977,
+            "dummy": 62721,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 118
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63032,
+            "dummy": 62776,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 211
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63028,
+            "dummy": 62772,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1483
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63026,
+            "dummy": 62770,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 233
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63027,
+            "dummy": 62771,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 169
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63010,
+            "dummy": 62754,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 91
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63011,
+            "dummy": 62755,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 17
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63012,
+            "dummy": 62756,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 47
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63028,
+            "dummy": 62772,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 527
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62995,
+            "dummy": 62739,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 113
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62990,
+            "dummy": 62734,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 238
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63020,
+            "dummy": 62764,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 183
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63022,
+            "dummy": 62766,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 43
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63020,
+            "dummy": 62764,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 202
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62985,
+            "dummy": 62729,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 265
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63022,
+            "dummy": 62766,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1102
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63023,
+            "dummy": 62767,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 177
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63024,
+            "dummy": 62768,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 179
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63025,
+            "dummy": 62769,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 142
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62978,
+            "dummy": 62722,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 518
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62976,
+            "dummy": 62720,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 340
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63021,
+            "dummy": 62765,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 126
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63031,
+            "dummy": 62775,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 96
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63029,
+            "dummy": 62773,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 113
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63005,
+            "dummy": 62749,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63003,
+            "dummy": 62747,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 71
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62995,
+            "dummy": 62739,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 127
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 62990,
+            "dummy": 62734,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 138
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63009,
+            "dummy": 62753,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 63
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63018,
+            "dummy": 62762,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63014,
+            "dummy": 62758,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 5
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63015,
+            "dummy": 62759,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 16
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62980,
+            "dummy": 62724,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 48
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62981,
+            "dummy": 62725,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 26
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62987,
+            "dummy": 62731,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 13
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62988,
+            "dummy": 62732,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 141
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63006,
+            "dummy": 62750,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 83
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62998,
+            "dummy": 62742,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 72
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62979,
+            "dummy": 62723,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 243
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63024,
+            "dummy": 62768,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 31
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63030,
+            "dummy": 62774,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 25
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63031,
+            "dummy": 62775,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 12
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62993,
+            "dummy": 62737,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 37
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63013,
+            "dummy": 62757,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 101
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63001,
+            "dummy": 62745,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 19
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63002,
+            "dummy": 62746,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 4
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63004,
+            "dummy": 62748,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 1
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63005,
+            "dummy": 62749,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 2
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 63007,
+            "dummy": 62751,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 73
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62982,
+            "dummy": 62726,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 11
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63027,
+            "dummy": 62771,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 24
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62994,
+            "dummy": 62738,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 26
+          },
+          {
+            "bank": 1,
+            "pc": 61614,
+            "opcode": 189,
+            "target": 62989,
+            "dummy": 62733,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 3
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63023,
+            "dummy": 62767,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 33
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63025,
+            "dummy": 62769,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 73
+          },
+          {
+            "bank": 1,
+            "pc": 61573,
+            "opcode": 189,
+            "target": 63026,
+            "dummy": 62770,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 24
+          },
+          {
+            "bank": 2,
+            "pc": 62253,
+            "opcode": 144,
+            "target": 62207,
+            "dummy": 62463,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 12
+          },
+          {
+            "bank": 2,
+            "pc": 62233,
+            "opcode": 144,
+            "target": 62175,
+            "dummy": 62431,
+            "instruction_cycle_ordinal": 4,
+            "value": 0,
+            "count": 12
+          }
+        ],
+        "scope": "Exact observed branch or two specifically qualified LDA abs,X sites, actual X, bank, dummy address, ROM byte, and fourth bus cycle; no blanket read exemption. Original guard results remain unchanged."
+      },
+      "journal_frames": 150000,
+      "distinct_RAM117_snapshots": 150000,
+      "active_frames": 149763,
+      "raw_guard_counts": {
+        "guard_frames": 12,
+        "SAFE_FORBIDDEN_READ": 24
+      },
+      "all_timing_errors_accounted_for_by_guard": true,
+      "forbidden_reads_equal_individually_qualified_branch_reads": true,
+      "media_versions": {
+        "ffmpeg-version.txt": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+        "ffprobe-version.txt": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers"
+      }
+    }
+  },
+  "prefix": {
+    "c1-final-prefix-expert": {
+      "lane": "expert",
+      "native_frames_per_arm": 57003,
+      "candidate_actual_frames": 114006,
+      "negative_controls": {
+        "full_register_not_redundant": [
+          "VBLANK_not_redundant_full_value"
+        ],
+        "paddle_dump_bit": [
+          "write_count_order_or_value"
+        ],
+        "trigger_latch_bit": [
+          "write_count_order_or_value"
+        ],
+        "physical_line_changed": [
+          "physical_row_changed",
+          "actual_CPU_resume_missing_or_changed"
+        ],
+        "resume_changed": [
+          "actual_CPU_resume_missing_or_changed"
+        ],
+        "resume_missing": [
+          "actual_CPU_resume_missing_or_changed"
+        ],
+        "vsync_deadline_changed": [
+          "VSYNC_changed",
+          "not_adjacent_blank_sync_pair"
+        ],
+        "other_TIA_write": [
+          "write_count_order_or_value"
+        ],
+        "input_window_read": [
+          "input_read_in_shift_window",
+          "RIOT_read_values"
+        ],
+        "paddle_trigger_result": [
+          "input_read_in_shift_window",
+          "TIA_read_values"
+        ],
+        "receipt_changed": [
+          "received_input"
+        ],
+        "pixels": [
+          "pixels"
+        ],
+        "mask": [
+          "mask"
+        ],
+        "pcm": [
+          "pcm"
+        ],
+        "audio": [
+          "audio"
+        ],
+        "all_latches": [
+          "all_latches"
+        ],
+        "latches": [
+          "latches"
+        ],
+        "period": [
+          "period"
+        ],
+        "lines": [
+          "lines"
+        ],
+        "RAM117": [
+          "RAM117"
+        ],
+        "visible": [
+          "visible"
+        ],
+        "missing_latches": [
+          "missing_full_native_latch_observation",
+          "all_latches"
+        ]
+      },
+      "same_ROM_errors": [],
+      "receipt_errors": [],
+      "reset_errors": [],
+      "predivergence_errors": [],
+      "first_divergence": {
+        "frame": 36163,
+        "RAM_delta": [
+          143,
+          198
+        ],
+        "authorized_HP_delta": true,
+        "differences": [
+          "RAM117"
+        ],
+        "baseline_ram": "1080282b1a82077d07050000302d030241cb1400007e41040207afa2f40f400108ef50c0e7c4c4c7e1c1e700fc07000000f8ff0f9ff7ff0e8007ff171f3e000001000a022900021c58262903000101d3ea710000000001010018300000000012e2f8ff1e02fe00fc0404fc0100008c000000000040000000002f5af493f396f8",
+        "candidate_ram": "1080282b1a82077d07050000302d030141cb1400007e41040207afa2f40f400108ef50c0e7c4c4c7e1c1e700fc07000000f8ff0f9ff7ff0e8007ff171f3e000001000a022900011c58262903000101d3ea710000000001010018300000000012e2f8ff1e02fe00fc0404fc0100008c000000000040000000002f5af493f396f8"
+      },
+      "timing_error_samples": [
+        [
+          "h5b",
+          15505,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15505,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15505,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15505,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          15506,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15506,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15506,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15506,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          15507,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15507,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15507,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15507,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          15508,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15508,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15508,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15508,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          15510,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15510,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15510,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15510,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          15511,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15511,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15511,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15511,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          15512,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15512,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15512,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15512,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          15513,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15513,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15513,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15513,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          15514,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15514,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15514,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15514,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          15516,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15516,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15516,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15516,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          15517,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15517,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15517,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15517,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          15518,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15518,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15518,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15518,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          15519,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15519,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15519,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15519,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          15521,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15521,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15521,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15521,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          15522,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          15522,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          15522,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          15522,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          16227,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          16227,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          16227,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          16227,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          16228,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          16228,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          16228,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          16228,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          16229,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          16229,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          16229,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          16229,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          16230,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          16230,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          16230,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          16230,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          16231,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          16231,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          16231,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          16231,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          16232,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          16232,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          16232,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          16232,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          16233,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          16233,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          16233,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          16233,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          16234,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          16234,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          16234,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          16234,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          16235,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          16235,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          16235,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          16235,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b",
+          16236,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "h5b-repeat",
+          16236,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1",
+          16236,
+          "bus_or_scratch_guard"
+        ],
+        [
+          "c1-repeat",
+          16236,
+          "bus_or_scratch_guard"
+        ]
+      ],
+      "arms": {
+        "h5b": {
+          "frames": 57003,
+          "stack_max": 7,
+          "pcm_samples": 29869105,
+          "max_minute": 15,
+          "guard_events": 47,
+          "both_full_vines": 52416,
+          "full_vines_dual": 1886,
+          "late_full_vines_dual": 109,
+          "late_active_frames": 3002,
+          "dual_frames": 2044,
+          "late_1hp_frames": 6256,
+          "stable_262_frames": 57002,
+          "VB_max": 2096,
+          "OS_max": 1851,
+          "PC_3_f877": 57001,
+          "PC_2_f023": 1929,
+          "PC_2_f037": 1929,
+          "PC_2_f23d": 3062,
+          "PC_2_f289": 4752,
+          "PC_2_f12c": 3858,
+          "PC_2_f154": 2513,
+          "PC_2_f139": 696,
+          "PC_2_f151": 176,
+          "PC_2_f221": 76,
+          "PC_1_f43c": 76,
+          "timing_errors": 31,
+          "PC_2_f31d": 19,
+          "PC_2_f309": 28
+        },
+        "h5b-repeat": {
+          "frames": 57003,
+          "stack_max": 7,
+          "pcm_samples": 29869105,
+          "max_minute": 15,
+          "guard_events": 47,
+          "both_full_vines": 52416,
+          "full_vines_dual": 1886,
+          "late_full_vines_dual": 109,
+          "late_active_frames": 3002,
+          "dual_frames": 2044,
+          "late_1hp_frames": 6256,
+          "stable_262_frames": 57002,
+          "VB_max": 2096,
+          "OS_max": 1851,
+          "PC_3_f877": 57001,
+          "PC_2_f023": 1929,
+          "PC_2_f037": 1929,
+          "PC_2_f23d": 3062,
+          "PC_2_f289": 4752,
+          "PC_2_f12c": 3858,
+          "PC_2_f154": 2513,
+          "PC_2_f139": 696,
+          "PC_2_f151": 176,
+          "PC_2_f221": 76,
+          "PC_1_f43c": 76,
+          "timing_errors": 31,
+          "PC_2_f31d": 19,
+          "PC_2_f309": 28
+        },
+        "c1": {
+          "frames": 57003,
+          "stack_max": 7,
+          "pcm_samples": 29869105,
+          "max_minute": 15,
+          "guard_events": 47,
+          "both_full_vines": 52416,
+          "full_vines_dual": 1886,
+          "late_full_vines_dual": 109,
+          "late_active_frames": 3002,
+          "dual_frames": 2044,
+          "late_1hp_frames": 6283,
+          "stable_262_frames": 57002,
+          "VB_max": 2096,
+          "OS_max": 1851,
+          "PC_3_f877": 57001,
+          "PC_2_f023": 1929,
+          "PC_2_f037": 1929,
+          "PC_2_f23d": 3062,
+          "PC_2_f289": 4752,
+          "PC_2_f12c": 3858,
+          "PC_2_f154": 2513,
+          "PC_2_f139": 696,
+          "PC_2_f151": 176,
+          "PC_2_f221": 76,
+          "PC_1_f43c": 76,
+          "timing_errors": 31,
+          "PC_2_f31d": 19,
+          "PC_2_f309": 28
+        },
+        "c1-repeat": {
+          "frames": 57003,
+          "stack_max": 7,
+          "pcm_samples": 29869105,
+          "max_minute": 15,
+          "guard_events": 47,
+          "both_full_vines": 52416,
+          "full_vines_dual": 1886,
+          "late_full_vines_dual": 109,
+          "late_active_frames": 3002,
+          "dual_frames": 2044,
+          "late_1hp_frames": 6283,
+          "stable_262_frames": 57002,
+          "VB_max": 2096,
+          "OS_max": 1851,
+          "PC_3_f877": 57001,
+          "PC_2_f023": 1929,
+          "PC_2_f037": 1929,
+          "PC_2_f23d": 3062,
+          "PC_2_f289": 4752,
+          "PC_2_f12c": 3858,
+          "PC_2_f154": 2513,
+          "PC_2_f139": 696,
+          "PC_2_f151": 176,
+          "PC_2_f221": 76,
+          "PC_1_f43c": 76,
+          "timing_errors": 31,
+          "PC_2_f31d": 19,
+          "PC_2_f309": 28
+        }
+      },
+      "scope": "Natural controller tape; after first HP difference cross-ROM frame equivalence is not asserted. All same-ROM repeats remain exact. Stock observer qualification is separate."
+    },
+    "c1-final-prefix-normal": {
+      "lane": "normal",
+      "native_frames_per_arm": 57003,
+      "candidate_actual_frames": 114006,
+      "negative_controls": {
+        "full_register_not_redundant": [
+          "VBLANK_not_redundant_full_value"
+        ],
+        "paddle_dump_bit": [
+          "write_count_order_or_value"
+        ],
+        "trigger_latch_bit": [
+          "write_count_order_or_value"
+        ],
+        "physical_line_changed": [
+          "physical_row_changed",
+          "actual_CPU_resume_missing_or_changed"
+        ],
+        "resume_changed": [
+          "actual_CPU_resume_missing_or_changed"
+        ],
+        "resume_missing": [
+          "actual_CPU_resume_missing_or_changed"
+        ],
+        "vsync_deadline_changed": [
+          "VSYNC_changed",
+          "not_adjacent_blank_sync_pair"
+        ],
+        "other_TIA_write": [
+          "write_count_order_or_value"
+        ],
+        "input_window_read": [
+          "input_read_in_shift_window",
+          "RIOT_read_values"
+        ],
+        "paddle_trigger_result": [
+          "input_read_in_shift_window",
+          "TIA_read_values"
+        ],
+        "receipt_changed": [
+          "received_input"
+        ],
+        "pixels": [
+          "pixels"
+        ],
+        "mask": [
+          "mask"
+        ],
+        "pcm": [
+          "pcm"
+        ],
+        "audio": [
+          "audio"
+        ],
+        "all_latches": [
+          "all_latches"
+        ],
+        "latches": [
+          "latches"
+        ],
+        "period": [
+          "period"
+        ],
+        "lines": [
+          "lines"
+        ],
+        "RAM117": [
+          "RAM117"
+        ],
+        "visible": [
+          "visible"
+        ],
+        "missing_latches": [
+          "missing_full_native_latch_observation",
+          "all_latches"
+        ]
+      },
+      "same_ROM_errors": [],
+      "receipt_errors": [],
+      "reset_errors": [],
+      "predivergence_errors": [],
+      "first_divergence": {
+        "frame": 56194,
+        "RAM_delta": [
+          142,
+          197
+        ],
+        "authorized_HP_delta": true,
+        "differences": [
+          "RAM117"
+        ],
+        "baseline_ram": "60f0302c6af23b07070700022f2c02038091c40000ca800100005c00f40b0501024670c0e0c0c00b0d0506fff901ff80ff0000ff1f772f2c80170f07ff3e000001000f24200200003b2829000c0101d6d3002800000001010032f40800000012e2f8ff1e0200002e2c080b01f8808c00000000000000000000005af493f396f8",
+        "candidate_ram": "60f0302c6af23b07070700022f2c01038091c40000ca800100005c00f40b0501024670c0e0c0c00b0d0506fff901ff80ff0000ff1f772f2c80170f07ff3e000001000f24200100003b2829000c0101d6d3002800000001010032f40800000012e2f8ff1e0200002e2c080b01f8808c00000000000000000000005af493f396f8"
+      },
+      "timing_error_samples": [],
+      "arms": {
+        "h5b": {
+          "frames": 57003,
+          "stack_max": 6,
+          "pcm_samples": 29869105,
+          "max_minute": 15,
+          "guard_events": 0,
+          "both_full_vines": 55299,
+          "full_vines_dual": 228,
+          "late_full_vines_dual": 0,
+          "late_active_frames": 3002,
+          "dual_frames": 228,
+          "late_1hp_frames": 2848,
+          "stable_262_frames": 57002,
+          "VB_max": 1944,
+          "OS_max": 1410,
+          "PC_3_f877": 57001,
+          "PC_2_f023": 209,
+          "PC_2_f037": 209,
+          "PC_2_f23d": 356,
+          "PC_2_f289": 483,
+          "PC_2_f12c": 418,
+          "PC_2_f154": 274,
+          "PC_2_f139": 76,
+          "PC_2_f151": 15
+        },
+        "h5b-repeat": {
+          "frames": 57003,
+          "stack_max": 6,
+          "pcm_samples": 29869105,
+          "max_minute": 15,
+          "guard_events": 0,
+          "both_full_vines": 55299,
+          "full_vines_dual": 228,
+          "late_full_vines_dual": 0,
+          "late_active_frames": 3002,
+          "dual_frames": 228,
+          "late_1hp_frames": 2848,
+          "stable_262_frames": 57002,
+          "VB_max": 1944,
+          "OS_max": 1410,
+          "PC_3_f877": 57001,
+          "PC_2_f023": 209,
+          "PC_2_f037": 209,
+          "PC_2_f23d": 356,
+          "PC_2_f289": 483,
+          "PC_2_f12c": 418,
+          "PC_2_f154": 274,
+          "PC_2_f139": 76,
+          "PC_2_f151": 15
+        },
+        "c1": {
+          "frames": 57003,
+          "stack_max": 6,
+          "pcm_samples": 29869105,
+          "max_minute": 15,
+          "guard_events": 0,
+          "both_full_vines": 55299,
+          "full_vines_dual": 241,
+          "late_full_vines_dual": 13,
+          "late_active_frames": 2653,
+          "dual_frames": 241,
+          "late_1hp_frames": 2877,
+          "stable_262_frames": 57002,
+          "VB_max": 1944,
+          "OS_max": 1410,
+          "PC_3_f877": 56652,
+          "PC_2_f023": 221,
+          "PC_2_f037": 221,
+          "PC_2_f23d": 387,
+          "PC_2_f289": 521,
+          "PC_2_f12c": 442,
+          "PC_2_f154": 298,
+          "PC_2_f139": 76,
+          "PC_2_f151": 15
+        },
+        "c1-repeat": {
+          "frames": 57003,
+          "stack_max": 6,
+          "pcm_samples": 29869105,
+          "max_minute": 15,
+          "guard_events": 0,
+          "both_full_vines": 55299,
+          "full_vines_dual": 241,
+          "late_full_vines_dual": 13,
+          "late_active_frames": 2653,
+          "dual_frames": 241,
+          "late_1hp_frames": 2877,
+          "stable_262_frames": 57002,
+          "VB_max": 1944,
+          "OS_max": 1410,
+          "PC_3_f877": 56652,
+          "PC_2_f023": 221,
+          "PC_2_f037": 221,
+          "PC_2_f23d": 387,
+          "PC_2_f289": 521,
+          "PC_2_f12c": 442,
+          "PC_2_f154": 298,
+          "PC_2_f139": 76,
+          "PC_2_f151": 15
+        }
+      },
+      "scope": "Natural controller tape; after first HP difference cross-ROM frame equivalence is not asserted. All same-ROM repeats remain exact. Stock observer qualification is separate."
+    }
+  },
+  "scope": "Independent reanalysis of completed frozen C1 native captures. No new ROM emulation in relay.",
+  "C1_actual_primary_native_frames": 1128012
+}
