@@ -55,7 +55,7 @@ jobs:
           set -euxo pipefail
           git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
           test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
-          for p in game/ci/stella_patch.py development/render-repair/patch_native.py development/r5/patch_final_audio.py development/r5/patch_monster_replay.py development/r5/patch_size_fixtures.py development/collision_native/patch_latches.py analysis/health-cl1/patch_timer.py development/cl1_v3_native/first_poll.py development/rc1/observer.py development/gr1_final/patch_visible.py development/rr1safe/patch_safe.py development/cal8b_health_h5/adapt_observer.py verification/cal8b_h5b/closure/observer.py; do python3 "$p" "$RUNNER_TEMP/stella"; done
+          for p in game/ci/stella_patch.py development/render-repair/patch_native.py development/r5/patch_final_audio.py development/r5/patch_monster_replay.py development/r5/patch_size_fixtures.py development/collision_native/patch_latches.py analysis/health-cl1/patch_timer.py development/cl1_v3_native/first_poll.py development/rc1/observer.py development/gr1_final/patch_visible.py development/rr1safe/patch_safe.py development/cal8b_health_h5/adapt_observer.py verification/cal8b_h5b/closure/observer.py verification/h5b_c1_final/bus_observer.py; do python3 "$p" "$RUNNER_TEMP/stella"; done
           git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
           (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/stella-build.log 2>&1
           echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
