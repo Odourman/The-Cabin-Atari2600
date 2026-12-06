@@ -8,7 +8,9 @@ root=Path(sys.argv[1])/"src/emucore"
 def change(p,a,b):
     f=root/p;s=f.read_text();assert s.count(a)==1,(p,a,s.count(a));f.write_text(s.replace(a,b,1))
 change("System.cxx","    if(hole) {",'''    const bool h5Allocated=std::getenv("QUAL_H5") && ((rrBank==1 && phys>=0x143c && phys<=0x14f3 && rrPc>=0xf43c && rrPc<=0xf4f3) || (rrBank==2 && rrPc>=0xf023 && rrPc<0xf331 && ((phys>=0x1023 && phys<0x13d1)||(phys>=0x1400 && phys<0x1600)||(phys>=0x1800 && phys<0x1896)||(phys>=0x1900 && phys<0x1996))));
-    if(hole && !h5Allocated) {''')
+    const bool h5RtsDummy=std::getenv("QUAL_H5") && rrBank==2 && rrPc==0xffbb && phys==0x122f && myCycles==rrBegin+6;
+    if(h5RtsDummy) std::fprintf(stderr,"H5_RTS_DUMMY,%llu,%04x,%04x\\n",(unsigned long long)myCycles,rrPc,phys);
+    if(hole && !h5Allocated && !h5RtsDummy) {''')
 change("M6502.cxx","          rrStack=std::min(rrStack,unsigned(SP));",'''          static unsigned qualPrevBank=99;
           if(bank!=qualPrevBank) {
             std::fprintf(stderr,"QUAL_BANK,%llu,%u,%u,%04x,%u\\n",rrBegin,qualPrevBank,bank,unsigned(PC),unsigned(SP));
