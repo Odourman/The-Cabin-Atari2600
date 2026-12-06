@@ -1,0 +1,85 @@
+{
+  "scope": "Local independent work completed before the executor went offline; this attestation is not a substitute for the referenced raw checkpoints.",
+  "roms": {
+    "H5B": "2f580c04dc607fd5d2760a34bf135ef178fd9d54563bf90c2ce6ceb86b95dd0f",
+    "C1": "fd09e1de7392fdd85a28d97d989ed5b9299b436a5704935ea3435d491b6b3b32",
+    "bytes": 16384
+  },
+  "build": {
+    "DASM": "2.20.14.1",
+    "byte_identical": true,
+    "changed_ROM_bytes": 112,
+    "changed_banks": [
+      3
+    ],
+    "HEALTH_manifest_entries_verified": 987,
+    "previous_compact_manifest_entries_verified": 27862
+  },
+  "hp": {
+    "pairs": 102000,
+    "calls": 204000,
+    "changed_pairs": 1472,
+    "unchanged_pairs": 100528,
+    "max_cycles_with_harness_return": 276,
+    "late_distribution": [
+      4,
+      131,
+      80,
+      32,
+      8
+    ],
+    "dimensions": "minutes 0..99 x nonzero seeds 1..255 x two modes x two slots",
+    "engine": "bounded reused CPU core, independently qualified with 103 known-answer cases; independent new oracle and test runner",
+    "negative_oracle_controls_detected": 2
+  },
+  "model_search": {
+    "pairs": 5000,
+    "maxima_VB_OS_visible_cycles_lines_stack": [
+      1347,
+      1924,
+      76,
+      192,
+      7
+    ],
+    "differential_failures": 0,
+    "budget_exceedances": 0,
+    "scope": "synthetic CPU model, not native reachability or universal WCET"
+  },
+  "gopher": {
+    "version": "v0.55.0",
+    "frames_add": 1800,
+    "frames_same_ROM_replay": 1800,
+    "mode": "NTSC F6 VIDEO regression",
+    "console_excerpt": "regression tests: 1 success, 0 fail (elapsed 9s)",
+    "scope": "separate basic emulator smoke, excluded from Stella counts; full scratch logs inaccessible after outage"
+  },
+  "checkpoints": [
+    {
+      "url": "https://drive.google.com/file/d/1XontdmRUAQbBCDGzJfOFDOOnrUYgzNEw/view",
+      "bytes": 14580326,
+      "sha256": "461089e2e305912bc7d9fa61db2f4aca0fd45bbe819f043d809a342b1071d640",
+      "download_back_identical": true
+    },
+    {
+      "url": "https://drive.google.com/file/d/1aJechfQcVMQMKZUHqZvcV5bOky-uVnEx/view",
+      "bytes": 75460,
+      "sha256": "e736a032073560f7150ecd14ba1d6da0137e8139f775932454ce5c83b6fc8da3",
+      "download_back_identical": false,
+      "verification": "upload completed; content raw manifest was formed locally, no final readback before outage"
+    }
+  ],
+  "native_directed": {
+    "url": "https://drive.google.com/file/d/1taLseY5zX1dvHdbReHZ5J6WOVVwPdzfP/view",
+    "bytes": 54881793,
+    "sha256": "3fcd25e3d6e2ae44442d17dbfec0bbc34c83ba1fd872543ad87e52e4d6658700",
+    "manifest_entries": 994,
+    "download_back_identical": true,
+    "independent_reanalysis_15_cases_completed": true,
+    "bus_reads_qualified": 204
+  },
+  "outage": {
+    "error": "409 Conflict, environment_offline: Environment is not connected.",
+    "affected": "local exec, access to scratch outputs, uploads requiring local file paths",
+    "unaffected": "GitHub Actions, GitHub text publication, Drive native Docs and metadata"
+  }
+}
