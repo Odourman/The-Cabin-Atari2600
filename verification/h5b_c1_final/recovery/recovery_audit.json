@@ -1,0 +1,597 @@
+{
+  "frozen_rom": "fd09e1de7392fdd85a28d97d989ed5b9299b436a5704935ea3435d491b6b3b32",
+  "changed_ROM_bytes": 112,
+  "directed_cases": {
+    "H5MonsterBlocked": {
+      "first_divergence": null,
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    },
+    "H5RectLowerPartial": {
+      "first_divergence": null,
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    },
+    "H5RectUpperPartial": {
+      "first_divergence": null,
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    },
+    "arrival-0-0-0-67": {
+      "first_divergence": null,
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    },
+    "arrival-14-0-1-128": {
+      "first_divergence": null,
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    },
+    "arrival-14-0-1-75": {
+      "first_divergence": {
+        "frame": 11,
+        "ram_delta": [
+          143,
+          198
+        ],
+        "differing_fields": [
+          "ram"
+        ]
+      },
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    },
+    "arrival-7-1-1-71": {
+      "first_divergence": null,
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    },
+    "arrival-8-0-0-67": {
+      "first_divergence": {
+        "frame": 11,
+        "ram_delta": [
+          142,
+          197
+        ],
+        "differing_fields": [
+          "ram"
+        ]
+      },
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    },
+    "arrival-8-1-0-1": {
+      "first_divergence": null,
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    },
+    "arrival-8-1-1-71": {
+      "first_divergence": {
+        "frame": 11,
+        "ram_delta": [
+          143,
+          198
+        ],
+        "differing_fields": [
+          "ram"
+        ]
+      },
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    },
+    "arrival-99-1-0-79": {
+      "first_divergence": {
+        "frame": 11,
+        "ram_delta": [
+          142,
+          197
+        ],
+        "differing_fields": [
+          "ram"
+        ]
+      },
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    },
+    "witness-1821": {
+      "first_divergence": null,
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    },
+    "witness-1853": {
+      "first_divergence": null,
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    },
+    "witness-1962": {
+      "first_divergence": null,
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    },
+    "witness-2030": {
+      "first_divergence": null,
+      "frames_per_arm": 14,
+      "same_rom_exact": true
+    }
+  },
+  "directed_bus": {
+    "branch_guard": 156,
+    "indexed_dummy": 48
+  },
+  "stress": {
+    "evade-12345": {
+      "artifact": 16010267162,
+      "receipt_sha256": "b31563b0145486c38961b72b27f4f688e3fcae9490b1a5c89c319bbdb1172827",
+      "decompressed_frame_audit_sha256": "755650b8167053cd3da88d5d92c04d3642e5cd4d80f12aadc632472b98a38b0c",
+      "counts": {
+        "frames": 150000,
+        "stack_max": 6,
+        "max_minute": 0,
+        "guard_events": 0,
+        "dual_frames": 0,
+        "full_vines_dual": 0,
+        "late_full_vines_dual": 0,
+        "late_active_frames": 0,
+        "late_dual_frames": 0,
+        "stable": 149999,
+        "VB_max": 1726,
+        "OS_max": 1371,
+        "dual_minute_transitions": 0,
+        "late_1hp_arrivals": 0
+      },
+      "pc_entries": {
+        "3:f877": 122825
+      },
+      "bus": {
+        "total": 76853,
+        "branch_guard": 0,
+        "indexed_dummy": 76853,
+        "class_count": 34
+      }
+    },
+    "evade-54321": {
+      "artifact": 16010194481,
+      "receipt_sha256": "b31563b0145486c38961b72b27f4f688e3fcae9490b1a5c89c319bbdb1172827",
+      "decompressed_frame_audit_sha256": "755650b8167053cd3da88d5d92c04d3642e5cd4d80f12aadc632472b98a38b0c",
+      "counts": {
+        "frames": 150000,
+        "stack_max": 6,
+        "max_minute": 0,
+        "guard_events": 0,
+        "dual_frames": 0,
+        "full_vines_dual": 0,
+        "late_full_vines_dual": 0,
+        "late_active_frames": 0,
+        "late_dual_frames": 0,
+        "stable": 149999,
+        "VB_max": 1726,
+        "OS_max": 1371,
+        "dual_minute_transitions": 0,
+        "late_1hp_arrivals": 0
+      },
+      "pc_entries": {
+        "3:f877": 122825
+      },
+      "bus": {
+        "total": 76853,
+        "branch_guard": 0,
+        "indexed_dummy": 76853,
+        "class_count": 34
+      }
+    },
+    "expert-12345": {
+      "artifact": 16010691800,
+      "receipt_sha256": "92d7aae5e42c48767433aa59f17ca2c0d11116fefb65919efda16e23aaf5b35c",
+      "decompressed_frame_audit_sha256": "460480ffd13088047f95d1fed5098cb7e3ec40aa80e87d6b5005de49e92382a9",
+      "counts": {
+        "frames": 150000,
+        "stack_max": 7,
+        "max_minute": 7,
+        "guard_events": 104,
+        "dual_frames": 4555,
+        "full_vines_dual": 4399,
+        "late_full_vines_dual": 0,
+        "late_active_frames": 0,
+        "late_dual_frames": 0,
+        "stable": 149999,
+        "VB_max": 1965,
+        "OS_max": 1644,
+        "dual_minute_transitions": 3,
+        "late_1hp_arrivals": 0
+      },
+      "pc_entries": {
+        "3:f877": 148546,
+        "2:f023": 4321,
+        "2:f037": 4321,
+        "2:f12c": 8642,
+        "2:f154": 6005,
+        "2:f139": 1409,
+        "2:f23d": 4786,
+        "2:f289": 7000,
+        "2:f151": 298,
+        "2:f309": 66,
+        "2:f221": 7,
+        "1:f43c": 7,
+        "2:f31d": 38
+      },
+      "bus": {
+        "total": 33055,
+        "branch_guard": 104,
+        "indexed_dummy": 32951,
+        "class_count": 45
+      }
+    },
+    "expert-54321": {
+      "artifact": 16010257567,
+      "receipt_sha256": "0a079289171f98e9c9db8714e14c8761e52fe7b97bcd3bcd2bccd0cb90e13b57",
+      "decompressed_frame_audit_sha256": "803bc713a696011d213ac12da49c06194aa7b2fc7af375dfc2dfa0e4c255775e",
+      "counts": {
+        "frames": 150000,
+        "stack_max": 7,
+        "max_minute": 39,
+        "guard_events": 41,
+        "dual_frames": 2311,
+        "full_vines_dual": 2224,
+        "late_full_vines_dual": 1296,
+        "late_active_frames": 87348,
+        "late_dual_frames": 1296,
+        "stable": 149999,
+        "VB_max": 2085,
+        "OS_max": 1594,
+        "dual_minute_transitions": 0,
+        "late_1hp_arrivals": 10
+      },
+      "pc_entries": {
+        "3:f877": 149918,
+        "2:f023": 2158,
+        "2:f037": 2158,
+        "2:f12c": 4316,
+        "2:f154": 3430,
+        "2:f23d": 3392,
+        "2:f139": 463,
+        "2:f289": 7418,
+        "2:f151": 148,
+        "2:f309": 41,
+        "2:f221": 89,
+        "1:f43c": 89
+      },
+      "bus": {
+        "total": 813,
+        "branch_guard": 41,
+        "indexed_dummy": 772,
+        "class_count": 25
+      }
+    },
+    "normal-12345": {
+      "artifact": 16010571923,
+      "receipt_sha256": "f1e9d6374d5b3ce679c6031955363f1878609c2e84e56e5cf79c5b53e568b01d",
+      "decompressed_frame_audit_sha256": "39ec80a3df99929efc5cadfe9d85ae749b10bff00ebfb01c7154cb752cf471d1",
+      "counts": {
+        "frames": 150000,
+        "stack_max": 6,
+        "max_minute": 12,
+        "guard_events": 0,
+        "dual_frames": 948,
+        "full_vines_dual": 915,
+        "late_full_vines_dual": 0,
+        "late_active_frames": 0,
+        "late_dual_frames": 0,
+        "stable": 149999,
+        "VB_max": 2030,
+        "OS_max": 1521,
+        "dual_minute_transitions": 0,
+        "late_1hp_arrivals": 0
+      },
+      "pc_entries": {
+        "3:f877": 149679,
+        "2:f023": 907,
+        "2:f037": 907,
+        "2:f23d": 996,
+        "2:f289": 1696,
+        "2:f12c": 1814,
+        "2:f139": 296,
+        "2:f154": 1259,
+        "2:f151": 66
+      },
+      "bus": {
+        "total": 20242,
+        "branch_guard": 0,
+        "indexed_dummy": 20242,
+        "class_count": 16
+      }
+    },
+    "normal-54321": {
+      "artifact": 16011075985,
+      "receipt_sha256": "f03b2b765348acd60b3bc7d246bda15b2cfeeba8f2b323c47d2d1a053557e880",
+      "decompressed_frame_audit_sha256": "bfcd9c84c98939a40b09b01aa9aa5d15e7b9e02cc3d282fe6a4a4eccdd20241e",
+      "counts": {
+        "frames": 150000,
+        "stack_max": 6,
+        "max_minute": 15,
+        "guard_events": 24,
+        "dual_frames": 18,
+        "full_vines_dual": 0,
+        "late_full_vines_dual": 0,
+        "late_active_frames": 2588,
+        "late_dual_frames": 0,
+        "stable": 149999,
+        "VB_max": 2041,
+        "OS_max": 1514,
+        "dual_minute_transitions": 0,
+        "late_1hp_arrivals": 0
+      },
+      "pc_entries": {
+        "3:f877": 149759,
+        "2:f023": 17,
+        "2:f037": 17,
+        "2:f23d": 30,
+        "2:f12c": 34,
+        "2:f139": 4,
+        "2:f154": 27,
+        "2:f31d": 12,
+        "2:f309": 12
+      },
+      "bus": {
+        "total": 12450,
+        "branch_guard": 24,
+        "indexed_dummy": 12426,
+        "class_count": 65
+      }
+    }
+  },
+  "prefix": {
+    "expert": {
+      "artifact": 16010114869,
+      "first": {
+        "frame": 36163,
+        "RAM_delta": [
+          143,
+          198
+        ],
+        "authorized_HP_delta": true,
+        "differences": [
+          "RAM117"
+        ],
+        "baseline_ram": "1080282b1a82077d07050000302d030241cb1400007e41040207afa2f40f400108ef50c0e7c4c4c7e1c1e700fc07000000f8ff0f9ff7ff0e8007ff171f3e000001000a022900021c58262903000101d3ea710000000001010018300000000012e2f8ff1e02fe00fc0404fc0100008c000000000040000000002f5af493f396f8",
+        "candidate_ram": "1080282b1a82077d07050000302d030141cb1400007e41040207afa2f40f400108ef50c0e7c4c4c7e1c1e700fc07000000f8ff0f9ff7ff0e8007ff171f3e000001000a022900011c58262903000101d3ea710000000001010018300000000012e2f8ff1e02fe00fc0404fc0100008c000000000040000000002f5af493f396f8"
+      },
+      "candidate_receipt_sha256": "7edaf68dcd4fa53a798460953529d0b3e9655a07ff280d03a1f69129ece69838",
+      "counts": {
+        "frames": 57003,
+        "stack_max": 7,
+        "pcm_samples": 29869105,
+        "max_minute": 15,
+        "guard_events": 47,
+        "both_full_vines": 52416,
+        "full_vines_dual": 1886,
+        "late_full_vines_dual": 109,
+        "late_active_frames": 3002,
+        "dual_frames": 2044,
+        "late_1hp_frames": 6283,
+        "stable_262_frames": 57002,
+        "VB_max": 2096,
+        "OS_max": 1851,
+        "PC_3_f877": 57001,
+        "PC_2_f023": 1929,
+        "PC_2_f037": 1929,
+        "PC_2_f23d": 3062,
+        "PC_2_f289": 4752,
+        "PC_2_f12c": 3858,
+        "PC_2_f154": 2513,
+        "PC_2_f139": 696,
+        "PC_2_f151": 176,
+        "PC_2_f221": 76,
+        "PC_1_f43c": 76,
+        "timing_errors": 31,
+        "PC_2_f31d": 19,
+        "PC_2_f309": 28
+      },
+      "negative_controls": 22
+    },
+    "normal": {
+      "artifact": 16009648829,
+      "first": {
+        "frame": 56194,
+        "RAM_delta": [
+          142,
+          197
+        ],
+        "authorized_HP_delta": true,
+        "differences": [
+          "RAM117"
+        ],
+        "baseline_ram": "60f0302c6af23b07070700022f2c02038091c40000ca800100005c00f40b0501024670c0e0c0c00b0d0506fff901ff80ff0000ff1f772f2c80170f07ff3e000001000f24200200003b2829000c0101d6d3002800000001010032f40800000012e2f8ff1e0200002e2c080b01f8808c00000000000000000000005af493f396f8",
+        "candidate_ram": "60f0302c6af23b07070700022f2c01038091c40000ca800100005c00f40b0501024670c0e0c0c00b0d0506fff901ff80ff0000ff1f772f2c80170f07ff3e000001000f24200100003b2829000c0101d6d3002800000001010032f40800000012e2f8ff1e0200002e2c080b01f8808c00000000000000000000005af493f396f8"
+      },
+      "candidate_receipt_sha256": "177f2ede2ec5f0afeb88b6a39fccc027686d7e123ae64c869574b58b9fcc116d",
+      "counts": {
+        "frames": 57003,
+        "stack_max": 6,
+        "pcm_samples": 29869105,
+        "max_minute": 15,
+        "guard_events": 0,
+        "both_full_vines": 55299,
+        "full_vines_dual": 241,
+        "late_full_vines_dual": 13,
+        "late_active_frames": 2653,
+        "dual_frames": 241,
+        "late_1hp_frames": 2877,
+        "stable_262_frames": 57002,
+        "VB_max": 1944,
+        "OS_max": 1410,
+        "PC_3_f877": 56652,
+        "PC_2_f023": 221,
+        "PC_2_f037": 221,
+        "PC_2_f23d": 387,
+        "PC_2_f289": 521,
+        "PC_2_f12c": 442,
+        "PC_2_f154": 298,
+        "PC_2_f139": 76,
+        "PC_2_f151": 15
+      },
+      "negative_controls": 22
+    }
+  },
+  "bus_replay": {
+    "total": 7773,
+    "branch_guard": 47,
+    "indexed_dummy": 7726,
+    "class_count": 13
+  },
+  "raster_reports": [
+    {
+      "artifact": "16012004840",
+      "report": {
+        "frames": 150000,
+        "mature_frames_with_visible_WSYNC": 149997,
+        "counts": {
+          "visible_WSYNC_pairs": 28799424,
+          "max_visible_CPU_work_to_WSYNC": 76,
+          "max_visible_resume_gap": 76,
+          "unpaired_visible_WSYNC": 0
+        },
+        "visible_WSYNC_count_range": [
+          192,
+          192
+        ],
+        "error_samples": [],
+        "unpaired_samples": [],
+        "negative_controls_passed": 3,
+        "scope": "Observed actual CPU cycles and actual halt completion in mature native visible intervals. First three startup intervals excluded from kernel-path acceptance; stable NTSC is audited separately. No universal WCET claim."
+      }
+    },
+    {
+      "artifact": "16012608550",
+      "report": {
+        "frames": 150000,
+        "mature_frames_with_visible_WSYNC": 149997,
+        "counts": {
+          "visible_WSYNC_pairs": 28799424,
+          "max_visible_CPU_work_to_WSYNC": 76,
+          "max_visible_resume_gap": 76,
+          "unpaired_visible_WSYNC": 0
+        },
+        "visible_WSYNC_count_range": [
+          192,
+          192
+        ],
+        "error_samples": [],
+        "unpaired_samples": [],
+        "negative_controls_passed": 3,
+        "scope": "Observed actual CPU cycles and actual halt completion in mature native visible intervals. First three startup intervals excluded from kernel-path acceptance; stable NTSC is audited separately. No universal WCET claim."
+      }
+    },
+    {
+      "artifact": "16012933741",
+      "report": {
+        "frames": 150000,
+        "mature_frames_with_visible_WSYNC": 149997,
+        "counts": {
+          "visible_WSYNC_pairs": 28799424,
+          "max_visible_CPU_work_to_WSYNC": 76,
+          "max_visible_resume_gap": 76,
+          "unpaired_visible_WSYNC": 0
+        },
+        "visible_WSYNC_count_range": [
+          192,
+          192
+        ],
+        "error_samples": [],
+        "unpaired_samples": [],
+        "negative_controls_passed": 3,
+        "scope": "Observed actual CPU cycles and actual halt completion in mature native visible intervals. First three startup intervals excluded from kernel-path acceptance; stable NTSC is audited separately. No universal WCET claim."
+      }
+    },
+    {
+      "artifact": "16013376352",
+      "report": {
+        "frames": 150000,
+        "mature_frames_with_visible_WSYNC": 149997,
+        "counts": {
+          "visible_WSYNC_pairs": 28799424,
+          "max_visible_CPU_work_to_WSYNC": 76,
+          "max_visible_resume_gap": 76,
+          "unpaired_visible_WSYNC": 0
+        },
+        "visible_WSYNC_count_range": [
+          192,
+          192
+        ],
+        "error_samples": [],
+        "unpaired_samples": [],
+        "negative_controls_passed": 3,
+        "scope": "Observed actual CPU cycles and actual halt completion in mature native visible intervals. First three startup intervals excluded from kernel-path acceptance; stable NTSC is audited separately. No universal WCET claim."
+      }
+    },
+    {
+      "artifact": "16013596138",
+      "report": {
+        "frames": 150000,
+        "mature_frames_with_visible_WSYNC": 149997,
+        "counts": {
+          "visible_WSYNC_pairs": 28799424,
+          "max_visible_CPU_work_to_WSYNC": 76,
+          "max_visible_resume_gap": 76,
+          "unpaired_visible_WSYNC": 0
+        },
+        "visible_WSYNC_count_range": [
+          192,
+          192
+        ],
+        "error_samples": [],
+        "unpaired_samples": [],
+        "negative_controls_passed": 3,
+        "scope": "Observed actual CPU cycles and actual halt completion in mature native visible intervals. First three startup intervals excluded from kernel-path acceptance; stable NTSC is audited separately. No universal WCET claim."
+      }
+    },
+    {
+      "artifact": "16013795488",
+      "report": {
+        "frames": 150000,
+        "mature_frames_with_visible_WSYNC": 149997,
+        "counts": {
+          "visible_WSYNC_pairs": 28799424,
+          "max_visible_CPU_work_to_WSYNC": 76,
+          "max_visible_resume_gap": 76,
+          "unpaired_visible_WSYNC": 0
+        },
+        "visible_WSYNC_count_range": [
+          192,
+          192
+        ],
+        "error_samples": [],
+        "unpaired_samples": [],
+        "negative_controls_passed": 3,
+        "scope": "Observed actual CPU cycles and actual halt completion in mature native visible intervals. First three startup intervals excluded from kernel-path acceptance; stable NTSC is audited separately. No universal WCET claim."
+      }
+    }
+  ],
+  "checked_native_pixel_PCM_snapshots": 48,
+  "video_endpoint_match": {
+    "62653": true,
+    "80652": true
+  },
+  "unique_received_sequences": 7,
+  "nonduplicate_natural_candidate_intervals": 864006,
+  "candidate_primary_aggregate_including_same_ROM": 1128012,
+  "extra_candidate_bus_replay": 57003,
+  "directed_candidate_intervals": 420,
+  "candidate_documented_total": 1185435,
+  "baseline_documented_total": 228432,
+  "all_documented_native_intervals": 1413867,
+  "critical_PC_entries_deduplicated_natural": {
+    "3:f877": 834380,
+    "2:f023": 9553,
+    "2:f037": 9553,
+    "2:f12c": 19106,
+    "2:f154": 13532,
+    "2:f139": 2944,
+    "2:f23d": 12653,
+    "2:f289": 21387,
+    "2:f151": 703,
+    "2:f309": 147,
+    "2:f221": 172,
+    "1:f43c": 172,
+    "2:f31d": 69
+  }
+}

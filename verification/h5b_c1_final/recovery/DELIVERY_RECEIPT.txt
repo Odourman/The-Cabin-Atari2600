@@ -1,0 +1,2 @@
+Drive recovery evidence ZIP: https://drive.google.com/file/d/1mewV6keyLTiqXsGZeQ_ZtYbl-6jEjRZV/view
+SHA-256 d67c42e04057f78f3dc8db31523a27e3596537c9aa684fd4351f940f8bf1c5fd; 247425 bytes; 64 local manifest entries. Provider SHA-256 verified. Report, script, JSON, receipts, video and archived compact Actions copies all matched locally computed SHA-256. Full original large C1 raw remains Actions retention limited.
