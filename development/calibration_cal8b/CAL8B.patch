@@ -1,0 +1,38 @@
+--- a/fullgame/game.inc
++++ b/fullgame/game.inc
+@@ -319,7 +319,7 @@
+         beq Long203
+         jmp MonsterDone
+ Long203
+-        jmp EnterMonster
++        jmp AntiSyncEnter
+ MonsterAlive
+         lda Stun,x
+         beq Chase
+--- a/fullgame/result.inc
++++ b/fullgame/result.inc
+@@ -163,6 +163,24 @@
+         lda MenuTimes5,x
+         tax
+         rts
++; CAL8: only a due arrival invokes this tail dispatch. X remains the spawning slot.
++; Other live slot has timer=0, which must remain untouched. Otherwise clamp only
++; if the next arrival would be too near. Phase-dependent floors remove 30-frame
++; directional bias: left->right = 32*(N-1)+1; right->left = 32*(N-1)+31.
++AntiSyncEnter
++        txa
++        eor #1
++        tay
++        lda DoorTimer,y
++        beq AntiSyncDone
++        cmp AntiSyncFloor,y
++        bcs AntiSyncDone
++        lda AntiSyncFloor,y
++        sta DoorTimer,y
++AntiSyncDone
++        jmp EnterMonster
++AntiSyncFloor
++        byte 3,4
+         align 256
+ ResultBlank
+         lda #0
