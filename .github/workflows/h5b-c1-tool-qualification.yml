@@ -40,8 +40,14 @@ jobs:
           set -euxo pipefail
           sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
           sudo apt-get install -y -qq g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick libsdl2-ttf-2.0-0 libgl1
-          curl -fsSL "https://drive.google.com/uc?export=download&id=1gRmPef2MdPmMY-9YrJYJRSOFPG-vaeNC" -o evidence/x11-bootstrap.sh
+          cp verification/h5b_c1_final/atari2600-x11-bootstrap.sh evidence/x11-bootstrap.sh
           echo "9f9ea24ba4455e2def84802a656775fabded7c90c19975fad296593804427c37  evidence/x11-bootstrap.sh" | sha256sum -c
+          if ! command -v magick >/dev/null; then
+            mkdir -p "$RUNNER_TEMP/im6-compat"
+            printf '%s\n' '#!/bin/sh' 'if [ "$1" = import ]; then shift; exec /usr/bin/import-im6.q16 "$@"; fi' 'exec /usr/bin/convert-im6.q16 "$@"' > "$RUNNER_TEMP/im6-compat/magick"
+            chmod +x "$RUNNER_TEMP/im6-compat/magick"
+            export PATH="$RUNNER_TEMP/im6-compat:$PATH"
+          fi
           bash evidence/x11-bootstrap.sh "$KIT" "$RUNNER_TEMP/smoke-c1" > evidence/smoke.log 2>&1
           grep -Fx SMOKE_PASS evidence/smoke.log
       - name: Separately build native Stella observer
