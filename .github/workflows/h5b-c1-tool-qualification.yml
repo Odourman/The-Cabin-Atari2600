@@ -1,0 +1,66 @@
+name: H5B C1 independent tool qualification
+on:
+  push:
+    branches: [verification/h5b-c1-final-20261206]
+    paths: ['.github/workflows/h5b-c1-tool-qualification.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: atari2600-official-binary-toolchain-linux-amd64
+          run-id: 47496574273
+          github-token: ${{ github.token }}
+          path: toolchain
+      - name: Hash-sealed ROMs and official shared binary kit
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          t=$(find toolchain -name atari2600-official-binary-toolchain-linux-amd64.tar.gz | head -1)
+          if test -z "$t"; then
+            z=$(find toolchain -name atari2600-official-binary-toolchain-linux-amd64.zip | head -1)
+            echo "b33c322b4671e0b8343373d859f60b34105e1941a2d64c29c8a41dd44e36794b  $z" | sha256sum -c
+            unzip -q "$z" -d toolchain/extracted
+            t=$(find toolchain -name atari2600-official-binary-toolchain-linux-amd64.tar.gz | head -1)
+          fi
+          echo "ae8b407a53457589d302ed493bcbf1e5bcadb5631d758c9396be9ca2331561c3  $t" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/kitpack"
+          tar xzf "$t" -C "$RUNNER_TEMP/kitpack"
+          kit=$(dirname "$(find "$RUNNER_TEMP/kitpack" -name bootstrap.sh | head -1)")
+          (cd "$kit" && sha256sum -c SHA256SUMS.txt) > evidence/kit-check.log
+          echo "KIT=$kit" >> "$GITHUB_ENV"
+      - name: Native observer dependencies and official smoke
+        run: |
+          set -euxo pipefail
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq g++ make pkg-config libsdl2-dev libsqlite3-dev zlib1g-dev libpng-dev xvfb xauth xdotool imagemagick libsdl2-ttf-2.0-0 libgl1
+          curl -fsSL "https://drive.google.com/uc?export=download&id=1gRmPef2MdPmMY-9YrJYJRSOFPG-vaeNC" -o evidence/x11-bootstrap.sh
+          echo "9f9ea24ba4455e2def84802a656775fabded7c90c19975fad296593804427c37  evidence/x11-bootstrap.sh" | sha256sum -c
+          bash evidence/x11-bootstrap.sh "$KIT" "$RUNNER_TEMP/smoke-c1" > evidence/smoke.log 2>&1
+          grep -Fx SMOKE_PASS evidence/smoke.log
+      - name: Separately build native Stella observer
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 --branch 6.7.1 https://github.com/stella-emu/stella.git "$RUNNER_TEMP/stella"
+          test "$(git -C "$RUNNER_TEMP/stella" rev-parse HEAD)" = bbef85b3da5ea0f0b6a8d06df5eea7b603bbec94
+          for p in game/ci/stella_patch.py development/render-repair/patch_native.py development/r5/patch_final_audio.py development/r5/patch_monster_replay.py development/r5/patch_size_fixtures.py development/collision_native/patch_latches.py analysis/health-cl1/patch_timer.py development/cl1_v3_native/first_poll.py development/rc1/observer.py development/gr1_final/patch_visible.py development/rr1safe/patch_safe.py development/cal8b_health_h5/adapt_observer.py verification/cal8b_h5b/closure/observer.py; do python3 "$p" "$RUNNER_TEMP/stella"; done
+          git -C "$RUNNER_TEMP/stella" diff > evidence/test-harness.patch
+          (cd "$RUNNER_TEMP/stella" && ./configure && make -j 8) > evidence/stella-build.log 2>&1
+          echo "STELLA=$RUNNER_TEMP/stella/stella" >> "$GITHUB_ENV"
+      - name: Preserve qualified observer
+        if: always()
+        run: |
+          cp "$RUNNER_TEMP/stella/stella" evidence/stella-observer || true
+          cp -a "$RUNNER_TEMP/smoke-c1" evidence/smoke-results || true
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h5b-c1-tool-qualification
+          path: evidence/
