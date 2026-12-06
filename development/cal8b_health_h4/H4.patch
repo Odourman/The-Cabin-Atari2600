@@ -1,0 +1,303 @@
+diff -ruN '--exclude=build' base/fullgame/game.inc h4/fullgame/game.inc
+--- base/fullgame/game.inc	2026-12-06 00:00:00.000000000 +0000
++++ h4/fullgame/game.inc	2026-12-06 15:28:18.000000000 +0000
+@@ -63,7 +63,7 @@
+         sta Actor
+         jsr MonsterStep
+         inc Actor
+-        jsr MonsterStep
++        jsr HMonsterStep
+         sec
+         ror GRFlags
+ GameEnd
+diff -ruN '--exclude=build' base/fullgame/generate.py h4/fullgame/generate.py
+--- base/fullgame/generate.py	2026-12-06 00:00:00.000000000 +0000
++++ h4/fullgame/generate.py	2026-12-06 15:28:18.000000000 +0000
+@@ -94,7 +94,8 @@
+         err
+         endif
+ RR1StartsReserved
+-        ds 256,$00
++        include "health_rect.inc"
++        ds $F53C-*,$00
+ RR1StartsReservedEnd
+         if * != $F53C
+         err
+diff -ruN '--exclude=build' base/fullgame/health_rect.inc h4/fullgame/health_rect.inc
+--- base/fullgame/health_rect.inc	1970-01-01 00:00:00.000000000 +0000
++++ h4/fullgame/health_rect.inc	2026-12-06 15:28:18.000000000 +0000
+@@ -0,0 +1,91 @@
++; Preconditions: only second live MonsterAdvance after bounds checks; X 5..93, Y 0..83, W=7 H=15; rank bases multiple 16, row 0..12.
++HRectService
++        lda Length
++        ora Length+1
++        beq HRectEmptyMiss
++HRectNonempty
++        lda RectX
++HRectXValid
++        lsr
++        lsr
++        sta RectLo
++        lda RectX
++        clc
++        adc #MON_RIGHT-MON_LEFT
++        lsr
++        lsr
++        sta RectHi
++        lda RectY
++HRectYValid
++        lsr
++        lsr
++        lsr
++        sta RectTop
++        lda RectY
++        clc
++        adc #MON_HEIGHT-1
++HRectYOK
++        lsr
++        lsr
++        lsr
++        sta RectBottom
++        ldy RectTop
++; Same row-major, lower-owner-first selection as F4.
++HRectRow
++        tya
++        ora Base+1
++        cmp Limit+1
++        bcc HRectUpper
++        beq HRectLowerPartial
++        tax
++        lda FullRows,x
++HRectLowerTest
++        tax
++        lda RectHi
++        cmp SpanLo,x
++        bcc HRectUpper
++        lda SpanHi,x
++        cmp RectLo
++        bcc HRectUpper
++        ldx #1
++        jmp HRectHit
++HRectUpper
++        tya
++        ora Base
++        cmp Limit
++        beq HRectUpperPartial
++        bcs HRectNextRow
++        tax
++        lda FullRows,x
++HRectUpperTest
++        tax
++        lda RectHi
++        cmp SpanLo,x
++        bcc HRectNextRow
++        lda SpanHi,x
++        cmp RectLo
++        bcc HRectNextRow
++        ldx #0
++HRectHit
++        sty QY
++        stx HitOwner
++        sec
++        jmp ToGameReturn
++HRectNextRow
++        cpy RectBottom
++        iny
++        bcc HRectRow
++        dey
++HRectMiss
++        sty QY
++HRectEmptyMiss
++        clc
++        jmp ToGameReturn
++HRectLowerPartial
++        lda Partial+1
++        beq HRectUpper
++        jmp HRectLowerTest
++HRectUpperPartial
++        lda Partial
++        beq HRectNextRow
++        jmp HRectUpperTest
+diff -ruN '--exclude=build' base/fullgame/logic_data.inc h4/fullgame/logic_data.inc
+--- base/fullgame/logic_data.inc	2026-12-06 15:33:11.566147785 +0000
++++ h4/fullgame/logic_data.inc	2026-12-06 15:33:25.967079538 +0000
+@@ -37,7 +37,8 @@
+         err
+         endif
+ RR1StartsReserved
+-        ds 256,$00
++        include "health_rect.inc"
++        ds $F53C-*,$00
+ RR1StartsReservedEnd
+         if * != $F53C
+         err
+diff -ruN '--exclude=build' base/fullgame/prototype.asm h4/fullgame/prototype.asm
+--- base/fullgame/prototype.asm	2026-12-06 00:00:00.000000000 +0000
++++ h4/fullgame/prototype.asm	2026-12-06 15:28:18.000000000 +0000
+@@ -29,6 +29,14 @@
+         else
+         jmp $F000
+         endif
++        org $FF78
++ToRectSecond
++        lda $FFF7
++        if BANK = 1
++        jmp HRectService
++        else
++        jmp $F000
++        endif
+         org $FF80
+ ToLogic
+         lda $FFF7
+diff -ruN '--exclude=build' base/fullgame/result.inc h4/fullgame/result.inc
+--- base/fullgame/result.inc	2026-12-06 00:00:00.000000000 +0000
++++ h4/fullgame/result.inc	2026-12-06 15:28:18.000000000 +0000
+@@ -181,6 +181,51 @@
+         jmp EnterMonster
+ AntiSyncFloor
+         byte 3,4
++HMonsterStep
++        ldx Actor
++        lda HP,x
++        bne HMonsterAlive
++        lda Stun,x
++        beq HGRNoCorpseTick
++        dec Stun,x
++HGRNoCorpseTick
++        lda Tick
++        and #31
++        cmp Actor
++        beq HLong201
++        jmp HMonsterDone
++HLong201
++        dec DoorTimer,x
++        beq HLong203
++        jmp HMonsterDone
++HLong203
++        jmp AntiSyncEnter
++HMonsterAlive
++        lda Stun+1
++        bne HStunned
++        jmp HChase
++HStunned
++        lda Tick
++        and #1
++        cmp Actor
++        beq HGRStunService
++        rts
++HGRStunService
++        dec Stun+1
++        lda Stun+1
++        cmp #7
++        bcs HLong211
++        jmp HMonsterDone
++HLong211
++        ldy Knock+1
++        cpy #4
++        bcc HKnockAdvance
++        lda Stun+1
++        cmp #7
++        bne HKnockAdvance
++        rts
++HKnockAdvance
++        jmp HMonsterAdvance
+         align 256
+ ResultBlank
+         lda #0
+diff -ruN '--exclude=build' base/fullgame/result_data.inc h4/fullgame/result_data.inc
+--- base/fullgame/result_data.inc	2026-12-06 00:00:00.000000000 +0000
++++ h4/fullgame/result_data.inc	2026-12-06 15:28:18.000000000 +0000
+@@ -10,6 +10,93 @@
+         byte 171,170,171,170,147,224,128,192,128,224,186,19,19,18,58
+ MenuR2
+         byte 13,20,12,20,21,0,0,0,0,0,29,5,13,5,29
++HChase
++        lda Tick
++        and #15
++        cmp Actor
++        bne HChaseSpeed
++        lda MonsterX+1
++        clc
++        adc #MON_CENTER_X
++        sta NewX
++        lda MonsterY+1
++        adc #MON_CENTER_Y
++        sta NewY
++        lda GirlX
++        sec
++        sbc NewX
++        bcs HChaseAbsX
++        eor #255
++        adc #1
++HChaseAbsX
++        sta Tmp
++        lda GirlY
++        sec
++        sbc NewY
++        bcs HChaseAbsY
++        eor #255
++        adc #1
++HChaseAbsY
++        cmp Tmp
++        bcs HChaseV
++        lda GirlX
++        cmp NewX
++        lda #0
++        bcs HChaseSet
++        lda #1
++        bne HChaseSet
++HChaseV
++        lda GirlY
++        cmp NewY
++        lda #2
++        bcs HChaseSet
++        lda #3
++HChaseSet
++        sta ChaseDir+1
++HChaseSpeed
++        lda SpeedAcc+1
++        clc
++        adc Speed+1
++        sta SpeedAcc+1
++        bcc HMonsterDone
++        ldy ChaseDir+1
++HMonsterAdvance
++        lda MonsterX+1
++        clc
++        adc DX,y
++        cmp #MON_MAX_X+1
++        bcs HMonsterBlocked
++        sta NewX
++        adc #MON_LEFT
++        sta RectX
++        lda MonsterY+1
++        adc DY,y
++        cmp #MON_MAX_Y+1
++        bcs HMonsterBlocked
++        sta NewY
++        sta RectY
++        lda Stun+1
++        bne HMonsterAccept
++        lda #MON_RIGHT-MON_LEFT
++        sta RectW
++        lda #MON_HEIGHT-1
++        sta RectH
++        jsr ToRectSecond
++        ldx #1
++        bcc HMonsterAccept
++        inc MonsterDrag+1
++        lda MonsterDrag+1
++        and #3
++        beq HMonsterDone
++HMonsterAccept
++        lda NewX
++        sta MonsterX+1
++        lda NewY
++        sta MonsterY+1
++HMonsterDone
++        rts
++HMonsterBlocked
++        jmp MonsterBlocked
+         align 256
+ MenuDL0
+         byte 7,5,5,5,7,2,3,2,2,7,7,4,7,1,7,7,4,7,4,7,5,5,7,4,4,7,1,7,4,7,7,1,7,5,7,7,4,4,4,4,7,5,7,5,7,7,5,7,4,7
