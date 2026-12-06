@@ -1,0 +1,64 @@
+name: H5B C1 evidence text relay
+on:
+  push:
+    branches: [verification/h5b-c1-final-20261206]
+    paths: ['.github/workflows/h5b-c1-evidence-relay.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  relay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c1-final-reanalysis-*
+          run-id: 47703660243
+          github-token: ${{ github.token }}
+          path: stress
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c1-final-prefix-*
+          run-id: 47701929829
+          github-token: ${{ github.token }}
+          path: prefix
+      - name: Aggregate raw journals and publish only independent verification results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,gzip,collections,hashlib,urllib.request,base64,os
+          result={'stress':{},'prefix':{},'scope':'Independent reanalysis of completed frozen C1 native captures. No new ROM emulation in relay.'}
+          for d in sorted(Path('stress').iterdir()):
+              with (d/'SHA256SUMS.txt').open() as manifest:
+                  for line in manifest:
+                      h,n=line.split(maxsplit=1);assert hashlib.sha256((d/n.strip().removeprefix('./')).read_bytes()).hexdigest()==h
+              r=json.loads((d/'stress-audit.json').read_text());b=json.loads((d/'bus-audit.json').read_text());guard=collections.Counter();frames=0;states=set();active=0;first_spawn=[]
+              with gzip.open(d/'frame-audit.jsonl.gz','rt') as f:
+                  for line in f:
+                      q=json.loads(line);frames+=1;raw=bytes.fromhex(q['ram117']);states.add(hashlib.sha256(raw).digest());active+=bool(raw[64] and not raw[65])
+                      if q['guard']:guard['guard_frames']+=1
+                      guard.update(q['guard'])
+              assert frames==150000
+              branch=sum(c['count'] for c in b['classes'] if c['opcode']!=189)
+              r.update(bus=b,journal_frames=frames,distinct_RAM117_snapshots=len(states),active_frames=active,raw_guard_counts=dict(guard),all_timing_errors_accounted_for_by_guard=r['counts'].get('timing_errors',0)==guard['guard_frames'],forbidden_reads_equal_individually_qualified_branch_reads=guard['SAFE_FORBIDDEN_READ']==branch)
+              r['media_versions']={n:(d/n).read_text().splitlines()[0] for n in ('ffmpeg-version.txt','ffprobe-version.txt')}
+              if (d/'C1_NATIVE_EXPERT_LATE_5MIN.json').exists():r['video']=json.loads((d/'C1_NATIVE_EXPERT_LATE_5MIN.json').read_text())
+              result['stress'][d.name]=r
+          for d in sorted(Path('prefix').iterdir()):
+              r=json.loads((d/'native-audit.json').read_text());result['prefix'][d.name]=r
+          result['C1_actual_primary_native_frames']=sum(r['counts']['actual_frames'] for r in result['stress'].values())+sum(r['candidate_actual_frames'] for r in result['prefix'].values())
+          text=json.dumps(result,indent=2);Path('FINAL_AGGREGATE.json').write_text(text)
+          print('FINAL_AGGREGATE_BEGIN');print(text);print('FINAL_AGGREGATE_END')
+          body={'message':'verification: preserve final native aggregate and all scoped dispositions','branch':'verification/h5b-c1-final-20261206','content':base64.b64encode(text.encode()).decode()}
+          req=urllib.request.Request('https://api.github.com/repos/Odourman/The-Cabin-Atari2600/contents/verification/h5b_c1_final/results/FINAL_AGGREGATE.json',data=json.dumps(body).encode(),headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'},method='PUT')
+          with urllib.request.urlopen(req) as f:print('PUBLISHED',json.load(f)['commit']['sha'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c1-final-text-aggregate
+          path: FINAL_AGGREGATE.json
