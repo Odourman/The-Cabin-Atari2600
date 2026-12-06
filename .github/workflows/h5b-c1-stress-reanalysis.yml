@@ -35,6 +35,13 @@ jobs:
           run-id: 47699239905
           github-token: ${{ github.token }}
           path: evidence
+      - name: Verify native media export dependencies
+        run: |
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq ffmpeg python3-numpy
+          ffmpeg -version > ffmpeg-version.txt
+          ffprobe -version > ffprobe-version.txt
+          python3 -c 'import numpy; print(numpy.__version__)'
       - name: Validate unchanged raw archive and independently reanalyse every frame and bus cycle
         run: |
           set -euo pipefail
@@ -42,15 +49,16 @@ jobs:
           cp evidence/stress-audit.json original-stress-audit.json
           python3 verification/h5b_c1_final/stress_audit.py evidence 150000 > reanalysis.stdout
           python3 verification/h5b_c1_final/bus_audit.py evidence > bus-analysis.stdout
-          python3 verification/h5b_c1_final/snapshot_native.py evidence
           mkdir portable
           cp evidence/stress-audit.json evidence/bus-audit.json evidence/frame-audit.jsonl.gz original-manifest.log original-stress-audit.json reanalysis.stdout bus-analysis.stdout portable/
           cp evidence/c1.bin evidence/c1/input.bin evidence/c1/loaded.bin portable/
+          cp ffmpeg-version.txt ffprobe-version.txt portable/
+          python3 verification/h5b_c1_final/snapshot_native.py evidence
           cp -a evidence/snapshots portable/
       - name: Longer continuous native video and matching actual PCM
         if: matrix.lane == 'expert' && matrix.seed == 54321
         run: |
-          python3 -c 'import numpy' || python3 -m pip install numpy
+          python3 -c 'import numpy'
           first=$(python3 -c 'import json; d=json.load(open("evidence/stress-audit.json")); print(d["witnesses"]["first_after_min14"])')
           last=$((first+17999))
           python3 verification/h5b_c1_final/video_native.py evidence/c1 portable/C1_NATIVE_EXPERT_LATE_5MIN.mp4 150000 "$first" "$last"
