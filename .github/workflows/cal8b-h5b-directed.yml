@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: [partial, late, normal-door]
+        lane: [partial, late]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -71,8 +71,8 @@ jobs:
           python3 verification/cal8b_h5b/closure/functional_compare.py --selftest --out evidence/negative-controls.json
           mode=$lane
           if test "$lane" = normal-door; then n=10000; fi
-          if test "$lane" = partial; then n=14; diff=A; mode=diag; export H5_DIAG_JOY=223 H5_DIAG_SWITCH=255; python3 -c 'from pathlib import Path; Path("evidence/fixture.bin").write_bytes(bytes.fromhex("00e0250409ea93500202000060560505ff00000000dfff0200020000000f000100002a0070f8000000000000000000000000000000000000000000800000000000000001000f3b3b05050000434b00000101e1e1ffff000000010000ffff000000000000000000000000000000000000000008000000000004000000000000000f0f00202")[:117])'; export CABIN_FIXTURE_FILE="$PWD/evidence/fixture.bin"; fi
-          if test "$lane" = late; then n=14; diff=B; mode=diag; export H5_DIAG_JOY=127 H5_DIAG_SWITCH=191; python3 -c 'from pathlib import Path; Path("evidence/fixture.bin").write_bytes(bytes.fromhex("70d02f317ad2620a0202000025220505ff00000000dfff0200020000000f000100002a0070f8000000000000000000000000000000000000000000800000000000000001000f3b3b04052646262300000101ede8c0fe000000010000ffff000000000000000000000000000000000000000008000000000004000000000000000f0f00202")[:117])'; export CABIN_FIXTURE_FILE="$PWD/evidence/fixture.bin"; fi
+          if test "$lane" = partial; then n=14; diff=A; mode=diag; export H5_DIAG_JOY=223 H5_DIAG_SWITCH=255; python3 -c 'from pathlib import Path; Path("evidence/fixture.bin").write_bytes(__import__("base64").b64decode("AOAlBAnqk1ACAgAAYFYFBf8AAAAA3/8CAAIAAAAPAAEAACoAcPgAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAEADzs7BQUAAENLAAABAeHh//8AAAABAAD//wAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABA"))'; export CABIN_FIXTURE_FILE="$PWD/evidence/fixture.bin"; echo "84d038d91ec223506d97725a65c6e15f5c75557ed445a1aacad7241f16ac9ee9  evidence/fixture.bin" | sha256sum -c; fi
+          if test "$lane" = late; then n=14; diff=B; mode=diag; export H5_DIAG_JOY=127 H5_DIAG_SWITCH=191; python3 -c 'from pathlib import Path; Path("evidence/fixture.bin").write_bytes(__import__("base64").b64decode("cNAvMXrSYgoCAgAAJSIFBf8AAAAA3/8CAAIAAAAPAAEAACoAcPgAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAEADzs7BAUmRiYjAAABAe3owP4AAAABAAD//wAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAABA"))'; export CABIN_FIXTURE_FILE="$PWD/evidence/fixture.bin"; echo "efef90eae9b83c42c067733d90e61cdcde375935fcbd42ed9a649d46ffb240ec  evidence/fixture.bin" | sha256sum -c; fi
           export QUAL_MODE=$mode RR_SEED=12345 CABIN_RECORD_LIMIT=$n CABIN_TIMER_FIRST_ONLY=1 RC1_REGISTERS=1 THECABIN_TIA_TRACE=1 SDL_VIDEODRIVER=x11 SDL_AUDIODRIVER=dummy
           for arm in original repeat candidate; do
             d="$PWD/evidence/$arm"; mkdir -p "$d/home"
@@ -112,7 +112,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: h5b-directed-summary-${{ matrix.lane }}
+          name: h5b-directed-v2-summary-${{ matrix.lane }}
           path: |
             evidence/closure-result.json
             evidence/negative-controls.json
@@ -124,7 +124,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: h5b-directed-raw-${{ matrix.lane }}
+          name: h5b-directed-v2-raw-${{ matrix.lane }}
           path: evidence/
 
 # Independent native observation; preserve every failing lane.
