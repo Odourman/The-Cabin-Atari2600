@@ -18,7 +18,7 @@ for f in m.captured(d,n):
  for cy,bank,pc in f['calls']:q['PC_%d_%04x'%(bank,pc)]+=1
  active=bool(r[64] and not r[65]);dual=bool(active and r[69] and r[70]);q['dual_frames']+=dual;q['late_active_frames']+=int(active and r[66]>14);q['late_dual_frames']+=int(dual and r[66]>14);q['late_1hp_frames']+=int(active and r[66]>=8 and (r[69]==1 or r[70]==1));q['stable_262_frames']+=int(f['id']>1 and f['lines']==262 and f['period']==19912)
  if last:
-  q['minute_transitions']+=int(r[66]!=last[66]);q['dual_minute_transitions']+=int(dual and r[66]!=last[66]);q['natural_arrivals']+=sum(int(last[k]==0 and r[k]>0) for k in (69,70))
+  q['minute_transitions']+=int(r[66]!=last[66]);q['dual_minute_transitions']+=int(dual and r[66]!=last[66]);q['natural_arrivals']+=sum(int(last[k]==0 and r[k]>0) for k in (69,70));q['natural_1hp_arrivals_min8plus']+=sum(int(last[k]==0 and r[k]==1 and r[66]>=8 and active) for k in (69,70));q['natural_1hp_arrivals_after_min14']+=sum(int(last[k]==0 and r[k]==1 and r[66]>14 and active) for k in (69,70))
  last=r
 assert q['actual_frames']==n
 out={'rom_sha256':'fd09e1de7392fdd85a28d97d989ed5b9299b436a5704935ea3435d491b6b3b32','counts':q,'timing_error_samples':errors,'guard_samples':guard,'scope':'Natural native external controller policy. No synthetic fixture or RAM injection. Observed maxima, not universal WCET.'};(e/'stress-audit.json').write_text(json.dumps(out,indent=2));print(json.dumps(out))
