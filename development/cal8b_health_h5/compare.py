@@ -79,11 +79,11 @@ def compare(a,b):
         for j,k in ((0,"lines"),(1,"nonstack_ram"),(3,"TIA_write_sequence_and_time"),(4,"audio_writes"),(5,"visible_RAM"),(6,"bank_sequence")):
             if x[j]!=y[j]:ca[k]+=1;first.setdefault(k,i)
         if x[3]!=y[3]:
-            if len(x[3])!=len(y[3]) or any(t[1:]!=u[1:] for t,u in zip(x[3],y[3])): orderdiff+=1
+            if len(x[3])!=len(y[3]) or any(t[:2]!=u[:2] for t,u in zip(x[3],y[3])): orderdiff+=1
             for t,u in zip(x[3],y[3]):
                 if t!=u:
-                    regs[str(t[1:])]+=1
-                    offsets[str(u[0]-t[0])]+=1
+                    regs[str(t[:2])]+=1
+                    offsets[str(u[2]-t[2])]+=1
         writes+=len(x[3]);aud+=len(x[4]);vis+=len(x[5])
     for key in ("frames","masks","metas"):
         for i,(x,y) in enumerate(zip(a[key],b[key]),1):
