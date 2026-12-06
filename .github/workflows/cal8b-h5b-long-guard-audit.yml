@@ -1,0 +1,52 @@
+name: H5B independent long-trace guard audit
+on:
+  push:
+    branches: [verification/cal8b-h5b-20261206]
+    paths: [.github/workflows/cal8b-h5b-long-guard-audit.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  guard-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: h5b-closure-v2-raw-expert-long
+          run-id: 47683686548
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Verify raw manifest and extract complete guard witness contexts
+        run: |
+          cd evidence
+          sha256sum -c SHA256SUMS.txt > ../manifest.log
+          cd ..
+          python3 - <<'PY'
+          import collections,gzip,json
+          from pathlib import Path
+          p=Path('evidence/candidate/tia.log.gz')
+          prev=collections.deque(maxlen=32)
+          witnesses=[];pending=[];frame=0;counts=collections.Counter()
+          with gzip.open(p,'rt') as f:
+              for line in f:
+                  s=line.strip();tag=s.split(',')[0]
+                  for w in pending[:]:
+                      w['after'].append(s)
+                      if len(w['after'])>=32:pending.remove(w)
+                  if tag=='CABIN_FRAME':frame=int(s.split(',')[1])
+                  if tag in ('SAFE_FORBIDDEN_READ','SAFE_SCRATCH_READ_BEFORE_WRITE','CABIN_INPUT_MISMATCH','CABIN_INPUT_REPLAY_TRAILING_BYTES'):
+                      w=dict(next_frame=frame+1,event=s,before=list(prev),after=[])
+                      witnesses.append(w);pending.append(w);counts[tag]+=1
+                  prev.append(s)
+          Path('guard-witnesses.json').write_text(json.dumps(dict(counts=counts,witnesses=witnesses),indent=2))
+          print(counts)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h5b-long-guard-witnesses
+          path: |
+            manifest.log
+            guard-witnesses.json
+            evidence/SHA256SUMS.txt
