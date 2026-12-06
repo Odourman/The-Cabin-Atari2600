@@ -1,0 +1,212 @@
+name: H5B prior raw archive preservation
+on:
+  push:
+    branches: [verification/h5b-c1-final-20261206]
+    paths: ['.github/workflows/h5b-c1-preserve-prior.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 16003570073
+            digest: d0f671fb22288a2ca1e3a0b5ac454a0aae721fe76162806a1898396345c2d255
+          - id: 16002459072
+            digest: 50623bd64dac565eec8eb7a93256fcbd7e104298fb059d7442cd0a108284fa2c
+    steps:
+      - name: Preserve exact original ZIP bytes and split for verified Drive transfer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir parts
+          curl --fail --location --retry 3 --header "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Odourman/The-Cabin-Atari2600/actions/artifacts/${{ matrix.id }}/zip" -o original.zip
+          echo "${{ matrix.digest }}  original.zip" | sha256sum -c
+          split -b 94371840 -d -a 2 original.zip "parts/original-${{ matrix.id }}.zip.part"
+          (cd parts && sha256sum * > PART_SHA256SUMS.txt)
+          printf '%s\n' "Original Actions artifact ID ${{ matrix.id }}" "Original ZIP SHA256 ${{ matrix.digest }}" "Join numbered parts byte-for-byte; verify original ZIP hash before extraction." > parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part00
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part00
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part01
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part01
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part02
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part02
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part03
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part03
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part04
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part04
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part05
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part05
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part06
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part06
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part07
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part07
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part08
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part08
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part09
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part09
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part10
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part10
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part11
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part11
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part12
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part12
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part13
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part13
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part14
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part14
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part15
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part15
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part16
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part16
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part17
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part17
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part18
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part18
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h5b-prior-${{ matrix.id }}-part19
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            parts/original-${{ matrix.id }}.zip.part19
+            parts/PART_SHA256SUMS.txt
+            parts/README.txt
