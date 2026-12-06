@@ -1,0 +1,66 @@
+name: H5B C1 final raw reanalysis
+on:
+  push:
+    branches: [verification/h5b-c1-final-20261206]
+    paths: ['.github/workflows/h5b-c1-stress-reanalysis.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [normal, expert, evade]
+        seed: [12345, 54321]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait only for this lane's sealed raw artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name="h5b-c1-stress-raw-${{ matrix.lane }}-${{ matrix.seed }}"
+          for attempt in $(seq 1 80); do
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Odourman/The-Cabin-Atari2600/actions/runs/47699239905/artifacts?per_page=100" -o list.json
+            if python3 -c 'import json,sys; assert any(a["name"]==sys.argv[1] for a in json.load(open("list.json"))["artifacts"])' "$name" 2>/dev/null; then touch ready; break; fi
+            sleep 15
+          done
+          test -f ready
+      - uses: actions/download-artifact@v4
+        with:
+          name: h5b-c1-stress-raw-${{ matrix.lane }}-${{ matrix.seed }}
+          run-id: 47699239905
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Validate unchanged raw archive and independently reanalyse every frame and bus cycle
+        run: |
+          set -euo pipefail
+          (cd evidence && sha256sum -c SHA256SUMS.txt) > original-manifest.log
+          cp evidence/stress-audit.json original-stress-audit.json
+          python3 verification/h5b_c1_final/stress_audit.py evidence 150000 > reanalysis.stdout
+          python3 verification/h5b_c1_final/bus_audit.py evidence > bus-analysis.stdout
+          python3 verification/h5b_c1_final/snapshot_native.py evidence
+          mkdir portable
+          cp evidence/stress-audit.json evidence/bus-audit.json evidence/frame-audit.jsonl.gz original-manifest.log original-stress-audit.json reanalysis.stdout bus-analysis.stdout portable/
+          cp evidence/c1.bin evidence/c1/input.bin evidence/c1/loaded.bin portable/
+          cp -a evidence/snapshots portable/
+      - name: Longer continuous native video and matching actual PCM
+        if: matrix.lane == 'expert' && matrix.seed == 54321
+        run: |
+          python3 -c 'import numpy' || python3 -m pip install numpy
+          first=$(python3 -c 'import json; d=json.load(open("evidence/stress-audit.json")); print(d["witnesses"]["first_after_min14"])')
+          last=$((first+17999))
+          python3 verification/h5b_c1_final/video_native.py evidence/c1 portable/C1_NATIVE_EXPERT_LATE_5MIN.mp4 150000 "$first" "$last"
+      - name: Seal portable evidence without altering original raw archive
+        if: always()
+        run: |
+          mkdir -p portable
+          (cd portable && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c1-final-reanalysis-${{ matrix.lane }}-${{ matrix.seed }}
+          path: portable/
