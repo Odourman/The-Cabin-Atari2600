@@ -81,3 +81,14 @@ change("tia/TIA.cxx",'  if (tag == 70 && std::getenv("RC1_HELD_FIRE")) live = 0;
 change("tia/TIA.cxx",'    std::fflush(stderr);\n    if (const char* path = std::getenv("CABIN_NATIVE_FRAMES"))','''    if(std::getenv("QUAL_MODE") && std::getenv("CABIN_INPUT_RECORD")) qualUpdate(mem,cabinFrameIndex);
     std::fflush(stderr);
     if (const char* path = std::getenv("CABIN_NATIVE_FRAMES"))''')
+
+# Expert attempt 1 failed closed at PC F49A, X=$51, bus $F523. The
+# instruction is BD D2 F5 (LDA $F5D2,X); page-cross dummy read is
+# $F523, then effective $F623. Qualify only H4's two exact relocated sites,
+# retain the original address/index/cycle/bank guards and log the full pair.
+change("M6502.cxx","          if(bank==1 && PC==0xf20c) {",'''          if(std::getenv("QUAL_H4") && bank==1) {
+            if(PC==0xf479 || PC==0xf49a) rrWatch=1;
+            if(PC==0xf47c || PC==0xf49d) rrWatch=2;
+          }
+          if(bank==1 && PC==0xf20c) {''')
+change("System.cxx","(rrPc!=0xf085&&rrPc!=0xf0ae)",'(rrPc!=0xf085&&rrPc!=0xf0ae&&!(std::getenv("QUAL_H4")&&(rrPc==0xf479||rrPc==0xf49a)))')
