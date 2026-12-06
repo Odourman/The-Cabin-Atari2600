@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lane: [normal, expert, evade, diag]
+        lane: [evade, diag]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -104,4 +104,4 @@ jobs:
           name: cal8b-h5-native-${{ matrix.lane }}
           path: evidence/
 
-# Attempt 2: exact relocated H4 bus-site qualification; no ROM changes.
+# Attempt 2: exact H5B RTS dummy bus access qualification; no ROM changes.
