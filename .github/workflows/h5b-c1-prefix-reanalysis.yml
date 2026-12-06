@@ -1,0 +1,57 @@
+name: H5B C1 final prefix and replay audit
+on:
+  push:
+    branches: [verification/h5b-c1-final-20261206]
+    paths: ['.github/workflows/h5b-c1-prefix-reanalysis.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [normal, expert]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for sealed four-arm raw artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name="h5b-c1-native-raw-${{ matrix.lane }}"
+          for attempt in $(seq 1 80); do
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/Odourman/The-Cabin-Atari2600/actions/runs/47698845457/artifacts?per_page=100" -o list.json
+            if python3 -c 'import json,sys; assert any(a["name"]==sys.argv[1] for a in json.load(open("list.json"))["artifacts"])' "$name" 2>/dev/null; then touch ready; break; fi
+            sleep 15
+          done
+          test -f ready
+      - uses: actions/download-artifact@v4
+        with:
+          name: h5b-c1-native-raw-${{ matrix.lane }}
+          run-id: 47698845457
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Strict prefix, first HP delta, timed reads and deterministic same-ROM replay
+        run: |
+          set -euo pipefail
+          (cd evidence && sha256sum -c SHA256SUMS.txt) > original-manifest.log
+          cp evidence/native-audit.json original-native-audit.json
+          python3 verification/h5b_c1_final/native_audit.py evidence 57003 "${{ matrix.lane }}" > reanalysis.stdout
+          mkdir portable
+          cp evidence/native-audit.json original-native-audit.json original-manifest.log reanalysis.stdout portable/
+          for arm in h5b h5b-repeat c1 c1-repeat; do
+            mkdir -p "portable/$arm"
+            cp evidence/$arm/loaded.bin evidence/$arm/reset-*.bin "portable/$arm/"
+            cp evidence/$arm/input.bin "portable/$arm/" 2>/dev/null || true
+            cp evidence/$arm/receipt.bin "portable/$arm/" 2>/dev/null || true
+          done
+          cp evidence/c1.bin evidence/h5b.bin portable/
+          (cd portable && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c1-final-prefix-${{ matrix.lane }}
+          path: portable/
