@@ -103,3 +103,5 @@ jobs:
         with:
           name: cal8b-h4-qualification-${{ matrix.lane }}
           path: evidence/
+
+# Attempt 2: exact relocated H4 bus-site qualification; no ROM changes.
