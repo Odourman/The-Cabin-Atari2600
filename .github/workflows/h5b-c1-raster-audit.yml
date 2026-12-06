@@ -1,0 +1,36 @@
+name: H5B C1 final native raster audit
+on:
+  push:
+    branches: [verification/h5b-c1-final-20261206]
+    paths: ['.github/workflows/h5b-c1-raster-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  raster:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [normal, expert, evade]
+        seed: [12345, 54321]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: h5b-c1-stress-raw-${{ matrix.lane }}-${{ matrix.seed }}
+          run-id: 47699239905
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Validate unchanged native observations and measure visible CPU work
+        run: |
+          (cd evidence && sha256sum -c SHA256SUMS.txt) > manifest-check.log
+          python3 verification/h5b_c1_final/raster_audit.py evidence 150000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: c1-raster-${{ matrix.lane }}-${{ matrix.seed }}
+          path: |
+            evidence/native-raster-audit.json
+            manifest-check.log
