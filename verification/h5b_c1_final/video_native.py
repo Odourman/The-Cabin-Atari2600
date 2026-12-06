@@ -21,7 +21,7 @@ colors='''000000 4a4a4a 6f6f6f 8e8e8e aaaaaa c0c0c0 d6d6d6 ececec
 303800 505916 6d762b 88923e a0ab4f b7c25f ccd86e e0ec7c
 482c00 694d14 866a26 a28638 bb9f47 d2b656 e8cc63 fce070'''.split();assert len(colors)==128
 pal=np.repeat(np.array([list(bytes.fromhex(c)) for c in colors],dtype=np.uint8),2,axis=0)
-d=Path(sys.argv[1]);out=Path(sys.argv[2]);meta=[];trace={}
+d=Path(sys.argv[1]);out=Path(sys.argv[2]);meta=[];trace={};firstFrame=int(sys.argv[4]) if len(sys.argv)>4 else 11;lastFrame=int(sys.argv[5]) if len(sys.argv)>5 else int(sys.argv[3])
 with gzip.open(d/'tia.log.gz','rt') as f:
  for l in f:
   if l.startswith('CABIN_FRAME,'):
@@ -32,14 +32,15 @@ with gzip.open(d/'native-frames.gz','rb') as f:
  prev=0
  for i in range(1,int(sys.argv[3])+1):
   n,cy,s=struct.unpack('<QQQ',f.read(24));raw=f.read(51200);assert n==i and len(raw)==51200
-  if i==10:start=s
-  if i>10:
+  if i==firstFrame-1:start=s
+  if i==lastFrame:stop=s
+  if firstFrame<=i<=lastFrame:
    assert trace[i]==262 and s-prev==524
    p.stdin.write(pal[np.frombuffer(raw,dtype=np.uint8).reshape(320,160)[:240]].tobytes());meta.append([n,cy,s,hashlib.sha256(raw).hexdigest()])
   prev=s
  assert not f.read(1)
 p.stdin.close();assert p.wait()==0
-pcm=(d/'native-audio.s16').read_bytes();audio.write_bytes(pcm[2*start:2*s]);assert audio.stat().st_size==2*524*len(meta)
+pcm=(d/'native-audio.s16').read_bytes();audio.write_bytes(pcm[2*start:2*stop]);assert audio.stat().st_size==2*524*len(meta)
 subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(video),'-f','s16le','-ar','31400','-ac','1','-i',str(audio),'-c:v','copy','-c:a','aac','-b:a','128k',str(out)],check=True)
 probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_entries','stream=codec_type,nb_read_frames,avg_frame_rate,duration','-of','json',str(out)]));assert int(next(x for x in probe['streams'] if x['codec_type']=='video')['nb_read_frames'])==len(meta)
-(out.with_suffix('.json')).write_text(json.dumps(dict(source=str(d),frames=len(meta),first=meta[0],last=meta[-1],pcm_samples=(s-start),pcm_sha256=hashlib.sha256(audio.read_bytes()).hexdigest(),video_sha256=hashlib.sha256(out.read_bytes()).hexdigest(),probe=probe),indent=2));video.unlink();audio.unlink();print(probe,flush=True)
+(out.with_suffix('.json')).write_text(json.dumps(dict(source=str(d),frames=len(meta),first=meta[0],last=meta[-1],pcm_samples=(stop-start),pcm_sha256=hashlib.sha256(audio.read_bytes()).hexdigest(),video_sha256=hashlib.sha256(out.read_bytes()).hexdigest(),probe=probe),indent=2));video.unlink();audio.unlink();print(probe,flush=True)
