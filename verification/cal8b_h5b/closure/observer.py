@@ -72,3 +72,21 @@ edit("tia/TIA.cxx",'  mySubClock %= TIAConstants::CYCLE_CLOCKS;',r'''  mySubCloc
     std::fprintf(stderr,"H5_RESUME,%llu,%llu\n",h5WaitCycle,(unsigned long long)mySystem->cycles());
     h5WaitPending=false;
   }''')
+
+# Record all collision-register high bits and actual paddle/trigger result before open-bus low bits.
+edit("tia/TIA.cxx",'  // Bits D5 .. D0 are floating',r'''  if(rrActive) std::fprintf(stderr,"H5_READ,%llu,%u,%u\n",(unsigned long long)mySystem->cycles(),unsigned(address&15),unsigned(result));
+  // Bits D5 .. D0 are floating''')
+edit("tia/TIA.cxx",'    cabinFieldCollision = 0;',r'''    if(rrActive) std::fprintf(stderr,"H5_CLATCH_ALL,%llu,%u,%u,%u,%u,%u,%u,%u,%u\n",cabinFrameIndex,unsigned(collCXM0P()),unsigned(collCXM1P()),unsigned(collCXP0FB()),unsigned(collCXP1FB()),unsigned(collCXM0FB()),unsigned(collCXM1FB()),unsigned(collCXBLPF()),unsigned(collCXPPMM()));
+    cabinFieldCollision = 0;''')
+edit("System.cxx",'  if(rrTracing||rrWatch) std::fprintf(stderr,"RR_R,',r'''  if(rrActive && ((addr&0x1283)==0x0280||(addr&0x1283)==0x0282))
+    std::fprintf(stderr,"H5_RIOT_INPUT,%llu,%u,%u\n",(unsigned long long)myCycles,unsigned(addr&0x1283),unsigned(result));
+  if(rrTracing||rrWatch) std::fprintf(stderr,"RR_R,''')
+# Stop tracing immediately after a complete capture (gzip files already closed).
+edit("tia/TIA.cxx",'          std::fprintf(stderr, "CABIN_MASK_COMPLETE\\n");',r'''          std::fprintf(stderr, "CABIN_MASK_COMPLETE\n");
+          if(const char* done=std::getenv("H5_DONE")) {
+            FILE* f=std::fopen(done,"wb");if(!f)std::abort();
+            std::fputs("COMPLETE\n",f);std::fclose(f);
+          }
+          rrActive=false;
+          unsetenv("RC1_REGISTERS");
+          unsetenv("THECABIN_TIA_TRACE");''')
