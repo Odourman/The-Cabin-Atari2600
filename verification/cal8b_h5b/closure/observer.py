@@ -7,11 +7,7 @@ def edit(path,a,b):
  p=root/path;s=p.read_text();assert s.count(a)==1,(path,a,s.count(a));p.write_text(s.replace(a,b,1))
 edit("System.cxx","bool rrTracing=false,rrActive=false;", "bool h5WaitPending=false; unsigned long long h5WaitCycle=0; bool rrTracing=false,rrActive=false;")
 edit("M6502.cxx","extern bool rrTracing,rrActive;", "extern bool h5WaitPending; extern unsigned long long h5WaitCycle; extern bool rrTracing,rrActive;")
-edit("M6502.cxx","          rrStack=std::min(rrStack,unsigned(SP));",r'''          if(h5WaitPending) {
-            std::fprintf(stderr,"H5_RESUME,%llu,%llu,%u,%04x\n",h5WaitCycle,rrBegin,bank,unsigned(PC));
-            h5WaitPending=false;
-          }
-          if(std::getenv("QUAL_H5") && ((bank==3 && PC==0xf877) || (bank==2 && (PC==0xf023||PC==0xf037||PC==0xf12c||PC==0xf154||PC==0xf221||PC==0xf23d||PC==0xf289||PC==0xf309||PC==0xf31d||PC==0xf139||PC==0xf151||PC==0xf1ee)) || (bank==1 && PC==0xf43c)))
+edit("M6502.cxx","          rrStack=std::min(rrStack,unsigned(SP));",r'''          if(std::getenv("QUAL_H5") && ((bank==3 && PC==0xf877) || (bank==2 && (PC==0xf023||PC==0xf037||PC==0xf12c||PC==0xf154||PC==0xf221||PC==0xf23d||PC==0xf289||PC==0xf309||PC==0xf31d||PC==0xf139||PC==0xf151||PC==0xf1ee)) || (bank==1 && PC==0xf43c)))
             std::fprintf(stderr,"H5_CALL,%llu,%u,%04x\n",rrBegin,bank,unsigned(PC));
           rrStack=std::min(rrStack,unsigned(SP));''')
 edit("tia/TIA.cxx",'extern bool rrTracing,rrActive;', 'extern bool h5WaitPending; extern unsigned long long h5WaitCycle; extern bool rrTracing,rrActive;')
@@ -69,3 +65,10 @@ edit("tia/TIA.cxx",'          std::copy_n(record, sizeof(record), const_cast<uIn
           std::fprintf(stderr,"\n");''')
 # Keep failures as failures, but collect complete observations when possible.
 edit("System.cxx",'std::fprintf(stderr,"SAFE_FORBIDDEN_READ\\n"); std::abort();','std::fprintf(stderr,"SAFE_FORBIDDEN_READ\\n"); if(!std::getenv("H5_RECORD_GUARD_FAILURE")) std::abort();')
+
+# Record halt completion itself, NOT the instruction-start observer (which runs before handleHalt).
+edit("tia/TIA.cxx",'  mySubClock %= TIAConstants::CYCLE_CLOCKS;',r'''  mySubClock %= TIAConstants::CYCLE_CLOCKS;
+  if(rrActive && h5WaitPending) {
+    std::fprintf(stderr,"H5_RESUME,%llu,%llu\n",h5WaitCycle,(unsigned long long)mySystem->cycles());
+    h5WaitPending=false;
+  }''')
