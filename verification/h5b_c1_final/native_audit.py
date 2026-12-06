@@ -38,7 +38,7 @@ for frames in zip(*(m.captured(E/a,N) for a in arms),strict=True):
   delta=[k+128 for k,(x,y) in enumerate(zip(a['ram'][:117],b['ram'][:117])) if x!=y]
   hp=[k for k in (0xc5,0xc6) if k in delta and a['ram'][k-128]==2 and b['ram'][k-128]==1]
   allowed=set(hp+[0x8e+k-0xc5 for k in hp])
-  authorized=bool(hp) and set(delta)<=allowed
+  authorized=bool(hp) and set(delta)<=allowed and not (set(c['data_diffs'])-{'RAM117','visible'}) and a['tia']==b['tia'] and a['reads']==b['reads'] and a['riot']==b['riot']
   first={'frame':i,'RAM_delta':delta,'authorized_HP_delta':authorized,'differences':c['failures'],'baseline_ram':a['ram'].hex(),'candidate_ram':b['ram'].hex()}
   if not authorized:prefix_errors.append(first)
  if first is None:
