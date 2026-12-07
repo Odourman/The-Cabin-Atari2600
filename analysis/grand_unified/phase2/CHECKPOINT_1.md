@@ -1,0 +1,3 @@
+# Phase II checkpoint 1
+GFX1 exact, official kit SMOKE_PASS. 42 isolated single-region ROMs, 21 regions, two poison patterns, all sealed native comparisons exact in observed domain. New bank-aware observer build run 47937617749, directed and camper requalification exact. Static CFG and preliminary geometric census. No combined ROM and no production modifications. Further bus classification, edge patch, cooldown and placement qualification pending.
+Archive: https://drive.google.com/file/d/1mfTxyHSew56Ub9aHQ_pcQc_bGX4VT3hR/view — 392456 bytes, SHA256 0c81302287a88c1a7c58bb919e2c9f363151dbb851f85480368973ac51bd864d, 190 entries. Full final raw-evidence index will be separate. HUMAN PLAYTEST HOLD.
