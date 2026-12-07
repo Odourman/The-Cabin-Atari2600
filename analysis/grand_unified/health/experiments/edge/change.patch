@@ -1,0 +1,29 @@
+--- a/fullgame/game.inc
++++ b/fullgame/game.inc
+@@ -811,6 +811,15 @@
+         lda #255
+         sta ObjectMask
+         jmp GfxSelect
++EdgeCheck
++        cpx #3
++        bne EdgeKeep
++        ldy GirlY
++        cpy #1
++        bne EdgeKeep
++        jmp GfxAxeEmpty
++EdgeKeep
++        jmp SetObject
+         ds $F574-*,$EA
+ MonsterPick
+         and #1
+--- a/fullgame/result_data.inc
++++ b/fullgame/result_data.inc
+@@ -67,7 +67,7 @@
+         beq GfxAxeEmpty
+         ldx SwingAim
+         lda AxeType,x
+-        jmp SetObject
++        jmp EdgeCheck
+ GfxAxeEmpty
+         ldx #0
+         lda HP

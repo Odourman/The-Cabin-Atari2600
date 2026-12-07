@@ -1,0 +1,14 @@
+--- a/fullgame/game.inc
++++ b/fullgame/game.inc
+@@ -593,9 +593,9 @@
+ Long422
+         lda Cool
+         beq Attack
+-        lda Cool
+-        beq Long428
+         jmp FireDone
++CoolRecovered
++        ds 4,$EA
+ Long428
+ Attack
+         lda #1

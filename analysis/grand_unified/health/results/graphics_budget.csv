@@ -1,0 +1,5 @@
+bank,nominal_tail_before,new_local_candidate,tail_plus_new_nominal,additional_legacy_reserve_static_potential_excluded,note
+0,84,212,296,0,two alignment holes; index/pointer domain checked; native bus gate open
+1,23,39,62,12,GetRow; F4F4..F4FF candidate; F500..F53B dummy-read class excluded
+2,129,512,641,419,"H5Bound tables; FA00..FBA2 existing reserve conservative; F3D1..F3FF, F896..F8FF,F996..F9FF excluded pending exact bus"
+3,2,4,6,0,strict TIA timing open; edge probe consumes existing 16-byte pad

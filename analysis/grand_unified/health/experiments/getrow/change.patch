@@ -1,0 +1,37 @@
+--- a/fullgame/logic.inc
++++ b/fullgame/logic.inc
+@@ -132,32 +132,8 @@
+         jmp ToGameReturn
+ ; GetRow: X owner, Y row, A span code. X and Y preserved.
+ GetRow
+-        tya
+-        clc
+-        adc Base,x
+-        cmp Limit,x
+-        beq GetPartial
+-        cpx #0
+-        bne GetBottom
+-        cmp Limit,x
+-        bcs EmptyRow
+-        bcc FullRow
+-GetBottom
+-        cmp Limit,x
+-        bcc EmptyRow
+-FullRow
+-        sty Tmp2
+-        tay
+-        lda FullRows,y
+-        ldy Tmp2
+-        cmp #0
+-        rts
+-GetPartial
+-        lda Partial,x
+-        rts
+-EmptyRow
+-        lda #0
+-        rts
++        ds $F109-*,$A5
++
+ Cut
+         ldx HitOwner
+         stx Owner
