@@ -1,0 +1,177 @@
+--- a/fullgame/game.inc
++++ b/fullgame/game.inc
+@@ -327,7 +327,7 @@
+ GRStunService
+         dec Stun,x
+         lda Stun,x
+-        cmp #7
++        cmp #4
+         bcs Long211
+         jmp MonsterDone
+ Long211
+@@ -335,7 +335,7 @@
+         cpy #4
+         bcc KnockAdvance
+         lda Stun,x
+-        cmp #7
++        cmp #4
+         bne KnockAdvance
+         rts
+ KnockAdvance
+@@ -577,7 +577,7 @@
+         bne DoorNext
+         lda DoorTimer,x
+         clc
+-        adc #14
++        adc #22
+         bcc BonusOK
+         lda #255
+ BonusOK
+@@ -591,7 +591,7 @@
+         bpl Long422
+         jmp FireReleased
+ Long422
+-        lda PrevFire
++        lda Cool
+         beq Attack
+         lda Cool
+         beq Long428
+@@ -600,7 +600,7 @@
+ Attack
+         lda #1
+         sta PrevFire
+-        lda #14
++        lda #16
+         sta Cool
+         lda #6
+         sta Swing
+@@ -617,7 +617,7 @@
+         inc MonsterHits
+         dec HP,x
+         beq AttackKill
+-        lda #10
++        lda #6
+         sta Stun,x
+         lda Aim
+         sta Knock,x
+@@ -659,12 +659,10 @@
+         bvs ExpertWait
+         lda DoorOpen,x
+         beq LongWait
+-        lda Rand
+-        and #7
+-        clc
+-        adc #8
+-        sta DoorTimer,x
+-        rts
++        jmp LabNormalWait
++        repeat 7
++        nop
++        repend
+ LongWait
+         lda Rand
+         and #15
+@@ -675,9 +673,9 @@
+ ExpertWait
+         lda DoorOpen,x
+         beq ExpertLong
+-        lda #4
+-        sta DoorTimer,x
+-        rts
++        jmp LabExpertWait
++        nop
++        nop
+ ExpertLong
+         lda Rand
+         and #15
+--- a/fullgame/h5_dual.inc
++++ b/fullgame/h5_dual.inc
+@@ -167,7 +167,7 @@
+ H5GRStunService
+         dec Stun,x
+         lda Stun,x
+-        cmp #7
++        cmp #4
+         bcs H5Long211
+         jmp H5MonsterDone
+ H5Long211
+@@ -175,7 +175,7 @@
+         cpy #4
+         bcc H5KnockAdvance
+         lda Stun,x
+-        cmp #7
++        cmp #4
+         bne H5KnockAdvance
+         rts
+ H5KnockAdvance
+--- a/fullgame/result.inc
++++ b/fullgame/result.inc
+@@ -173,10 +173,10 @@
+         tay
+         lda DoorTimer,y
+         beq AntiSyncDone
+-        cmp AntiSyncFloor,y
+-        bcs AntiSyncDone
+-        lda AntiSyncFloor,y
+-        sta DoorTimer,y
++        jmp LabAnti
++        repeat 8
++        nop
++        repend
+ AntiSyncDone
+         jmp EnterMonster
+ AntiSyncFloor
+@@ -212,6 +212,53 @@
+         sec
+         ror GRFlags
+         jmp WaitOver
++ ; LAB II: state dependent pressure, evaluated before EnterMonster changes doors.
++LabNormalWait
++        lda DoorOpen
++        and DoorOpen+1
++        beq LabNormalOriginal
++        lda Rand
++        and #1
++        clc
++        adc #4
++        bne LabWaitStore
++LabNormalOriginal
++        lda Rand
++        and #7
++        clc
++        adc #8
++LabWaitStore
++        sta DoorTimer,x
++        rts
++LabExpertWait
++        lda DoorOpen
++        and DoorOpen+1
++        beq LabExpertOriginal
++        lda #3
++        bne LabWaitStore
++LabExpertOriginal
++        lda #4
++        bne LabWaitStore
++LabAnti
++        lda DoorOpen
++        and DoorOpen+1
++        beq LabAntiOriginal
++        lda LabAntiFloor,y
++        bne LabAntiCompare
++LabAntiOriginal
++        lda AntiSyncFloor,y
++LabAntiCompare
++        cmp DoorTimer,y
++        bcc LabAntiDone
++        beq LabAntiDone
++        sta DoorTimer,y
++LabAntiDone
++        jmp AntiSyncDone
++LabAntiFloor
++        byte 1,2
++        if * > $F900
++        err
++        endif
+         align 256
+ ResultBlank
+         lda #0
