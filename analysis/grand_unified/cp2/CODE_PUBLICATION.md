@@ -1,0 +1,2 @@
+# Code and model mirror
+Complete compact source/ROM/listing/symbol/derived evidence package, 142 files plus manifest, 195761 bytes, SHA256 60dd19dcebb5505f851abb0dc4e5781c11df1d1fbb549ae91a085f3238bfcc6c. Git blob 5c6107809564f9230106c5b36bc43c40acab1d07. Identical Drive mirror https://drive.google.com/file/d/1F1pgDXUWVprV3-quVgmM-yUNWDOSGHcy/view. The full raw evidence remains in CP1 and CP2 Drive archives. Reproduce in a separate clean workspace. All ROMs are experimental or frozen references, no game integration or promotion.
