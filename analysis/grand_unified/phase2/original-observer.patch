@@ -1,0 +1,769 @@
+diff --git a/src/emucore/CartEnhanced.cxx b/src/emucore/CartEnhanced.cxx
+index b30f3a6..378ee68 100644
+--- a/src/emucore/CartEnhanced.cxx
++++ b/src/emucore/CartEnhanced.cxx
+@@ -55,6 +55,11 @@ CartridgeEnhanced::CartridgeEnhanced(const ByteBuffer& image, size_t size,
+   // Only copy up to the amount of data the ROM provides; extra unused
+   // space will be filled with 0's from above
+   std::copy_n(image.get(), std::min(mySize, size), myImage.get());
++  if(const char* dump=std::getenv("RR_LOADED_ROM")) {
++    if(size != 16384 || mySize != 16384) std::abort();
++    FILE* f=std::fopen(dump,"wb");
++    if(!f || std::fwrite(myImage.get(),1,mySize,f)!=mySize || std::fclose(f)!=0) std::abort();
++  }
+ 
+   myPlusROM = make_unique<PlusROM>(mySettings, *this);
+ 
+diff --git a/src/emucore/M6502.cxx b/src/emucore/M6502.cxx
+index abf913a..8cd8de3 100644
+--- a/src/emucore/M6502.cxx
++++ b/src/emucore/M6502.cxx
+@@ -41,6 +41,8 @@
+ #include "M6532.hxx"
+ #include "System.hxx"
+ #include "M6502.hxx"
++#include <cstdio>
++extern bool h5WaitPending; extern unsigned long long h5WaitCycle; extern bool rrTracing,rrActive; extern unsigned rrReset,rrWatch,rrPc,rrX,rrStack,rrDead; extern unsigned long long rrBegin;
+ #include "DispatchResult.hxx"
+ #include "exception/EmulationWarning.hxx"
+ #include "exception/FatalEmulationError.hxx"
+@@ -80,6 +82,7 @@ void M6502::reset()
+ 
+   icycles = 0;
+ 
++  if(rrTracing) std::fprintf(stderr,"RR_CPU_CONFIG,%u,%s,%u\n",rrReset,cpurandom.c_str(),unsigned(devSettings));
+   // Load PC from the reset vector
+   PC = static_cast<uInt16>(mySystem->peek(0xfffc)) | (static_cast<uInt16>(mySystem->peek(0xfffd)) << 8);
+ 
+@@ -96,6 +99,7 @@ void M6502::reset()
+   myLogBreaks = mySettings.getBool("dbg.logbreaks");
+ 
+   myLastBreakCycle = ULLONG_MAX;
++  if(rrTracing) std::fprintf(stderr,"RR_CPU_RESET,%u,%04x,%02x,%02x,%02x,%02x,%02x\n",rrReset,unsigned(PC),unsigned(A),unsigned(X),unsigned(Y),unsigned(PS()),unsigned(SP));
+ }
+ 
+ // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+@@ -331,7 +335,33 @@ inline void M6502::_execute(uInt64 cycles, DispatchResult& result)
+     #endif
+ 
+         // Fetch instruction at the program counter
++        if(rrActive) {
++          rrPc=PC;rrX=X;rrBegin=mySystem->cycles();
++          const unsigned bank=mySystem->cart().getBank(PC);
++          rrWatch=bank==1 && (PC==0xf085||PC==0xf0ae) ? 1 :
++                  bank==1 && (PC==0xf088||PC==0xf0b1) ? 2 : 0;
++          if(std::getenv("QUAL_H4") && bank==1) {
++            if(PC==0xf479 || PC==0xf49a) rrWatch=1;
++            if(PC==0xf47c || PC==0xf49d) rrWatch=2;
++          }
++          if(bank==1 && PC==0xf20c) {
++            rrDead=3;std::fprintf(stderr,"SAFE_GROW_RETURN,%llu\n",rrBegin);
++          }
++          if(rrWatch) std::fprintf(stderr,"SAFE_WATCH,%u,%llu,%04x,%u\n",rrWatch,rrBegin,unsigned(PC),unsigned(X));
++          static unsigned qualPrevBank=99;
++          if(bank!=qualPrevBank) {
++            std::fprintf(stderr,"QUAL_BANK,%llu,%u,%u,%04x,%u\n",rrBegin,qualPrevBank,bank,unsigned(PC),unsigned(SP));
++            qualPrevBank=bank;
++          }
++          if((bank==1 && PC==0xf43c)||(bank==2 && PC==0xf023))
++            std::fprintf(stderr,"QUAL_HRECT,%llu,%u,%u\n",rrBegin,unsigned(SP),unsigned(X));
++          if(std::getenv("QUAL_H5") && ((bank==3 && PC==0xf877) || (bank==2 && (PC==0xf023||PC==0xf037||PC==0xf12c||PC==0xf154||PC==0xf221||PC==0xf23d||PC==0xf289||PC==0xf309||PC==0xf31d||PC==0xf139||PC==0xf151||PC==0xf1ee)) || (bank==1 && PC==0xf43c)))
++            std::fprintf(stderr,"H5_CALL,%llu,%u,%04x\n",rrBegin,bank,unsigned(PC));
++          rrStack=std::min(rrStack,unsigned(SP));
++        }
++        if(rrTracing||rrWatch) std::fprintf(stderr,"RR_S,%llu,%04x,%02x,%02x,%02x,%02x,%02x,%u\n",(unsigned long long)mySystem->cycles(),unsigned(PC),unsigned(A),unsigned(X),unsigned(Y),unsigned(PS()),unsigned(SP),unsigned(mySystem->cart().getBank(PC)));
+         IR = peek(PC++, DISASM_CODE);  // This address represents a code section
++        if(rrTracing||rrWatch) std::fprintf(stderr,"RR_OP,%02x\n",unsigned(IR));
+ 
+         // Call code to execute the instruction
+         switch(IR)
+@@ -342,6 +372,9 @@ inline void M6502::_execute(uInt64 cycles, DispatchResult& result)
+           default:
+             FatalEmulationError::raise("invalid instruction");
+         }
++        if(rrActive) rrStack=std::min(rrStack,unsigned(SP));
++        if(rrTracing||rrWatch) std::fprintf(stderr,"RR_E,%llu,%04x,%02x,%02x,%02x,%02x,%02x,%u\n",(unsigned long long)mySystem->cycles(),unsigned(PC),unsigned(A),unsigned(X),unsigned(Y),unsigned(PS()),unsigned(SP),unsigned(mySystem->cart().getBank(PC)));
++        rrWatch=0;
+ 
+     #ifdef DEBUGGER_SUPPORT
+         if(myReadFromWritePortBreak)
+diff --git a/src/emucore/M6532.cxx b/src/emucore/M6532.cxx
+index e5a2e7e..4ed2828 100644
+--- a/src/emucore/M6532.cxx
++++ b/src/emucore/M6532.cxx
+@@ -24,6 +24,8 @@
+ #include "Base.hxx"
+ 
+ #include "M6532.hxx"
++#include <cstdio>
++#include <cstdlib>
+ 
+ // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ M6532::M6532(const ConsoleIO& console, const Settings& settings)
+@@ -57,6 +59,11 @@ void M6532::reset()
+     myRAM.fill(0);
+ 
+   myTimer = mySystem->randGenerator().next() & 0xff;
++  if(std::getenv("RR_START_DIR")) {
++    std::fprintf(stderr,"RR_RIOT_RESET,%u,%u,",unsigned(myTimer),mySystem->randGenerator().rrValue());
++    for(auto byte:myRAM) std::fprintf(stderr,"%02x",unsigned(byte));
++    std::fprintf(stderr,"\n");
++  }
+   myDivider = 1024;
+   mySubTimer = 0;
+   myWrappedThisCycle = false;
+@@ -180,6 +187,9 @@ void M6532::installDelegate(System& system, Device& device)
+ }
+ 
+ // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
++extern unsigned cabinInput(unsigned tag, unsigned live);
++#include <cstdio>
++#include <cstdlib>
+ uInt8 M6532::peek(uInt16 addr)
+ {
+   updateEmulation();
+@@ -194,8 +204,7 @@ uInt8 M6532::peek(uInt16 addr)
+   {
+     case 0x00:    // SWCHA - Port A I/O Register (Joystick)
+     {
+-      const uInt8 value = (myConsole.leftController().read() << 4) |
+-                           myConsole.rightController().read();
++      const uInt8 value = static_cast<uInt8>(cabinInput(74, (myConsole.leftController().read() << 4) | myConsole.rightController().read()));
+ 
+       // Each pin is high (1) by default and will only go low (0) if either
+       //  (a) External device drives the pin low
+@@ -211,7 +220,7 @@ uInt8 M6532::peek(uInt16 addr)
+ 
+     case 0x02:    // SWCHB - Port B I/O Register (Console switches)
+     {
+-      return (myOutB | ~myDDRB) & (myConsole.switches().read() | myDDRB);
++      return (myOutB | ~myDDRB) & (cabinInput(83, myConsole.switches().read()) | myDDRB);
+     }
+ 
+     case 0x03:    // SWBCNT - Port B Data Direction Register
+@@ -236,6 +245,14 @@ uInt8 M6532::peek(uInt16 addr)
+     {
+       // PA7 Flag is always cleared after accessing TIMINT
+       const uInt8 result = myInterruptFlag;
++      static unsigned long long cabinLastSetCycle = ~0ULL;
++      if (std::getenv("THECABIN_TIA_TRACE") && (!std::getenv("CABIN_TIMER_FIRST_ONLY") || cabinLastSetCycle != mySetTimerCycle))
++        std::fprintf(stderr, "HEALTH_TIMINT,%llu,%llu,%u,%u\n",
++          static_cast<unsigned long long>(mySystem->cycles()),
++          static_cast<unsigned long long>(mySystem->cycles()-mySetTimerCycle),
++          static_cast<unsigned>(myDivider),static_cast<unsigned>(result));
++      cabinLastSetCycle = mySetTimerCycle;
++
+       myInterruptFlag &= ~PA7Bit;
+     #ifdef DEBUGGER_SUPPORT
+       myTimReadCycles += 7;
+diff --git a/src/emucore/Random.hxx b/src/emucore/Random.hxx
+index a8c148f..e10c622 100644
+--- a/src/emucore/Random.hxx
++++ b/src/emucore/Random.hxx
+@@ -49,6 +49,7 @@ class Random : public Serializable
+       Re-initialize the random number generator with a new seed,
+       to generate a different set of random numbers.
+     */
++    uInt32 rrValue() const { return myValue; }
+     void initSeed(uInt32 seed)
+     {
+       myValue = seed;
+diff --git a/src/emucore/System.cxx b/src/emucore/System.cxx
+index 595964a..b2978eb 100644
+--- a/src/emucore/System.cxx
++++ b/src/emucore/System.cxx
+@@ -25,6 +25,11 @@
+ #include "Cart.hxx"
+ #include "TimerManager.hxx"
+ #include "System.hxx"
++#include "Serializer.hxx"
++#include <cstdio>
++#include <cstdlib>
++#include <string>
++bool h5WaitPending=false; unsigned long long h5WaitCycle=0; bool rrTracing=false,rrActive=false; unsigned rrReset=0,rrWatch=0,rrPc=0,rrX=0,rrStack=255,rrDead=0; unsigned long long rrBegin=0;
+ 
+ // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ System::System(Random& random, M6502& m6502, M6532& m6532,
+@@ -59,6 +64,13 @@ void System::reset(bool autodetect)
+ {
+   // Provide hint to devices that autodetection is active (or not)
+   mySystemInAutodetect = autodetect;
++  rrTracing=rrActive=std::getenv("RR_START_DIR") != nullptr;
++  if(rrTracing) {
++    ++rrReset;
++    std::fprintf(stderr,"RR_RESET_BEFORE,%u,%u,%u\n",rrReset,unsigned(autodetect),myRandom.rrValue());
++    if(const char* seed=std::getenv("RR_SEED")) myRandom.initSeed(std::strtoul(seed,nullptr,10));
++    std::fprintf(stderr,"RR_RESET_SEED,%u,%u\n",rrReset,myRandom.rrValue());
++  }
+ 
+   // Reset all devices
+   myCycles = 0;     // Must be done first (the reset() methods may use its value)
+@@ -66,6 +78,15 @@ void System::reset(bool autodetect)
+   myTIA.reset();
+   myCart.reset();
+   myM6502.reset();  // Must always be reset last
++  if(rrTracing) {
++    const std::string prefix=std::string(std::getenv("RR_START_DIR"))+"/reset-"+std::to_string(rrReset);
++    auto dump=[&](const std::string& tag, const auto& device) {
++      Serializer ser(prefix+"-"+tag+".bin",Serializer::Mode::ReadWriteTrunc);
++      if(!ser || !device.save(ser)) std::abort();
++    };
++    dump("cpu",myM6502); dump("riot",myM6532); dump("tia",myTIA); dump("cart",myCart); dump("random",myRandom);
++    std::fprintf(stderr,"RR_RESET_AFTER,%u,%u,%u,%u,%llu\n",rrReset,myRandom.rrValue(),unsigned(myCart.getBank(0xf000)),unsigned(myDataBusState),(unsigned long long)myCycles);
++  }
+ 
+   // There are no dirty pages upon startup
+   clearDirtyPages();
+@@ -101,6 +122,8 @@ void System::clearDirtyPages()
+ // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ uInt8 System::peek(uInt16 addr, Device::AccessFlags flags)
+ {
++  const unsigned rrBank=rrActive?myCart.getBank(addr):0;
++  const unsigned rrOldBus=rrActive?myDataBusState:0;
+   const PageAccess& access = getPageAccess(addr);
+ 
+ #ifdef DEBUGGER_SUPPORT
+@@ -129,12 +152,37 @@ uInt8 System::peek(uInt16 addr, Device::AccessFlags flags)
+ #endif
+     myDataBusState = result;
+ 
++  if(rrActive) {
++    const unsigned phys=addr&0x1fff;
++    const bool hole=(phys>=0x143c && phys<=0x153b && rrBank==1)||(phys>=0x1023 && phys<=0x1ba2 && rrBank==2);
++    const bool h5Allocated=std::getenv("QUAL_H5") && ((rrBank==1 && phys>=0x143c && phys<=0x14f3 && rrPc>=0xf43c && rrPc<=0xf4f3) || (rrBank==2 && rrPc>=0xf023 && rrPc<0xf331 && ((phys>=0x1023 && phys<0x13d1)||(phys>=0x1400 && phys<0x1600)||(phys>=0x1800 && phys<0x1896)||(phys>=0x1900 && phys<0x1996))));
++    const bool h5RtsDummy=std::getenv("QUAL_H5") && rrBank==2 && rrPc==0xffbb && phys==0x122f && myCycles==rrBegin+6;
++    if(h5RtsDummy) std::fprintf(stderr,"H5_RTS_DUMMY,%llu,%04x,%04x\n",(unsigned long long)myCycles,rrPc,phys);
++    if(hole && !h5Allocated && !h5RtsDummy) {
++      std::fprintf(stderr,"C1_BUS_CYCLE,%llu,%llu,%llu,%u,%04x,%04x,%02x,%u\n",(unsigned long long)myCycles,rrBegin,(unsigned long long)myCycles-rrBegin,rrBank,rrPc,unsigned(addr),unsigned(result),unsigned(myCart.getBank(addr)));
++
++      std::fprintf(stderr,"SAFE_HOLE,%llu,%04x,%02x,%u,%04x,%u,%u\n",(unsigned long long)myCycles,unsigned(addr),unsigned(result),rrBank,rrPc,rrX,rrWatch);
++      if(rrWatch!=1 || rrBank!=1 || (rrPc!=0xf085&&rrPc!=0xf0ae&&!(std::getenv("QUAL_H4")&&(rrPc==0xf479||rrPc==0xf49a))) || rrX<46 || rrX>105 ||
++         addr!=0xf500+rrX-46 || myCycles!=rrBegin+4 || unsigned(myCart.getBank(addr))!=1) {
++        std::fprintf(stderr,"SAFE_FORBIDDEN_READ\n"); if(!std::getenv("H5_RECORD_GUARD_FAILURE")) std::abort();
++      }
++    }
++    const unsigned z=addr&0x1fff;
++    if((z==0xa6||z==0xbb) && (rrDead&(z==0xa6?1:2)) && flags!=Device::NONE) {
++      std::fprintf(stderr,"SAFE_SCRATCH_READ_BEFORE_WRITE,%04x,%04x\n",rrPc,unsigned(addr));std::abort();
++    }
++  }
++  if(rrActive && ((addr&0x1283)==0x0280||(addr&0x1283)==0x0282))
++    std::fprintf(stderr,"H5_RIOT_INPUT,%llu,%u,%u\n",(unsigned long long)myCycles,unsigned(addr&0x1283),unsigned(result));
++  if(rrTracing||rrWatch) std::fprintf(stderr,"RR_R,%llu,%04x,%02x,%u,%u,%u,%02x,%02x\n",(unsigned long long)myCycles,unsigned(addr),unsigned(result),rrBank,unsigned(myCart.getBank(addr)),unsigned(flags),rrOldBus,unsigned(myDataBusState));
+   return result;
+ }
+ 
+ // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ void System::poke(uInt16 addr, uInt8 value, Device::AccessFlags flags)
+ {
++  const unsigned rrBank=rrActive?myCart.getBank(addr):0;
++  const unsigned rrOldBus=rrActive?myDataBusState:0;
+   const uInt16 page = (addr & ADDRESS_MASK) >> PAGE_SHIFT;
+   const PageAccess& access = myPageAccessTable[page];
+ 
+@@ -171,6 +219,14 @@ void System::poke(uInt16 addr, uInt8 value, Device::AccessFlags flags)
+   if(!myDataBusLocked)
+ #endif
+     myDataBusState = value;
++  if(rrActive) {
++    const unsigned z=addr&0x1fff;
++    if((z==0xa6||z==0xbb) && (rrDead&(z==0xa6?1:2))) {
++      std::fprintf(stderr,"SAFE_SCRATCH_OVERWRITE,%llu,%04x,%04x\n",(unsigned long long)myCycles,rrPc,unsigned(addr));
++      rrDead &= ~(z==0xa6?1:2);
++    }
++  }
++  if(rrTracing||rrWatch) std::fprintf(stderr,"RR_W,%llu,%04x,%02x,%u,%u,%u,%02x,%02x\n",(unsigned long long)myCycles,unsigned(addr),unsigned(value),rrBank,unsigned(myCart.getBank(addr)),unsigned(flags),rrOldBus,unsigned(myDataBusState));
+ }
+ 
+ #ifdef DEBUGGER_SUPPORT
+diff --git a/src/emucore/tia/Audio.cxx b/src/emucore/tia/Audio.cxx
+index b96e065..de81525 100644
+--- a/src/emucore/tia/Audio.cxx
++++ b/src/emucore/tia/Audio.cxx
+@@ -15,6 +15,9 @@
+ // this file, and for a DISCLAIMER OF ALL WARRANTIES.
+ //============================================================================
+ 
++#include <cstdio>
++#include <cstdlib>
++#include <cstdint>
+ #include "Audio.hxx"
+ #include "AudioQueue.hxx"
+ 
+@@ -84,11 +87,22 @@ void Audio::tick()
+ }
+ 
+ // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
++static uint64_t cabinSamples = 0;
++uint64_t cabinAudioSamples() { return cabinSamples; }
+ void Audio::phase1()
+ {
+   const uInt8 sample0 = myChannel0.phase1();
+   const uInt8 sample1 = myChannel1.phase1();
+ 
++  if (const char* path = std::getenv("CABIN_NATIVE_AUDIO"))
++  {
++    static FILE* out = std::fopen(path, "wb");
++    if (out)
++    {
++      const Int16 pcm = myMixingTableSum[sample0 + sample1];
++      if (std::fwrite(&pcm, sizeof(pcm), 1, out) == 1) ++cabinSamples;
++    }
++  }
+   addSample(sample0, sample1);
+ #ifdef GUI_SUPPORT
+   if(myRewindMode)
+diff --git a/src/emucore/tia/TIA.cxx b/src/emucore/tia/TIA.cxx
+index 4c61e19..d644b23 100644
+--- a/src/emucore/tia/TIA.cxx
++++ b/src/emucore/tia/TIA.cxx
+@@ -15,7 +15,23 @@
+ // this file, and for a DISCLAIMER OF ALL WARRANTIES.
+ //============================================================================
+ 
++#include <cstdio>
++#include <cstdlib>
++#include <chrono>
++#include <thread>
++#include "M6532.hxx"
++#include <cstdint>
++#include <zlib.h>
++extern uint64_t cabinAudioSamples();
++void cabinStopInputs();
+ #include "TIA.hxx"
++extern bool h5WaitPending; extern unsigned long long h5WaitCycle; extern bool rrTracing,rrActive; extern unsigned rrStack,rrDead;
++static unsigned cabinFieldCollision = 0;
++static const bool cabinCollisionTrace = std::getenv("THECABIN_TIA_TRACE") != nullptr;
++
++static const bool cabinMaskEnabled = std::getenv("CABIN_P1_MASK") != nullptr;
++static unsigned char cabinP1Mask[51200] = {};
++
+ #include "M6502.hxx"
+ #include "M6532.hxx"
+ #include "Control.hxx"
+@@ -444,8 +460,152 @@ void TIA::bindToControllers()
+ }
+ 
+ // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
++
++static unsigned qualJoy=255,qualFire=1;
++static bool qualMode(const char* x) {
++  const char* m=std::getenv("QUAL_MODE");
++  return m && std::string(m)==x;
++}
++static void qualUpdate(const uInt8* m, unsigned long long frame) {
++  if(const char* tape=std::getenv("H5_TAPE")) {
++    static FILE* f=std::fopen(tape,"rb"); if(!f) std::abort();
++    static bool started=false;
++    const unsigned start=std::getenv("H5_TAPE_TICK")?std::atoi(std::getenv("H5_TAPE_TICK")):0;
++    if(!started && m[64] && m[22]==start) {started=true;std::fprintf(stderr,"H5_TAPE_START,%llu,%u,%u,%u\n",frame,unsigned(m[22]),unsigned(m[21]),unsigned(m[116]));}
++    if(!started) {qualJoy=255;qualFire=1;return;}
++    int j=std::fgetc(f),fire=std::fgetc(f);
++    if(j>=0 && fire>=0) {qualJoy=j*16+15;qualFire=1-fire;return;}
++    if(j>=0||fire>=0) std::abort();
++  }
++  if(std::getenv("H5_CAMPER")) {
++    static const int dx[9]={0,1,-1,0,0,1,1,-1,-1},dy[9]={0,0,0,1,-1,1,-1,1,-1},j[9]={15,7,11,13,14,5,6,9,10};
++    static const int aim[9]={-1,0,1,2,3,4,5,6,7},ax[8]={8,-8,0,0,6,6,-6,-6},ay[8]={2,2,12,-8,10,-6,10,-6};
++    if(m[65]) {qualJoy=255;qualFire=(m[65]>=78 && frame%18>=9)?0:1;return;}
++    if(frame%8) return;
++    if(m[93]) {qualJoy=255;qualFire=1;return;}
++    const double x=m[12],y=m[13];
++    auto md=[&](double nx,double ny){double d=100;for(int k=0;k<2;k++)if(m[69+k]) d=std::min(d,std::max(std::abs(nx-(m[71+k]+5.0))-7.5,std::abs(ny+5.5-(m[73+k]+7.5))-13.5));return d;};
++    auto hit=[&](double nx,double ny,int a){for(int k=0;k<2;k++)if(m[69+k]){double mx=m[71+k]+5,my=m[73+k];double xx=nx+ax[a],yy=ny+ay[a];if(xx<mx+8 && xx+8>mx && yy<my+16 && yy+8>my)return true;}return false;};
++    qualFire=1;
++    if(!m[20] && md(x,y)>=-1) {
++      int first=-1;
++      for(int k=1;k<9;k++)if(hit(x,y,aim[k])) {if(first<0)first=k;if(aim[k]==m[23]){first=k;break;}}
++      if(first>=0){qualJoy=j[first]*16+15;qualFire=0;return;}
++    }
++    double best=-1e9;int bestk=0;
++    for(int k=0;k<9;k++){
++      double step=(dx[k]&&dy[k])?7.071:10.0;
++      double nx=std::max(0.0,std::min(96.0,x+dx[k]*step)),ny=std::max(0.0,std::min(88.0,y+dy[k]*step)),d=md(nx,ny);
++      int a=aim[k]<0?m[23]:aim[k];if(a<0||a>7)a=0;
++      double score=-std::abs(nx-48)-std::abs(ny-44)+hit(nx,ny,a)*(m[20]?2:18)+std::min(d,10.0)*1.5;
++      if(d<2)score-=(2-d)*70;
++      if(m[20]>5 && d<7)score-=(7-d)*10;
++      if(k==0&&(m[69]||m[70]))score-=2;
++      if(score>best){best=score;bestk=k;}
++    }
++    qualJoy=j[bestk]*16+15;return;
++  }
++  if(qualMode("diag")) { qualJoy=239;qualFire=1;return; }
++  qualJoy=255;qualFire=1;
++  if(m[0x41]) { qualFire=((frame/12)%2)?0:1;return; }
++  if(m[0x5d]) return;
++  int x=m[0x0c],y=m[0x0d],gx=48,gy=44;
++  int nearest=-1,dist=1000;
++  for(int k=0;k<2;k++) if(m[0x45+k]) {
++    int dx=int(m[0x47+k])+5-x,dy=int(m[0x49+k])+2-y;
++    int d=std::abs(dx)+std::abs(dy);
++    if(d<dist) {dist=d;nearest=k;}
++  }
++  int dx=0,dy=0;
++  if(nearest>=0) {
++    int mx=int(m[0x47+nearest])+5,my=int(m[0x49+nearest])+2;
++    int ax=mx-x,ay=my-y;
++    // Attack toward a nearby monster, with periodic releases and retreat.
++    if(qualMode("evade")) {
++      dx=ax>0?-1:1; dy=ay>0?-1:1;
++      if(x<8)dx=1;if(x>88)dx=-1;if(y<8)dy=1;if(y>80)dy=-1;
++    } else if(std::abs(ax)<=18 && std::abs(ay)<=20 && !m[0x14]) {
++      dx=ax>4?1:ax<-4?-1:0;dy=ay>5?1:ay<-5?-1:0;
++      if(dx==0 && dy==0) dx=(ax>=0?1:-1);
++      qualFire=0;
++    } else if(std::abs(ax)<11 && std::abs(ay)<13) {
++      if(std::abs(ax)>std::abs(ay)) dx=ax>=0?-1:1;
++      else dy=ay>=0?-1:1;
++    } else {
++      if(!qualMode("expert")) {
++        gx=mx+(ax>=0?-13:13);gy=my;
++        if(std::abs(ax)<12) gy=my+(ay>=0?-17:17);
++      }
++      dx=gx>x+2?1:gx<x-2?-1:0;dy=gy>y+2?1:gy<y-2?-1:0;
++    }
++  } else {
++    if(!qualMode("expert")) {
++      if(m[0x4d]) {gx=0;gy=44;}
++      else if(m[0x4e]) {gx=96;gy=44;}
++      else {gx=(frame/150)%2?25:72;gy=(frame/250)%2?20:70;}
++      if(frame%17<2 && !m[0x14]) qualFire=0;
++    }
++    dx=gx>x+2?1:gx<x-2?-1:0;dy=gy>y+2?1:gy<y-2?-1:0;
++  }
++  if(dx>0) qualJoy&=~128u;
++  if(dx<0) qualJoy&=~64u;
++  if(dy>0) qualJoy&=~32u;
++  if(dy<0) qualJoy&=~16u;
++}
++
++static bool cabinInputsDone = false;
++static FILE* cabinInputFile = nullptr;
++static bool cabinReplay = false;
++unsigned cabinInput(unsigned tag, unsigned live)
++{
++  if (std::getenv("QUAL_MODE") && std::getenv("CABIN_INPUT_RECORD")) {
++    if(tag==74) live=qualMode("diag")?239:qualJoy;
++    else if(tag==70) live=qualMode("diag")?1:qualFire;
++    else if(tag==83) live=qualMode("diag")?255:(qualMode("expert")||qualMode("evade"))?127:63;
++  }
++  if (tag == 70 && std::getenv("RC1_HELD_FIRE")) live = 0;
++  if (cabinInputsDone) return live;
++  const char* record = std::getenv("CABIN_INPUT_RECORD");
++  const char* replay = std::getenv("CABIN_INPUT_REPLAY");
++  if (!record && !replay) return live;
++  if (!cabinInputFile) {
++    cabinReplay = replay != nullptr;
++    cabinInputFile = std::fopen(cabinReplay ? replay : record, cabinReplay ? "rb" : "wb");
++    if (!cabinInputFile) std::abort();
++  }
++  if (cabinReplay) {
++    int t = std::fgetc(cabinInputFile), v = std::fgetc(cabinInputFile);
++    if (t != static_cast<int>(tag) || v < 0) {
++      std::fprintf(stderr, "CABIN_INPUT_MISMATCH,%u,%d,%d\n", tag,t,v);
++      std::abort();
++    }
++    if(const char* receipt=std::getenv("RR_INPUT_RECEIPT")) {
++      static FILE* f=std::fopen(receipt,"wb");
++      if(!f || std::fputc(t,f)==EOF || std::fputc(v,f)==EOF) std::abort();
++      std::fflush(f);
++    }
++    return static_cast<unsigned>(v);
++  }
++  std::fputc(tag,cabinInputFile);
++  std::fputc(live,cabinInputFile);
++  return live;
++}
++void cabinStopInputs()
++{
++  if (cabinInputFile) {
++    if (cabinReplay && std::fgetc(cabinInputFile) != EOF) {
++      std::fprintf(stderr, "CABIN_INPUT_REPLAY_TRAILING_BYTES\n");
++      std::abort();
++    }
++    std::fclose(cabinInputFile);
++    cabinInputFile = nullptr;
++  }
++  cabinInputsDone = true;
++  std::fprintf(stderr, "CABIN_INPUT_COMPLETE\n");
++}
+ uInt8 TIA::peek(uInt16 address)
+ {
++  if(rrActive && (address&15)>=8 && (address&15)<=13) std::fprintf(stderr,"H5_INPUT_READ,%llu,%u\n",(unsigned long long)mySystem->cycles(),unsigned(address&15));
+   updateEmulation();
+ 
+   // Start with all bits disabled
+@@ -506,7 +666,7 @@ uInt8 TIA::peek(uInt16 address)
+       break;
+ 
+     case INPT4:
+-      result = myInput0.inpt(!myConsole.leftController().read(Controller::DigitalPin::Six))
++      result = myInput0.inpt(!cabinInput(70, myConsole.leftController().read(Controller::DigitalPin::Six)))
+           & 0b10000000;
+       break;
+ 
+@@ -519,6 +679,7 @@ uInt8 TIA::peek(uInt16 address)
+       break;
+   }
+ 
++  if(rrActive) std::fprintf(stderr,"H5_READ,%llu,%u,%u\n",(unsigned long long)mySystem->cycles(),unsigned(address&15),unsigned(result));
+   // Bits D5 .. D0 are floating
+   // The options are either to use the last databus value, or use random data
+   return result | ((!myTIAPinsDriven ? mySystem->getDataBusState() :
+@@ -529,6 +690,11 @@ uInt8 TIA::peek(uInt16 address)
+ bool TIA::poke(uInt16 address, uInt8 value)
+ {
+   updateEmulation();
++  if(rrActive && (address&63)==2) { h5WaitPending=true; h5WaitCycle=mySystem->cycles(); }
++  if(rrActive && (address&63)==1) std::fprintf(stderr,"H5_VBLANK_PRE,%llu,%u,%u\n",(unsigned long long)mySystem->cycles(),unsigned(myShadowRegisters[1]),unsigned(value));
++  if (std::getenv("RC1_REGISTERS"))
++    std::fprintf(stderr,"VERIFY_TIA_UPDATED,%u,%u,%llu,%u\n",unsigned(address & 63),unsigned(value),static_cast<unsigned long long>(mySystem->cycles()),unsigned(clocksThisLine()));
++
+ 
+   address &= 0x3F;
+ 
+@@ -545,11 +711,25 @@ bool TIA::poke(uInt16 address, uInt8 value)
+       break;
+ 
+     case VSYNC:
++      if (std::getenv("THECABIN_TIA_TRACE") != nullptr)
++        std::fprintf(stderr,"CABIN_SYNC,%u,%llu,%u\n",static_cast<unsigned>(value&2),static_cast<unsigned long long>(mySystem->cycles()),static_cast<unsigned>(clocksThisLine()));
+       myFrameManager->setVsync(value & 0x02, mySystem->cycles());
+       myShadowRegisters[address] = value;
+       break;
+ 
+     case VBLANK:
++      if (std::getenv("THECABIN_TIA_TRACE") != nullptr)
++        std::fprintf(stderr,"CABIN_BLANK,%u,%llu,%u\n",static_cast<unsigned>(value&2),static_cast<unsigned long long>(mySystem->cycles()),static_cast<unsigned>(clocksThisLine()));
++      if (!(value & 2) && std::getenv("THECABIN_TIA_TRACE"))
++      {
++        const uInt8* mem = mySystem->m6532().getRAM();
++        char hex[257]; const char* digits = "0123456789abcdef";
++        for (unsigned i=0;i<128;++i) {
++          hex[i*2]=digits[mem[i]>>4]; hex[i*2+1]=digits[mem[i]&15];
++        }
++        hex[256]=0;
++        std::fprintf(stderr,"GR_VISIBLE,%s\n",hex);
++      }
+       myInput0.vblank(value);
+       myInput1.vblank(value);
+ 
+@@ -563,6 +743,7 @@ bool TIA::poke(uInt16 address, uInt8 value)
+ 
+     case AUDV0:
+     {
++      if (std::getenv("THECABIN_TIA_TRACE") != nullptr) std::fprintf(stderr, "CABIN_AUDIO,AUDV0,%u,%llu\n", static_cast<unsigned>(value), static_cast<unsigned long long>(mySystem->cycles()));
+       myAudio.channel0().audv(value);
+       myShadowRegisters[address] = value;
+     #ifdef DEBUGGER_SUPPORT
+@@ -575,6 +756,7 @@ bool TIA::poke(uInt16 address, uInt8 value)
+ 
+     case AUDV1:
+     {
++      if (std::getenv("THECABIN_TIA_TRACE") != nullptr) std::fprintf(stderr, "CABIN_AUDIO,AUDV1,%u,%llu\n", static_cast<unsigned>(value), static_cast<unsigned long long>(mySystem->cycles()));
+       myAudio.channel1().audv(value);
+       myShadowRegisters[address] = value;
+     #ifdef DEBUGGER_SUPPORT
+@@ -587,6 +769,7 @@ bool TIA::poke(uInt16 address, uInt8 value)
+ 
+     case AUDF0:
+     {
++      if (std::getenv("THECABIN_TIA_TRACE") != nullptr) std::fprintf(stderr, "CABIN_AUDIO,AUDF0,%u,%llu\n", static_cast<unsigned>(value), static_cast<unsigned long long>(mySystem->cycles()));
+       myAudio.channel0().audf(value);
+       myShadowRegisters[address] = value;
+     #ifdef DEBUGGER_SUPPORT
+@@ -599,6 +782,7 @@ bool TIA::poke(uInt16 address, uInt8 value)
+ 
+     case AUDF1:
+     {
++      if (std::getenv("THECABIN_TIA_TRACE") != nullptr) std::fprintf(stderr, "CABIN_AUDIO,AUDF1,%u,%llu\n", static_cast<unsigned>(value), static_cast<unsigned long long>(mySystem->cycles()));
+       myAudio.channel1().audf(value);
+       myShadowRegisters[address] = value;
+     #ifdef DEBUGGER_SUPPORT
+@@ -611,6 +795,7 @@ bool TIA::poke(uInt16 address, uInt8 value)
+ 
+     case AUDC0:
+     {
++      if (std::getenv("THECABIN_TIA_TRACE") != nullptr) std::fprintf(stderr, "CABIN_AUDIO,AUDC0,%u,%llu\n", static_cast<unsigned>(value), static_cast<unsigned long long>(mySystem->cycles()));
+       myAudio.channel0().audc(value);
+       myShadowRegisters[address] = value;
+     #ifdef DEBUGGER_SUPPORT
+@@ -623,6 +808,7 @@ bool TIA::poke(uInt16 address, uInt8 value)
+ 
+     case AUDC1:
+     {
++      if (std::getenv("THECABIN_TIA_TRACE") != nullptr) std::fprintf(stderr, "CABIN_AUDIO,AUDC1,%u,%llu\n", static_cast<unsigned>(value), static_cast<unsigned long long>(mySystem->cycles()));
+       myAudio.channel1().audc(value);
+       myShadowRegisters[address] = value;
+     #ifdef DEBUGGER_SUPPORT
+@@ -1397,6 +1583,116 @@ void TIA::onFrameComplete()
+   myFrontBuffer = myBackBuffer;
+ 
+   myFrontBufferScanlines = scanlinesLastFrame();
++  if (std::getenv("THECABIN_TIA_TRACE") != nullptr)
++  {
++    static unsigned long long cabinFrameIndex = 0;
++    const uInt8* mem = mySystem->m6532().getRAM();
++    char hex[257];
++    static const char digits[] = "0123456789abcdef";
++    for (unsigned i = 0; i < 128; ++i)
++    {
++      hex[2*i] = digits[mem[i] >> 4];
++      hex[2*i+1] = digits[mem[i] & 15];
++    }
++    hex[256] = 0;
++    std::fprintf(stderr, "CABIN_FRAME,%llu,%u,%s\n",
++        ++cabinFrameIndex, static_cast<unsigned>(myFrontBufferScanlines), hex);
++    std::fprintf(stderr, "CABIN_CLATCH,%llu,%u,%u,%u\n",
++        cabinFrameIndex, static_cast<unsigned>(collCXPPMM()),
++        static_cast<unsigned>((cabinFieldCollision & CollisionMask::player0 & CollisionMask::player1) != 0),
++        cabinFieldCollision);
++    if(rrActive) std::fprintf(stderr,"H5_CLATCH_ALL,%llu,%u,%u,%u,%u,%u,%u,%u,%u\n",cabinFrameIndex,unsigned(collCXM0P()),unsigned(collCXM1P()),unsigned(collCXP0FB()),unsigned(collCXP1FB()),unsigned(collCXM0FB()),unsigned(collCXM1FB()),unsigned(collCXBLPF()),unsigned(collCXPPMM()));
++    cabinFieldCollision = 0;
++    if(rrActive) {
++      std::fprintf(stderr,"SAFE_STACK,%llu,%u,%u\n",(unsigned long long)cabinFrameIndex,rrStack,rrDead);rrStack=255;
++    }
++    if(rrTracing) {
++      std::fprintf(stderr,"RR_BOUNDARY,%llu\n",(unsigned long long)cabinFrameIndex);
++      if(cabinFrameIndex>=4) rrTracing=false;
++    }
++    if(std::getenv("QUAL_MODE") && std::getenv("CABIN_INPUT_RECORD")) qualUpdate(mem,cabinFrameIndex);
++    std::fflush(stderr);
++    if (const char* path = std::getenv("CABIN_NATIVE_FRAMES"))
++    {
++      static gzFile out = gzopen(path, "wb1");
++      static bool header = false;
++      if (out)
++      {
++        if (!header)
++        {
++          const uint32_t size = static_cast<uint32_t>(myFrontBuffer.size());
++          gzwrite(out, &size, sizeof(size));
++          header = true;
++        }
++        const uint64_t meta[3] = {static_cast<uint64_t>(cabinFrameIndex),
++          static_cast<uint64_t>(mySystem->cycles()), cabinAudioSamples()};
++        gzwrite(out, meta, sizeof(meta));
++        gzwrite(out, myFrontBuffer.data(), static_cast<unsigned>(myFrontBuffer.size()));
++        // Flush in bounded batches; host process terminated after capture.
++        if (cabinFrameIndex % 30 == 0) gzflush(out, Z_SYNC_FLUSH);
++        const char* limit = std::getenv("CABIN_RECORD_LIMIT");
++        if (limit && cabinFrameIndex >= std::strtoull(limit, nullptr, 10)) {
++          if (gzclose(out) != Z_OK) std::abort();
++          out = nullptr;
++          cabinStopInputs();
++          std::fprintf(stderr, "CABIN_GZIP_COMPLETE\n");
++        }
++      }
++    }
++    if (cabinMaskEnabled)
++    {
++      static gzFile masks = gzopen(std::getenv("CABIN_P1_MASK"), "wb1");
++      if (masks) {
++        const uint64_t id = cabinFrameIndex;
++        if (gzwrite(masks, &id, sizeof(id)) != sizeof(id) ||
++            gzwrite(masks, cabinP1Mask, sizeof(cabinP1Mask)) != sizeof(cabinP1Mask))
++          std::abort();
++        const char* limit = std::getenv("CABIN_RECORD_LIMIT");
++        if (limit && id >= std::strtoull(limit, nullptr, 10)) {
++          if (gzclose(masks) != Z_OK) std::abort();
++          masks = nullptr;
++          std::fprintf(stderr, "CABIN_MASK_COMPLETE\n");
++          if(const char* done=std::getenv("H5_DONE")) {
++            FILE* f=std::fopen(done,"wb");if(!f)std::abort();
++            std::fputs("COMPLETE\n",f);std::fclose(f);
++          }
++          rrActive=false;
++          unsetenv("RC1_REGISTERS");
++          unsetenv("THECABIN_TIA_TRACE");
++        }
++      }
++      std::fill_n(cabinP1Mask, sizeof(cabinP1Mask), 0);
++    }
++    if (const char* fixture = std::getenv("CABIN_FIXTURE_FILE"))
++    {
++      static FILE* input = std::fopen(fixture, "rb");
++      if (!input) std::abort();
++      if (cabinFrameIndex >= 10)
++      {
++        unsigned char record[117];
++        const size_t count = std::fread(record, 1, sizeof(record), input);
++        if (count != 0 && count != sizeof(record)) std::abort();
++        if (count == sizeof(record)) {
++          // Explicit fixture mode only. Reserved stack bytes F5-FF untouched.
++          std::copy_n(record, sizeof(record), const_cast<uInt8*>(mem));
++          if(!std::equal(record,record+117,mem)) std::abort();
++          std::fprintf(stderr,"H5_FIXTURE_READBACK,%llu,",cabinFrameIndex+1);
++          for(unsigned i=0;i<117;i++)std::fprintf(stderr,"%02x",unsigned(mem[i]));
++          std::fprintf(stderr,"\n");
++          std::fprintf(stderr,"CABIN_FIXTURE,%llu\n",cabinFrameIndex+1);
++        }
++      }
++    }
++    if (std::getenv("THECABIN_REALTIME") != nullptr)
++    {
++      using namespace std::chrono;
++      static auto next = steady_clock::now();
++      next += microseconds(16667);
++      if (next < steady_clock::now() - milliseconds(100)) next = steady_clock::now();
++      std::this_thread::sleep_until(next);
++    }
++  }
++
+ 
+   ++myFramesSinceLastRender;
+ }
+@@ -1410,6 +1706,10 @@ void TIA::onHalt()
+   myFrameWsyncCycles += 3 + mySubClock / TIAConstants::CYCLE_CLOCKS;
+ #endif
+   mySubClock %= TIAConstants::CYCLE_CLOCKS;
++  if(rrActive && h5WaitPending) {
++    std::fprintf(stderr,"H5_RESUME,%llu,%llu\n",h5WaitCycle,(unsigned long long)mySystem->cycles());
++    h5WaitPending=false;
++  }
+ }
+ 
+ // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+@@ -1565,6 +1865,10 @@ void TIA::cloneLastLine()
+ 
+   std::copy_n(myBackBuffer.begin() + (y-1) * TIAConstants::H_PIXEL, TIAConstants::H_PIXEL,
+       myBackBuffer.begin() + y * TIAConstants::H_PIXEL);
++  if (cabinMaskEnabled)
++    std::copy_n(cabinP1Mask + (y-1)*TIAConstants::H_PIXEL,
++      TIAConstants::H_PIXEL, cabinP1Mask + y*TIAConstants::H_PIXEL);
++
+ }
+ 
+ // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+@@ -1576,7 +1880,7 @@ void TIA::scheduleCollisionUpdate()
+ // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+ void TIA::updateCollision()
+ {
+-  myCollisionMask |= (
++  const auto collisionBits = (
+     myPlayer0.collision &
+     myPlayer1.collision &
+     myMissile0.collision &
+@@ -1584,6 +1888,11 @@ void TIA::updateCollision()
+     myBall.collision &
+     myPlayfield.collision
+   );
++  myCollisionMask |= collisionBits;
++  if (cabinCollisionTrace && myFrameManager->isRendering()) {
++    const auto row = myFrameManager->getY();
++    if (row >= 78 && row < 178) cabinFieldCollision |= collisionBits;
++  }
+ }
+ 
+ // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+@@ -1641,6 +1950,9 @@ void TIA::renderPixel(uInt32 x, uInt32 y)
+     }
+   }
+ 
++  if (cabinMaskEnabled)
++    cabinP1Mask[y * TIAConstants::H_PIXEL + x] =
++      !myFrameManager->vblank() && myPlayer1.isOn() ? 1 : 0;
+   myBackBuffer[y * TIAConstants::H_PIXEL + x] = color;
+ }
+ 
