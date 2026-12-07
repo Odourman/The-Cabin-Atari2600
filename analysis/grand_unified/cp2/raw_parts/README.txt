@@ -1,0 +1,1 @@
+Raw CP2 ZIP mirror. Concatenate CP2.zip.part* in lexicographic order (binary, no separators). Expected byte count 10653520; SHA-256 094aac09e113e5cac748bf60820e79cc23a0548fdb360def966759a022ca9272. Verify CP2_MANIFEST.sha256 after extraction. CP1 remains stored in five Drive parts indexed in CP1.md.
