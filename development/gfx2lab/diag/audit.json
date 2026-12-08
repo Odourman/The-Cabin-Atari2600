@@ -1,0 +1,86 @@
+{
+  "catalog": {
+    "paths": 16,
+    "nonempty_prefixes": 672,
+    "including_empty": 688,
+    "threshold_pairs": 52564,
+    "cell_overlap_pairs": 0,
+    "max_total": 62,
+    "max_upper": 50,
+    "max_lower": 49
+  },
+  "a": {
+    "mature": 1904,
+    "nonempty_prefixes": 672,
+    "unique_joint_states": 785,
+    "cuts": 19,
+    "green_pixels": 728210,
+    "vertical_adjacencies": 0,
+    "rank_xor": 0,
+    "girl_xor": 0,
+    "actor_xor": 0,
+    "tip_row_or_span_errors": 0,
+    "illegal_pairs": 0,
+    "max_lengths": [
+      50,
+      49
+    ],
+    "phase_counts": [
+      634,
+      635,
+      635
+    ],
+    "raster": {
+      "lines": {
+        "26": 1,
+        "262": 1904
+      },
+      "visible": {
+        "192": 1904
+      },
+      "work_max": 76,
+      "stack_max": 2,
+      "deltas": {
+        "19912": 1904
+      },
+      "errors": {}
+    }
+  },
+  "c": {
+    "mature": 1904,
+    "nonempty_prefixes": 672,
+    "unique_joint_states": 785,
+    "cuts": 19,
+    "green_pixels": 1455756,
+    "vertical_adjacencies": 1312211,
+    "rank_xor": 0,
+    "girl_xor": 0,
+    "actor_xor": 0,
+    "tip_row_or_span_errors": 0,
+    "illegal_pairs": 0,
+    "max_lengths": [
+      50,
+      49
+    ],
+    "phase_counts": [
+      634,
+      635,
+      635
+    ],
+    "raster": {
+      "lines": {
+        "26": 1,
+        "262": 1904
+      },
+      "visible": {
+        "192": 1904
+      },
+      "work_max": 76,
+      "stack_max": 2,
+      "deltas": {
+        "19912": 1904
+      },
+      "errors": {}
+    }
+  }
+}

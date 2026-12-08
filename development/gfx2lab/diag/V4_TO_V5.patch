@@ -1,0 +1,95 @@
+--- dynamic_v4.asm	2026-12-08 22:58:12.914500962 +0000
++++ dynamic.asm	2026-12-08 22:58:13.646219434 +0000
+@@ -18,10 +18,10 @@
+ Mix1=$A1
+ Mix2=$AE
+ Mix3=$BB
+-DrawMix0=(Mix0-$F3)&$FF
+-DrawMix1=(Mix1-$F3)&$FF
+-DrawMix2=(Mix2-$F3)&$FF
+-DrawMix3=(Mix3-$F3)&$FF
++DrawMix0=(Mix0-$F4)&$FF
++DrawMix1=(Mix1-$F4)&$FF
++DrawMix2=(Mix2-$F4)&$FF
++DrawMix3=(Mix3-$F4)&$FF
+         org $F000
+ Start
+         sei
+@@ -39,9 +39,9 @@
+         sta $00,x
+         dex
+         bpl ClearTIA
+-        lda #$50
++        lda BaseA
+         sta Base
+-        lda #$90
++        lda BaseB
+         sta Base+1
+ Frame
+         lda #2
+@@ -114,7 +114,7 @@
+         ldy #0
+         lda (MonPtr),y
+         sta $1C
+-        ldx #$F3
++        ldx #$F4
+         jmp Floor
+ ; Native row producer from H1 path/limit/partial representation.
+ SyncTip
+@@ -247,7 +247,7 @@
+         sta Length+1
+         inc Lane
+         lda Lane
+-        cmp #3
++        cmp #LaneCount
+         bcc SetLane
+         lda #0
+         sta Lane
+@@ -278,10 +278,19 @@
+         inc Length+1
+ NoB
+         rts
+-BaseA   byte $50,$00,$00
+-BaseB   byte $90,$90,$D0
+-MaxA    byte 47,50,0
+-MaxB    byte 15,0,49
++        IF EXHAUSTIVE = 1
++LaneCount = 19
++BaseA byte 80,0,0,0,16,32,48,64,80,96,112,0,0,0,0,0,0,0,0
++BaseB byte 144,144,208,128,128,128,128,128,128,128,128,128,144,160,176,192,208,224,240
++MaxA byte 47,50,0,50,40,39,28,43,49,48,47,0,0,0,0,0,0,0,0
++MaxB byte 15,0,49,0,0,0,0,0,0,0,0,43,42,37,24,42,49,47,44
++        ELSE
++LaneCount = 3
++BaseA byte 80,0,0
++BaseB byte 144,144,208
++MaxA byte 47,50,0
++MaxB byte 15,0,49
++        ENDIF
+ ActorLo byte <Mon0Data,<Mon1Data,<AxeData
+ ActorHi byte >Mon0Data,>Mon1Data,>AxeData
+ ActorInk byte 0,0,$0C
+@@ -356,8 +365,13 @@
+         DRAW CONTINUOUS
+         DRAW 1
+         inx
+-        beq FloorDone
++        beq LastFour
+         jmp Floor
++LastFour
++        DRAW CONTINUOUS
++        DRAW 1
++        DRAW CONTINUOUS
++        DRAW 1
+ FloorDone
+         sta $02
+         lda #0
+@@ -366,7 +380,7 @@
+         sta $0D
+         sta $0E
+         sta $0F
+-        ldy #42
++        ldy #46
+ Bottom
+         sta $02
+         dey
