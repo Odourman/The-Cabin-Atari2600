@@ -1,0 +1,62 @@
+name: GFX1 H1 remaining geometry qualification
+on:
+  push:
+    branches: [experiment/gfx1-h1-20261208]
+    paths: ['.github/workflows/gfx1h1-geometry.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  geometry:
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        aim: [0,1,2,3,4,5,6,7]
+        phase: [3,4,5,6]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: health-phase2-observer
+          run-id: 47937617749
+          github-token: ${{ github.token }}
+          path: observer
+      - name: Seal existing independently qualified observer and frozen reference
+        run: |
+          set -euxo pipefail
+          p=$(find observer -type f -name stella-observer -print -quit)
+          test -n "$p"
+          echo "2dac0a4ab1881030da14f75c9ee26ace08c153d95cda1ef1d0010b490f9b781c  $p" | sha256sum -c
+          chmod +x "$p"
+          ldd "$p" | tee observer-ldd.log
+          ! grep -q 'not found' observer-ldd.log
+          echo "P2_OBSERVER=$PWD/$p" >> "$GITHUB_ENV"
+          d=development/gfx1h1/reference/fullgame/build
+          mkdir -p "$d"
+          base64 -d development/gfx1h1/reference.b64 > "$d/TheCabin_NTSC_F6.bin"
+          echo "743165a988654031113feb2e841dbdb96df4e1efa871d94ba0e78da119af28b6  $d/TheCabin_NTSC_F6.bin" | sha256sum -c
+          python3 -c 'import numpy'
+          command -v xvfb-run
+      - name: Run exact geometry shard with actual pixel and fixture readback
+        run: |
+          set -euxo pipefail
+          python3 development/gfx1h1/geometry_shard.py ${{ matrix.aim }} ${{ matrix.phase }} | tee shard.log
+      - name: Seal raw evidence and preserve failures
+        if: always()
+        run: |
+          set -eu
+          mkdir -p evidence
+          cp -a development/gfx1h1/runs evidence/ || true
+          cp -a development/gfx1h1/geometry evidence/ || true
+          cp observer-ldd.log shard.log evidence/ 2>/dev/null || true
+          find evidence -type d -name home -prune -exec rm -rf {} +
+          (cd evidence && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gfx1h1-geom-a${{ matrix.aim }}-s${{ matrix.phase }}
+          path: evidence/
+          retention-days: 90
