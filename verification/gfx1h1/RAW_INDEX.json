@@ -1,0 +1,152 @@
+[
+  {
+    "archive": "H1_VERIFY_NORMAL.tar",
+    "size": 66170880,
+    "sha256": "f0be4b77607d114f587fafecda8c58899d8e86c14c6bbdb2e84176e39e9fa252",
+    "entries": 28,
+    "runs": [
+      "normal_base",
+      "normal_h1"
+    ],
+    "parts": [
+      {
+        "name": "H1_VERIFY_NORMAL.tar.part01.bin",
+        "size": 62914560,
+        "sha256": "4add3d3c246de6f0090cacc2d02c897a502299268c66b9c4bc047c62578da4c3"
+      },
+      {
+        "name": "H1_VERIFY_NORMAL.tar.part02.bin",
+        "size": 3256320,
+        "sha256": "91b7cf62b0b635885a71b32dd763b03b9879abcb5e8c68384f42366fd428f0b2"
+      }
+    ]
+  },
+  {
+    "archive": "H1_VERIFY_EXPERT.tar",
+    "size": 495360000,
+    "sha256": "a36d1fd03f02628c5b03b8374fe78c08caaa70d9244bfa864a7e04dec2ed2b30",
+    "entries": 28,
+    "runs": [
+      "expert_base",
+      "expert_h1"
+    ],
+    "parts": [
+      {
+        "name": "H1_VERIFY_EXPERT.tar.part01.bin",
+        "size": 62914560,
+        "sha256": "e2c69a973b0684f0188dc63c255a0dc3d29060c563cd303f8597849c4bdfa647"
+      },
+      {
+        "name": "H1_VERIFY_EXPERT.tar.part02.bin",
+        "size": 62914560,
+        "sha256": "c50a1110c995b1430d1f6bc0f739f7336f8ef30d03fbe1678212756d4b05fdb9"
+      },
+      {
+        "name": "H1_VERIFY_EXPERT.tar.part03.bin",
+        "size": 62914560,
+        "sha256": "ff89c758ee655a2d9dadb24b5ad5973667c7a9499057ae55970e6ed57f007591"
+      },
+      {
+        "name": "H1_VERIFY_EXPERT.tar.part04.bin",
+        "size": 62914560,
+        "sha256": "91f63188388e8d122bf8f41002161fd5f9589fae64d9079ae05782d30b291c64"
+      },
+      {
+        "name": "H1_VERIFY_EXPERT.tar.part05.bin",
+        "size": 62914560,
+        "sha256": "6f25eab31b7137adb8a4dd6f23b437bed0fc17a34a47c4a743f0e4f2109cd74b"
+      },
+      {
+        "name": "H1_VERIFY_EXPERT.tar.part06.bin",
+        "size": 62914560,
+        "sha256": "c8fad00401f3f9da776a1a4b80c5f41620d1a1b6776f2cfd39928c0fda769b4a"
+      },
+      {
+        "name": "H1_VERIFY_EXPERT.tar.part07.bin",
+        "size": 62914560,
+        "sha256": "3363de70883762ff8428a82b83b0e46445a6f95eaf0f3b40d140bc85a617f073"
+      },
+      {
+        "name": "H1_VERIFY_EXPERT.tar.part08.bin",
+        "size": 54958080,
+        "sha256": "ec93987a5cc4452b52beaac0ed5fe2bdf84443c524c16cf139382d5774c39354"
+      }
+    ]
+  },
+  {
+    "archive": "H1_VERIFY_EDGE.tar",
+    "size": 128296960,
+    "sha256": "29dacc1a691bb996467e7d08c8d5e86e3cdd426669e7ee961035f58dff38ace8",
+    "entries": 28,
+    "runs": [
+      "edge_base",
+      "edge_h1"
+    ],
+    "parts": [
+      {
+        "name": "H1_VERIFY_EDGE.tar.part01.bin",
+        "size": 62914560,
+        "sha256": "ddb70137b5a0a6207ad7d598ce474cdf7a9d9e417af9b23743f02dd58e9d9888"
+      },
+      {
+        "name": "H1_VERIFY_EDGE.tar.part02.bin",
+        "size": 62914560,
+        "sha256": "6b9bbb77b88025de0a0e31a52db2f7b67516956c0d47e4ab1b5f2372378ec862"
+      },
+      {
+        "name": "H1_VERIFY_EDGE.tar.part03.bin",
+        "size": 2467840,
+        "sha256": "1aec509abb8ab60f6096f71a974b674da4353f9100b108dd19e3f17de86e94d7"
+      }
+    ]
+  },
+  {
+    "archive": "H1_VERIFY_NEGATIVE.tar",
+    "size": 113182720,
+    "sha256": "565eed553bcb823b85140ce161f6e53652fcc39cbcd3350a2132a0cb1ecc1f64",
+    "entries": 42,
+    "runs": [
+      "negative_cool_base",
+      "negative_cool_fast",
+      "negative_edge_early"
+    ],
+    "parts": [
+      {
+        "name": "H1_VERIFY_NEGATIVE.tar.part01.bin",
+        "size": 62914560,
+        "sha256": "7d14a0e31edb97957b71e804fd2203ac5a7b606f9c985fe7b0076a86d93f31a3"
+      },
+      {
+        "name": "H1_VERIFY_NEGATIVE.tar.part02.bin",
+        "size": 50268160,
+        "sha256": "cd5aa328251f555cf309f1c04b54216a1f0440047571eb2e8dd6b932461aa73b"
+      }
+    ]
+  },
+  {
+    "archive": "H1_VERIFY_FIRE_BUS.tar",
+    "size": 12021760,
+    "sha256": "db49d1f8da26a9f7269f253cff9541a78cfb7a00ab336236a3b83ad6cf014d10",
+    "entries": 151,
+    "runs": [
+      "bus_control",
+      "bus_dummy_changed",
+      "bus_live_changed",
+      "fire_dir10",
+      "fire_dir11",
+      "fire_dir13",
+      "fire_dir14",
+      "fire_dir5",
+      "fire_dir6",
+      "fire_dir7",
+      "fire_dir9"
+    ],
+    "parts": [
+      {
+        "name": "H1_VERIFY_FIRE_BUS.tar.part01.bin",
+        "size": 12021760,
+        "sha256": "db49d1f8da26a9f7269f253cff9541a78cfb7a00ab336236a3b83ad6cf014d10"
+      }
+    ]
+  }
+]
