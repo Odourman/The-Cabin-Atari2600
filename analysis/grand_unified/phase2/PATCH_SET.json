@@ -1,0 +1,563 @@
+{
+  "base_sha256": "743165a988654031113feb2e841dbdb96df4e1efa871d94ba0e78da119af28b6",
+  "combined_built": false,
+  "approved_for_integration": false,
+  "patches": [
+    {
+      "name": "top_neutral",
+      "status": "recommended, partial geometric correction",
+      "sha256": "bd1958f49e4fc43ed8f00277969de109aeefd789ab17a19c2c4a71d6ba3ab9b1",
+      "changes": [
+        {
+          "bank": 3,
+          "address": "F5D8",
+          "before": "0B",
+          "after": "0A"
+        },
+        {
+          "bank": 3,
+          "address": "F5DC",
+          "before": "EA",
+          "after": "4C"
+        },
+        {
+          "bank": 3,
+          "address": "F5DD",
+          "before": "EA",
+          "after": "D6"
+        },
+        {
+          "bank": 3,
+          "address": "F5DE",
+          "before": "EA",
+          "after": "FA"
+        },
+        {
+          "bank": 3,
+          "address": "F5E3",
+          "before": "EA",
+          "after": "A5"
+        },
+        {
+          "bank": 3,
+          "address": "F5E4",
+          "before": "A6",
+          "after": "A3"
+        },
+        {
+          "bank": 3,
+          "address": "F5E5",
+          "before": "99",
+          "after": "C9"
+        },
+        {
+          "bank": 3,
+          "address": "F5E6",
+          "before": "A5",
+          "after": "F9"
+        },
+        {
+          "bank": 3,
+          "address": "F5E7",
+          "before": "8C",
+          "after": "F0"
+        },
+        {
+          "bank": 3,
+          "address": "F5E8",
+          "before": "18",
+          "after": "F3"
+        },
+        {
+          "bank": 3,
+          "address": "F5E9",
+          "before": "7D",
+          "after": "EA"
+        },
+        {
+          "bank": 3,
+          "address": "F5EA",
+          "before": "4F",
+          "after": "A5"
+        },
+        {
+          "bank": 3,
+          "address": "F5EB",
+          "before": "F6",
+          "after": "A2"
+        }
+      ]
+    },
+    {
+      "name": "cool_neutral",
+      "status": "recommended cycle-neutral",
+      "sha256": "478c80a198c137aba7a1289381b6ad79303726c05b29ff8b694de8109f2265e3",
+      "changes": [
+        {
+          "bank": 3,
+          "address": "F3F7",
+          "before": "F0",
+          "after": "EA"
+        },
+        {
+          "bank": 3,
+          "address": "F3F8",
+          "before": "03",
+          "after": "4C"
+        },
+        {
+          "bank": 3,
+          "address": "F3F9",
+          "before": "4C",
+          "after": "57"
+        },
+        {
+          "bank": 3,
+          "address": "F3FA",
+          "before": "57",
+          "after": "F4"
+        },
+        {
+          "bank": 3,
+          "address": "F3FB",
+          "before": "F4",
+          "after": "EA"
+        }
+      ]
+    },
+    {
+      "name": "cool_fast",
+      "status": "rejected strict timing",
+      "sha256": "87bae0c5bf088f7c4cf0b758f39cef8c691e808a4c6d4037cd08dedda71a326b",
+      "changes": [
+        {
+          "bank": 3,
+          "address": "F3F5",
+          "before": "A5",
+          "after": "4C"
+        },
+        {
+          "bank": 3,
+          "address": "F3F6",
+          "before": "94",
+          "after": "57"
+        },
+        {
+          "bank": 3,
+          "address": "F3F7",
+          "before": "F0",
+          "after": "F4"
+        },
+        {
+          "bank": 3,
+          "address": "F3F8",
+          "before": "03",
+          "after": "EA"
+        },
+        {
+          "bank": 3,
+          "address": "F3F9",
+          "before": "4C",
+          "after": "EA"
+        },
+        {
+          "bank": 3,
+          "address": "F3FA",
+          "before": "57",
+          "after": "EA"
+        },
+        {
+          "bank": 3,
+          "address": "F3FB",
+          "before": "F4",
+          "after": "EA"
+        }
+      ]
+    },
+    {
+      "name": "edge_early",
+      "status": "rejected strict timing",
+      "sha256": "6011b3cf5d6e365667583fd12344f32d4398d8609bd981eb1d37728d2111ba99",
+      "changes": [
+        {
+          "bank": 3,
+          "address": "F339",
+          "before": "A5",
+          "after": "FF"
+        },
+        {
+          "bank": 3,
+          "address": "F33A",
+          "before": "C2",
+          "after": "FF"
+        },
+        {
+          "bank": 3,
+          "address": "F33B",
+          "before": "C9",
+          "after": "FF"
+        },
+        {
+          "bank": 3,
+          "address": "F33C",
+          "before": "0E",
+          "after": "FF"
+        },
+        {
+          "bank": 3,
+          "address": "F33D",
+          "before": "90",
+          "after": "FE"
+        },
+        {
+          "bank": 3,
+          "address": "F33E",
+          "before": "02",
+          "after": "FE"
+        },
+        {
+          "bank": 3,
+          "address": "F33F",
+          "before": "A9",
+          "after": "FF"
+        },
+        {
+          "bank": 3,
+          "address": "F340",
+          "before": "0E",
+          "after": "FE"
+        },
+        {
+          "bank": 3,
+          "address": "F341",
+          "before": "0A",
+          "after": "FF"
+        },
+        {
+          "bank": 3,
+          "address": "F342",
+          "before": "0A",
+          "after": "FF"
+        },
+        {
+          "bank": 3,
+          "address": "F343",
+          "before": "0A",
+          "after": "FF"
+        },
+        {
+          "bank": 3,
+          "address": "F344",
+          "before": "85",
+          "after": "01"
+        },
+        {
+          "bank": 3,
+          "address": "F345",
+          "before": "A2",
+          "after": "1E"
+        },
+        {
+          "bank": 3,
+          "address": "F346",
+          "before": "20",
+          "after": "28"
+        },
+        {
+          "bank": 3,
+          "address": "F347",
+          "before": "D3",
+          "after": "FF"
+        },
+        {
+          "bank": 3,
+          "address": "F348",
+          "before": "F4",
+          "after": "28"
+        },
+        {
+          "bank": 3,
+          "address": "F349",
+          "before": "4A",
+          "after": "00"
+        },
+        {
+          "bank": 3,
+          "address": "F34A",
+          "before": "4A",
+          "after": "00"
+        },
+        {
+          "bank": 3,
+          "address": "F34B",
+          "before": "C5",
+          "after": "00"
+        },
+        {
+          "bank": 3,
+          "address": "F34C",
+          "before": "A2",
+          "after": "00"
+        },
+        {
+          "bank": 3,
+          "address": "F34D",
+          "before": "B0",
+          "after": "5E"
+        },
+        {
+          "bank": 3,
+          "address": "F34E",
+          "before": "08",
+          "after": "5D"
+        },
+        {
+          "bank": 3,
+          "address": "F34F",
+          "before": "B5",
+          "after": "00"
+        },
+        {
+          "bank": 3,
+          "address": "F350",
+          "before": "C5",
+          "after": "00"
+        },
+        {
+          "bank": 3,
+          "address": "F351",
+          "before": "C9",
+          "after": "00"
+        },
+        {
+          "bank": 3,
+          "address": "F352",
+          "before": "05",
+          "after": "00"
+        },
+        {
+          "bank": 3,
+          "address": "F353",
+          "before": "B0",
+          "after": "00"
+        },
+        {
+          "bank": 3,
+          "address": "F354",
+          "before": "02",
+          "after": "61"
+        },
+        {
+          "bank": 3,
+          "address": "F355",
+          "before": "F6",
+          "after": "01"
+        },
+        {
+          "bank": 3,
+          "address": "F356",
+          "before": "C5",
+          "after": "02"
+        },
+        {
+          "bank": 3,
+          "address": "F357",
+          "before": "B5",
+          "after": "00"
+        },
+        {
+          "bank": 3,
+          "address": "F358",
+          "before": "C5",
+          "after": "01"
+        },
+        {
+          "bank": 3,
+          "address": "F574",
+          "before": "29",
+          "after": "A6"
+        },
+        {
+          "bank": 3,
+          "address": "F575",
+          "before": "01",
+          "after": "99"
+        },
+        {
+          "bank": 3,
+          "address": "F576",
+          "before": "AA",
+          "after": "A5"
+        },
+        {
+          "bank": 3,
+          "address": "F577",
+          "before": "B5",
+          "after": "8D"
+        },
+        {
+          "bank": 3,
+          "address": "F578",
+          "before": "C5",
+          "after": "3D"
+        },
+        {
+          "bank": 3,
+          "address": "F579",
+          "before": "D0",
+          "after": "39"
+        },
+        {
+          "bank": 3,
+          "address": "F57A",
+          "before": "2C",
+          "after": "F3"
+        },
+        {
+          "bank": 3,
+          "address": "F57B",
+          "before": "A5",
+          "after": "DD"
+        },
+        {
+          "bank": 3,
+          "address": "F57C",
+          "before": "DD",
+          "after": "41"
+        },
+        {
+          "bank": 3,
+          "address": "F57D",
+          "before": "D0",
+          "after": "F3"
+        },
+        {
+          "bank": 3,
+          "address": "F57E",
+          "before": "04",
+          "after": "D0"
+        },
+        {
+          "bank": 3,
+          "address": "F57F",
+          "before": "B5",
+          "after": "0E"
+        },
+        {
+          "bank": 3,
+          "address": "F580",
+          "before": "D3",
+          "after": "A5"
+        },
+        {
+          "bank": 3,
+          "address": "F581",
+          "before": "D0",
+          "after": "8C"
+        },
+        {
+          "bank": 3,
+          "address": "F582",
+          "before": "21",
+          "after": "38"
+        },
+        {
+          "bank": 3,
+          "address": "F583",
+          "before": "8A",
+          "after": "FD"
+        },
+        {
+          "bank": 3,
+          "address": "F585",
+          "before": "01",
+          "after": "F3"
+        },
+        {
+          "bank": 3,
+          "address": "F586",
+          "before": "AA",
+          "after": "DD"
+        },
+        {
+          "bank": 3,
+          "address": "F587",
+          "before": "B5",
+          "after": "51"
+        },
+        {
+          "bank": 3,
+          "address": "F588",
+          "before": "C5",
+          "after": "F3"
+        },
+        {
+          "bank": 3,
+          "address": "F589",
+          "before": "D0",
+          "after": "B0"
+        },
+        {
+          "bank": 3,
+          "address": "F58A",
+          "before": "1C",
+          "after": "03"
+        },
+        {
+          "bank": 3,
+          "address": "F58B",
+          "before": "A5",
+          "after": "4C"
+        },
+        {
+          "bank": 3,
+          "address": "F58C",
+          "before": "DD",
+          "after": "D6"
+        },
+        {
+          "bank": 3,
+          "address": "F58D",
+          "before": "D0",
+          "after": "FA"
+        },
+        {
+          "bank": 3,
+          "address": "F58E",
+          "before": "04",
+          "after": "4C"
+        },
+        {
+          "bank": 3,
+          "address": "F58F",
+          "before": "B5",
+          "after": "D0"
+        },
+        {
+          "bank": 3,
+          "address": "F590",
+          "before": "D3",
+          "after": "F5"
+        },
+        {
+          "bank": 3,
+          "address": "F591",
+          "before": "D0",
+          "after": "EA"
+        },
+        {
+          "bank": 3,
+          "address": "F592",
+          "before": "11",
+          "after": "EA"
+        },
+        {
+          "bank": 3,
+          "address": "FAA5",
+          "before": "CE",
+          "after": "74"
+        }
+      ]
+    }
+  ]
+}

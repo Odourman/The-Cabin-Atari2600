@@ -1,0 +1,130 @@
+{
+  "cutservice": {
+    "opcode_operand_hits": [],
+    "possible_data_refs": [],
+    "range": [
+      61656,
+      61666
+    ]
+  },
+  "pairjump": {
+    "opcode_operand_hits": [],
+    "possible_data_refs": [
+      [
+        "0xf203",
+        "lda",
+        "GrowthDelay,y",
+        "possible_index"
+      ]
+    ],
+    "range": [
+      61990,
+      61994
+    ]
+  },
+  "oldwait": {
+    "opcode_operand_hits": [],
+    "possible_data_refs": [],
+    "range": [
+      61566,
+      61569
+    ]
+  },
+  "oldbias": {
+    "opcode_operand_hits": [],
+    "possible_data_refs": [],
+    "range": [
+      62265,
+      62313
+    ]
+  },
+  "waitnop": {
+    "opcode_operand_hits": [],
+    "possible_data_refs": [],
+    "range": [
+      62566,
+      62573
+    ]
+  },
+  "waitnop2": {
+    "opcode_operand_hits": [],
+    "possible_data_refs": [],
+    "range": [
+      62590,
+      62592
+    ]
+  },
+  "monsterpick": {
+    "opcode_operand_hits": [],
+    "possible_data_refs": [],
+    "range": [
+      62836,
+      62867
+    ]
+  },
+  "waitnop3": {
+    "opcode_operand_hits": [],
+    "possible_data_refs": [],
+    "range": [
+      63594,
+      63602
+    ]
+  },
+  "axeabi": {
+    "opcode_operand_hits": [],
+    "possible_data_refs": [
+      [
+        "0xf5c4",
+        "lda",
+        "MonsterGait,y",
+        "possible_index"
+      ],
+      [
+        "0xf81e",
+        "lda",
+        "MenuDL0,x",
+        "possible_index"
+      ],
+      [
+        "0xf823",
+        "ora",
+        "MenuDL1,x",
+        "possible_index"
+      ],
+      [
+        "0xf82d",
+        "lda",
+        "MenuDR0,x",
+        "possible_index"
+      ],
+      [
+        "0xf832",
+        "ora",
+        "MenuDR1,x",
+        "possible_index"
+      ],
+      [
+        "0xf855",
+        "lda",
+        "MenuTimes5,y",
+        "possible_index"
+      ],
+      [
+        "0xf859",
+        "lda",
+        "MenuTimes5,x",
+        "possible_index"
+      ],
+      [
+        "0xf95f",
+        "lda",
+        "MenuColon,x",
+        "possible_index"
+      ]
+    ],
+    "range": [
+      64508,
+      64511
+    ]
+  }
+}

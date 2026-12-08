@@ -1,0 +1,3 @@
+# Phase II sealed checkpoint CP2
+GFX1 exact 743165a988654031113feb2e841dbdb96df4e1efa871d94ba0e78da119af28b6.
+https://drive.google.com/file/d/19R5FJ6NbbffgpV2Xjoz9tHrNdXWtxOe4/view — 5164227 bytes, SHA256 7b180d5e17efc0c17c90fcb87bb9150915a54c398a093f6231064e909899220c, 650 verified manifest entries. Raw index: 9 ZIPs, 536259618 bytes, 396 manifest entries; Drive size/SHA/parent match. Full folder https://drive.google.com/drive/folders/1CoF-kcRM37Wa6k-WKlfdYv4heBxM2L6N. Previous CP1 retained. No combined ROM. HUMAN PLAYTEST HOLD. Partial phase II, 13/48 full native geometry shards retained, no universal placement or global WCET closure.

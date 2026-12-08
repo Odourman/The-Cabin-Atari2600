@@ -1,0 +1,194 @@
+{
+  "nominal_tested_by_bank": {
+    "0": 307,
+    "1": 163,
+    "2": 1319,
+    "3": 149
+  },
+  "classification_bytes": {
+    "DISCARD_CONDITIONAL": 109,
+    "LAYOUT_CONDITIONAL": 260,
+    "BOUND_CONDITIONAL": 370,
+    "PRIORITY_CONDITIONAL": 1143,
+    "HOLD_ABI": 56
+  },
+  "new_graphics_unconditional_bytes": 0,
+  "top_neutral_reserves_pad3axe_all_8_conservatively": true,
+  "cool_neutral_extra_one_byte_not_in_total": "bank3 F3FB; local only; may be reused after placement proof",
+  "conditional_plan": [
+    {
+      "bank": 0,
+      "start": "F0F3",
+      "end": "F0FD",
+      "bytes": 11,
+      "regions": [
+        "pad0"
+      ],
+      "aligned_256_slots": []
+    },
+    {
+      "bank": 0,
+      "start": "FB96",
+      "end": "FBFF",
+      "bytes": 106,
+      "regions": [
+        "mask0"
+      ],
+      "aligned_256_slots": []
+    },
+    {
+      "bank": 0,
+      "start": "FC96",
+      "end": "FCFF",
+      "bytes": 106,
+      "regions": [
+        "mask1"
+      ],
+      "aligned_256_slots": []
+    },
+    {
+      "bank": 0,
+      "start": "FF1C",
+      "end": "FF6F",
+      "bytes": 84,
+      "regions": [
+        "tail0"
+      ],
+      "aligned_256_slots": []
+    },
+    {
+      "bank": 1,
+      "start": "F0C9",
+      "end": "F0D7",
+      "bytes": 15,
+      "regions": [
+        "pad1"
+      ],
+      "aligned_256_slots": []
+    },
+    {
+      "bank": 1,
+      "start": "F4F4",
+      "end": "F4FF",
+      "bytes": 12,
+      "regions": [
+        "reserve1"
+      ],
+      "aligned_256_slots": []
+    },
+    {
+      "bank": 2,
+      "start": "F600",
+      "end": "F7FF",
+      "bytes": 512,
+      "regions": [
+        "bound"
+      ],
+      "aligned_256_slots": [
+        "F600",
+        "F700"
+      ]
+    },
+    {
+      "bank": 2,
+      "start": "FA00",
+      "end": "FBA2",
+      "bytes": 419,
+      "regions": [
+        "reserve2"
+      ],
+      "aligned_256_slots": [
+        "FA00"
+      ]
+    },
+    {
+      "bank": 3,
+      "start": "F06F",
+      "end": "F080",
+      "bytes": 18,
+      "regions": [
+        "pad3game",
+        "oldwait"
+      ],
+      "aligned_256_slots": []
+    },
+    {
+      "bank": 3,
+      "start": "F339",
+      "end": "F368",
+      "bytes": 48,
+      "regions": [
+        "oldbias"
+      ],
+      "aligned_256_slots": []
+    },
+    {
+      "bank": 3,
+      "start": "F466",
+      "end": "F46C",
+      "bytes": 7,
+      "regions": [
+        "waitnop"
+      ],
+      "aligned_256_slots": []
+    },
+    {
+      "bank": 3,
+      "start": "F47E",
+      "end": "F47F",
+      "bytes": 2,
+      "regions": [
+        "waitnop2"
+      ],
+      "aligned_256_slots": []
+    },
+    {
+      "bank": 3,
+      "start": "F564",
+      "end": "F592",
+      "bytes": 47,
+      "regions": [
+        "pad3select",
+        "monsterpick"
+      ],
+      "aligned_256_slots": []
+    },
+    {
+      "bank": 3,
+      "start": "F86A",
+      "end": "F871",
+      "bytes": 8,
+      "regions": [
+        "waitnop3"
+      ],
+      "aligned_256_slots": []
+    }
+  ],
+  "example_placements": [
+    {
+      "bank": 2,
+      "start": "F600",
+      "end": "F6FF",
+      "bytes": 256
+    },
+    {
+      "bank": 2,
+      "start": "F700",
+      "end": "F7FF",
+      "bytes": 256
+    },
+    {
+      "bank": 0,
+      "start": "FB96",
+      "end": "FBFF",
+      "bytes": 106
+    },
+    {
+      "bank": 0,
+      "start": "FC96",
+      "end": "FCFF",
+      "bytes": 106
+    }
+  ],
+  "notes": "No combined ROM built. This is a fixed-address feasibility plan, not a proof of new consumers, instruction cycles, branch reach, page crossing or integration. Gateways FF70..FFFF are excluded. Existing sprite guards are excluded."
+}

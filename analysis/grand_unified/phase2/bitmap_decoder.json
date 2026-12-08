@@ -1,0 +1,98 @@
+{
+  "packed": [
+    51,
+    79,
+    206,
+    153,
+    51,
+    79,
+    196,
+    70,
+    51,
+    79,
+    206,
+    173
+  ],
+  "original_bytes": 48,
+  "packed_bytes": 12,
+  "cases": [
+    {
+      "pose": 5,
+      "output": [
+        12,
+        12,
+        12,
+        12,
+        16,
+        16,
+        60,
+        60,
+        48,
+        48,
+        56,
+        56,
+        36,
+        36,
+        36,
+        36
+      ],
+      "bytes": 37,
+      "cycles_including_rts": 239,
+      "ram": 16,
+      "stack_peak_including_jsr": 3,
+      "sha": "ec7bdbf4be9926d07468d8e163608385483f77ba34369d37cac419ff8653e243"
+    },
+    {
+      "pose": 6,
+      "output": [
+        12,
+        12,
+        12,
+        12,
+        16,
+        16,
+        60,
+        60,
+        48,
+        48,
+        16,
+        16,
+        16,
+        16,
+        24,
+        24
+      ],
+      "bytes": 37,
+      "cycles_including_rts": 239,
+      "ram": 16,
+      "stack_peak_including_jsr": 3,
+      "sha": "c25782d5033dedd398312d579223f024d5ecf3f94155cac4cecf14463a413faa"
+    },
+    {
+      "pose": 12,
+      "output": [
+        12,
+        12,
+        12,
+        12,
+        16,
+        16,
+        60,
+        60,
+        48,
+        48,
+        56,
+        56,
+        40,
+        40,
+        52,
+        52
+      ],
+      "bytes": 37,
+      "cycles_including_rts": 239,
+      "ram": 16,
+      "stack_peak_including_jsr": 3,
+      "sha": "61e41ad4f9d6f9cb6dc8b7d55de950c14db54749e2454aada9433ee0c809f6cb"
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "counts": {
+    "positive": 2910,
+    "positive_baseline_empty": 2910,
+    "positive_candidate_live": 1746,
+    "positive_candidate_no_p1": 1164,
+    "positive_candidate_axe": 0,
+    "positive_changed_pixels": 125712,
+    "positive_tia_trace_diff": 2910,
+    "positive_ram_diff": 2910,
+    "negative": 1956,
+    "negative_pixel_diff": 0,
+    "negative_mask_diff": 0,
+    "negative_axe_loss": 0
+  },
+  "maxima": {
+    "maxvb": 1046,
+    "maxos": 872,
+    "basevb": 1046,
+    "baseos": 872
+  },
+  "vb_delta": {
+    "('positive', -5)": 1656,
+    "('positive', -84)": 1104,
+    "('negative', 0)": 1956,
+    "('positive', -81)": 90,
+    "('positive', -160)": 60
+  },
+  "os_delta": {
+    "('positive', 0)": 2910,
+    "('negative', 0)": 1956
+  },
+  "changed_ram": {
+    "('positive', 144)": 1746,
+    "('positive', 224)": 2910,
+    "('positive', 225)": 1746,
+    "('positive', 158)": 582,
+    "('positive', 226)": 90
+  },
+  "bad_count": 0,
+  "bad_examples": [],
+  "examples": [
+    [
+      11,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 1,
+        "context": 0,
+        "positive": true
+      },
+      12,
+      0,
+      0,
+      72,
+      72,
+      0
+    ],
+    [
+      12,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 1,
+        "context": 1,
+        "positive": true
+      },
+      12,
+      0,
+      0,
+      72,
+      72,
+      0
+    ],
+    [
+      13,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 1,
+        "context": 2,
+        "positive": true
+      },
+      12,
+      0,
+      0,
+      72,
+      72,
+      0
+    ],
+    [
+      14,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 1,
+        "context": 3,
+        "positive": true
+      },
+      12,
+      102,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      15,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 1,
+        "context": 4,
+        "positive": true
+      },
+      12,
+      102,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 2,
+        "context": 0,
+        "positive": true
+      },
+      12,
+      0,
+      0,
+      72,
+      72,
+      0
+    ],
+    [
+      17,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 2,
+        "context": 1,
+        "positive": true
+      },
+      12,
+      0,
+      0,
+      72,
+      72,
+      0
+    ],
+    [
+      18,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 2,
+        "context": 2,
+        "positive": true
+      },
+      12,
+      0,
+      0,
+      72,
+      72,
+      0
+    ],
+    [
+      19,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 2,
+        "context": 3,
+        "positive": true
+      },
+      12,
+      102,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      20,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 2,
+        "context": 4,
+        "positive": true
+      },
+      12,
+      102,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      21,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 3,
+        "context": 0,
+        "positive": true
+      },
+      12,
+      0,
+      0,
+      72,
+      72,
+      0
+    ],
+    [
+      22,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 3,
+        "context": 1,
+        "positive": true
+      },
+      12,
+      0,
+      0,
+      72,
+      72,
+      0
+    ],
+    [
+      23,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 3,
+        "context": 2,
+        "positive": true
+      },
+      12,
+      0,
+      0,
+      72,
+      72,
+      0
+    ],
+    [
+      24,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 3,
+        "context": 3,
+        "positive": true
+      },
+      12,
+      102,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      25,
+      {
+        "x": 0,
+        "y": 1,
+        "aim": 3,
+        "phase": 3,
+        "context": 4,
+        "positive": true
+      },
+      12,
+      102,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "pcm_equal": true,
+  "pcm_bytes": [
+    5109114,
+    5109114
+  ]
+}
