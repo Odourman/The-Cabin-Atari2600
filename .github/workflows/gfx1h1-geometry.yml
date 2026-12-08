@@ -24,6 +24,11 @@ jobs:
           run-id: 47937617749
           github-token: ${{ github.token }}
           path: observer
+      - name: Restore only missing observer runtime and audit dependencies
+        run: |
+          set -euxo pipefail
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq --no-install-recommends libsdl2-2.0-0 python3-numpy xvfb xauth
       - name: Seal existing independently qualified observer and frozen reference
         run: |
           set -euxo pipefail
@@ -32,18 +37,18 @@ jobs:
           echo "2dac0a4ab1881030da14f75c9ee26ace08c153d95cda1ef1d0010b490f9b781c  $p" | sha256sum -c
           chmod +x "$p"
           ldd "$p" | tee observer-ldd.log
-          ! grep -q 'not found' observer-ldd.log
+          if grep -q 'not found' observer-ldd.log; then exit 1; fi
           echo "P2_OBSERVER=$PWD/$p" >> "$GITHUB_ENV"
           d=development/gfx1h1/reference/fullgame/build
           mkdir -p "$d"
           base64 -d development/gfx1h1/reference.b64 > "$d/TheCabin_NTSC_F6.bin"
           echo "743165a988654031113feb2e841dbdb96df4e1efa871d94ba0e78da119af28b6  $d/TheCabin_NTSC_F6.bin" | sha256sum -c
-          python3 -c 'import numpy'
+          /usr/bin/python3 -c 'import numpy'
           command -v xvfb-run
       - name: Run exact geometry shard with actual pixel and fixture readback
         run: |
           set -euxo pipefail
-          python3 development/gfx1h1/geometry_shard.py ${{ matrix.aim }} ${{ matrix.phase }} | tee shard.log
+          /usr/bin/python3 development/gfx1h1/geometry_shard.py ${{ matrix.aim }} ${{ matrix.phase }} | tee shard.log
       - name: Seal raw evidence and preserve failures
         if: always()
         run: |
