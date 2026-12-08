@@ -1,0 +1,115 @@
+--- a/fullgame/render.inc
++++ b/fullgame/render.inc
+@@ -148,7 +148,7 @@
+ SecDigits
+         stx HudDigit+2
+         sta HudDigit+3
+-        jmp RC1PreHud
++        jmp DiagonalSeamPrepare
+         ds 11,$EA
+ Position
+         sta $02
+@@ -492,22 +492,25 @@
+         jmp MidOdd
+ RightHingeSeam
+         lda DoorOpen+1
+-        beq RightHingeClosed
++        beq RightClosedTrampoline
+         lda #7
+         sta $0E
+-        lda #3
++        lsr ; #7 -> #3, same cycles and PF2 deadline as LDA #3, one byte shorter
+         sta $0F
+         lda #$1C
+         sta RightWallNow
+-        bne RightHingeDone
+-RightHingeClosed
+-        lda #$1E
+-        sta RightWallNow
+-RightHingeDone
+         lda #48
+         sta RowEnd
+         iny
++        lda ObjectFlip ; $9E phase-local after the original REFP1 consumer
++        sta $1C
+         jmp MidOdd
++RightClosedTrampoline
++        jmp DiagonalSeamClosed
++        if * != $F35D
++        err
++        endif
++
+ StartLower
+         ldx #0
+         lda Length+1
+--- a/fullgame/render_data.inc
++++ b/fullgame/render_data.inc
+@@ -28,6 +28,68 @@
+         byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+         byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+         byte 0,0,0,0,0,0
++        ; Isolated diagnostic only. Mask0 index 0..149; start exactly FB96.
++        if * != $FB96
++        err
++        endif
++DiagonalSeamPrepare
++        ; Preserve original retained GRP1 (from row 39) in all negative cases.
++        ldy #39
++        lda (MonsterPtr),y
++        and RenderMask
++        sta ObjectFlip
++        lda RenderInk
++        cmp #$0C
++        bne DiagonalSeamExit
++        lda SwingAim
++        cmp #4
++        beq DiagonalDownRight
++        cmp #5
++        beq DiagonalUpRight
++        cmp #7
++        bne DiagonalSeamExit
++        lda GirlX
++        bne DiagonalSeamExit
++        beq DiagonalUpY
++DiagonalUpRight
++        lda GirlX
++        cmp #93
++        beq DiagonalUpY
++        cmp #94
++        bne DiagonalSeamExit
++DiagonalUpY
++        lda GirlY
++        and #$FE
++        cmp #40
++        beq DiagonalSeamNew
++        bne DiagonalSeamExit
++DiagonalDownRight
++        lda GirlX
++        cmp #94
++        bne DiagonalSeamExit
++        lda GirlY
++        and #$FE
++        cmp #30
++        bne DiagonalSeamExit
++DiagonalSeamNew
++        ldy #41
++        lda (MonsterPtr),y
++        and RenderMask
++        sta ObjectFlip
++DiagonalSeamExit
++        jmp RC1PreHud
++DiagonalSeamClosed
++        lda #$1E
++        sta RightWallNow
++        lda #48
++        sta RowEnd
++        iny
++        lda ObjectFlip
++        sta $1C
++        jmp MidOdd
++        if * > $FC00
++        err
++        endif
+         align 256
+ Mask1
+         byte 0,0,0,0,1,3,7,15,31,63,127,0,0,1,7,15
