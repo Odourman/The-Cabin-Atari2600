@@ -1,0 +1,24 @@
+gate,scope,status,evidence
+authority,Pinned HEAD and later authority check,PASS,"Reviewed branch, PR46 and issues #31/#35"
+identity,4 versions x2 native builds,PASS,"8/8 exact; 32/32 symbols, 18-byte union"
+toolchain,official V1 / X11 smoke,PASS,Actual SMOKE_PASS
+observer,new bus controls,PASS,"Branch/page/index/indirect dummy, live, RTS, F6"
+geometry reference,414384 /48 total,PARTIAL,310788 /36 raw recalculated; 103596 /12 summary only
+geometry targeted,4866 fixtures,PASS,"97 positions, six phases, 8 aim, 5 contexts; 1746 intended masks"
+diagonal exceptions,240 cases /8 coords,PASS_UNCHANGED,Known risk remains
+collision,Universal hit geometry,PARTIAL,Protected state equal; no exhaustive new hitbox proof
+normal,2403 pairs,PASS,"2400 mature, exact differential"
+expert,18003 pairs,PASS,"18000 mature, exact differential; 300.382s across lives"
+timing,25273 mature new paired intervals,PASS_MEASURED,"262 lines, <=76 cycles, VB2009 OS1578 stack7 maxima"
+register deadlines,all reachable states,PARTIAL,Absolute equality on negatives; positive register delta audit; no universal proof
+negative cool_fast,1803 pairs,EXPECTED_FAIL,91 changed absolute TIA intervals
+negative edge_early,4876 pairs,EXPECTED_FAIL,4866 TIA differences incl 1956 H1 negative fixtures
+FIRE,8 directions x34 held,PASS,all 16 cooldown states; zero lock errors; quick release/repress
+late natural,"max ranks, doors during swing",PARTIAL,"max49/49, catalog max50; no door close during attack"
+Gopher,1137+1143 RAM pairs,PASS_BOUNDED,"Actual RAM/raster equality; FIRE untested, cold start RNG differs"
+cross emulator,bitwise pixel and audio,OPEN,Not established
+resource,1143 bytes,PASS_CONDITIONAL,"8330 CFG, 688/8944 prefixes/rows, no priority reads in 551947 watched"
+physical,physical Atari and human playtest,HOLD,No hardware tests; HUMAN PLAYTEST HOLD
+video,previous and new Expert,PASS,actual TIA PCM; H264/AAC presentation
+archive,"16 raw parts, index",PASS,Drive SHA size parent readback
+overall,H1 technical foundation,PASS_WITH_LIMITATIONS,FULL_WORK_ORDER_PARTIAL; no promotion
