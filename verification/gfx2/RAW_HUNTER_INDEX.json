@@ -1,0 +1,38 @@
+[
+  {
+    "archive": "GFX2_RAW_HUNTER.tar",
+    "size": 193607680,
+    "sha256": "3a9713208400cbdb7f17daaa48ce7c1af799cf33d73d57c72048064d5fe6eac1",
+    "entries": 86,
+    "runs": [
+      "hunter2_expert_f0",
+      "hunter2_expert_h1",
+      "hunter2_expert_seam",
+      "hunter2_normal_f0",
+      "hunter2_normal_h1",
+      "hunter2_normal_seam"
+    ],
+    "parts": [
+      {
+        "name": "GFX2_RAW_HUNTER.tar.part01.bin",
+        "size": 52428800,
+        "sha256": "6545ef6ac8fb4696f5d882c40df46719d6ab55ed3477a3658abd50fe0737cd67"
+      },
+      {
+        "name": "GFX2_RAW_HUNTER.tar.part02.bin",
+        "size": 52428800,
+        "sha256": "81d3ec90b41b9dac6bd8c03b77594135c9bc394685849ee387fa75384fed660b"
+      },
+      {
+        "name": "GFX2_RAW_HUNTER.tar.part03.bin",
+        "size": 52428800,
+        "sha256": "b672111ba95cc45d90b6d74e272f8a239f6d69afcbf869fcb97fabbb4ba2230f"
+      },
+      {
+        "name": "GFX2_RAW_HUNTER.tar.part04.bin",
+        "size": 36321280,
+        "sha256": "99ef0333163173e1d43a33243d1c48d02249bf4a46453d4b5c4a6e4d2054d20b"
+      }
+    ]
+  }
+]
