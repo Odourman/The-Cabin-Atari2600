@@ -1,0 +1,115 @@
+--- a/render.inc
++++ b/render.inc
+@@ -148,7 +148,7 @@
+ SecDigits
+         stx HudDigit+2
+         sta HudDigit+3
+-        jmp RC1PreHud
++        jmp DiagonalSeamPrepare
+         ds 11,$EA
+ Position
+         sta $02
+@@ -492,22 +492,25 @@
+         jmp MidOdd
+ RightHingeSeam
+         lda DoorOpen+1
+-        beq RightHingeClosed
++        beq RightClosedTrampoline
+         lda #7
+         sta $0E
+-        lda #3
++        lsr
+         sta $0F
+         lda #$1C
+         sta RightWallNow
+-        bne RightHingeDone
+-RightHingeClosed
+-        lda #$1E
+-        sta RightWallNow
+-RightHingeDone
+         lda #48
+         sta RowEnd
+         iny
++        lda ObjectFlip
++        sta $1C
+         jmp MidOdd
++RightClosedTrampoline
++        jmp DiagonalSeamClosed
++        if * != $F35D
++        err
++        endif
++
+ StartLower
+         ldx #0
+         lda Length+1
+--- a/generate.py
++++ b/generate.py
+@@ -88,7 +88,7 @@
+         z += [sum(b[i]<<(i+4) for i in range(4)),sum(b[i+4]<<(7-i) for i in range(8)),sum(b[i+12]<<i for i in range(8))]
+     return z[1:]
+ out=Path(__file__).parent
+-(out/'render_data.inc').write_text('        align 256\n'+emit('FullRows',full)+''.join(('        align 256\n' if i<3 else '')+emit('Mask'+str(i),[masks(*s)[i] for s in spans]) for i in range(4)))
++(out/'render_data.inc').write_text('        align 256\n'+emit('FullRows',full)+''.join(('        align 256\n' if i<3 else '')+emit('Mask'+str(i),[masks(*s)[i] for s in spans])+('        include "seam.inc"\n' if i==0 else '') for i in range(4)))
+ (out/'logic_data.inc').write_text(emit('FullRows',full)+emit('Entries',entry)+('''; RR1: reserved legacy Starts table; retain historical start in catalog.json.
+         if * != $F43C
+         err
+--- /dev/null
++++ b/seam.inc
+@@ -0,0 +1,57 @@
++; Diagnostic only. Default retained row 39, select row 41 only for exact eight positive geometries.
++        if * != $FB96
++        err
++        endif
++DiagonalSeamPrepare
++        ldy #39
++        lda RenderInk
++        cmp #$0C
++        bne DiagonalSeamExit
++        lda GirlY
++        and #$FE
++        cmp #40
++        beq SeamUp
++        cmp #30
++        bne DiagonalSeamExit
++        lda SwingAim
++        cmp #4
++        bne DiagonalSeamExit
++        lda GirlX
++        cmp #94
++        bne DiagonalSeamExit
++        beq DiagonalSeamNew
++SeamUp
++        lda SwingAim
++        cmp #7
++        beq SeamLeft
++        cmp #5
++        bne DiagonalSeamExit
++        lda GirlX
++        cmp #93
++        bcc DiagonalSeamExit
++        cmp #95
++        bcs DiagonalSeamExit
++        bcc DiagonalSeamNew
++SeamLeft
++        lda GirlX
++        bne DiagonalSeamExit
++DiagonalSeamNew
++        ldy #41
++DiagonalSeamExit
++        lda (MonsterPtr),y
++        and RenderMask
++        sta ObjectFlip
++        jmp RC1PreHud
++DiagonalSeamClosed
++        lda #$1E
++        sta RightWallNow
++        lda #48
++        sta RowEnd
++        iny
++        lda ObjectFlip
++        sta $1C
++        jmp MidOdd
++DiagonalSeamEnd
++        if * > $FC00
++        err
++        endif

@@ -1,0 +1,61 @@
+--- a/render.inc
++++ b/render.inc
+@@ -384,30 +384,30 @@
+         jmp SetupMiddle
+ 
+ MidEven
++        lda #$C0
+         sta $02
+-        lda Mix0,x
+-        and #$C0
+         sta $0D
+         lda (GirlPtr),y
+         sta $1B
++        iny
+         lda Mix0,x
+-        and #$F8
+         sta $0E
+-        lda #0
++        lda Mix1,x
+         sta $0F
++        lda #$C6
++        sta $08
++        lda Mix2,x
+         sta $0D
+-        nop
+-        nop
++        lda Mix3,x
++        and #$F0
+         sta $0E
+-        lda RightWallNow
+-        bit $80
++        lda.w RightWallNow
+         sta $0F
+-        iny
++        lda #$24
++        sta $08
+         lda (MonsterPtr),y
+         and RenderMask
+         sta $1C
+-        jmp MidOdd
+-
+ 
+ MidOdd
+         sta $02
+@@ -434,7 +434,6 @@
+         iny
+         cpy RowEnd
+         sta $08
+-        nop
+         bne MidEven
+ 
+ MidAdvance
+@@ -589,7 +588,7 @@
+         byte <Sprite0,<Sprite1,<Sprite2,<Sprite3,<Sprite4,<Sprite5,<Sprite6,<Sprite7,<Sprite8,<Sprite9,<Sprite10,<Sprite11,<Sprite12
+ SpriteHi
+         byte >Sprite0,>Sprite1,>Sprite2,>Sprite3,>Sprite4,>Sprite5,>Sprite6,>Sprite7,>Sprite8,>Sprite9,>Sprite10,>Sprite11,>Sprite12
+-        ds 97,0
++        ds $F4CF-*,0
+ Sprite0
+         byte 56,60,60,24,60,90,90,24,60,126,36,36
+         ds 88,0
