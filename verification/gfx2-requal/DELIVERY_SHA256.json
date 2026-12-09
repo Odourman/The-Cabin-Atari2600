@@ -1,0 +1,106 @@
+{
+  "GFX2_REQUAL_CORE.zip": {
+    "sha256": "205152c4e8856493e250ab7b384ac71dcbde2f83303012868ba0bf28ecc11ad5",
+    "size": 7174868
+  },
+  "GFX2_REQUAL_CUT.mp4": {
+    "sha256": "535c62e6566fcad7bef95cc8e0f85600ca3e92d5ba6a1243c898607a7105a7d3",
+    "size": 274956
+  },
+  "GFX2_REQUAL_EXPERT_F0.mp4": {
+    "sha256": "a2649244fd276388299eb76f132b78ff2e8c6dd3ba6fdab6d88d7b2dbf410f22",
+    "size": 2140366
+  },
+  "GFX2_REQUAL_EXPERT_SEAM.mp4": {
+    "sha256": "0393fcac8cc097de313645c6da8fe9fdac2f667420a113cc21f3dc2b224115fe",
+    "size": 2137747
+  },
+  "GFX2_REQUAL_NORMAL_F0.mp4": {
+    "sha256": "d2ca12d96c916e75825ee17ce558b32c752ec56f209cb46bfc3eb8c9c518818e",
+    "size": 1656433
+  },
+  "GFX2_REQUAL_RAW_extreme.tar.part01.bin": {
+    "sha256": "44762349086aa59abe2cb4eba2267e9e5195b2d98c39990e232ad7f6ff2234bd",
+    "size": 37826560
+  },
+  "GFX2_REQUAL_RAW_f0.tar.part01.bin": {
+    "sha256": "05bc5a0d68a0f546304af3b39084f73147a5e3c49e72166f707114e39d103ced",
+    "size": 50331648
+  },
+  "GFX2_REQUAL_RAW_f0.tar.part02.bin": {
+    "sha256": "54b66d6e83974da82e9927c424e424fd0f3940e0fd5bb4622c2bfd5ea1bff73e",
+    "size": 32090112
+  },
+  "GFX2_REQUAL_RAW_natural.tar.part01.bin": {
+    "sha256": "e94e29b54401f7580c82fcc00f557c9cf5087f92e5c89ac2637e2f14477b5ec0",
+    "size": 50331648
+  },
+  "GFX2_REQUAL_RAW_natural.tar.part02.bin": {
+    "sha256": "b7878d04cd673c31b2663ccb423a34c0d5da57460dba29c03695bb6af9e11884",
+    "size": 50331648
+  },
+  "GFX2_REQUAL_RAW_natural.tar.part03.bin": {
+    "sha256": "4e49a3a18f04a8d6185b8b17fcf35325986e8c6bcd87379d344178eeecd09b7c",
+    "size": 50331648
+  },
+  "GFX2_REQUAL_RAW_natural.tar.part04.bin": {
+    "sha256": "b2294d8dff4ae5e64c9e8ed4007be335e211f73321030cc2bae7ce7c23610ce9",
+    "size": 50331648
+  },
+  "GFX2_REQUAL_RAW_natural.tar.part05.bin": {
+    "sha256": "64b97722bbf17faaf8280df77c37d1acbfb803b4826cb44bbc145fa4de5e2e47",
+    "size": 50331648
+  },
+  "GFX2_REQUAL_RAW_natural.tar.part06.bin": {
+    "sha256": "893473cb38c07078f86325b44e24d2fed98fbd12d4a44647bbcc738315d32d3c",
+    "size": 40325120
+  },
+  "GFX2_REQUAL_RAW_negative.tar.part01.bin": {
+    "sha256": "66b323db5385a09101a98825e373cc06c9c70b1f4d2e0063deca3f9b3fd022b4",
+    "size": 7168000
+  },
+  "GFX2_REQUAL_RAW_observer.tar.part01.bin": {
+    "sha256": "9334ae3f1f9d2641150fc1b5861082b712ebbd81425332607bdc2f7067bb1592",
+    "size": 450560
+  },
+  "GFX2_REQUAL_RAW_seam.tar.part01.bin": {
+    "sha256": "18a7da9dc096dca5db00f628afe954d0450b5737339acdf369f5fe4dfdafb940",
+    "size": 50331648
+  },
+  "GFX2_REQUAL_RAW_seam.tar.part02.bin": {
+    "sha256": "cce65659ad93252700ae8ff3c9029ff86cec9cc246cefd08689fd53b410f1f47",
+    "size": 50331648
+  },
+  "GFX2_REQUAL_RAW_seam.tar.part03.bin": {
+    "sha256": "233191eb0859f25df6917a521b91401cd3d7d0ec21beb30c8434f6b387e8821e",
+    "size": 5904384
+  },
+  "GFX2_REQUAL_RAW_single.tar.part01.bin": {
+    "sha256": "f4415bbd905462df23f050317eecb6d9bb914eebd7ec14c09b475569f7f31e83",
+    "size": 50331648
+  },
+  "GFX2_REQUAL_RAW_single.tar.part02.bin": {
+    "sha256": "f5eaa28904ac7254f9b9001d95086736455fff886bd1c2c0214e509c1ed83114",
+    "size": 9910272
+  },
+  "GFX2_REQUAL_SEAM.mp4": {
+    "sha256": "4929a888a35b7d36a2feb47ee535a2d07d701986cce454eaaa2252af093f49d7",
+    "size": 2187394
+  },
+  "RAW_INDEX.json": {
+    "sha256": "67c720d2853e02502ccd52b3309ae10847bd30d8ffaff98a83565b2b1e27140a",
+    "size": 4426
+  },
+  "REPORT.md": {
+    "sha256": "a68e87443e029c1a69aafe24e3d3587eccd33f564dc4f2f4bb47da0e410b738d",
+    "size": 13888
+  },
+  "RESTORE.md": {
+    "sha256": "bf8cb97b23976df0e2f5eaf978e83772ea3adf37d14deab21f57fff352eb1cee",
+    "size": 2317
+  },
+  "TEST_MATRIX.csv": {
+    "sha256": "35cbf22a41837e0dd6d08f8d4d8b7607e54ba5fa8ea36b70a970768d67a846a8",
+    "size": 2226
+  }
+}
