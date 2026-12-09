@@ -1,0 +1,28 @@
+Gate,SELECTIVE_F0,SEAM87,Evidence / limitation
+Frozen SHA and two clean native builds,PASS,PASS,builds.json; 6/6
+CP2 manifest and official V1 smoke,PASS,PASS,551 entries; actual SMOKE_PASS
+Native observer bus controls,PASS scoped,PASS scoped,final_checks.log; additional hardware/RTS/F6 universal proof open
+118272 mathematical domain,PASS,PASS reference,domain.json; 1537536 row checks
+Runtime reachability all domain,PARTIAL,PARTIAL,geometry_risks.json; natural max78 combined; injected max99
+Directed pixel corpus,PASS,PASS,3043 F0 mature; 3840 SEAM fixtures
+Extended extrema and owner mutations,PASS scoped,PASS scoped,860 fixture readbacks; 126 growth and126 cut
+Original mutation corpus,PASS,NOT REPEATED,112 F0 fixture readbacks; 48/64
+Single-injection actual FIRE cut,PASS scoped,PASS scoped,7 actual destruction sequences; protected RAM and pixel/PCM equality
+Single-injection actual door closure with swing,PASS scoped,PASS scoped,6 closure sequences; both sides and three aims
+Natural Normal and Expert,PASS scoped,PASS scoped,7800 mature each; four seeds; exact input receipt
+Actual destruction/regrowth,PASS scoped,PASS scoped,16 natural cuts; 16 regrowth; 2 shared-cell cuts
+Natural late/max states,PARTIAL,PARTIAL,new max78; not exhaustive natural reachability
+FIRE lock,PARTIAL,PARTIAL,312 PrevFire live comparisons; not complete independent direct-input gate
+Death/restart/result,PASS scoped,PASS scoped,3 natural restarts; injected death/result; full hardware-reset gate open
+RR3 game state and audio,PASS scoped,PASS scoped,unchanged bank1-3; no protected state/PCM divergence
+ROM/RAM resource, PASS,PASS scoped,36 Mix/27 rows; F0 +3 padding; SEAM 87 conditional
+Producer exact cycle equality,FAIL assertion; budget PASS,PASS scoped,F0 extra page crossing rows38/41 in756 directed intervals
+Right hinge PF1/PF2 deadlines,PASS scoped Stella,PASS scoped,one-cycle F0 shift; no shift SEAM
+All-register absolute timing,PARTIAL,PARTIAL,recorded scoped event deltas; no general waiver
+ObjectFlip lifetime and bus placement,N/A,PARTIAL,bounded static and native evidence; universal open-bus and dynamic aliases open
+262/192 raster and CPU/timer/stack budgets,PASS measured,PASS measured,76 cycles; VB1976/2014; OS1522; stack7
+Global reachable WCET,OPEN,OPEN,not proven
+Gopher2600 self-regression,PASS,PASS,1800 frames each; not cross-ROM/native
+Cross-emulator equivalence,OPEN,OPEN,not established
+Physical hardware and human playtest,HOLD,HOLD,no physical test; HUMAN PLAYTEST HOLD
+Overall,PASS WITH LIMITATIONS,PASS WITH LIMITATIONS,Full work order PARTIAL; no integration or promotion
