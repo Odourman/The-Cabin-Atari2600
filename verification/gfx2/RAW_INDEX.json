@@ -1,0 +1,165 @@
+[
+  {
+    "archive": "GFX2_RAW_NATURAL.tar",
+    "size": 123217920,
+    "sha256": "454fefa934c1a8d09260eea489a8fbf35e404ab1a3c8d6bbf93f04ddea480355",
+    "entries": 84,
+    "runs": [
+      "expert_f0",
+      "expert_h1",
+      "expert_seam",
+      "normal_f0",
+      "normal_h1",
+      "normal_seam"
+    ],
+    "parts": [
+      {
+        "name": "GFX2_RAW_NATURAL.tar.part01.bin",
+        "size": 52428800,
+        "sha256": "eedefccb5cc54e3df664a3d9005252e75d1da3e1e71ab8b7886ec9d35f1d6a8b"
+      },
+      {
+        "name": "GFX2_RAW_NATURAL.tar.part02.bin",
+        "size": 52428800,
+        "sha256": "208426b5f1965d7da45b5f36bace3614db6c803029c82eb851df954ba2f67a99"
+      },
+      {
+        "name": "GFX2_RAW_NATURAL.tar.part03.bin",
+        "size": 18360320,
+        "sha256": "dd24036ea5122152fc1f13a129bdf3e7ebf1847159cdece2658fb4b2238ef2b5"
+      }
+    ]
+  },
+  {
+    "archive": "GFX2_RAW_F0.tar",
+    "size": 91351040,
+    "sha256": "4816113181bd6cbb2867ed4794f126dae69bccda4a46c4a711f2a63bdc7a9dca",
+    "entries": 84,
+    "runs": [
+      "f0_base",
+      "f0_candidate",
+      "mutation_f0",
+      "mutation_h1",
+      "negative_full",
+      "negative_lr1"
+    ],
+    "parts": [
+      {
+        "name": "GFX2_RAW_F0.tar.part01.bin",
+        "size": 52428800,
+        "sha256": "e87661284bbc7fc867fe8eb782c751eaaf97a60112d263916873cc96277c4710"
+      },
+      {
+        "name": "GFX2_RAW_F0.tar.part02.bin",
+        "size": 38922240,
+        "sha256": "e792897a6d01c23273298f4ad12257bd06220de920518cc79978874861332ad6"
+      }
+    ]
+  },
+  {
+    "archive": "GFX2_RAW_SEAM.tar",
+    "size": 106557440,
+    "sha256": "5c9ef224f7af585baedf4b90c718493ed27b59e08ebcdd35bf852dbc9e337cb6",
+    "entries": 28,
+    "runs": [
+      "seam_base",
+      "seam_candidate"
+    ],
+    "parts": [
+      {
+        "name": "GFX2_RAW_SEAM.tar.part01.bin",
+        "size": 52428800,
+        "sha256": "b86e2777a0dbbec5cf4824763f48fa9707180089e9951ec458c62d21877ec6e0"
+      },
+      {
+        "name": "GFX2_RAW_SEAM.tar.part02.bin",
+        "size": 52428800,
+        "sha256": "1f623cdb843b2fd288413e51b113d13b01c42ddd814d8cffda001658fc4dc31d"
+      },
+      {
+        "name": "GFX2_RAW_SEAM.tar.part03.bin",
+        "size": 1699840,
+        "sha256": "62705e2218c5b2197b148c58b65b259b7fffe1d9cc65fdba72d8f4473c30da3d"
+      }
+    ]
+  },
+  {
+    "archive": "GFX2_RAW_EXTENDED.tar",
+    "size": 36853760,
+    "sha256": "20abebbdfdbd54f4ac56ccec0066d6873f7a05ed72f604b504ab097136cd54dc",
+    "entries": 42,
+    "runs": [
+      "extended_f0",
+      "extended_h1",
+      "extended_seam"
+    ],
+    "parts": [
+      {
+        "name": "GFX2_RAW_EXTENDED.tar.part01.bin",
+        "size": 36853760,
+        "sha256": "20abebbdfdbd54f4ac56ccec0066d6873f7a05ed72f604b504ab097136cd54dc"
+      }
+    ]
+  },
+  {
+    "archive": "GFX2_RAW_CONTROLS.tar",
+    "size": 47114240,
+    "sha256": "f7d569886ad6e568709db5581936770c47d83e87f1917ae6ef1ed638257137de",
+    "entries": 627,
+    "runs": [
+      "cut0_f0",
+      "cut0_h1",
+      "cut0_seam",
+      "cut12_f0",
+      "cut12_h1",
+      "cut12_seam",
+      "cut22_f0",
+      "cut22_h1",
+      "cut22_seam",
+      "cut32_f0",
+      "cut32_h1",
+      "cut32_seam",
+      "cut42_f0",
+      "cut42_h1",
+      "cut42_seam",
+      "cut54_f0",
+      "cut54_h1",
+      "cut54_seam",
+      "cut5_f0",
+      "cut5_h1",
+      "cut5_seam",
+      "door844_f0",
+      "door844_h1",
+      "door844_seam",
+      "door847_f0",
+      "door847_h1",
+      "door847_seam",
+      "door851_f0",
+      "door851_h1",
+      "door851_seam",
+      "door852_f0",
+      "door852_h1",
+      "door852_seam",
+      "door855_f0",
+      "door855_h1",
+      "door855_seam",
+      "door859_f0",
+      "door859_h1",
+      "door859_seam",
+      "firecut_f0",
+      "firecut_h1",
+      "hunter_expert_h1",
+      "hunter_normal_h1",
+      "probe_control",
+      "probe_dummy_changed",
+      "probe_live_changed"
+    ],
+    "parts": [
+      {
+        "name": "GFX2_RAW_CONTROLS.tar.part01.bin",
+        "size": 47114240,
+        "sha256": "f7d569886ad6e568709db5581936770c47d83e87f1917ae6ef1ed638257137de"
+      }
+    ]
+  }
+]
