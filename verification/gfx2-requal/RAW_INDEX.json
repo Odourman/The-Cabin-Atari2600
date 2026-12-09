@@ -1,0 +1,145 @@
+{
+  "natural": {
+    "archive": "raw_natural.tar",
+    "size": 291983360,
+    "sha256": "a58186e2615155078e57e6eefe8bf9a1cbeffc0af6c22d17b80b7cf77bf3a877",
+    "entries": 84,
+    "runs": 6,
+    "parts": [
+      {
+        "name": "GFX2_REQUAL_RAW_natural.tar.part01.bin",
+        "size": 50331648,
+        "sha256": "e94e29b54401f7580c82fcc00f557c9cf5087f92e5c89ac2637e2f14477b5ec0"
+      },
+      {
+        "name": "GFX2_REQUAL_RAW_natural.tar.part02.bin",
+        "size": 50331648,
+        "sha256": "b7878d04cd673c31b2663ccb423a34c0d5da57460dba29c03695bb6af9e11884"
+      },
+      {
+        "name": "GFX2_REQUAL_RAW_natural.tar.part03.bin",
+        "size": 50331648,
+        "sha256": "4e49a3a18f04a8d6185b8b17fcf35325986e8c6bcd87379d344178eeecd09b7c"
+      },
+      {
+        "name": "GFX2_REQUAL_RAW_natural.tar.part04.bin",
+        "size": 50331648,
+        "sha256": "b2294d8dff4ae5e64c9e8ed4007be335e211f73321030cc2bae7ce7c23610ce9"
+      },
+      {
+        "name": "GFX2_REQUAL_RAW_natural.tar.part05.bin",
+        "size": 50331648,
+        "sha256": "64b97722bbf17faaf8280df77c37d1acbfb803b4826cb44bbc145fa4de5e2e47"
+      },
+      {
+        "name": "GFX2_REQUAL_RAW_natural.tar.part06.bin",
+        "size": 40325120,
+        "sha256": "893473cb38c07078f86325b44e24d2fed98fbd12d4a44647bbcc738315d32d3c"
+      }
+    ]
+  },
+  "f0": {
+    "archive": "raw_f0.tar",
+    "size": 82421760,
+    "sha256": "644cd235874b0ec686da6b81c691aee412150ee0a29853dd524409665673e3cb",
+    "entries": 28,
+    "runs": 2,
+    "parts": [
+      {
+        "name": "GFX2_REQUAL_RAW_f0.tar.part01.bin",
+        "size": 50331648,
+        "sha256": "05bc5a0d68a0f546304af3b39084f73147a5e3c49e72166f707114e39d103ced"
+      },
+      {
+        "name": "GFX2_REQUAL_RAW_f0.tar.part02.bin",
+        "size": 32090112,
+        "sha256": "54b66d6e83974da82e9927c424e424fd0f3940e0fd5bb4622c2bfd5ea1bff73e"
+      }
+    ]
+  },
+  "seam": {
+    "archive": "raw_seam.tar",
+    "size": 106567680,
+    "sha256": "f09b30fa53c44e4a90ad41e1acc6a9b28bb244a093c2c6b3e0ca139d5b85b09c",
+    "entries": 28,
+    "runs": 2,
+    "parts": [
+      {
+        "name": "GFX2_REQUAL_RAW_seam.tar.part01.bin",
+        "size": 50331648,
+        "sha256": "18a7da9dc096dca5db00f628afe954d0450b5737339acdf369f5fe4dfdafb940"
+      },
+      {
+        "name": "GFX2_REQUAL_RAW_seam.tar.part02.bin",
+        "size": 50331648,
+        "sha256": "cce65659ad93252700ae8ff3c9029ff86cec9cc246cefd08689fd53b410f1f47"
+      },
+      {
+        "name": "GFX2_REQUAL_RAW_seam.tar.part03.bin",
+        "size": 5904384,
+        "sha256": "233191eb0859f25df6917a521b91401cd3d7d0ec21beb30c8434f6b387e8821e"
+      }
+    ]
+  },
+  "extreme": {
+    "archive": "raw_extreme.tar",
+    "size": 37826560,
+    "sha256": "44762349086aa59abe2cb4eba2267e9e5195b2d98c39990e232ad7f6ff2234bd",
+    "entries": 42,
+    "runs": 3,
+    "parts": [
+      {
+        "name": "GFX2_REQUAL_RAW_extreme.tar.part01.bin",
+        "size": 37826560,
+        "sha256": "44762349086aa59abe2cb4eba2267e9e5195b2d98c39990e232ad7f6ff2234bd"
+      }
+    ]
+  },
+  "negative": {
+    "archive": "raw_negative.tar",
+    "size": 7168000,
+    "sha256": "66b323db5385a09101a98825e373cc06c9c70b1f4d2e0063deca3f9b3fd022b4",
+    "entries": 42,
+    "runs": 3,
+    "parts": [
+      {
+        "name": "GFX2_REQUAL_RAW_negative.tar.part01.bin",
+        "size": 7168000,
+        "sha256": "66b323db5385a09101a98825e373cc06c9c70b1f4d2e0063deca3f9b3fd022b4"
+      }
+    ]
+  },
+  "single": {
+    "archive": "raw_single.tar",
+    "size": 60241920,
+    "sha256": "e37fd545d26840e320a6419f1a8f7e86d1c8c60c522f126eddc1245cd698a0f9",
+    "entries": 630,
+    "runs": 45,
+    "parts": [
+      {
+        "name": "GFX2_REQUAL_RAW_single.tar.part01.bin",
+        "size": 50331648,
+        "sha256": "f4415bbd905462df23f050317eecb6d9bb914eebd7ec14c09b475569f7f31e83"
+      },
+      {
+        "name": "GFX2_REQUAL_RAW_single.tar.part02.bin",
+        "size": 9910272,
+        "sha256": "f5eaa28904ac7254f9b9001d95086736455fff886bd1c2c0214e509c1ed83114"
+      }
+    ]
+  },
+  "observer": {
+    "archive": "raw_observer.tar",
+    "size": 450560,
+    "sha256": "9334ae3f1f9d2641150fc1b5861082b712ebbd81425332607bdc2f7067bb1592",
+    "entries": 39,
+    "runs": 3,
+    "parts": [
+      {
+        "name": "GFX2_REQUAL_RAW_observer.tar.part01.bin",
+        "size": 450560,
+        "sha256": "9334ae3f1f9d2641150fc1b5861082b712ebbd81425332607bdc2f7067bb1592"
+      }
+    ]
+  }
+}
