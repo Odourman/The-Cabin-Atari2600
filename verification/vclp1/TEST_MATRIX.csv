@@ -1,0 +1,19 @@
+Gate,New observation,Disposition,Limit
+Identity and build,4/4 exact native DASM; 479 developer manifest entries,PASS,Bound to frozen identities
+Toolchain and observer,Actual V1 SMOKE_PASS; functional and dummy controls,PASS,No hardware proof
+Catalogue single rectangle,2370816 assembled model cases,PASS WITH LIMITATIONS,Model not raster
+Paired prefixes,118272 combinations one rectangle per pair,PASS WITH LIMITATIONS,Not all rectangles cross product
+Cut and next Grow,178248 each in assembled CPU model,PASS WITH LIMITATIONS,Bounded inputs
+Native mechanism/pixels,4970 directed frames 4906 cuts 0 unexpected green pixels,PASS WITH LIMITATIONS,Some pending injections
+Late VBLANK,33/1024 over cap; max2663; single replay at40:50=2608,FAIL,Diagnostic state natural reachability open
+SEAM85 stack,62 tokens 0 errors,PASS WITH LIMITATIONS,Bounded native bus corpus
+ROM placement,8733 CFG states; four native fullbus lanes no unknown changed region reads,PASS WITH LIMITATIONS,Valid pointer assumptions
+Index alias,12 producer consumer transactions,PASS WITH LIMITATIONS,Both labelled fixtures old Expert
+Switch,8 pending cuts; old mode timer and first growth correct,PASS WITH LIMITATIONS,Not natural simultaneous switches
+Original sound,3310 matched ordered register events; 0..91 cycle shifts; 27344986 own PCM samples exact,PASS WITH LIMITATIONS,Not identical absolute timing or B1 PCM after changed gameplay
+Long Normal and Expert,18012 mature each; 90/34 cuts; 0 timing errors,PASS WITH LIMITATIONS,Same effective coldseed163 and old trajectories
+Negative RNG105,Native B1 survives; P1 death1901 overlap497→940,REPRODUCED,Single injected reset snapshot
+Normal RNG252,Native overlap663→0 hits28→16 cuts8→16,REPRODUCED,Single injected reset snapshot
+New effective RNG cohorts,Not completed,PARTIAL,Model varied RNG not equivalent
+Gopher,2 actual prior recording digest replays PASS,PARTIAL,No paired cut/regrowth
+Physical console and universal WCET,Not performed or established,OPEN,No hardware or human proof
