@@ -1,0 +1,28 @@
+Gate,New evidence,Disposition,Limitation
+Identity,8 clean native builds and 19 bank1 deltas;1196 symbols preserved,PASS,exact frozen ROMs
+Toolchain,official V1 new SMOKE_PASS,PASS,software emulators
+Observer,discarded vs functional mutation probes,PASS,bounded observation
+Selector bus,128 transactions 64 per mode;1472 area reads;+11 cycles,PASS,physical open-bus open
+CFG placement,8585 modeled states;depth3;absolute/indirect checks,PASS WITH LIMITATIONS,valid PC stack and pointers
+Cut CPU model,6266880 pairs;3133440 lethal and 3133440 nonlethal,PASS WITH LIMITATIONS,not native raster
+SEAM85 stack,148 actual tokens 64 open 84 closed,PASS,not exhaustive physical hardware
+Fixed references,45622 mature exact pairs;36000 long 9622 directed,PASS WITH LIMITATIONS,previsible timing not identical
+RC0 pre-cut,817/95/771 intervals incl startup,PASS,until first intended change
+Previsible deadlines,1489 changed pairs;15 long frames +76 VB;0 visible changes,PASS WITH LIMITATIONS,not global WCET
+Difficulty switch,16 old mode owner parity mixed fixtures,PASS,injected pending hits
+Post-switch cuts and regrowth,4 actual joystick sequences after injection,PASS,111/112 or 167/168
+Best result,4 pure/mixed cases,PASS,injected result states
+Doors under swing,8 actual closures after injection,PASS,both doors and four aims
+Pending and seam/extreme,4 x768 forced fixtures reordered,PASS,not unique natural states
+FIRE lock,9192 long B1 +468 reset +1035 supplemental four arms,PASS,valid tick transitions
+Guard,96 captures 159988 intervals;8427 indexed/395 branch crossings,PASS WITH LIMITATIONS,not arbitrary memory corruption
+Resource,VB2047 OS1668 raster76 stack7;262/192;117 vars 36 Mix 27 prep,PASS WITH LIMITATIONS,prior RC0 maxima remain reference
+Natural historical witnesses,Normal and active Expert 18000 each;no-door Expert9000,BALANCE ADVERSE REPRODUCED,not new unique coldstart
+New native cohort,4 matched effective starts x1800;8 arms all survive,PASS WITH LIMITATIONS,single injection of measured reset state
+Actual console reset replay,2 matched starts x1800;4 arms without injection,PASS,same post-reset trajectories as subset of cohort
+Balance model,48 matched pairs across six starts and four strategies,PARTIAL,heterogeneous;not human evidence
+Local death search,18 actions 1-3 steps;two actual witnesses,PARTIAL,bounded model not global unavoidable
+Gopher RAM,480 mature matched non-FIRE frames,PASS,bounded
+Gopher FIRE,196/247 frames 24 press/release each;4 digest replays,PASS WITH LIMITATIONS,no verified cut/regrowth in Gopher
+Gopher cut and regrowth,not established,PARTIAL,actual paired cut and growth still required
+Hardware and human,not available,OPEN,hold remains
