@@ -1,0 +1,26 @@
+Gate,Scope,Count,Disposition,Limitation
+Native build,new four ROMs two clean builds each,8,PASS,exact identity
+Official toolchain,new actual X11 smoke,1,SMOKE_PASS,unmodified V1
+Observer,new dummy and functional controls,3,PASS,emulated bus
+CFG,new B1 abstract states,8585,PASS,valid control flow and stack model
+Absolute address effective,new reachable bank1 checks,8196,PASS,all index values
+Absolute address provisional,new indexed checks,8192,PASS,all index values
+Indirect address,new pointer/index checks,8192,PASS,valid producer domain
+Full CPU bus,new four paired traces,2800666,PASS,physical hardware not tested
+RankDestroy cycle,new actual calls,64,PASS,16 vs 5 both modes
+SEAM85 stack token,new both doors,82,PASS,32 open 50 closed
+RankDestroy catalogue model,new pairs,48960,PASS,not native
+Switch on cut,new fixtures both owners and parity,8,PASS,forced pending hit
+Switch and regrowth,new mature pairs,1696,PASS,fixed ref uses old mode
+RESET actual console,new paired mature frames,2874,PASS,6 distinct effective release states
+FIRE lock after reset,new valid transitions,455,PASS,16 reset discontinuities excluded
+Normal natural/new replay,new mature pairs,18000,PASS,same prior trajectory
+Expert camper/new replay,new mature pairs,18000,PASS,no cuts in this lane
+Native bus fixtures,new mature pairs,78,PASS,64 scored pending destructions
+Visible timing/RAM/PCM,new candidate mature intervals,40648,PASS,scoped captures
+Gopher actual GUI playback,new ROM digest replay cases,4,PASS,167 frames default mode pre-cut
+Prior original B1 comparisons,previous mature pairs,42281,PASS,not new independent evidence
+Adverse balance,previous Normal and Expert no-door,2,NEGATIVE,retain unchanged parameters
+Global WCET and physical open bus,universal and hardware,,OPEN,not established
+Natural reachability and human balance,all late states and humans,,OPEN,HUMAN PLAYTEST HOLD
+Independent VERIFICATION,exact unchanged B1,,REQUIRED,separate mandate
