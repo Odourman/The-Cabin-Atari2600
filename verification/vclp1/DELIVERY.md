@@ -1,0 +1,9 @@
+# VCL-P1 independent delivery
+TECHNICAL FAIL VBLANK; targeted gameplay PASS WITH LIMITATIONS; balance PARTIAL; full order PARTIAL. No promotion. Frozen candidate a03637c4574c5121581f82cedd34856ae90d7d59accc60f19684058a1714faf1; development 3c24785e7986ef1acb252c4891e06e4d6a4acef1. CP1 7bea9ad5e060c1cd8b6682369a18db144a01666e.
+- [Drive delivery](https://drive.google.com/drive/folders/1Ne57ZdR4GG1CZD8WkayGEhH4xxy6Aa7o).
+- [CP1](https://drive.google.com/file/d/1MWC3NOs3MYx2brlHeUIJCQ8J-8p00jMX/view): SHA256 67abcdceebf68121777dab3ac79c2518ec9c61dd894b89e420f822b001d0cdba; 43871493 bytes, 681 manifest entries.
+- [Final core](https://drive.google.com/file/d/1Qagx8kLgynEXQXqd0ibu5UlKhhyhpjKm/view): SHA256 3983e9600898c3b7196f0bad8e56d46d9b7023678ab78551f02dd5abb4ff1e67; 2007595 bytes, 193 manifest entries.
+- [Raw index](https://drive.google.com/file/d/1MlvRuxJdgjtmhMyfX7UwjjM84ZEp6dCl/view): SHA256 db75013f5348aeee5efd8675c796a72588c3172283064ea1bf251d44d88c548e. 10 parts, 274780160 bytes, 308 per-file records; every part verified size/hash/parent.
+- [Final report](https://drive.google.com/file/d/1Oi8egTm5bU3DktjARfHEuM-hQTouNfhQ/view), [test matrix](https://drive.google.com/file/d/1EN_BZFMlS1n8eScNF_i6neuEvnGMqPPN/view), [restore](https://drive.google.com/file/d/1IRO0zaFTGwYWXxMbrBB3LYTdZWbpDXAC/view), [delivery SHA256](https://drive.google.com/file/d/1PNMO-P6fMxnDnUoeDBWfzfFY136cXN19/view).
+- [Normal](https://drive.google.com/file/d/1uuA78gifymxe3bICxYtkAFmG2oG7XfYx/view) SHA256 1d11d6d4a452859db731380adacef0863e07cde11118ba4649134538fb2367ff; [Expert](https://drive.google.com/file/d/1dz3cLgswpWzHAYABypQ_TLHRv-L1diEq/view) SHA256 85a7560f8f7097fb5baca9c46c6bf61f1548a46f79bac3ca9d8958cd7ef396b9; new actual recordings with original TIA PCM; deterministic prior trajectory, not unique natural exploration.
+All frozen identities unchanged; no candidate modifications. HUMAN PLAYTEST HOLD. STOPP → MAIN.
