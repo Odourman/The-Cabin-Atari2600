@@ -1,0 +1,11 @@
+--- a/fullgame/logic.inc
++++ b/fullgame/logic.inc
+@@ -193,7 +193,7 @@
+         jsr ChooseAlternate
+         jsr SyncTip
+         ldx Owner
+-        lda #28
++        lda #84
+         sta Timer,x
+         inc Cuts
+         rts
