@@ -1,0 +1,65 @@
+{
+  "manifest_count": 1141,
+  "final_core": {
+    "name": "FINAL_CORE.zip",
+    "bytes": 9971616,
+    "sha256": "4d5f6f53451db4d2539a4863c7fbab4e58d0537f6fb1221cac01eda417f3d745"
+  },
+  "delivery": {
+    "FINAL_REPORT.md": {
+      "bytes": 14746,
+      "sha256": "faac0ffc0ab53576f76ed03b6d9c6bd7d4f0d78a7805c3caa943490e3a937175"
+    },
+    "BALANCE_REPORT.md": {
+      "bytes": 2901,
+      "sha256": "2848bfdc1f5985c88567d8c149fe6afbae60a2b1ee5511a0c8c3cd55d0259fb0"
+    },
+    "TEST_MATRIX.csv": {
+      "bytes": 2690,
+      "sha256": "acd66b8657139e337a9789ff6c92a6b3c9fbea86a0cfa3b41b450dcfb81e6875"
+    },
+    "RESTORE.md": {
+      "bytes": 3469,
+      "sha256": "c1729509f626375f2c6236869c69a3f4538e35c31540c898382e3f59cd0be03f"
+    },
+    "FINAL_RAW_INDEX.json": {
+      "bytes": 280784,
+      "sha256": "6d946f5d8562813b5f0558fc775d4e32d1312c610f1ad803b711c066f2c01346"
+    },
+    "B1_VERIFY_CP1.zip": {
+      "bytes": 879068,
+      "sha256": "dc56358ab5d12553d4f36f3799d723ac9129c8fc7daccc2d6e8ddb418bab3e97"
+    }
+  },
+  "videos": {
+    "B1_nodoor_b1.mp4": {
+      "bytes": 5127216,
+      "sha256": "0d73f7ff9ad2c2b2bc910270fd63c8e576d3c5ffdd9e0f505de823ef59b9820c"
+    },
+    "B1_normal_rc0.mp4": {
+      "bytes": 4452714,
+      "sha256": "37836fe79ea2104f8910177b242d5b60105be9a09fc371b530984112ee60167b"
+    },
+    "B1_active_rc0.mp4": {
+      "bytes": 4774348,
+      "sha256": "b0e0ae54f68d2c1f445d88330290cced54b671e85add557265cd5b244e7dc445"
+    },
+    "B1_nodoor_rc0.mp4": {
+      "bytes": 4918841,
+      "sha256": "925acbb9106a5da8305a9880f540ebc66642d3ddcec1501a0fe8589adcd4bfea"
+    },
+    "B1_active_b1.mp4": {
+      "bytes": 4375085,
+      "sha256": "4f169612d833780fefd1d868df607bcfe5382037df0b3e7e444d9b4418bc630f"
+    },
+    "B1_normal_b1.mp4": {
+      "bytes": 4549722,
+      "sha256": "cdcfc1720c85761defcdea1e31827f7d77168298656247181da7a2518c5a9709"
+    }
+  },
+  "raw": {
+    "parts": 44,
+    "bytes": 2391326720,
+    "all_parts_drive_size_sha_parent_verified": true
+  }
+}
