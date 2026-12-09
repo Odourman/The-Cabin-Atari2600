@@ -1,0 +1,207 @@
+--- a/generate.py
++++ b/generate.py
+@@ -88,7 +88,7 @@
+         z += [sum(b[i]<<(i+4) for i in range(4)),sum(b[i+4]<<(7-i) for i in range(8)),sum(b[i+12]<<i for i in range(8))]
+     return z[1:]
+ out=Path(__file__).parent
+-(out/'render_data.inc').write_text('        align 256\n'+emit('FullRows',full)+''.join(('        align 256\n' if i<3 else '')+emit('Mask'+str(i),[masks(*s)[i] for s in spans]) for i in range(4)))
++(out/'render_data.inc').write_text('        align 256\n'+emit('FullRows',full)+''.join(('        align 256\n' if i<3 else '')+emit('Mask'+str(i),[masks(*s)[i] for s in spans])+('        include "seam.inc"\n' if i==0 else '') for i in range(4)))
+ (out/'logic_data.inc').write_text(emit('FullRows',full)+emit('Entries',entry)+('''; RR1: reserved legacy Starts table; retain historical start in catalog.json.
+         if * != $F43C
+         err
+--- a/render.inc
++++ b/render.inc
+@@ -148,8 +148,8 @@
+ SecDigits
+         stx HudDigit+2
+         sta HudDigit+3
+-        jmp RC1PreHud
+-        ds 11,$EA
++        jmp DiagonalSeamPrepare
++        ds 5,$EA
+ Position
+         sta $02
+         sec
+@@ -164,6 +164,7 @@
+         sta $20,x
+         sta $10,x
+         rts
++        ds 3,$EA
+ ; 27 visible blank preparation lines; 9 middle rows x 3 scanlines.
+ ; Row codes and merged walls occupy only phase-local scratch.
+ PrepRows
+@@ -384,30 +385,30 @@
+         jmp SetupMiddle
+ 
+ MidEven
+-        sta $02
++        lda #$C0
++        sta $02
++        sta $0D
++        lda (GirlPtr),y
++        sta $1B
++        iny
+         lda Mix0,x
+-        and #$C0
+-        sta $0D
+-        lda (GirlPtr),y
+-        sta $1B
+-        lda Mix0,x
+-        and #$F8
+-        sta $0E
+-        lda #0
+-        sta $0F
+-        sta $0D
+-        nop
+-        nop
+-        sta $0E
+-        lda RightWallNow
+-        bit $80
+-        sta $0F
+-        iny
+-        lda (MonsterPtr),y
+-        and RenderMask
+-        sta $1C
+-        jmp MidOdd
+-
++        sta $0E
++        lda Mix1,x
++        sta $0F
++        lda #$C6
++        sta $08
++        lda Mix2,x
++        sta $0D
++        lda Mix3,x
++        and #$F0
++        sta $0E
++        lda.w RightWallNow
++        sta $0F
++        lda #$24
++        sta $08
++        lda (MonsterPtr),y
++        and RenderMask
++        sta $1C
+ 
+ MidOdd
+         sta $02
+@@ -434,7 +435,6 @@
+         iny
+         cpy RowEnd
+         sta $08
+-        nop
+         bne MidEven
+ 
+ MidAdvance
+@@ -492,22 +492,26 @@
+         jmp MidOdd
+ RightHingeSeam
+         lda DoorOpen+1
+-        beq RightHingeClosed
++        beq RightClosedTrampoline
+         lda #7
+         sta $0E
+-        lda #3
++        lsr
+         sta $0F
+         lda #$1C
+         sta RightWallNow
+-        bne RightHingeDone
+-RightHingeClosed
+-        lda #$1E
+-        sta RightWallNow
+-RightHingeDone
+         lda #48
+         sta RowEnd
+         iny
++        pla
++        sta $1C
+         jmp MidOdd
++RightClosedTrampoline
++        jmp DiagonalSeamClosed
++        ds $F35D-*,$EA
++        if * != $F35D
++        err
++        endif
++
+ StartLower
+         ldx #0
+         lda Length+1
+@@ -589,7 +593,7 @@
+         byte <Sprite0,<Sprite1,<Sprite2,<Sprite3,<Sprite4,<Sprite5,<Sprite6,<Sprite7,<Sprite8,<Sprite9,<Sprite10,<Sprite11,<Sprite12
+ SpriteHi
+         byte >Sprite0,>Sprite1,>Sprite2,>Sprite3,>Sprite4,>Sprite5,>Sprite6,>Sprite7,>Sprite8,>Sprite9,>Sprite10,>Sprite11,>Sprite12
+-        ds 97,0
++        ds $F4CF-*,0
+ Sprite0
+         byte 56,60,60,24,60,90,90,24,60,126,36,36
+         ds 88,0
+--- a/render_data.inc
++++ b/render_data.inc
+@@ -28,6 +28,7 @@
+         byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+         byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+         byte 0,0,0,0,0,0
++        include "seam.inc"
+         align 256
+ Mask1
+         byte 0,0,0,0,1,3,7,15,31,63,127,0,0,1,7,15
+--- /dev/null
++++ b/seam.inc
+@@ -0,0 +1,57 @@
++; Diagnostic only. Default retained row 39, select row 41 only for exact eight positive geometries.
++        if * != $FB96
++        err
++        endif
++DiagonalSeamPrepare
++        ldy #39
++        lda RenderInk
++        cmp #$0C
++        bne DiagonalSeamExit
++        lda GirlY
++        and #$FE
++        cmp #40
++        beq SeamUp
++        cmp #30
++        bne DiagonalSeamExit
++        lda SwingAim
++        cmp #4
++        bne DiagonalSeamExit
++        lda GirlX
++        cmp #94
++        bne DiagonalSeamExit
++        beq DiagonalSeamNew
++SeamUp
++        lda SwingAim
++        cmp #7
++        beq SeamLeft
++        cmp #5
++        bne DiagonalSeamExit
++        lda GirlX
++        cmp #93
++        bcc DiagonalSeamExit
++        cmp #95
++        bcs DiagonalSeamExit
++        bcc DiagonalSeamNew
++SeamLeft
++        lda GirlX
++        bne DiagonalSeamExit
++DiagonalSeamNew
++        ldy #41
++DiagonalSeamExit
++        lda (MonsterPtr),y
++        and RenderMask
++        pha
++        jmp RC1PreHud
++DiagonalSeamClosed
++        lda #$1E
++        sta RightWallNow
++        lda #48
++        sta RowEnd
++        iny
++        pla
++        sta $1C
++        jmp MidOdd
++DiagonalSeamEnd
++        if * > $FC00
++        err
++        endif
