@@ -1,0 +1,27 @@
+Gate,Candidate,Scope,Result,Limit
+Clean native doublebuild,ALL,6 builds,PASS,Exact pinned SHA256
+Official toolchain,ALL,V1 smoke,PASS,Actual SMOKE_PASS
+CP2 manifest,ALL,551 entries,PASS,Local actual files
+Catalogue enumeration,F0,118272 pairs and 1537536 row checks,PASS,Mathematical domain not reachability
+Extended catalogue and actors,ALL,891 mature pairs per candidate,PASS,Forced starts
+Original F0 fixture,F0,3043 mature,PASS,3036 readbacks
+SEAM target matrix,SEAM87,3840 fixtures + 7 mature warmup,PASS,480 positive 3360 negative; 1440 pixels
+Normal natural,ALL,3600 mature per candidate,PASS,8 cuts all eight aims
+Expert natural,ALL,3600 mature per candidate,PASS,2 cuts overlap25 length81
+Single-injection transitions,ALL,750 mature per candidate,PASS,8 door closes and 14 cuts; not natural
+Sealed PCM and audio register events,ALL,11884 F0 and 12688 SEAM mature pairs,PASS,Event multiset + PCM exact
+Raster/RIOT/stack,ALL,All counted mature intervals,PASS,262/192 76 max stack7 measured
+Hinge PF1/PF2,F0,1816 directed pairs with shift,PASS WITH LIMITATIONS,Bounded Stella deadline not physical
+WallLeft prep,F0,908 unequal prep sums,OBSERVED NON-EQUIVALENCE,Measured caps pass; no blanket waiver
+ObjectFlip lifetime,SEAM87,Direct refs and measured state,PASS WITH LIMITATIONS,Universal dynamic alias open
+Conditional placement,SEAM87,87B and 170765 watched reads,PASS WITH LIMITATIONS,Universal bus/open-bus open
+Observer diagnostic,ALL,3 fresh ROM controls,PASS,Dummy vs functional; no physical guarantee
+Negative LR1,F0,127 mature,DETECTED FAIL,95922 bad pixels 22 raster failures
+Negative full-late,F0,127 mature,DETECTED FAIL,46273 bad pixels despite raster pass
+Gopher self regression,ALL,3 x 1800 frames,PASS,Self not cross-ROM
+Gopher cross-ROM script,ALL,482 mature per candidate,PASS WITH LIMITATIONS,Non-FIRE protected RAM only
+Gopher FIRE/PCM,ALL,Script syntax and full cross-emulator,OPEN,Failed FIRE attempt retained
+Natural late reachability,ALL,New maximum81 vs theoretical99,PARTIAL,Not exhaustive
+Absolute TIA deadline,ALL,All register states,PARTIAL,Bounded observations only
+Global WCET/physical hardware,ALL,Universal,OPEN,Not established
+Integration,ALL,Combined ROM,NOT AUTHORIZED,Not attempted
