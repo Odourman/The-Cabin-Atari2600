@@ -1,0 +1,23 @@
+Test,Scope,Disposition,Evidence
+Authority and source,151+331 manifest checks; exact B1/Prop and 4 native clean builds,PASS,buildjob.log
+Official toolchain,Fresh V1 smoke and X11,PASS,smoke2.log
+Observer,discarded and functional mutations actual native,PASS,p1_placement.json
+ROM placement,CFG 8733;43 absolute sites;2 indirect;977666 bus events,PASS_WITH_DOMAIN,p1_placement.json
+CPU model,2589064 cases all catalogue paths,PASS,verify_p1.log
+Actual sampled FIRE,4138 accepted rank cuts and64 monster priority,PASS,p1_audit.json
+Pending cut stress,768 cases max total99 and door/dual load,PASS,p1_audit.json
+Multiple targets,2759 multicell;1241 multirow;317 two-owner;723 multi-section,PASS,p1_final_checks.json
+Pixel and same-state comparison,4970 logical mask checks plus986 paired frames,PASS,p1_pixel_oracle.json;p1_pixel_compare.json
+Mode switch regrowth,8 cases owner/parity and111-112/167-168 growth,PASS,p1_extra.json
+Repeated cuts,6 Normal and5 Expert native,PASS,p1_audit.json
+Natural long,36024 mature intervals and124 cuts,PASS_WITH_LIMITATIONS,p1_normal_summary.json;p1_expert_summary.json
+Distinct initial state,Actual GUI reset release and one-time restored seeds252/105,PASS_WITH_LIMITATIONS,p1_audit.json;p1_final_checks.json
+Reset/FIRE,Exact native replay and395 valid lock checks,PASS,p1_audit.json;p1_final_checks.json
+Timing,58407 P1 mature intervals VB2509 OS1939 stack7,PASS_WITH_LIMITATIONS,native_new.log;native_extra.log;native_opt.log
+Original sound,bank3 exact;3310 ordered events;0..91 timing delta,PASS_WITH_TIMING_DIFFERENCE,p1_audit.json
+R4 PCM,21278000 exact samples eight captures,PASS,p1_phase_replay.json
+Gopher,2 self regressions and2 recorded FIRE playback,PASS_WITH_LIMITATIONS,gopher_new.log
+Optimization,10620 paired frames;522 VB+76;unchanged max VB,NOT_ADOPTED,p1_opt_compare.json
+Balance,seed Expert negative survival and overlap,NEGATIVE_WITNESS,p1_seed_*_summary.json
+Hardware WCET and independent verification,not established,OPEN,VERIFICATION_ORDER.md
+Human playtest,HOLD,HOLD,MAIN
