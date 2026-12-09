@@ -1,0 +1,24 @@
+gate,scope,result,limitation
+B1/A2 native builds,2 per ROM PASS,PASS,exact frozen hashes
+Toolchain,V1 actual SMOKE_PASS,PASS,separate native observer controls
+Placement CFG,8585 B1/8620 A2 states,PASS,bounded valid PC stack pointer model
+Bus,4748570 transactions 436 pad reads 16 tail entries,PASS,no electrical hardware guarantee
+Inherited bank2 branch reads,38 both arms exact cycle4,CLASSIFIED,legacy SAFE_FORBIDDEN_READ retained
+Rank predictor,408 stub diagnostic cases,PASS,not fullgame
+Rank fixture,576 hit cases 192 destruction,PASS,all aims and HP owner; paths0/8
+Initial fixture,576 injected states no hits,NEGATIVE,wrong sampled flag retained
+Native long,36000 mature pairs,PASS,same effective cold Rand163; prior trajectories
+Additional Expert camper,3600 pairs 3 deaths 202 dual frames,PASS,no cuts max92
+Deterministic replay,1797 pair and self PCM941628 samples,PASS,not independent cold seed
+Console,537 pairs actual two resets and mode switches,PASS,short distinct RNG starts; active reset static bound
+Native total,44275 mature pairs,PASS_WITH_LIMITATIONS,includes negative coverage fixtures not unique states
+Protected RAM,only DE DF and dead FC difference,PASS,live FC reads checked in bounded bus probes
+Visible TIA/pixels/P1,all scored pairs exact,PASS,no universal WCET
+Resource maxima,VB2003 OS1426 stack7 visible76,PASS,observed not exhaustive
+Audio phase model,43392896 samples eight captures exact,PASS,emulator not hardware
+Cue mapping,723 natural primary starts 443 rank hits 189 cuts,PASS,0 false destroy; extra camper 67 starts
+Priority,4 actual deaths full effect no lower-priority overwrite,PASS_WITH_LIMITATIONS,not exhaustive simultaneous conditions
+Gopher,2 x1800 video self regressions,PASS,paired actual FIRE/PCM open
+Audio separation,Expert overlap increased and kill/destroy weaker,OPEN,requires human listening
+Media,5min each TIA WAV MP4 2 tracks,PASS,lossy MP4 presentation only
+Independent verification,separate order,OPEN,no promotion
