@@ -1,0 +1,5 @@
+# GFX2-RC0 independent verification — CP1 (2026-12-09)
+Authority: 5b0e2258ffeb1030849837ac6739eb265b829480. Frozen RC0 f12c177bfac4439f762088ec2ac7d253fc786d3e156cd830ea4bb4f1cac043b0. All six variants built twice with native DASM, 12/12 identities and within-pair symbols/listings/source match. Official V1 actual SMOKE_PASS. 438 development manifest entries verified. New static stack model 80188 states; 768 abstract token entries all depth zero, max depth7. Complete renderer token+exit model four door combinations 26290 states, 219 actual full-bus push/pop pairs, no stack alias during token lifetime. Model v1 false paths retained. Independent 118272 catalogue pairs, 1537536 row-union checks exact. New paired campaigns captured; final guard classification, videos and cross emulator tests ongoing within current run. No candidate modification. HUMAN PLAYTEST HOLD. Not final disposition.
+
+Checkpoint archive https://drive.google.com/file/d/195yFjAU8wwcUqWjCr7xDFQq3YItUnbwu/view
+SHA256 653fb91fd81eb32cc3c4a53221e1e55ff93df27a5cdfdfe612e11b10f0944c01; 87954 bytes.
