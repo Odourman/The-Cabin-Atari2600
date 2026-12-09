@@ -1,0 +1,33 @@
+# AUDIO OPTIMIZATION LAB I – experimental handoff to MAIN
+2026-12-09. **AUDIO_LAB_PARTIAL; A2_RECOMMENDED_FOR_CONTROLLED_INTEGRATION.** No integrated candidate, no merge, no promotion. HUMAN PLAYTEST HOLD. Frozen B1 remains exact SHA256 c7abdc5acf685ea2a9af0945cee3d322c82854a22f572d539e753ccc18165ab3. Authority development 6ab806d87bc5d0f27005f2a216073444b32d2d1d, independent B1 verification 069e0305bf009179171c152b55d6b73e2189385f, HEALTH 0fe3266285d327226277d56ac4ad034cf0bb9514, MAIN full experimental execution order.
+
+## Native results
+Official V1 restored, X11 helper, actual SMOKE_PASS, two exact clean native DASM builds; 6 inputs matched hashes. CP3 code repeated in diagnostic F6, sealed PCM byte-identical (39824 samples); intentional AUDC mutation detected. Initial 4K identity-hook failure retained. Actual Stella B1 Normal/Expert/death 1800 frames each; actual death frame333, Dead>=72 frame403. Normal and Expert supply 65 ordered cue triggers. 15 diagnostic runs: B1 diagnostic baseline, A, A2, B, C × Normal/Expert replay and isolated/stress; 23400 mature frames, 100% scheduled start/actual AUDC+AUDF tuple agreement. 262 lines,19912 cycles,524 samples/frame. Main campaigns 28800 mature frames, additional native 408-case VineCue predictor zero failures, and CP3 qualification separate. Actual Gopher A2 600-frame diagnostic video regression pass; not Gopher PCM equivalence. Actual PCM mono signed16 31400Hz; no Python-generated approximation. AAC MP4 presentation, raw PCM and register traces oracle. 728120 bounded assembled-code CPU model cases.
+
+## Findings
+B1 both hits ID0, unused effect1 original ch0 AUDC4 AUDF12 six frames, verified. Six calls bank3 F391/F3A8/F3D4/F42D/F43A/F44F. A2 retains existing sound engine, dispatch IDs 1/2 for vine hit/destroy and improved door/arrival/kill/death tables. Hellinger spectral distances (0 similar,1 separated), B1/A/A2/B/C:
+- monster vs vine hit .0724/.7438/.7474/.7528/.7528
+- vine hit vs destroy .0384/.9332/.8353/.8369/.8369
+- arrival vs close .2027/.2027/.8710/.8647/.8647
+- kill vs vine destroy .7079/.7540/.5757/.5807/.5807 (A2 tradeoff)
+Native Normal overlap ms 116.827/116.827/50.075/49.997/49.997; Expert 0 all. Stress weighted loss 20.8333/21.8333/20.9905/18/11; C stress overlap400.401 ms vs A2 250.298. No clipping in measured PCM. 45000 archived native state intervals, 1110 inferred cue events; model not new actual game recording, incomplete ordering/completeness. Long overlap frames513/666/491/491/491; graph proxy313.6653/341.6787/260.6521/260.2669/260.2669; same loss1.5 all. A2 best cost/benefit among tested options, not mathematical global optimum or human preference. A2 increases audible time, kill/destroy distinction weaker than A. B/C benefits under artificial stress do not justify routine complexity in observed load.
+Code+table bytes109/109/109/186/209. PlaySfx max42/42/42/96/120, UpdateSound max60/60/60/150/150 CPU cycles incl JSR in diagnostic CPU model. Local stack incl JSR 2/2/2/3/3. No new permanent RAM. A2 predictor30 unplaced bytes, nominal +25 cycles no page cross vs original callsite, not whole-game WCET. 408 native probe cases (2 owners ×51 lengths ×4 damage), stub PlaySfx, X and tested length/damage preserved; actual cue ROMs separate. A0 fallback one-byte immediate change F44E #0->#1; all vine hits same effect1. No candidate build. No free ROM assumed. Full bank/ABI/bus/time qualification needed, R4 phase-failure (muted AUDF timing) must be guarded. Preserve B1 gameplay/raster/graphics/state/RNG/Normal56 Expert84. No music, miss in proposed A2, or tip activation signal. B/C C-only miss diagnostic experimental; no new producer authorized for full game.
+
+## Permanent delivery
+Drive folder https://drive.google.com/drive/folders/1W4kelSk0wL1jWCc_X4mALSHTpqkZ6Bf0
+All following archive sizes and server SHA256 verified against local, folder verified:
+| file | bytes | SHA256 |
+|---|---:|---|
+| [CP1](https://drive.google.com/file/d/1WDwK0cNRYY2gCuDDLv1HQN1x3psYiDrs/view) | 141293 | 39554779a4a97cb2a0537133ac17f6cc4bcc45f0dbd480f0258eeecadf5abce6 |
+| [FINAL CORE](https://drive.google.com/file/d/1-V7Brl5fWsW7iLjCJPRhab1WUwU_juhz/view) | 2068408 | e018f8c6aa6327d678f5df1f43834c92d9c24ec68f4c7ba338235a4e41bf85e2 |
+| [LISTEN ZIP](https://drive.google.com/file/d/1MoZub8XzyZg37LHn254H1Ov1-RaUFeJd/view) | 46946 | 4af7d05e4519b38093daee9449962bf2e8feabc32f66707df883dbe7cc4a2a85 |
+| [COMPARE WAV](https://drive.google.com/file/d/1ZU0WhmQOqSZDBe6I7yH0ws1b-zAfSeZK/view) | 2272664 | 15c4cdfd7daf59e381a42be60ffbfea20e642d240e3cb9b35251697a5ce64cca |
+| [RAW baseline](https://drive.google.com/file/d/1kkEKG71wz4TRKrY9Dz84LQjJ6HTxtwfd/view) | 15056252 | b951bd8f8d45f52548031364f86e21fc1b11467741472179c34afd584cf0dcc0 |
+| [RAW B1/A](https://drive.google.com/file/d/1kPNaAw3eBomOquwxhxqbnQS6KHzScD_I/view) | 27113381 | e384943f0f205233b1d404321643a96eb4c21488a433833a4d9632bdac814458 |
+| [RAW A2/B](https://drive.google.com/file/d/19kYPeiSZgY6MhhYK3Vq7rjPqs4A_Eh0I/view) | 27107467 | ff1f91ceb5d8bfeb86faaa4ade7b68deb544424b880bcdf57f2ca7650d7b990b |
+| [RAW C](https://drive.google.com/file/d/1t8FFJybeUMm7jgxQ6HTJs6uXMlUuPgT0/view) | 13543048 | 3cc24e1b25b08498139ed2c7142ce42f6017e2879aa25c9b815558c03cd69216 |
+
+Core 245 files incl manifest, detailed 18-section report, scripts/diagnostic ROMs/ASM/list/sym, WAVs and synced actual B1/isolated diagnostic MP4s, spectral plots, raw index, restore instructions, exact unplaced diffs, development work order and independent verification plan. Raw four ZIPs 308 top-level capture files incl loaded ROM, input, reset blobs, ordered logs, indexed pixels/P1 and PCM; manifests and ZIP CRC validated. Extract all in same root. 36.19-second comparison: B1,A,A2,B,C in each of 7 cue groups: arrival, close, death, monster hit, monster kill, vine hit, vine destroy. No gain processing, digital silence only.
+
+## Open
+Full previous raw archives not all restored; selective research on WRONG TRACK!, FISH SLUICE!, LET ME OUT!, THE SKRAUN (specific Skraun sound experiment not found). Full placement/ABI, all whole-game register deadlines and state/pixel/RNG preservation, independent Gopher PCM/physical TIA, human listening/recognition, candidate gameplay video and complete optimization remain open. No integrated candidate was authorized, built or verified. Lab is not independent VERIFICATION. MAIN may separately authorize only controlled A2 or A0 implementation after listening, or focused further experiments. No H6/PAL/canon/balance/graphics change, no merge/product promotion. STOPP → MAIN.
