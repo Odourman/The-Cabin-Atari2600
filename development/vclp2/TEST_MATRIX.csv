@@ -1,0 +1,15 @@
+lane,mature_pairs,P1_max_VB,P2_max_VB,P1_over2600,P2_over2600,P2_max_OS,RAM_diff,pixel_diff,P1mask_diff,audio_timing_diff,PCM_diff,other_errors
+opt_clock6000_expert,6000,2663,2379,2100,0,340,0,0,0,0,0,0
+opt_late_expert,512,2663,2379,24,0,352,0,0,0,0,0,0
+opt_late_normal,512,2663,2379,9,0,352,0,0,0,0,0,0
+opt_long_expert,18012,2470,2394,0,0,1939,0,0,0,0,0,0
+opt_long_normal,18012,2426,2317,0,0,1394,0,0,0,0,0,0
+opt_matrix_actual_expert,413,2511,2303,0,0,427,0,0,0,0,0,0
+opt_matrix_actual_normal,413,2512,2304,0,0,427,0,0,0,0,0,0
+opt_matrix_p1_matrix_expert,1688,2663,2379,2,0,371,0,0,0,0,0,0
+opt_matrix_p1_matrix_normal,1688,2663,2379,1,0,371,0,0,0,0,0,0
+opt_matrix_stress_expert,384,1751,1467,0,0,449,0,0,0,0,0,0
+opt_matrix_stress_normal,384,1751,1467,0,0,449,0,0,0,0,0,0
+opt_reset_late_normal,237,2663,2379,1,0,1326,0,0,0,0,0,0
+opt_tick_expert,126,2663,2379,38,0,368,0,0,0,0,0,0
+opt_tick_normal,126,2663,2379,38,0,368,0,0,0,0,0,0
