@@ -1,0 +1,12 @@
+# VCL-P2 delivery receipt
+TARGETED_TIMING_REPAIR_PASS_WITH_LIMITATIONS / INDEPENDENT_VERIFICATION_REQUIRED. Developer evidence only. Exact VCL-P2 ROM SHA256 38f154a716c3c8eb093c2bf60259ae553452d34e76ba64da152b15bc45e5bd60, 16384 bytes NTSC F6. Frozen P1 a03637c4574c5121581f82cedd34856ae90d7d59accc60f19684058a1714faf1 remains at 3c24785e7986ef1acb252c4891e06e4d6a4acef1. Exact ROM, patch and complete source stored as base64 in this branch and checked against verified Drive payloads; decode with base64 -d. Report text copies are readable; Drive hashes apply to exact Drive artifacts.
+- [Complete Drive delivery](https://drive.google.com/drive/folders/1siTzEBiIR9b1ywPAL1-NtjrVLQ5CSRZX)
+- [ROM](https://drive.google.com/file/d/1KaPbka412CyXn1f3BdDIgPBo6zXaGm63/view)
+- [Complete source](https://drive.google.com/file/d/1T-sTDS_LFh-nFOrvvWmfBcLTlIc5zh35/view) SHA256 ced074808f40ec1067b647015ac12e4722fec25418327752e717150e02787716.
+- [Patch](https://drive.google.com/file/d/1tOqZwoBYGFtRu27foeGdOs1SSq8DOT9k/view) SHA256 f19b27cce2a26b4ceff03019b037bbd2258a1cc6f3bca74bdedcdd04421df4e1.
+- [CP1](https://drive.google.com/file/d/1I-vSxEOLH8kBOCxUj5LaZH6cejtV6VOH/view) 183 entries, SHA256 db4a4d10cfe548b01dfa1d0feaf71900bedbfd2a638ef12e3578252fb0fd6ce1.
+- [Final CORE](https://drive.google.com/file/d/1sETJYEk1UChrsrYp2G3lLlCXnAZXYuXP/view) 427 entries, SHA256 4c13d8c46fc5222e0bb45c80a1024461efe73d43e155b47f84d701677109d14b.
+- [Raw index](https://drive.google.com/file/d/1QSx-6UzmSu1z2kXUrRJ7DB19rbBRxniL/view) 8 groups,15 parts,542 file records,607068160 bytes. All 15 part hashes/size/folder verified. All 17 other delivery items (including delivery manifest) similarly verified.
+- [Report](https://drive.google.com/file/d/1twdkGFWcAzc-WqPTWHHYoyXq-K1fCEBV/view), [verification order](https://drive.google.com/file/d/11nlJ08e0N0UEGjxC4P81DiywpMnr1CHK/view), [restore](https://drive.google.com/file/d/1iEqSY8-3dMsbWvjfZE-DiKzuA6UqUpJK/view), [test matrix](https://drive.google.com/file/d/1fnyct36V0FCj5vYSRTLmtOzy8bcPnCgO/view), [delivery manifest](https://drive.google.com/file/d/1xjiPDI1MJPF2Yzv4a6CsrQ_rshi1lUKN/view).
+- [Normal](https://drive.google.com/file/d/1YJq4jWQSXEpKWwbTw6CR-mytmvEwdoVp/view), [Expert](https://drive.google.com/file/d/1KQu0N8_oS168mmEV7N4uuW71W6F-5Ygz/view), actual TIA audio, both 300.398854 seconds. Identical deterministic prior video hashes, not unique exploration.
+No product promotion. Full independent qualification is still required. HUMAN PLAYTEST HOLD. STOPP → MAIN.
