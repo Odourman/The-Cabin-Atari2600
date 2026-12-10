@@ -1,0 +1,22 @@
+case,scope,status,evidence
+P2_restore,native exact hash,PASS,base_build.log
+candidate_builds,3 variants plus patch replay,PASS,exp*_build.log patchtest_*.log clean3.log
+kit,official V1 and actual common X11 smoke,PASS,smoke.log
+observer,3 actual control ROMs,PASS,runs/obs_*
+CPU_cut,2905920 bounded cases,PASS,model.json
+CPU_grow,4800 cases,PASS,model.json
+native_directed,9824 main injected actual input,PASS,complete_directed.json
+repeat_native,12 actual joystick sequences with initial fixture,PASS,repeat_door_audit.json
+sound_hit,27068 events addr/value; 0..4 cycle shift,PASS_WITH_LIMITATIONS,complete_directed.json
+sound_door,8 closures 32 actual ordered timestamps,PASS,repeat_door_audit.json
+new_bank_and_ram,24 gate pairs 820817 bus events,PASS_WITH_LIMITATIONS,technical_audit.json
+native_timing,main long and directed 262/192 visible76 VB2470 OS1687 stack7,PASS_WITH_LIMITATIONS,*_summary.json
+long_main,5min each mode actual TIA audio,PASS,VBL1_369_*mp4
+FIRE_lock,8146 natural checks,PASS,*_summary.json
+native_balance,one effective coldseed and 60sec comparison,INCONCLUSIVE,balance_audit.json
+strategic_model,128 matched policy/RNG cases,MODEL_ONLY,strategic_model.json
+new_natural_rng,not established,OPEN,FINAL_REPORT.md
+absolute_visible_TIA,full comparison not closed,OPEN,FINAL_REPORT.md
+Gopher_candidate,only toolchain smoke,OPEN,smoke.log
+universal_WCET_hardware,not established,OPEN,FINAL_REPORT.md
+human_balance,HOLD,OPEN,FINAL_REPORT.md
