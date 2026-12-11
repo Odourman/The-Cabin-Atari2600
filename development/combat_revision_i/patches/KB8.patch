@@ -1,0 +1,412 @@
+--- a/bands.inc
++++ b/bands.inc
+@@ -13,11 +13,13 @@
+         sta $0F
+         sta $1B
+         sta $1C
++        ldx #0
+         ldy #3
+ HudRow0
+-        sta $02
+-        lda #0
+-        sta $0D
++        lda $B7
++        sta $02
++        nop
++        stx $0D
+         sta $0E
+         ldx HudDigit
+         lda HL0,x
+@@ -38,9 +40,10 @@
+         bne HudRow0
+         ldy #3
+ HudRow1
+-        sta $02
+-        lda #0
+-        sta $0D
++        lda $B8
++        sta $02
++        nop
++        stx $0D
+         sta $0E
+         ldx HudDigit
+         lda HL1,x
+@@ -61,9 +64,10 @@
+         bne HudRow1
+         ldy #3
+ HudRow2
+-        sta $02
+-        lda #0
+-        sta $0D
++        lda $B9
++        sta $02
++        nop
++        stx $0D
+         sta $0E
+         ldx HudDigit
+         lda HL2,x
+@@ -84,9 +88,10 @@
+         bne HudRow2
+         ldy #3
+ HudRow3
+-        sta $02
+-        lda #0
+-        sta $0D
++        lda $BA
++        sta $02
++        nop
++        stx $0D
+         sta $0E
+         ldx HudDigit
+         lda HL3,x
+@@ -107,9 +112,10 @@
+         bne HudRow3
+         ldy #3
+ HudRow4
+-        sta $02
+-        lda #0
+-        sta $0D
++        lda $BB
++        sta $02
++        nop
++        stx $0D
+         sta $0E
+         ldx HudDigit
+         lda HL4,x
+--- a/durability_gate2.inc
++++ b/durability_gate2.inc
+@@ -1,7 +1,43 @@
++KBRadial
++        lda Tmp2
++        asl
++        cmp Tmp
++        bcc KBHorizontal
++        beq KBHorizontal
++        lda Tmp
++        asl
++        cmp Tmp2
++        bcc KBVertical
++        beq KBVertical
++        ldy Ptr
++        lda KBDiag,y
++        tay
++        bne KBKeep
++KBHorizontal
++        lda Ptr
++        and #1
++        tay
++        jmp KBKeep
++KBVertical
++        lda Ptr
++        lsr
++        and #1
++        ora #2
++        tay
++KBKeep
++        jmp KBPushDelta
++KBSign
++        byte 0,1,0,2,0,2,1,3
++KBMask
++        byte 1,1,2,2,3,3,3,3
++KBDiag
++        byte 4,6,5,7
+ ; Bank 2: matching new gate entry and return. Existing F6 ABI untouched.
+         if * > $FF5C
+         err
+         endif
++        ds $FF52-*,$FF
++        jmp KBPush
+         ds $FF5C-*,$FF
+         jmp DurabilityService
+         ds $FF62-*,$FF
+--- a/game.inc
++++ b/game.inc
+@@ -21,20 +21,23 @@
+         cmp #72
+         bne DeadHold
+         jsr SaveBest
+-        lda #1
++        lda $0282
++        and #2
+         sta PrevFire
++        jmp GRDeadWait
+ DeadHold
+         lda Dead
+         cmp #72
+         bcc GRDeadWait
+-        lda $0C
+-        bmi GRRelease
++        lda $0282
++        and #2
++        beq GRSelectDown
++        sta PrevFire
++        bne GRDeadWait
++GRSelectDown
+         lda PrevFire
+-        bne GRDeadWait
++        beq GRDeadWait
+         jmp StartGame
+-GRRelease
+-        lda #0
+-        sta PrevFire
+ GRDeadWait
+         inc FrameCnt
+         jmp WaitOver
+@@ -326,20 +329,7 @@
+         rts
+ GRStunService
+         dec Stun,x
+-        lda Stun,x
+-        cmp #4
+-        bcs Long211
+-        jmp MonsterDone
+-Long211
+-        ldy Knock,x
+-        cpy #4
+-        bcc KnockAdvance
+-        lda Stun,x
+-        cmp #4
+-        bne KnockAdvance
+-        rts
+-KnockAdvance
+-        jmp MonsterAdvance
++        rts
+ Chase
+         lda Tick
+         and #15
+@@ -597,6 +587,11 @@
+         lda Cool
+         nop
+         jmp FireDone
++AttackNoMonster
++        jsr Contact
++        lda Dead
++        bne FireDone
++        jmp AttackVine
+         ds $F3FC-*,$EA
+ Long428
+ Attack
+@@ -611,8 +606,7 @@
+         jsr CLAttackRect
+         lda RectX
+         cmp #255
+-        bne AxeHasArea
+-        jmp AttackNoMonster
++        beq AttackNoMonster
+ AxeHasArea
+         jsr CLAxePrepared
+         bcc AttackNoMonster
+@@ -623,17 +617,17 @@
+         sta Stun,x
+         lda Aim
+         sta Knock,x
++        jsr KnockPush
+         lda #0
+         jsr PlaySfx
+-        rts
++        jmp Contact
+ AttackKill
+         lda #18
+         sta Stun,x
+         jsr SetDoorWait
+         lda #8
+         jsr PlaySfx
+-        rts
+-AttackNoMonster
++        jmp Contact
+ AttackVine
+         lda RectX
+         cmp #255
+@@ -764,9 +758,17 @@
+         bpl GRNoPending
+         asl GRFlags
+         jsr CLDoorFast
++        lda GRFlags
++        bne GRContactFirst
++        lda Input
++        bmi GRContactFirst
++        lda Cool
++        beq GRFire
++GRContactFirst
+         jsr Contact
+         lda Dead
+         bne GRNoPending
++GRFire
+         jsr FireSampled
+ GRNoPending
+         lda Dead
+@@ -1229,6 +1231,9 @@
+ RC2MaskDone
+         plp
+         jmp GfxAxeMaskDone
++        ds $FF4F-*,$EA
++KnockPush
++        lda $FFF8
+         ds $FF52-*,$EA
+ RC2End
+ 
+--- a/h5_dual.inc
++++ b/h5_dual.inc
+@@ -166,20 +166,8 @@
+         rts
+ H5GRStunService
+         dec Stun,x
+-        lda Stun,x
+-        cmp #4
+-        bcs H5Long211
+-        jmp H5MonsterDone
+-H5Long211
+-        ldy Knock,x
+-        cpy #4
+-        bcc H5KnockAdvance
+-        lda Stun,x
+-        cmp #4
+-        bne H5KnockAdvance
+-        rts
+-H5KnockAdvance
+-        jmp H5MonsterAdvance
++        rts
++        ds $F154-*,$EA
+ H5Chase
+         lda Tick
+         and #15
+@@ -573,6 +561,59 @@
+         byte 15,15,15,15,15,15,16,16,16,16,16,16,16,16,17,17
+         byte 17,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20
+         byte 21,21,21,22,22,23
++; Existing alignment padding before H5SpanHi. No permanent RAM.
++KBChoose
++        ldy #0
++        lda MonsterX,x
++        sec
++        sbc GirlX
++        clc
++        adc #MON_CENTER_X
++        bpl KBAbsX
++        eor #255
++        clc
++        adc #1
++        iny
++KBAbsX
++        sta Tmp
++        lda MonsterY,x
++        sec
++        sbc GirlY
++        clc
++        adc #MON_CENTER_Y
++        bpl KBAbsY
++        eor #255
++        clc
++        adc #1
++        iny
++        iny
++KBAbsY
++        sta Tmp2
++        sty Ptr
++        ldy Aim
++        lda Tmp
++        ora Tmp2
++        beq KBKeepLocal
++        lda Ptr
++        eor KBSign,y
++        and KBMask,y
++        bne KBRadialLocal
++        cpy #4
++        bcs KBKeepLocal
++        cpy #2
++        bcs KBVerticalAim
++        lda Tmp
++        cmp Tmp2
++        bcs KBKeepLocal
++        bcc KBRadialLocal
++KBVerticalAim
++        lda Tmp2
++        cmp Tmp
++        bcs KBKeepLocal
++KBRadialLocal
++        jmp KBRadial
++KBKeepLocal
++        jmp KBKeep
+         align 256
+ H5SpanHi
+         byte 0,2,3,4,5,6,7,8,9,10,11,3,4,5,7,8
+--- a/pair.inc
++++ b/pair.inc
+@@ -25,6 +25,44 @@
+         endif
+ RR1PairReserved
+         include "h5_dual.inc"
++; Immediate monotone bounded displacement. Existing monster domain is a
++; convex rectangle, no solid interior; ranks slow normal chase, not knockback.
++; X actor preserved, Y direction. No additional stack or persistent RAM.
++KBPush
++        jmp KBChoose
++KBPushDelta
++        tya
++        sta Knock,x
++        lda MonsterX,x
++        clc
++        adc KBX,y
++        cmp #MON_MAX_X+1
++        bcc KBStoreX
++        bmi KBZeroX
++        lda #MON_MAX_X
++        bne KBStoreX
++KBZeroX
++        lda #0
++KBStoreX
++        sta MonsterX,x
++        lda MonsterY,x
++        clc
++        adc KBY,y
++        cmp #MON_MAX_Y+1
++        bcc KBStoreY
++        bmi KBZeroY
++        lda #MON_MAX_Y
++        bne KBStoreY
++KBZeroY
++        lda #0
++KBStoreY
++        sta MonsterY,x
++        jmp ToGameReturn
++KBX
++        byte 8,248,0,0,6,6,250,250
++KBY
++        byte 0,0,8,248,6,250,6,250
++
+         if * > $FA00
+         err
+         endif
+--- a/render.inc
++++ b/render.inc
+@@ -148,7 +148,7 @@
+         lsr
+         lsr
+         sta HudDigit+2
+-        jmp DiagonalSeamPrepare
++        jmp ModePrepare
+         if * > $F0F8
+         err
+         endif
+@@ -685,3 +685,21 @@
+         sta $01
+         jmp ToTop
+ RenderEnd
++
++; Phase-local $B7..BB free after Logic, before PrepRows overwrites Mix2.
++ModePrepare
++        ldx #4
++        bit RunMode
++        bvc ModeCopyStart
++        ldx #9
++ModeCopyStart
++        ldy #4
++ModeCopy
++        lda ModeGlyph,x
++        sta $B7,y
++        dex
++        dey
++        bpl ModeCopy
++        jmp DiagonalSeamPrepare
++ModeGlyph
++        byte $90,$D0,$B0,$90,$90,$F0,$80,$E0,$80,$F0

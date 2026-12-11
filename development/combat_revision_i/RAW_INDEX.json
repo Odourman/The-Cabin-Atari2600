@@ -1,0 +1,58 @@
+[
+  {
+    "name": "COMBAT_REV_I_RAW_DIRECTED_NORMAL.zip",
+    "size": 54179910,
+    "sha256": "b4efdbb142b80c02cf8c33a168750123926e18cee806535b102bbf1d5063b34a",
+    "entries": 112,
+    "url": "https://drive.google.com/file/d/11c0kIYY4uAjW4Wt5h62NbxgaT8_HEF7n/view",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "COMBAT_REV_I_RAW_LONG_NORMAL.zip",
+    "size": 40836650,
+    "sha256": "d5d780164695af205416afd0af850c452f98c589948c793d8e4851c1beef6a89",
+    "entries": 15,
+    "url": "https://drive.google.com/file/d/1MrbBuVjagZIp0vECDbKqBJW5TXcy6dI7/view",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "COMBAT_REV_I_RAW_EXPLORATORY_NORMAL.zip",
+    "size": 57581390,
+    "sha256": "19910f91528243c1ec1ff70466f3c0782a5b63a60a5966d8be9aaf119ab6a539",
+    "entries": 28,
+    "url": "https://drive.google.com/file/d/1JY6WGQRNm1V0vGDsqX60ab-70VwdZQyI/view",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "COMBAT_REV_I_RAW_DIRECTED_EXPERT.zip",
+    "size": 54005619,
+    "sha256": "04470252bd29ba6801a7017bfc4abc895fdef4ac8b1b0aec72805994830dcc4f",
+    "entries": 112,
+    "url": "https://drive.google.com/file/d/1L73jVuy30Ohw9_ItkQeiHU5eQYF6qn_x/view",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "COMBAT_REV_I_RAW_LONG_EXPERT.zip",
+    "size": 40211526,
+    "sha256": "c12b23f2f6b6e43d62055202dbb2bb13357439b618aa3cd0dbdbab61ccd3d16c",
+    "entries": 15,
+    "url": "https://drive.google.com/file/d/1WvT-DsGa1ZRhJksw8IoNvIwF-ssOYQCJ/view",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "COMBAT_REV_I_RAW_EXPLORATORY_EXPERT.zip",
+    "size": 56075987,
+    "sha256": "2876c7b6aa00e4a4defd6436a8f1657af6075d608d10b67bb5c9679f4741d176",
+    "entries": 28,
+    "url": "https://drive.google.com/file/d/1U1oVoCuu-g3SdCfuKo6XC0ou8LDBboFA/view",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "COMBAT_REV_I_RAW_STRESS_UI_CUT.zip",
+    "size": 26025586,
+    "sha256": "a72e6fd7ac2892d6e9922173d452c37d4d6dad6d28493144d36ae3a7128b9429",
+    "entries": 196,
+    "url": "https://drive.google.com/file/d/17OQLlEOasZ1M_kh3TN4RM0T7OTgnhYi5/view",
+    "drive_sha_verified": true
+  }
+]
