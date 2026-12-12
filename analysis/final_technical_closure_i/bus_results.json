@@ -1,0 +1,264 @@
+{
+  "total": 162913,
+  "classes": {
+    "opcode": 71670,
+    "operand": 67426,
+    "implied_discard": 14040,
+    "branch_discard": 5468,
+    "indexed_functional": 3284,
+    "indexed_page_discard": 1019,
+    "indexed_functional_cross": 4,
+    "branch_page_discard": 2
+  },
+  "bus_crosscheck": {
+    "indexed_page_discard": 12,
+    "opcode": 376,
+    "operand": 396,
+    "branch_discard": 48,
+    "indexed_functional": 28,
+    "implied_discard": 28
+  },
+  "per_lane": {
+    "control_mask": {
+      "flags": 1086,
+      "matched_bus": 0,
+      "classes": {
+        "opcode": 352,
+        "operand": 339,
+        "implied_discard": 65,
+        "branch_discard": 25,
+        "indexed_functional": 20,
+        "indexed_page_discard": 282,
+        "indexed_functional_cross": 2,
+        "branch_page_discard": 1
+      }
+    },
+    "exact_mask": {
+      "flags": 1086,
+      "matched_bus": 0,
+      "classes": {
+        "opcode": 352,
+        "operand": 339,
+        "implied_discard": 65,
+        "branch_discard": 25,
+        "indexed_functional": 20,
+        "indexed_page_discard": 282,
+        "indexed_functional_cross": 2,
+        "branch_page_discard": 1
+      }
+    },
+    "mask_bus_extended": {
+      "flags": 584,
+      "matched_bus": 584,
+      "classes": {
+        "indexed_page_discard": 4,
+        "opcode": 248,
+        "operand": 260,
+        "branch_discard": 32,
+        "indexed_functional": 20,
+        "implied_discard": 20
+      }
+    },
+    "mask_bus_normal": {
+      "flags": 304,
+      "matched_bus": 304,
+      "classes": {
+        "indexed_page_discard": 8,
+        "opcode": 128,
+        "operand": 136,
+        "branch_discard": 16,
+        "indexed_functional": 8,
+        "implied_discard": 8
+      }
+    },
+    "mask_cut_expert": {
+      "flags": 7410,
+      "matched_bus": 0,
+      "classes": {
+        "indexed_page_discard": 146,
+        "opcode": 3104,
+        "operand": 3200,
+        "branch_discard": 288,
+        "indexed_functional": 304,
+        "implied_discard": 368
+      }
+    },
+    "mask_cut_normal": {
+      "flags": 7406,
+      "matched_bus": 0,
+      "classes": {
+        "indexed_page_discard": 142,
+        "opcode": 3104,
+        "operand": 3200,
+        "branch_discard": 288,
+        "indexed_functional": 304,
+        "implied_discard": 368
+      }
+    },
+    "mask_door_expert": {
+      "flags": 0,
+      "matched_bus": 0,
+      "classes": {}
+    },
+    "mask_door_normal": {
+      "flags": 0,
+      "matched_bus": 0,
+      "classes": {}
+    },
+    "mask_holdmove_expert": {
+      "flags": 0,
+      "matched_bus": 0,
+      "classes": {}
+    },
+    "mask_holdmove_normal": {
+      "flags": 0,
+      "matched_bus": 0,
+      "classes": {}
+    },
+    "mask_newstress_expert": {
+      "flags": 3066,
+      "matched_bus": 0,
+      "classes": {
+        "indexed_page_discard": 21,
+        "opcode": 1302,
+        "operand": 1365,
+        "branch_discard": 168,
+        "indexed_functional": 105,
+        "implied_discard": 105
+      }
+    },
+    "mask_newstress_normal": {
+      "flags": 3066,
+      "matched_bus": 0,
+      "classes": {
+        "indexed_page_discard": 21,
+        "opcode": 1302,
+        "operand": 1365,
+        "branch_discard": 168,
+        "indexed_functional": 105,
+        "implied_discard": 105
+      }
+    },
+    "mask_priority_expert": {
+      "flags": 55,
+      "matched_bus": 0,
+      "classes": {
+        "indexed_page_discard": 1,
+        "opcode": 23,
+        "operand": 23,
+        "implied_discard": 4,
+        "indexed_functional": 3,
+        "branch_discard": 1
+      }
+    },
+    "mask_priority_normal": {
+      "flags": 55,
+      "matched_bus": 0,
+      "classes": {
+        "indexed_page_discard": 1,
+        "opcode": 23,
+        "operand": 23,
+        "implied_discard": 4,
+        "indexed_functional": 3,
+        "branch_discard": 1
+      }
+    },
+    "mask_result0_expert": {
+      "flags": 0,
+      "matched_bus": 0,
+      "classes": {}
+    },
+    "mask_result0_normal": {
+      "flags": 0,
+      "matched_bus": 0,
+      "classes": {}
+    },
+    "mask_result1_expert": {
+      "flags": 0,
+      "matched_bus": 0,
+      "classes": {}
+    },
+    "mask_result1_normal": {
+      "flags": 0,
+      "matched_bus": 0,
+      "classes": {}
+    },
+    "mask_stress_expert": {
+      "flags": 69277,
+      "matched_bus": 0,
+      "classes": {
+        "opcode": 30818,
+        "operand": 28543,
+        "implied_discard": 6454,
+        "branch_discard": 2224,
+        "indexed_functional": 1194,
+        "indexed_page_discard": 44
+      }
+    },
+    "mask_stress_normal": {
+      "flags": 69277,
+      "matched_bus": 0,
+      "classes": {
+        "opcode": 30818,
+        "operand": 28543,
+        "implied_discard": 6454,
+        "branch_discard": 2224,
+        "indexed_functional": 1194,
+        "indexed_page_discard": 44
+      }
+    },
+    "verifygame_C_expert_P04_81904": {
+      "flags": 109,
+      "matched_bus": 0,
+      "classes": {
+        "opcode": 48,
+        "operand": 45,
+        "implied_discard": 10,
+        "branch_discard": 4,
+        "indexed_functional": 2
+      }
+    },
+    "verifygame_C_normal_P04_81904": {
+      "flags": 132,
+      "matched_bus": 0,
+      "classes": {
+        "opcode": 48,
+        "operand": 45,
+        "implied_discard": 10,
+        "branch_discard": 4,
+        "indexed_functional": 2,
+        "indexed_page_discard": 23
+      }
+    }
+  },
+  "bus_events": {
+    "P2_BUS_R": 894912,
+    "P2_BUS_W": 98186
+  },
+  "stack": {
+    "discarded_reads": 1972,
+    "writes": 1972,
+    "functional_reads": 1972
+  },
+  "gate_transitions": {
+    "0>3:ffe8/fff9": 58,
+    "3>1:ff80/fff7": 58,
+    "1>0:ff88/fff6": 58,
+    "0>2:ffd0/fff8": 116,
+    "2>0:fff0/fff6": 58,
+    "2>0:ffd8/fff6": 58,
+    "0>2:ffe0/fff8": 58,
+    "2>3:ffa8/fff9": 58,
+    "3>0:ffc8/fff6": 58,
+    "3>1:ff70/fff7": 54,
+    "1>3:ffc0/fff9": 74,
+    "3>1:ffb0/fff7": 20,
+    "1>2:ff59/fff8": 20,
+    "2>1:ff62/fff7": 20,
+    "3>2:ff78/fff8": 40,
+    "2>3:ffc0/fff9": 40
+  },
+  "unexpected_gates": [],
+  "errors": [],
+  "listing_instructions": 3404
+}

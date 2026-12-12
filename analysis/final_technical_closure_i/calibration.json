@@ -1,0 +1,1858 @@
+{
+  "pass": [
+    {
+      "lane": "exact_mask",
+      "n": 1240,
+      "expected": [
+        2317,
+        778
+      ],
+      "modeled": [
+        2317,
+        778,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "exact_mask",
+      "n": 1066,
+      "expected": [
+        1861,
+        711
+      ],
+      "modeled": [
+        1861,
+        711,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "exact_mask",
+      "n": 1102,
+      "expected": [
+        1861,
+        867
+      ],
+      "modeled": [
+        1861,
+        867,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "exact_mask",
+      "n": 1114,
+      "expected": [
+        1785,
+        337
+      ],
+      "modeled": [
+        1785,
+        337,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "exact_mask",
+      "n": 1126,
+      "expected": [
+        1771,
+        354
+      ],
+      "modeled": [
+        1771,
+        354,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "exact_mask",
+      "n": 1135,
+      "expected": [
+        1011,
+        1522
+      ],
+      "modeled": [
+        1011,
+        1522,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "exact_mask",
+      "n": 1097,
+      "expected": [
+        1010,
+        1519
+      ],
+      "modeled": [
+        1010,
+        1519,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "exact_mask",
+      "n": 1062,
+      "expected": [
+        1314,
+        1499
+      ],
+      "modeled": [
+        1314,
+        1499,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "exact_mask",
+      "n": 4,
+      "expected": [
+        933,
+        318
+      ],
+      "modeled": [
+        933,
+        318,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "exact_mask",
+      "n": 254,
+      "expected": [
+        1011,
+        1161
+      ],
+      "modeled": [
+        1011,
+        1161,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "exact_mask",
+      "n": 504,
+      "expected": [
+        932,
+        874
+      ],
+      "modeled": [
+        932,
+        874,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "exact_mask",
+      "n": 754,
+      "expected": [
+        1010,
+        768
+      ],
+      "modeled": [
+        1010,
+        768,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "exact_mask",
+      "n": 1004,
+      "expected": [
+        932,
+        737
+      ],
+      "modeled": [
+        932,
+        737,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_stress_normal",
+      "n": 87,
+      "expected": [
+        2318,
+        352
+      ],
+      "modeled": [
+        2318,
+        352,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_normal",
+      "n": 89,
+      "expected": [
+        2318,
+        352
+      ],
+      "modeled": [
+        2318,
+        352,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_normal",
+      "n": 171,
+      "expected": [
+        2317,
+        352
+      ],
+      "modeled": [
+        2317,
+        352,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_normal",
+      "n": 173,
+      "expected": [
+        2317,
+        352
+      ],
+      "modeled": [
+        2317,
+        352,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_normal",
+      "n": 99,
+      "expected": [
+        2241,
+        352
+      ],
+      "modeled": [
+        2241,
+        352,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_normal",
+      "n": 264,
+      "expected": [
+        1558,
+        953
+      ],
+      "modeled": [
+        1558,
+        953,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_normal",
+      "n": 1476,
+      "expected": [
+        1558,
+        953
+      ],
+      "modeled": [
+        1558,
+        953,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_normal",
+      "n": 100,
+      "expected": [
+        1695,
+        860
+      ],
+      "modeled": [
+        1695,
+        860,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_normal",
+      "n": 4,
+      "expected": [
+        933,
+        318
+      ],
+      "modeled": [
+        933,
+        318,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_stress_normal",
+      "n": 211,
+      "expected": [
+        2089,
+        352
+      ],
+      "modeled": [
+        2089,
+        352,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_normal",
+      "n": 578,
+      "expected": [
+        2013,
+        690
+      ],
+      "modeled": [
+        2013,
+        690,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_normal",
+      "n": 1138,
+      "expected": [
+        1923,
+        638
+      ],
+      "modeled": [
+        1923,
+        638,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_normal",
+      "n": 1361,
+      "expected": [
+        2241,
+        352
+      ],
+      "modeled": [
+        2241,
+        352,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_expert",
+      "n": 87,
+      "expected": [
+        2318,
+        352
+      ],
+      "modeled": [
+        2318,
+        352,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_expert",
+      "n": 89,
+      "expected": [
+        2318,
+        352
+      ],
+      "modeled": [
+        2318,
+        352,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_expert",
+      "n": 171,
+      "expected": [
+        2317,
+        352
+      ],
+      "modeled": [
+        2317,
+        352,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_expert",
+      "n": 173,
+      "expected": [
+        2317,
+        352
+      ],
+      "modeled": [
+        2317,
+        352,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_expert",
+      "n": 99,
+      "expected": [
+        2241,
+        352
+      ],
+      "modeled": [
+        2241,
+        352,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_expert",
+      "n": 264,
+      "expected": [
+        1558,
+        953
+      ],
+      "modeled": [
+        1558,
+        953,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_expert",
+      "n": 1476,
+      "expected": [
+        1558,
+        953
+      ],
+      "modeled": [
+        1558,
+        953,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_expert",
+      "n": 100,
+      "expected": [
+        1695,
+        860
+      ],
+      "modeled": [
+        1695,
+        860,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_expert",
+      "n": 4,
+      "expected": [
+        933,
+        318
+      ],
+      "modeled": [
+        933,
+        318,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_stress_expert",
+      "n": 211,
+      "expected": [
+        2089,
+        352
+      ],
+      "modeled": [
+        2089,
+        352,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_expert",
+      "n": 578,
+      "expected": [
+        2013,
+        690
+      ],
+      "modeled": [
+        2013,
+        690,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_expert",
+      "n": 1138,
+      "expected": [
+        1923,
+        638
+      ],
+      "modeled": [
+        1923,
+        638,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_stress_expert",
+      "n": 1361,
+      "expected": [
+        2241,
+        352
+      ],
+      "modeled": [
+        2241,
+        352,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_normal",
+      "n": 32,
+      "expected": [
+        2075,
+        334
+      ],
+      "modeled": [
+        2075,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_normal",
+      "n": 34,
+      "expected": [
+        2075,
+        334
+      ],
+      "modeled": [
+        2075,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_normal",
+      "n": 35,
+      "expected": [
+        2075,
+        334
+      ],
+      "modeled": [
+        2075,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_normal",
+      "n": 36,
+      "expected": [
+        2075,
+        334
+      ],
+      "modeled": [
+        2075,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_normal",
+      "n": 37,
+      "expected": [
+        2075,
+        334
+      ],
+      "modeled": [
+        2075,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_normal",
+      "n": 82,
+      "expected": [
+        1011,
+        426
+      ],
+      "modeled": [
+        1011,
+        426,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_newstress_normal",
+      "n": 78,
+      "expected": [
+        1011,
+        359
+      ],
+      "modeled": [
+        1011,
+        359,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_newstress_normal",
+      "n": 79,
+      "expected": [
+        1011,
+        355
+      ],
+      "modeled": [
+        1011,
+        355,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_newstress_normal",
+      "n": 4,
+      "expected": [
+        933,
+        318
+      ],
+      "modeled": [
+        933,
+        318,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_newstress_normal",
+      "n": 19,
+      "expected": [
+        1922,
+        334
+      ],
+      "modeled": [
+        1922,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_normal",
+      "n": 49,
+      "expected": [
+        2075,
+        334
+      ],
+      "modeled": [
+        2075,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_normal",
+      "n": 64,
+      "expected": [
+        1923,
+        334
+      ],
+      "modeled": [
+        1923,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_expert",
+      "n": 32,
+      "expected": [
+        2075,
+        334
+      ],
+      "modeled": [
+        2075,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_expert",
+      "n": 34,
+      "expected": [
+        2075,
+        334
+      ],
+      "modeled": [
+        2075,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_expert",
+      "n": 35,
+      "expected": [
+        2075,
+        334
+      ],
+      "modeled": [
+        2075,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_expert",
+      "n": 36,
+      "expected": [
+        2075,
+        334
+      ],
+      "modeled": [
+        2075,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_expert",
+      "n": 37,
+      "expected": [
+        2075,
+        334
+      ],
+      "modeled": [
+        2075,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_expert",
+      "n": 82,
+      "expected": [
+        1011,
+        426
+      ],
+      "modeled": [
+        1011,
+        426,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_newstress_expert",
+      "n": 78,
+      "expected": [
+        1011,
+        359
+      ],
+      "modeled": [
+        1011,
+        359,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_newstress_expert",
+      "n": 79,
+      "expected": [
+        1011,
+        355
+      ],
+      "modeled": [
+        1011,
+        355,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_newstress_expert",
+      "n": 4,
+      "expected": [
+        933,
+        318
+      ],
+      "modeled": [
+        933,
+        318,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_newstress_expert",
+      "n": 19,
+      "expected": [
+        1922,
+        334
+      ],
+      "modeled": [
+        1922,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_expert",
+      "n": 49,
+      "expected": [
+        2075,
+        334
+      ],
+      "modeled": [
+        2075,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_newstress_expert",
+      "n": 64,
+      "expected": [
+        1923,
+        334
+      ],
+      "modeled": [
+        1923,
+        334,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "verifygame_C_normal_P04_81904",
+      "n": 259,
+      "expected": [
+        1633,
+        325
+      ],
+      "modeled": [
+        1633,
+        325,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_normal_P04_81904",
+      "n": 271,
+      "expected": [
+        1557,
+        326
+      ],
+      "modeled": [
+        1557,
+        326,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_normal_P04_81904",
+      "n": 670,
+      "expected": [
+        1467,
+        1432
+      ],
+      "modeled": [
+        1467,
+        1432,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_normal_P04_81904",
+      "n": 275,
+      "expected": [
+        1329,
+        326
+      ],
+      "modeled": [
+        1329,
+        326,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_normal_P04_81904",
+      "n": 657,
+      "expected": [
+        1315,
+        1163
+      ],
+      "modeled": [
+        1315,
+        1163,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_normal_P04_81904",
+      "n": 662,
+      "expected": [
+        1006,
+        1317
+      ],
+      "modeled": [
+        1006,
+        1317,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_normal_P04_81904",
+      "n": 666,
+      "expected": [
+        1006,
+        1301
+      ],
+      "modeled": [
+        1006,
+        1301,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_normal_P04_81904",
+      "n": 4,
+      "expected": [
+        933,
+        318
+      ],
+      "modeled": [
+        933,
+        318,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_normal_P04_81904",
+      "n": 137,
+      "expected": [
+        932,
+        699
+      ],
+      "modeled": [
+        932,
+        699,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_normal_P04_81904",
+      "n": 270,
+      "expected": [
+        1010,
+        325
+      ],
+      "modeled": [
+        1010,
+        325,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_normal_P04_81904",
+      "n": 403,
+      "expected": [
+        932,
+        748
+      ],
+      "modeled": [
+        932,
+        748,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_normal_P04_81904",
+      "n": 536,
+      "expected": [
+        932,
+        719
+      ],
+      "modeled": [
+        932,
+        719,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_expert_P04_81904",
+      "n": 259,
+      "expected": [
+        1633,
+        325
+      ],
+      "modeled": [
+        1633,
+        325,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_expert_P04_81904",
+      "n": 271,
+      "expected": [
+        1557,
+        326
+      ],
+      "modeled": [
+        1557,
+        326,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_expert_P04_81904",
+      "n": 275,
+      "expected": [
+        1329,
+        326
+      ],
+      "modeled": [
+        1329,
+        326,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_expert_P04_81904",
+      "n": 391,
+      "expected": [
+        1314,
+        776
+      ],
+      "modeled": [
+        1314,
+        776,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_expert_P04_81904",
+      "n": 240,
+      "expected": [
+        1239,
+        1023
+      ],
+      "modeled": [
+        1239,
+        1023,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_expert_P04_81904",
+      "n": 402,
+      "expected": [
+        1011,
+        1213
+      ],
+      "modeled": [
+        1011,
+        1213,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_expert_P04_81904",
+      "n": 406,
+      "expected": [
+        1006,
+        1201
+      ],
+      "modeled": [
+        1006,
+        1201,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_expert_P04_81904",
+      "n": 241,
+      "expected": [
+        1011,
+        1172
+      ],
+      "modeled": [
+        1011,
+        1172,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_expert_P04_81904",
+      "n": 4,
+      "expected": [
+        933,
+        318
+      ],
+      "modeled": [
+        933,
+        318,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_expert_P04_81904",
+      "n": 87,
+      "expected": [
+        932,
+        707
+      ],
+      "modeled": [
+        932,
+        707,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_expert_P04_81904",
+      "n": 170,
+      "expected": [
+        932,
+        696
+      ],
+      "modeled": [
+        932,
+        696,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_expert_P04_81904",
+      "n": 253,
+      "expected": [
+        1011,
+        850
+      ],
+      "modeled": [
+        1011,
+        850,
+        76,
+        192,
+        5
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "verifygame_C_expert_P04_81904",
+      "n": 336,
+      "expected": [
+        932,
+        707
+      ],
+      "modeled": [
+        932,
+        707,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_priority_normal",
+      "n": 11,
+      "expected": [
+        1615,
+        346
+      ],
+      "modeled": [
+        1615,
+        346,
+        76,
+        192,
+        6
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_priority_normal",
+      "n": 12,
+      "expected": [
+        1177,
+        346
+      ],
+      "modeled": [
+        1177,
+        346,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_priority_normal",
+      "n": 15,
+      "expected": [
+        1177,
+        365
+      ],
+      "modeled": [
+        1177,
+        365,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_priority_normal",
+      "n": 19,
+      "expected": [
+        1012,
+        355
+      ],
+      "modeled": [
+        1012,
+        355,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_priority_normal",
+      "n": 20,
+      "expected": [
+        1012,
+        355
+      ],
+      "modeled": [
+        1012,
+        355,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_priority_normal",
+      "n": 27,
+      "expected": [
+        1011,
+        433
+      ],
+      "modeled": [
+        1011,
+        433,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_priority_normal",
+      "n": 43,
+      "expected": [
+        1007,
+        433
+      ],
+      "modeled": [
+        1007,
+        433,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_priority_normal",
+      "n": 59,
+      "expected": [
+        1011,
+        433
+      ],
+      "modeled": [
+        1011,
+        433,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_priority_normal",
+      "n": 4,
+      "expected": [
+        933,
+        318
+      ],
+      "modeled": [
+        933,
+        318,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_priority_normal",
+      "n": 26,
+      "expected": [
+        1012,
+        428
+      ],
+      "modeled": [
+        1012,
+        428,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_priority_normal",
+      "n": 37,
+      "expected": [
+        1012,
+        355
+      ],
+      "modeled": [
+        1012,
+        355,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_priority_normal",
+      "n": 48,
+      "expected": [
+        1007,
+        355
+      ],
+      "modeled": [
+        1007,
+        355,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_door_normal",
+      "n": 11,
+      "expected": [
+        1087,
+        349
+      ],
+      "modeled": [
+        1087,
+        349,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": true
+    },
+    {
+      "lane": "mask_door_normal",
+      "n": 12,
+      "expected": [
+        1011,
+        340
+      ],
+      "modeled": [
+        1011,
+        340,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_door_normal",
+      "n": 13,
+      "expected": [
+        1011,
+        340
+      ],
+      "modeled": [
+        1011,
+        340,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_door_normal",
+      "n": 4,
+      "expected": [
+        933,
+        318
+      ],
+      "modeled": [
+        933,
+        318,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_door_normal",
+      "n": 5,
+      "expected": [
+        933,
+        318
+      ],
+      "modeled": [
+        933,
+        318,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_door_normal",
+      "n": 15,
+      "expected": [
+        933,
+        318
+      ],
+      "modeled": [
+        933,
+        318,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_door_normal",
+      "n": 26,
+      "expected": [
+        933,
+        318
+      ],
+      "modeled": [
+        933,
+        318,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_door_normal",
+      "n": 37,
+      "expected": [
+        933,
+        318
+      ],
+      "modeled": [
+        933,
+        318,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    },
+    {
+      "lane": "mask_door_normal",
+      "n": 48,
+      "expected": [
+        933,
+        318
+      ],
+      "modeled": [
+        933,
+        318,
+        76,
+        192,
+        4
+      ],
+      "diff": [],
+      "fixture": false
+    }
+  ],
+  "unmatched": []
+}

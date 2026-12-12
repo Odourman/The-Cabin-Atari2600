@@ -1,0 +1,77 @@
+{
+  "vb": 2697,
+  "timer": 315,
+  "poll": 3071,
+  "wsync": [
+    [
+      2152,
+      2193
+    ],
+    [
+      2299,
+      2345
+    ],
+    [
+      2409,
+      2421
+    ]
+  ],
+  "work": 2598,
+  "starts": {
+    "SelectRender": [
+      10
+    ],
+    "FireSampled": [
+      65
+    ],
+    "CLAttackRect": [
+      98
+    ],
+    "AttackVine": [
+      776
+    ],
+    "RectService": [
+      796
+    ],
+    "Cut": [
+      1483
+    ],
+    "ChooseAlternate": [
+      1619
+    ],
+    "SyncTip": [
+      1849
+    ],
+    "AfterLogic": [
+      2065
+    ],
+    "Position": [
+      2149,
+      2296
+    ]
+  },
+  "call_cycles": {
+    "CLAttackRect": [
+      64
+    ],
+    "CLAxePrepared": [
+      308
+    ],
+    "Contact": [
+      293
+    ],
+    "FireSampled": [
+      1093
+    ],
+    "ChooseAlternate": [
+      230
+    ],
+    "SyncTip": [
+      178
+    ],
+    "Position": [
+      105,
+      110
+    ]
+  }
+}
