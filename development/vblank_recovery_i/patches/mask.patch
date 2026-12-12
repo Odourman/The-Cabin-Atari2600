@@ -1,0 +1,167 @@
+--- a/logic.inc
++++ b/logic.inc
+@@ -224,26 +224,43 @@
+         sta Timer,x
+         inc Cuts
+         rts
+-; Exact prefix compatibility table. Random start, search 7 alternatives.
++; Exact prefix alternatives: descending LCP+1 thresholds and cumulative masks.
++; All eight cyclic start positions retained; Random called exactly once.
++; X is owner from Cut, preserved by durability and Random.
+ ChooseAlternate
+-        ldx Owner
+         lda Base,x
+-        sta OldBase
+         lsr
++        lsr
++        lsr
++        lsr
++        tay
++        lda AltOffset,y
+         sta Tmp
+         jsr Random
+         and #7
+         sta Candidate
+-        lda #8
+-        sta Probe
++        ldy Tmp
++        lda Length,x
++        cmp AltRows,y
++        bcs AltDone              ; no other path can retain this prefix
++AltEligible
++        iny
++        iny
++        cmp AltRows,y
++        bcc AltEligible          ; zero sentinel always stops, even Length=0
++        dey
++        lda AltRows,y            ; cumulative eligible mask (self excluded)
++        sta Tmp
++        ldy Candidate
+ AltLoop
+-        lda Candidate
+-        ora Tmp
+-        tay
+-        lda LCP,y
+-        cmp Length,x
+-        bcc AltNext
+-        lda Candidate
++        lda CLBitMask,y          ; original 15 entries repeat first seven bits
++        and Tmp
++        bne AltFound
++        iny
++        bne AltLoop              ; at most seven rejected bits, Y<=14
++AltFound
++        tya
++        and #7
+         asl
+         asl
+         asl
+@@ -252,21 +269,11 @@
+         beq AltTop
+         ora #128
+ AltTop
+-        cmp OldBase
+-        beq AltNext
+         sta Base,x
+-        rts
+-AltNext
+-        inc Candidate
+-        lda Candidate
+-        and #7
+-        sta Candidate
+-        dec Probe
+-        bne AltLoop
++AltDone
+         rts
+ ; Reconstruct only current row code, no occupancy map rebuild.
+ SyncTip
+-        ldx Owner
+         lda Base,x
+         cpx #0
+         beq SyncStart
+@@ -298,7 +305,7 @@
+         ; P2: choose the direction once; use exclusive length threshold.
+         ; Defer the Limit store until the first out-of-prefix row.
+         ldy Limit,x
+-        cpx #0
++        txa
+         bne SyncBottom
+ SyncRow
+         iny
+@@ -307,8 +314,7 @@
+         bcc SyncRow
+         dey
+         sty Limit,x
+-        iny
+-        bcs SyncEnd             ; CMP set C; DEY/STY/INY preserve C
++        rts                     ; caller does not consume A/Y/flags
+ SyncBottom
+         dey
+         lda Entries,y
+@@ -316,9 +322,6 @@
+         bcc SyncBottom
+         iny
+         sty Limit,x
+-        dey
+-SyncEnd
+-        cmp Tmp                 ; restore original final comparison flags
+         rts
+         if * > $F1DD
+         err
+--- a/generate.py
++++ b/generate.py
+@@ -78,6 +78,17 @@
+         lcp.append(n)
+ def emit(n,a):
+     return n+'\n'+''.join('        byte '+','.join(str(x) for x in a[i:i+16])+'\n' for i in range(0,len(a),16))
++# VBLANK recovery: exact compressed cumulative masks, sorted descending.
++alt_offsets=[]; alt_rows=[]
++for i in range(16):
++    row=lcp[i*8:(i+1)*8]
++    alt_offsets.append(len(alt_rows))
++    for threshold in sorted({v for j,v in enumerate(row) if j!=i%8},reverse=True):
++        mask=sum(1<<j for j,v in enumerate(row) if j!=i%8 and v>=threshold)
++        alt_rows.extend([threshold+1,mask])
++    alt_rows.append(0)
++assert len(alt_offsets)+len(alt_rows)<=128
++alt_rows.extend([0]*(128-len(alt_offsets)-len(alt_rows)))
+ def masks(lo,hi):
+     c=[False]*40
+     for x in range(lo,hi+1):
+@@ -106,7 +117,7 @@
+         if * != $F53C
+         err
+         endif
+-''')+emit('SpanLo',[255 if a<0 else a for a,b in spans])+emit('SpanHi',[0 if b<0 else b for a,b in spans])+emit('PathLength',length)+emit('PrefixLo',['<PrefixData+'+str(a) for a in offset])+emit('PrefixHi',['> (PrefixData+'+str(a)+')' for a in offset])+emit('LCP',lcp)+emit('PrefixData',prefix))
++''')+emit('SpanLo',[255 if a<0 else a for a,b in spans])+emit('SpanHi',[0 if b<0 else b for a,b in spans])+emit('PathLength',length)+emit('PrefixLo',['<PrefixData+'+str(a) for a in offset])+emit('PrefixHi',['> (PrefixData+'+str(a)+')' for a in offset])+emit('AltOffset',alt_offsets)+emit('AltRows',alt_rows)+emit('PrefixData',prefix))
+ # Fix expression parentheses for DASM.
+ s=(out/'logic_data.inc').read_text()
+ import re
+--- a/logic_data.inc
++++ b/logic_data.inc
+@@ -77,15 +77,16 @@
+         byte <(PrefixData+0),<(PrefixData+50),<(PrefixData+90),<(PrefixData+129),<(PrefixData+157),<(PrefixData+200),<(PrefixData+249),<(PrefixData+297),<(PrefixData+344),<(PrefixData+387),<(PrefixData+429),<(PrefixData+466),<(PrefixData+490),<(PrefixData+532),<(PrefixData+581),<(PrefixData+628)
+ PrefixHi
+         byte >(PrefixData+0),>(PrefixData+50),>(PrefixData+90),>(PrefixData+129),>(PrefixData+157),>(PrefixData+200),>(PrefixData+249),>(PrefixData+297),>(PrefixData+344),>(PrefixData+387),>(PrefixData+429),>(PrefixData+466),>(PrefixData+490),>(PrefixData+532),>(PrefixData+581),>(PrefixData+628)
+-LCP
+-        byte 50,3,3,3,14,3,11,15,3,40,4,3,3,3,3,3
+-        byte 3,4,39,3,3,3,3,3,3,3,3,28,3,6,3,3
+-        byte 14,3,3,3,43,3,11,14,3,3,3,6,3,49,3,3
+-        byte 11,3,3,3,11,3,48,11,15,3,3,3,14,3,11,47
+-        byte 43,3,3,3,3,3,3,3,3,42,3,3,3,4,3,3
+-        byte 3,3,37,11,9,3,11,11,3,3,11,24,9,3,13,13
+-        byte 3,3,9,9,42,3,9,9,3,4,3,3,3,49,3,3
+-        byte 3,3,11,13,9,3,47,25,3,3,11,13,9,3,25,44
++AltOffset
++        byte 0,9,14,19,24,31,36,41,50,53,58,65,74,79,84,95
++AltRows
++        byte 16,128,15,144,12,208,4,254,0,5,4,4,253,0,5,2
++        byte 4,251,0,7,32,4,247,0,15,129,12,193,4,239,0,7
++        byte 8,4,223,0,12,145,4,191,0,16,1,15,17,12,81,4
++        byte 127,0,4,254,0,5,32,4,253,0,12,200,10,216,4,251
++        byte 0,14,192,12,196,10,212,4,247,0,10,204,4,239,0,5
++        byte 2,4,223,0,26,128,14,136,12,140,10,156,4,191,0,26
++        byte 64,14,72,12,76,10,92,4,127,0,0,0,0,0,0,0
+ PrefixData
+         byte 89,89,89,80,73,65,60,55,46,38,34,25,16,16,16,17
+         byte 18,19,20,21,22,23,24,25,89,90,91,92,93,94,95,96
