@@ -1,0 +1,293 @@
+--- a/game.inc
++++ b/game.inc
+@@ -53,6 +53,11 @@
+ ModeStable
+         inc Tick
+         jsr ClockTick
++        lda Cool
++        beq AutoCoolReady
++        bmi AutoCoolReady
++        dec Cool
++AutoCoolReady
+         lda Swing
+         beq GameSwing
+         dec Swing
+@@ -77,6 +82,8 @@
+         lda $0C
+         bmi InitFireReleased
+         inc PrevFire
++        lda #255
++        sta Cool
+ InitFireReleased
+         lda $0282
+         and #$40
+@@ -167,8 +174,10 @@
+         bne GirlAttackLock
+         lda Input
+         bmi GirlMayMove
+-        ; Latched FIRE down: never move while FIRE remains down.
+-        bpl GirlAttackLock
++        lda PrevFire
++        beq GirlAttackLock
++        lda Cool
++        bne GirlMayMove
+ GirlAttackLock
+         rts
+ GirlMayMove
+@@ -580,22 +589,24 @@
+         rts
+ FireSampled
+         lda Input
+-        bpl Long422
+-        jmp FireReleased
++        bmi FireReleased
+ Long422
+         lda PrevFire
+         beq Attack
+-        jmp FireDone
++        lda Cool
++        beq Attack
++        rts
+ AttackNoMonster
+         jsr Contact
+         lda Dead
+         bne FireDone
+         jmp AttackVine
+-        ds $F3FC-*,$EA
+ Long428
+ Attack
+         lda #1
+         sta PrevFire
++        lda #8
++        sta Cool
+         lda #6
+         sta Swing
+         lda Aim
+@@ -612,8 +623,6 @@
+         beq AttackKill
+         lda #6
+         sta Stun,x
+-        lda Aim
+-        sta Knock,x
+         jsr KnockPush
+         lda #0
+         jsr PlaySfx
+@@ -633,8 +642,6 @@
+         bcc FireDone
+         lda #1
+         sta SkipGrow
+-        lda #0
+-        jsr PlaySfx
+         rts
+ 
+ FireReleased
+@@ -653,9 +660,6 @@
+         lda DoorOpen,x
+         beq LongWait
+         jmp LabNormalWait
+-        repeat 7
+-        nop
+-        repend
+ LongWait
+         lda Rand
+         and #15
+@@ -667,8 +671,6 @@
+         lda DoorOpen,x
+         beq ExpertLong
+         jmp LabExpertWait
+-        nop
+-        nop
+ ExpertLong
+         lda Rand
+         and #15
+@@ -680,14 +682,20 @@
+ PlaySfx
+         ; A = effect. Preserves X.
+         tay
+-        lda SfxChan,y
+-        bne SfxChannel1
++        lda SfxVol,y
++        bmi SfxChannel1
++        lda SndA
++        cmp SfxLen,y
++        bcs SoundAReject
+         lda SfxCtrl,y
+         sta $15
+         lda SfxFreq,y
+         sta $17
+         lda SfxLen,y
+         sta SndA
++        lda SfxVol,y
++        sta $19
++SoundAReject
+         rts
+ SfxChannel1
+         lda SfxCtrl,y
+@@ -698,13 +706,21 @@
+         sta SndB
+         rts
+ UpdateSound
+-        ldy #0
+         lda SndA
+-        beq SetVolume0
++        and #15
++        beq SoundAExpired
+         dec SndA
+-        ldy #6
++        lda SndA
++        lsr
++        lsr
++        lsr
++        lsr
++        and #7
++        bne SetVolume0
++SoundAExpired
++        sta SndA
+ SetVolume0
+-        sty $19
++        sta $19
+         ldy #0
+         lda SndB
+         beq SetVolume1
+@@ -760,6 +776,8 @@
+         lda Input
+         bmi GRContactFirst
+         lda PrevFire
++        beq GRFire
++        lda Cool
+         beq GRFire
+ GRContactFirst
+         jsr Contact
+@@ -812,7 +830,6 @@
+         lda #255
+         sta ObjectMask
+         jmp GfxSelect
+-        ds $F574-*,$EA
+ MonsterPick
+         and #1
+         tax
+@@ -875,7 +892,6 @@
+         jmp GfxAxeEmpty
+ EmptyTop
+         jmp GfxAxeEmpty
+-        ds $F5E3-*,$EA
+ ShowAxeValid
+         lda Tmp2
+         cmp #249
+@@ -945,14 +961,14 @@
+         byte 0,8,0,0,0,0,8,8
+ AxeType
+         byte 8,8,9,10,7,7,7,7
+-SfxChan
+-        byte 0,0,0,1,1,1,0,1,0
++SfxVol
++        byte 4,6,6,128,128,128,6,128,6
+ SfxCtrl
+-        byte 8,4,12,3,2,12,8,4,15
++        byte 15,4,12,3,2,12,8,4,15
+ SfxFreq
+-        byte 2,12,18,28,6,4,10,20,23
++        byte 20,12,18,28,5,4,10,20,23
+ SfxLen
+-        byte 4,6,12,18,4,48,6,10,12
++        byte $43,$66,$6C,18,4,48,$66,10,$EC
+ DXLow
+         byte 0,0,0,0,64,226,226,64,192,30,30,192,0,0,0,0
+         byte 0,0,0,0,96,68,68,96,160,188,188,160,0,0,0,0
+--- a/h5_dual.inc
++++ b/h5_dual.inc
+@@ -36,7 +36,10 @@
+         bne H5GirlAttackLock
+         lda Input
+         bmi H5GirlMayMove
+-        ; Latched FIRE down: never move while FIRE remains down.
++        lda PrevFire
++        beq H5GirlAttackLock
++        lda Cool
++        bne H5GirlMayMove
+ H5GirlAttackLock
+         rts
+ H5GirlMayMove
+--- a/logic.inc
++++ b/logic.inc
+@@ -203,6 +203,8 @@
+         jsr DurabilityCall
+         cpy #$FF
+         beq DurableNoCommit
++        lda #2
++        sta SkipGrow
+         tya
+ CommitCut
+         sta Length,x
+@@ -210,6 +212,8 @@
+         jsr SyncTip
+         jmp RegrowSelect
+ DurableNoCommit
++        lda #1
++        sta SkipGrow
+         rts
+         if * > $F146
+         err
+--- a/pair.inc
++++ b/pair.inc
+@@ -8,10 +8,10 @@
+         ldy #$3C
+         lda Stun,x
+         cmp #9
+-        lda #$18
++        lda #0
+         bcs GRCorpseMask
+         ldy #$18
+-        lda #$06
++        lda #0
+ GRCorpseMask
+         sty ObjectMask
+         sta ObjectTint
+--- a/render.inc
++++ b/render.inc
+@@ -34,6 +34,7 @@
+         sta $0296
+         jmp ToSelect
+ AfterLogic
++        jsr VineAudio
+         lda GirlX
+         clc
+         adc #28
+@@ -685,3 +686,37 @@
+         sta $01
+         jmp ToTop
+ RenderEnd
++
++; SkipGrow is now a phase-local outcome after Logic has consumed it.
++; Clear before PrepWall overlay. 1 = durable hit, 2 = committed cut.
++; A priorities: kill > cut > thump > weak. B is untouched.
++VineAudio
++        lda SkipGrow
++        beq VineAudioDone
++        ldx #0
++        stx SkipGrow
++        cmp #2
++        beq VineAudioCut
++        lda #$34
++        bne VineAudioReady
++VineAudioCut
++        lda #$64
++VineAudioReady
++        sta Tmp
++        lda SndA
++        and #$F0
++        cmp Tmp
++        bcs VineAudioDone
++        lda Tmp
++        sta SndA
++        lsr
++        lsr
++        lsr
++        lsr
++        sta $19
++        lda #8
++        sta $15
++        lda #2
++        sta $17
++VineAudioDone
++        rts

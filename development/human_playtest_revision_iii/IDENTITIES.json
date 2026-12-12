@@ -1,0 +1,86 @@
+{
+  "base": {
+    "sha256": "788d29547a3cab141ce43cb547c938e431fe12e382451b667dfac960de7d7bcf",
+    "size": 16384
+  },
+  "audio": {
+    "sha256": "61b089e6c6bf48c634af751389d564f44dc9a6ed73e3973ab8e07daa6be51d56",
+    "size": 16384,
+    "patch_sha256": "08115b9b50d606884f16646821c69282be9ce5947f6e725f6f3d4b9ef66d603e",
+    "changed": [
+      "game.inc",
+      "logic.inc",
+      "render.inc"
+    ]
+  },
+  "thump2": {
+    "sha256": "77baa675568ae8cbfd020b0a61f2c02e85334d54b88682571d1a11e3e9a920c8",
+    "size": 16384,
+    "patch_sha256": "8d8ffe8ed2bf4d9c5e736663ba4b43ffb17664cc3bdf255cd4a7f6a7b6b0faa4",
+    "changed": [
+      "game.inc",
+      "logic.inc",
+      "render.inc"
+    ]
+  },
+  "thump3": {
+    "sha256": "ea7105e027f7b8494245ba4f8fbbe2995ffed7f16b41a52e51514269b6705de1",
+    "size": 16384,
+    "patch_sha256": "a8d721d5888838ae944af490581df799745e87edee6b4b894fcf1fa47e095948",
+    "changed": [
+      "game.inc",
+      "logic.inc",
+      "render.inc"
+    ]
+  },
+  "corpse": {
+    "sha256": "b400355bb599140c8c6bbdb8e6d3ebcbf2876cd93ac823dad0be0f1ca99cc715",
+    "size": 16384,
+    "patch_sha256": "c7377d48a03b3cac163766f28c39562552aa8a9b4d231c530788c19684fb53ff",
+    "changed": [
+      "pair.inc"
+    ]
+  },
+  "move": {
+    "sha256": "727fa1e740e9f273defe1ef01d252ec35f0fa859c3601e467355479d1f31a7e3",
+    "size": 16384,
+    "patch_sha256": "7bfdf8f7a8fafbdeab83a1b120aa92cdeecd7c4e3846a173d677febec11d8bd6",
+    "changed": [
+      "game.inc",
+      "h5_dual.inc"
+    ]
+  },
+  "autoiso": {
+    "sha256": "b0af9b4c4c73b1202bd37038575b6a8d03f918dfc86f054b6311b08afb473972",
+    "size": 16384,
+    "patch_sha256": "044fe5686ea8380a2e561abd4a119b79fed3086305c740639237c5d38c438bec",
+    "changed": [
+      "game.inc",
+      "h5_dual.inc"
+    ]
+  },
+  "main": {
+    "sha256": "8b0ba8d945316c63c05139b152a840be2693a5ef465d1704e2c5efcc11437ae9",
+    "size": 16384,
+    "patch_sha256": "4179ac511043d2a91902796a6f0fbb25b641a2401d8403814b42b31e6ee28a04",
+    "changed": [
+      "game.inc",
+      "h5_dual.inc",
+      "logic.inc",
+      "pair.inc",
+      "render.inc"
+    ]
+  },
+  "auto8": {
+    "sha256": "f90c5ac65ffce9b76fe898bd1a51ab7ee45fea85f3fa7c8ab03009353027bd46",
+    "size": 16384,
+    "patch_sha256": "0b1fe355f4242f1464cc8ec0edc5f8c8963f7c29807dc954a4783157ff4b2f85",
+    "changed": [
+      "game.inc",
+      "h5_dual.inc",
+      "logic.inc",
+      "pair.inc",
+      "render.inc"
+    ]
+  }
+}
