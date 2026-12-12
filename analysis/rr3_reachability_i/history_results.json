@@ -1,0 +1,1282 @@
+{
+  "clock": 46799,
+  "tick": 207,
+  "lfsr_period": 255,
+  "birth": {
+    "normal": {
+      "speed223": [
+        {
+          "minute": 11,
+          "previous_rng": 42,
+          "draws": [
+            21,
+            190,
+            95
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 11,
+          "previous_rng": 53,
+          "draws": [
+            174,
+            87,
+            159
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 11,
+          "previous_rng": 67,
+          "draws": [
+            149,
+            254,
+            127
+          ],
+          "hp": 1
+        },
+        {
+          "minute": 11,
+          "previous_rng": 92,
+          "draws": [
+            46,
+            23,
+            191
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 11,
+          "previous_rng": 142,
+          "draws": [
+            71,
+            151,
+            255
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 11,
+          "previous_rng": 145,
+          "draws": [
+            252,
+            126,
+            63
+          ],
+          "hp": 4
+        },
+        {
+          "minute": 11,
+          "previous_rng": 231,
+          "draws": [
+            199,
+            215,
+            223
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 11,
+          "previous_rng": 248,
+          "draws": [
+            124,
+            62,
+            31
+          ],
+          "hp": 4
+        },
+        {
+          "minute": 12,
+          "previous_rng": 10,
+          "draws": [
+            5,
+            182,
+            91
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 12,
+          "previous_rng": 21,
+          "draws": [
+            190,
+            95,
+            155
+          ],
+          "hp": 5,
+          "rng_steps_to_entry_mod255": 201
+        },
+        {
+          "minute": 12,
+          "previous_rng": 99,
+          "draws": [
+            133,
+            246,
+            123
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 12,
+          "previous_rng": 124,
+          "draws": [
+            62,
+            31,
+            187
+          ],
+          "hp": 5,
+          "rng_steps_to_entry_mod255": 75
+        },
+        {
+          "minute": 12,
+          "previous_rng": 174,
+          "draws": [
+            87,
+            159,
+            251
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 12,
+          "previous_rng": 177,
+          "draws": [
+            236,
+            118,
+            59
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 12,
+          "previous_rng": 199,
+          "draws": [
+            215,
+            223,
+            219
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 12,
+          "previous_rng": 216,
+          "draws": [
+            108,
+            54,
+            27
+          ],
+          "hp": 3
+        }
+      ],
+      "hp5": [
+        {
+          "minute": 12,
+          "previous_rng": 21,
+          "draws": [
+            190,
+            95,
+            155
+          ],
+          "hp": 5,
+          "rng_steps_to_entry_mod255": 201
+        },
+        {
+          "minute": 12,
+          "previous_rng": 124,
+          "draws": [
+            62,
+            31,
+            187
+          ],
+          "hp": 5,
+          "rng_steps_to_entry_mod255": 75
+        }
+      ],
+      "0": {
+        "skipped": 14,
+        "birth_options": [
+          {
+            "birth": 46560,
+            "minute": 12,
+            "age": 239
+          },
+          {
+            "birth": 46304,
+            "minute": 12,
+            "age": 495
+          },
+          {
+            "birth": 46048,
+            "minute": 12,
+            "age": 751
+          },
+          {
+            "birth": 45792,
+            "minute": 12,
+            "age": 1007
+          },
+          {
+            "birth": 45536,
+            "minute": 12,
+            "age": 1263
+          },
+          {
+            "birth": 45280,
+            "minute": 12,
+            "age": 1519
+          },
+          {
+            "birth": 45024,
+            "minute": 12,
+            "age": 1775
+          },
+          {
+            "birth": 44768,
+            "minute": 12,
+            "age": 2031
+          },
+          {
+            "birth": 44512,
+            "minute": 12,
+            "age": 2287
+          },
+          {
+            "birth": 44256,
+            "minute": 12,
+            "age": 2543
+          },
+          {
+            "birth": 44000,
+            "minute": 12,
+            "age": 2799
+          },
+          {
+            "birth": 43744,
+            "minute": 12,
+            "age": 3055
+          },
+          {
+            "birth": 43488,
+            "minute": 12,
+            "age": 3311
+          },
+          {
+            "birth": 43232,
+            "minute": 12,
+            "age": 3567
+          }
+        ]
+      },
+      "1": {
+        "skipped": 13,
+        "birth_options": [
+          {
+            "birth": 46561,
+            "minute": 12,
+            "age": 238
+          },
+          {
+            "birth": 46305,
+            "minute": 12,
+            "age": 494
+          },
+          {
+            "birth": 46049,
+            "minute": 12,
+            "age": 750
+          },
+          {
+            "birth": 45793,
+            "minute": 12,
+            "age": 1006
+          },
+          {
+            "birth": 45537,
+            "minute": 12,
+            "age": 1262
+          },
+          {
+            "birth": 45281,
+            "minute": 12,
+            "age": 1518
+          },
+          {
+            "birth": 45025,
+            "minute": 12,
+            "age": 1774
+          },
+          {
+            "birth": 44769,
+            "minute": 12,
+            "age": 2030
+          },
+          {
+            "birth": 44513,
+            "minute": 12,
+            "age": 2286
+          },
+          {
+            "birth": 44257,
+            "minute": 12,
+            "age": 2542
+          },
+          {
+            "birth": 44001,
+            "minute": 12,
+            "age": 2798
+          },
+          {
+            "birth": 43745,
+            "minute": 12,
+            "age": 3054
+          },
+          {
+            "birth": 43489,
+            "minute": 12,
+            "age": 3310
+          },
+          {
+            "birth": 43233,
+            "minute": 12,
+            "age": 3566
+          }
+        ]
+      },
+      "pair_counts": {
+        "total": 196,
+        "immediate_0_to_1_excluded": 14,
+        "remaining": 182
+      }
+    },
+    "expert": {
+      "speed223": [
+        {
+          "minute": 7,
+          "previous_rng": 42,
+          "draws": [
+            21,
+            190,
+            95
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 7,
+          "previous_rng": 53,
+          "draws": [
+            174,
+            87,
+            159
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 7,
+          "previous_rng": 67,
+          "draws": [
+            149,
+            254,
+            127
+          ],
+          "hp": 1
+        },
+        {
+          "minute": 7,
+          "previous_rng": 92,
+          "draws": [
+            46,
+            23,
+            191
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 7,
+          "previous_rng": 142,
+          "draws": [
+            71,
+            151,
+            255
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 7,
+          "previous_rng": 145,
+          "draws": [
+            252,
+            126,
+            63
+          ],
+          "hp": 4
+        },
+        {
+          "minute": 7,
+          "previous_rng": 231,
+          "draws": [
+            199,
+            215,
+            223
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 7,
+          "previous_rng": 248,
+          "draws": [
+            124,
+            62,
+            31
+          ],
+          "hp": 4
+        },
+        {
+          "minute": 8,
+          "previous_rng": 10,
+          "draws": [
+            5,
+            182,
+            91
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 8,
+          "previous_rng": 21,
+          "draws": [
+            190,
+            95,
+            155
+          ],
+          "hp": 5,
+          "rng_steps_to_entry_mod255": 201
+        },
+        {
+          "minute": 8,
+          "previous_rng": 99,
+          "draws": [
+            133,
+            246,
+            123
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 8,
+          "previous_rng": 124,
+          "draws": [
+            62,
+            31,
+            187
+          ],
+          "hp": 5,
+          "rng_steps_to_entry_mod255": 75
+        },
+        {
+          "minute": 8,
+          "previous_rng": 174,
+          "draws": [
+            87,
+            159,
+            251
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 8,
+          "previous_rng": 177,
+          "draws": [
+            236,
+            118,
+            59
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 8,
+          "previous_rng": 199,
+          "draws": [
+            215,
+            223,
+            219
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 8,
+          "previous_rng": 216,
+          "draws": [
+            108,
+            54,
+            27
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 9,
+          "previous_rng": 3,
+          "draws": [
+            181,
+            238,
+            119
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 9,
+          "previous_rng": 28,
+          "draws": [
+            14,
+            7,
+            183
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 9,
+          "previous_rng": 106,
+          "draws": [
+            53,
+            174,
+            87
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 9,
+          "previous_rng": 117,
+          "draws": [
+            142,
+            71,
+            151
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 9,
+          "previous_rng": 167,
+          "draws": [
+            231,
+            199,
+            215
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 9,
+          "previous_rng": 184,
+          "draws": [
+            92,
+            46,
+            23
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 9,
+          "previous_rng": 206,
+          "draws": [
+            103,
+            135,
+            247
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 9,
+          "previous_rng": 209,
+          "draws": [
+            220,
+            110,
+            55
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 10,
+          "previous_rng": 35,
+          "draws": [
+            165,
+            230,
+            115
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 10,
+          "previous_rng": 60,
+          "draws": [
+            30,
+            15,
+            179
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 10,
+          "previous_rng": 74,
+          "draws": [
+            37,
+            166,
+            83
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 10,
+          "previous_rng": 85,
+          "draws": [
+            158,
+            79,
+            147
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 10,
+          "previous_rng": 135,
+          "draws": [
+            247,
+            207,
+            211
+          ],
+          "hp": 4
+        },
+        {
+          "minute": 10,
+          "previous_rng": 152,
+          "draws": [
+            76,
+            38,
+            19
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 10,
+          "previous_rng": 238,
+          "draws": [
+            119,
+            143,
+            243
+          ],
+          "hp": 4
+        },
+        {
+          "minute": 10,
+          "previous_rng": 241,
+          "draws": [
+            204,
+            102,
+            51
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 11,
+          "previous_rng": 14,
+          "draws": [
+            7,
+            183,
+            239
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 11,
+          "previous_rng": 17,
+          "draws": [
+            188,
+            94,
+            47
+          ],
+          "hp": 4
+        },
+        {
+          "minute": 11,
+          "previous_rng": 103,
+          "draws": [
+            135,
+            247,
+            207
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 11,
+          "previous_rng": 120,
+          "draws": [
+            60,
+            30,
+            15
+          ],
+          "hp": 4
+        },
+        {
+          "minute": 11,
+          "previous_rng": 170,
+          "draws": [
+            85,
+            158,
+            79
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 11,
+          "previous_rng": 181,
+          "draws": [
+            238,
+            119,
+            143
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 11,
+          "previous_rng": 195,
+          "draws": [
+            213,
+            222,
+            111
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 11,
+          "previous_rng": 220,
+          "draws": [
+            110,
+            55,
+            175
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 12,
+          "previous_rng": 46,
+          "draws": [
+            23,
+            191,
+            235
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 12,
+          "previous_rng": 49,
+          "draws": [
+            172,
+            86,
+            43
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 12,
+          "previous_rng": 71,
+          "draws": [
+            151,
+            255,
+            203
+          ],
+          "hp": 1
+        },
+        {
+          "minute": 12,
+          "previous_rng": 88,
+          "draws": [
+            44,
+            22,
+            11
+          ],
+          "hp": 3
+        },
+        {
+          "minute": 12,
+          "previous_rng": 138,
+          "draws": [
+            69,
+            150,
+            75
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 12,
+          "previous_rng": 149,
+          "draws": [
+            254,
+            127,
+            139
+          ],
+          "hp": 5,
+          "rng_steps_to_entry_mod255": 135
+        },
+        {
+          "minute": 12,
+          "previous_rng": 227,
+          "draws": [
+            197,
+            214,
+            107
+          ],
+          "hp": 2
+        },
+        {
+          "minute": 12,
+          "previous_rng": 252,
+          "draws": [
+            126,
+            63,
+            171
+          ],
+          "hp": 5,
+          "rng_steps_to_entry_mod255": 219
+        }
+      ],
+      "hp5": [
+        {
+          "minute": 8,
+          "previous_rng": 21,
+          "draws": [
+            190,
+            95,
+            155
+          ],
+          "hp": 5,
+          "rng_steps_to_entry_mod255": 201
+        },
+        {
+          "minute": 8,
+          "previous_rng": 124,
+          "draws": [
+            62,
+            31,
+            187
+          ],
+          "hp": 5,
+          "rng_steps_to_entry_mod255": 75
+        },
+        {
+          "minute": 12,
+          "previous_rng": 149,
+          "draws": [
+            254,
+            127,
+            139
+          ],
+          "hp": 5,
+          "rng_steps_to_entry_mod255": 135
+        },
+        {
+          "minute": 12,
+          "previous_rng": 252,
+          "draws": [
+            126,
+            63,
+            171
+          ],
+          "hp": 5,
+          "rng_steps_to_entry_mod255": 219
+        }
+      ],
+      "0": {
+        "skipped": 14,
+        "birth_options": [
+          {
+            "birth": 46560,
+            "minute": 12,
+            "age": 239
+          },
+          {
+            "birth": 46304,
+            "minute": 12,
+            "age": 495
+          },
+          {
+            "birth": 46048,
+            "minute": 12,
+            "age": 751
+          },
+          {
+            "birth": 45792,
+            "minute": 12,
+            "age": 1007
+          },
+          {
+            "birth": 45536,
+            "minute": 12,
+            "age": 1263
+          },
+          {
+            "birth": 45280,
+            "minute": 12,
+            "age": 1519
+          },
+          {
+            "birth": 45024,
+            "minute": 12,
+            "age": 1775
+          },
+          {
+            "birth": 44768,
+            "minute": 12,
+            "age": 2031
+          },
+          {
+            "birth": 44512,
+            "minute": 12,
+            "age": 2287
+          },
+          {
+            "birth": 44256,
+            "minute": 12,
+            "age": 2543
+          },
+          {
+            "birth": 44000,
+            "minute": 12,
+            "age": 2799
+          },
+          {
+            "birth": 43744,
+            "minute": 12,
+            "age": 3055
+          },
+          {
+            "birth": 43488,
+            "minute": 12,
+            "age": 3311
+          },
+          {
+            "birth": 43232,
+            "minute": 12,
+            "age": 3567
+          },
+          {
+            "birth": 32224,
+            "minute": 8,
+            "age": 14575
+          },
+          {
+            "birth": 31968,
+            "minute": 8,
+            "age": 14831
+          },
+          {
+            "birth": 31712,
+            "minute": 8,
+            "age": 15087
+          },
+          {
+            "birth": 31456,
+            "minute": 8,
+            "age": 15343
+          },
+          {
+            "birth": 31200,
+            "minute": 8,
+            "age": 15599
+          },
+          {
+            "birth": 30944,
+            "minute": 8,
+            "age": 15855
+          },
+          {
+            "birth": 30688,
+            "minute": 8,
+            "age": 16111
+          },
+          {
+            "birth": 30432,
+            "minute": 8,
+            "age": 16367
+          },
+          {
+            "birth": 30176,
+            "minute": 8,
+            "age": 16623
+          },
+          {
+            "birth": 29920,
+            "minute": 8,
+            "age": 16879
+          },
+          {
+            "birth": 29664,
+            "minute": 8,
+            "age": 17135
+          },
+          {
+            "birth": 29408,
+            "minute": 8,
+            "age": 17391
+          },
+          {
+            "birth": 29152,
+            "minute": 8,
+            "age": 17647
+          },
+          {
+            "birth": 28896,
+            "minute": 8,
+            "age": 17903
+          }
+        ]
+      },
+      "1": {
+        "skipped": 13,
+        "birth_options": [
+          {
+            "birth": 46561,
+            "minute": 12,
+            "age": 238
+          },
+          {
+            "birth": 46305,
+            "minute": 12,
+            "age": 494
+          },
+          {
+            "birth": 46049,
+            "minute": 12,
+            "age": 750
+          },
+          {
+            "birth": 45793,
+            "minute": 12,
+            "age": 1006
+          },
+          {
+            "birth": 45537,
+            "minute": 12,
+            "age": 1262
+          },
+          {
+            "birth": 45281,
+            "minute": 12,
+            "age": 1518
+          },
+          {
+            "birth": 45025,
+            "minute": 12,
+            "age": 1774
+          },
+          {
+            "birth": 44769,
+            "minute": 12,
+            "age": 2030
+          },
+          {
+            "birth": 44513,
+            "minute": 12,
+            "age": 2286
+          },
+          {
+            "birth": 44257,
+            "minute": 12,
+            "age": 2542
+          },
+          {
+            "birth": 44001,
+            "minute": 12,
+            "age": 2798
+          },
+          {
+            "birth": 43745,
+            "minute": 12,
+            "age": 3054
+          },
+          {
+            "birth": 43489,
+            "minute": 12,
+            "age": 3310
+          },
+          {
+            "birth": 43233,
+            "minute": 12,
+            "age": 3566
+          },
+          {
+            "birth": 32225,
+            "minute": 8,
+            "age": 14574
+          },
+          {
+            "birth": 31969,
+            "minute": 8,
+            "age": 14830
+          },
+          {
+            "birth": 31713,
+            "minute": 8,
+            "age": 15086
+          },
+          {
+            "birth": 31457,
+            "minute": 8,
+            "age": 15342
+          },
+          {
+            "birth": 31201,
+            "minute": 8,
+            "age": 15598
+          },
+          {
+            "birth": 30945,
+            "minute": 8,
+            "age": 15854
+          },
+          {
+            "birth": 30689,
+            "minute": 8,
+            "age": 16110
+          },
+          {
+            "birth": 30433,
+            "minute": 8,
+            "age": 16366
+          },
+          {
+            "birth": 30177,
+            "minute": 8,
+            "age": 16622
+          },
+          {
+            "birth": 29921,
+            "minute": 8,
+            "age": 16878
+          },
+          {
+            "birth": 29665,
+            "minute": 8,
+            "age": 17134
+          },
+          {
+            "birth": 29409,
+            "minute": 8,
+            "age": 17390
+          },
+          {
+            "birth": 29153,
+            "minute": 8,
+            "age": 17646
+          },
+          {
+            "birth": 28897,
+            "minute": 8,
+            "age": 17902
+          }
+        ]
+      },
+      "pair_counts": {
+        "total": 784,
+        "immediate_0_to_1_excluded": 28,
+        "remaining": 756
+      }
+    }
+  },
+  "stun_gaps": {
+    "0": {
+      "allowed": [
+        {
+          "first_entry_tick_parity": 0,
+          "gap": 2
+        },
+        {
+          "first_entry_tick_parity": 0,
+          "gap": 3
+        }
+      ],
+      "min_nonoverlap": 22
+    },
+    "1": {
+      "allowed": [
+        {
+          "first_entry_tick_parity": 0,
+          "gap": 2
+        }
+      ],
+      "min_nonoverlap": 22
+    }
+  },
+  "rank_cache": [
+    {
+      "slot": 0,
+      "path": 0,
+      "length": 50,
+      "limit": 10,
+      "partial": 70,
+      "cycles": 229
+    },
+    {
+      "slot": 1,
+      "path": 15,
+      "length": 44,
+      "limit": 242,
+      "partial": 7,
+      "cycles": 242
+    }
+  ],
+  "local_reproduction": [
+    {
+      "mode": "normal",
+      "tag": "pred2",
+      "result": [
+        2531,
+        1080,
+        76,
+        192,
+        6
+      ],
+      "exact_ram": true,
+      "injected": false,
+      "previous_frame_injected": true
+    },
+    {
+      "mode": "expert",
+      "tag": "pred2",
+      "result": [
+        2531,
+        1080,
+        76,
+        192,
+        6
+      ],
+      "exact_ram": true,
+      "injected": false,
+      "previous_frame_injected": true
+    },
+    {
+      "mode": "normal",
+      "tag": "rr3",
+      "result": [
+        2697,
+        1080,
+        76,
+        192,
+        6
+      ],
+      "exact_ram": true,
+      "injected": false,
+      "previous_frame_injected": true
+    },
+    {
+      "mode": "expert",
+      "tag": "rr3",
+      "result": [
+        2697,
+        1080,
+        76,
+        192,
+        6
+      ],
+      "exact_ram": true,
+      "injected": false,
+      "previous_frame_injected": true
+    }
+  ],
+  "scope": "stable difficulty history, unsaturated clock, live monster born through EnterMonster; no proof of joint RNG/position/inputs"
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "lane": "/mnt/data/closure/ver/research/continuation/matrix_runs/verifylong_C_expert_P12_92012",
+    "archived": true,
+    "counts": {}
+  },
+  {
+    "lane": "/mnt/data/closure/ver/research/continuation/matrix_runs/verifylong_C_normal_P12_92012",
+    "archived": true,
+    "counts": {}
+  },
+  {
+    "lane": "/mnt/data/closure/ver/runs/verifygame_C_expert_P04_81904",
+    "archived": true,
+    "counts": {}
+  },
+  {
+    "lane": "/mnt/data/closure/ver/runs/verifygame_C_normal_P04_81904",
+    "archived": true,
+    "counts": {}
+  },
+  {
+    "lane": "/mnt/data/closure/rr3/natural/normal_987654322_1",
+    "archived": false,
+    "counts": {
+      "dual_entry": 7,
+      "dual_fatal": 1,
+      "dual_fresh_input": 1,
+      "dual_cut": 1
+    }
+  },
+  {
+    "lane": "/mnt/data/closure/rr3/natural/expert_987654321_0",
+    "archived": false,
+    "counts": {}
+  },
+  {
+    "lane": "/mnt/data/closure/rr3/natural/normal_987654321_0",
+    "archived": false,
+    "counts": {
+      "dual_entry": 405,
+      "dual_fatal": 3,
+      "dual_fresh_input": 6,
+      "dual_cut": 3
+    }
+  },
+  {
+    "lane": "/mnt/data/closure/rr3/natural/expert_987654322_1",
+    "archived": false,
+    "counts": {}
+  }
+]

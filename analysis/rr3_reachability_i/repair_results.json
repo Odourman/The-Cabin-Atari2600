@@ -1,0 +1,353 @@
+{
+  "path_lengths": [
+    50,
+    40,
+    39,
+    28,
+    43,
+    49,
+    48,
+    47,
+    43,
+    42,
+    37,
+    24,
+    42,
+    49,
+    47,
+    44
+  ],
+  "rows": [
+    [
+      [
+        16,
+        128
+      ],
+      [
+        15,
+        144
+      ],
+      [
+        12,
+        208
+      ],
+      [
+        4,
+        254
+      ]
+    ],
+    [
+      [
+        5,
+        4
+      ],
+      [
+        4,
+        253
+      ]
+    ],
+    [
+      [
+        5,
+        2
+      ],
+      [
+        4,
+        251
+      ]
+    ],
+    [
+      [
+        7,
+        32
+      ],
+      [
+        4,
+        247
+      ]
+    ],
+    [
+      [
+        15,
+        129
+      ],
+      [
+        12,
+        193
+      ],
+      [
+        4,
+        239
+      ]
+    ],
+    [
+      [
+        7,
+        8
+      ],
+      [
+        4,
+        223
+      ]
+    ],
+    [
+      [
+        12,
+        145
+      ],
+      [
+        4,
+        191
+      ]
+    ],
+    [
+      [
+        16,
+        1
+      ],
+      [
+        15,
+        17
+      ],
+      [
+        12,
+        81
+      ],
+      [
+        4,
+        127
+      ]
+    ],
+    [
+      [
+        4,
+        254
+      ]
+    ],
+    [
+      [
+        5,
+        32
+      ],
+      [
+        4,
+        253
+      ]
+    ],
+    [
+      [
+        12,
+        200
+      ],
+      [
+        10,
+        216
+      ],
+      [
+        4,
+        251
+      ]
+    ],
+    [
+      [
+        14,
+        192
+      ],
+      [
+        12,
+        196
+      ],
+      [
+        10,
+        212
+      ],
+      [
+        4,
+        247
+      ]
+    ],
+    [
+      [
+        10,
+        204
+      ],
+      [
+        4,
+        239
+      ]
+    ],
+    [
+      [
+        5,
+        2
+      ],
+      [
+        4,
+        223
+      ]
+    ],
+    [
+      [
+        26,
+        128
+      ],
+      [
+        14,
+        136
+      ],
+      [
+        12,
+        140
+      ],
+      [
+        10,
+        156
+      ],
+      [
+        4,
+        191
+      ]
+    ],
+    [
+      [
+        26,
+        64
+      ],
+      [
+        14,
+        72
+      ],
+      [
+        12,
+        76
+      ],
+      [
+        10,
+        92
+      ],
+      [
+        4,
+        127
+      ]
+    ]
+  ],
+  "entries": 45,
+  "singleton_entries": 10,
+  "min_multi": 17,
+  "cases": 176128,
+  "classes": {
+    "multi": 38144,
+    "singleton": 9216,
+    "no_alt": 128768
+  },
+  "savings": {
+    "-4": 38144,
+    "113": 1152,
+    "57": 1152,
+    "99": 1152,
+    "43": 1152,
+    "85": 1152,
+    "29": 1152,
+    "71": 1152,
+    "15": 1152,
+    "0": 128768
+  },
+  "witness": [
+    {
+      "path": 15,
+      "length": 15,
+      "rand": 7,
+      "next_rng": 183,
+      "start": 7,
+      "mask": 64,
+      "ordinal": 6,
+      "saving": 113
+    }
+  ],
+  "loop_cycles": 108,
+  "halfplane": {
+    "tests": 98280,
+    "hit": 81612,
+    "reject": 2520,
+    "max_hit_sum": 35,
+    "false_rejects": 0,
+    "witness_sum": [
+      19,
+      39
+    ],
+    "inline_net_saving": 47,
+    "inline_bytes": 9
+  },
+  "sync_sign_savings": 2,
+  "showaxe_y_savings": 6,
+  "retain_y_over_random": {
+    "work_saved": 4,
+    "bytes_saved": 3,
+    "multi_combined_delta": 0
+  },
+  "conditional_rect_reuse": {
+    "original_jsr_span": 61,
+    "skipgrow_check": 5,
+    "width_height_check": 10,
+    "copy_raw_xy": 12,
+    "jump": 3,
+    "work_saved": 31,
+    "placement_open": true
+  },
+  "projections": [
+    {
+      "name": "singleton",
+      "work_saved": 113,
+      "arrival": 2039,
+      "release": 2041,
+      "vb": 2545,
+      "margin": 55,
+      "arrival_slack": 2
+    },
+    {
+      "name": "singleton_sync",
+      "work_saved": 115,
+      "arrival": 2037,
+      "release": 2041,
+      "vb": 2545,
+      "margin": 55,
+      "arrival_slack": 4
+    },
+    {
+      "name": "singleton_sync_y",
+      "work_saved": 121,
+      "arrival": 2031,
+      "release": 2041,
+      "vb": 2545,
+      "margin": 55,
+      "arrival_slack": 10
+    },
+    {
+      "name": "primary_with_y_retention",
+      "work_saved": 125,
+      "arrival": 2027,
+      "release": 2041,
+      "vb": 2545,
+      "margin": 55,
+      "arrival_slack": 14
+    },
+    {
+      "name": "plus_halfplane",
+      "work_saved": 172,
+      "arrival": 1980,
+      "release": 2041,
+      "vb": 2545,
+      "margin": 55,
+      "arrival_slack": 61
+    },
+    {
+      "name": "plus_rect_reuse_interior",
+      "work_saved": 156,
+      "arrival": 1996,
+      "release": 2041,
+      "vb": 2545,
+      "margin": 55,
+      "arrival_slack": 45
+    }
+  ]
+}

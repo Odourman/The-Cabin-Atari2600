@@ -1,0 +1,58 @@
+{
+  "0": {
+    "examined": 1569381,
+    "example": {
+      "girl": [
+        8,
+        0
+      ],
+      "monster": [
+        0,
+        4
+      ],
+      "reflect": 0,
+      "first_aim": 1,
+      "first_tick": 0,
+      "gap": 2,
+      "first_knock": 2,
+      "after_first": [
+        0,
+        14
+      ],
+      "second_aim": 6,
+      "second_knock": 6,
+      "after_second": [
+        0,
+        21
+      ]
+    }
+  },
+  "1": {
+    "examined": 50967,
+    "example": {
+      "girl": [
+        0,
+        4
+      ],
+      "monster": [
+        0,
+        0
+      ],
+      "reflect": 1,
+      "first_aim": 5,
+      "first_tick": 0,
+      "gap": 2,
+      "first_knock": 5,
+      "after_first": [
+        7,
+        0
+      ],
+      "second_aim": 5,
+      "second_knock": 5,
+      "after_second": [
+        14,
+        0
+      ]
+    }
+  }
+}
