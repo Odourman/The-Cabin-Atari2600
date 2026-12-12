@@ -1,0 +1,171 @@
+[
+  {
+    "name": "PLAYTEST_III_RAW_FINAL_01.zip",
+    "size": 42771843,
+    "sha256": "949e644f6bde9b38750a8c157c3d2481f7e6fd33d404b70025b9ce1feb4d6563",
+    "entries": 254,
+    "lanes": [
+      "baseline_gameplay_expert",
+      "baseline_gameplay_normal",
+      "durability_isolatedcut_expert",
+      "durability_isolatedcut_normal",
+      "fire_edge_expert",
+      "fire_edge_normal",
+      "growth10_gameplay_expert",
+      "growth10_gameplay_normal",
+      "growth17_gameplay_expert",
+      "growth17_gameplay_normal",
+      "growth25_gameplay_expert",
+      "growth25_gameplay_normal",
+      "hud_gameplay_expert",
+      "hud_gameplay_normal",
+      "kb10_gameplay_expert",
+      "kb10_gameplay_normal",
+      "main10_advanced_expert",
+      "main10_advanced_normal"
+    ],
+    "url": "https://drive.google.com/file/d/1-aie6M7S9J79M3XwuYCxAcLcQIID9Drx/view?usp=drivesdk",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "PLAYTEST_III_RAW_FINAL_02.zip",
+    "size": 35312978,
+    "sha256": "a32bf388a77dffdcebb0f3c55af50cceaffefb2c824d76e4c4e71e8f90ca8a5f",
+    "entries": 86,
+    "lanes": [
+      "main10_gameplay_expert",
+      "main10_gameplay_normal",
+      "main25_advanced_expert",
+      "main25_advanced_normal",
+      "main25_gameplay_expert",
+      "main25_gameplay_normal"
+    ],
+    "url": "https://drive.google.com/file/d/16vBV1gXc5KAg1CSvCegDKV__BdClw0zd/view?usp=drivesdk",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "PLAYTEST_III_RAW_FINAL_03.zip",
+    "size": 39900454,
+    "sha256": "d075fa5134d3a88a06d4cf901878216263cf06e8f84f17254f688153fc3d83ad",
+    "entries": 15,
+    "lanes": [
+      "main_advanced_expert"
+    ],
+    "url": "https://drive.google.com/file/d/1Hta9NUUyjp19K2Pw0zvE0jAYRonxw3xY/view?usp=drivesdk",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "PLAYTEST_III_RAW_FINAL_04.zip",
+    "size": 40713290,
+    "sha256": "3147a711d6b1419fead39a67d24bbdac8bfa62b3cc0c76e465f7aed8222a5c31",
+    "entries": 15,
+    "lanes": [
+      "main_advanced_normal"
+    ],
+    "url": "https://drive.google.com/file/d/14dYTGAJMMsKsaQvpgumKyT8LnZpxq6mK/view?usp=drivesdk",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "PLAYTEST_III_RAW_FINAL_05.zip",
+    "size": 49110894,
+    "sha256": "4dc0ad69d32977b3125c6303ad55b6155ffff0c8cf1bbcbc02cae41b260c6f42",
+    "entries": 252,
+    "lanes": [
+      "main_cut_expert",
+      "main_cut_normal",
+      "main_directed_expert",
+      "main_directed_normal",
+      "main_dirs_expert",
+      "main_dirs_normal",
+      "main_edge_expert",
+      "main_edge_normal",
+      "main_gameplay_expert",
+      "main_gameplay_normal",
+      "main_heldstart_expert",
+      "main_heldstart_normal",
+      "main_heldvine_expert",
+      "main_heldvine_normal",
+      "main_rapidstress_expert",
+      "main_rapidstress_normal",
+      "main_rapidvine_expert",
+      "main_rapidvine_normal"
+    ],
+    "url": "https://drive.google.com/file/d/1wQi4CSL4MSdzpDoEbdBIvtTnxvFI7o0r/view?usp=drivesdk",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "PLAYTEST_III_RAW_FINAL_06.zip",
+    "size": 24451074,
+    "sha256": "845a2573e9d9f0071b0e06827c440058270e62ec0af26eabee6fca1b8337973e",
+    "entries": 84,
+    "lanes": [
+      "main_result0_expert",
+      "main_result0_normal",
+      "main_result1_expert",
+      "main_result1_normal",
+      "main_stress_expert",
+      "main_stress_normal"
+    ],
+    "url": "https://drive.google.com/file/d/1flbrn19flfrYgpZS3rp9FrE4tKwwtbcl/view?usp=drivesdk",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "PLAYTEST_III_RAW_PRE_01.zip",
+    "size": 46221159,
+    "sha256": "133480e6da0ff32c3a368f756d1fac37aae3f1949fcaadeb5b08eeb4d316a0ef",
+    "entries": 294,
+    "lanes": [
+      "durability_cut_expert",
+      "durability_cut_normal",
+      "fire_edge_expert",
+      "fire_edge_normal",
+      "growth10_gameplay_expert",
+      "growth10_gameplay_normal",
+      "growth17_gameplay_expert",
+      "growth17_gameplay_normal",
+      "growth25_gameplay_expert",
+      "growth25_gameplay_normal",
+      "hud_gameplay_expert",
+      "hud_gameplay_normal",
+      "kb10_gameplay_expert",
+      "kb10_gameplay_normal",
+      "main10_gameplay_expert",
+      "main10_gameplay_normal",
+      "main25_gameplay_expert",
+      "main25_gameplay_normal",
+      "main_cut_expert",
+      "main_cut_normal",
+      "main_directed_expert"
+    ],
+    "url": "https://drive.google.com/file/d/1EyTiZOGgJXj72qoCc_h1rgiE9yIf4Th4/view?usp=drivesdk",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "PLAYTEST_III_RAW_PRE_02.zip",
+    "size": 47971872,
+    "sha256": "311fa88c9c10680486f3495a60e8d61e23bf9cb775a1ede5113f0a0828b58069",
+    "entries": 98,
+    "lanes": [
+      "main_directed_normal",
+      "main_edge_expert",
+      "main_edge_normal",
+      "main_gameplay_expert",
+      "main_gameplay_normal",
+      "main_stress_expert",
+      "main_stress_normal"
+    ],
+    "url": "https://drive.google.com/file/d/1sUKoENTmNMN0H9V9vqRY5dZm9bAeY89K/view?usp=drivesdk",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "PLAYTEST_III_RAW_UI.zip",
+    "size": 1207107,
+    "sha256": "ac8999e019ba8d7f56de6486f052bc986f3105c70e5c09930b611a3ff955a0e5",
+    "entries": 14,
+    "lanes": [
+      "ui_live"
+    ],
+    "url": "https://drive.google.com/file/d/1GdNy-5aFFyQZgZeSY5n0Ni0ZLqdqwOyc/view?usp=drivesdk",
+    "drive_sha_verified": true
+  }
+]

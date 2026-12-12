@@ -1,0 +1,92 @@
+{
+  "main": {
+    "sha256": "788d29547a3cab141ce43cb547c938e431fe12e382451b667dfac960de7d7bcf",
+    "patch_sha256": "869fa384cb03cb131c9bc810ed3f0aad83899fd89519f4852aee0f1772624f22",
+    "changed": [
+      "bands.inc",
+      "durability.inc",
+      "game.inc",
+      "h5_dual.inc",
+      "logic.inc",
+      "pair.inc",
+      "render.inc"
+    ]
+  },
+  "main10": {
+    "sha256": "fad3d42b732972b91f44e75227754035dc545d772d234004d5a7b5b9a2bf8d6b",
+    "patch_sha256": "6d3031ddd4b3e90ddba7a9964b0f980aadc9ca2f861db301c5906175b5f19b95",
+    "changed": [
+      "bands.inc",
+      "durability.inc",
+      "game.inc",
+      "h5_dual.inc",
+      "logic.inc",
+      "pair.inc",
+      "render.inc"
+    ]
+  },
+  "main25": {
+    "sha256": "0172b32684d7dcbe78c0fe01c835c4ce4049ba6fb4a8586b95561d731426b9fd",
+    "patch_sha256": "84d5ccc93c1b12a250fbda60e3209cb8e5e53e66ad8b759428b6672d2d1e48af",
+    "changed": [
+      "bands.inc",
+      "durability.inc",
+      "game.inc",
+      "h5_dual.inc",
+      "logic.inc",
+      "pair.inc",
+      "render.inc"
+    ]
+  },
+  "fire": {
+    "sha256": "57e777a20e36c657b3921ce4a4879e402ec1e6522e0aa7e7d901d6a169ce9821",
+    "patch_sha256": "62987e082ee97ce84932cba8a4239141636ecdc58d815011a253ec55682e8467",
+    "changed": [
+      "game.inc",
+      "h5_dual.inc"
+    ]
+  },
+  "durability": {
+    "sha256": "21a7bbaff97fae6e98a4707ed60b21a811d9b6ffdbd77ea9a92c7a1ded40fc5d",
+    "patch_sha256": "ae6dfce355ca7dfd3552fdde21dd6714ff7a3f1c7d82cce2da8184d339fd2352",
+    "changed": [
+      "durability.inc"
+    ]
+  },
+  "kb10": {
+    "sha256": "485c5a1a4edc8b8a35f76b759594811a5ac424b493b68e42b793af7ae38356d6",
+    "patch_sha256": "35424b058db60a54c3c9398146b38b6eda529d06fec3797ef91dd5e4c1f8ddc1",
+    "changed": [
+      "pair.inc"
+    ]
+  },
+  "hud": {
+    "sha256": "7d9380267f19b9d9cdd634651b5bf751bf1a7abd2a06537a0cea76d4d07bbb9b",
+    "patch_sha256": "18924b0dfc230a13411b7884b1a591daaae6ed41a39992e5b5b40d40a68a3e0d",
+    "changed": [
+      "bands.inc",
+      "render.inc"
+    ]
+  },
+  "growth10": {
+    "sha256": "12bd0cd4bfe8e1a91ce8a0eb83a0c49c3d54cbc192926c0f541b4606f5869d9a",
+    "patch_sha256": "2dbd5a2c74172510201a81a65b5a7b90ff20d7ff28692d1e55888885f67f3414",
+    "changed": [
+      "logic.inc"
+    ]
+  },
+  "growth17": {
+    "sha256": "3e608d4747916cd2f4ae57cbc687e375c2a4048472a40ab94cb8ffc67e4225fa",
+    "patch_sha256": "af24e1913f71276bc04f03b535c4b2d740dbe95fe03e096b6ab2d5cc0229f2ea",
+    "changed": [
+      "logic.inc"
+    ]
+  },
+  "growth25": {
+    "sha256": "78d55ba1eb06ccb975dea0239cd7b928f974c753b75d4ab6887aa46ac858d448",
+    "patch_sha256": "87b75fb09099b9e6aa6b37c61accdcb5ebbd102892bbff13a96600a36c0903d8",
+    "changed": [
+      "logic.inc"
+    ]
+  }
+}

@@ -1,0 +1,231 @@
+--- a/bands.inc
++++ b/bands.inc
+@@ -13,13 +13,11 @@
+         sta $0F
+         sta $1B
+         sta $1C
+-        ldx #0
+         ldy #3
+ HudRow0
+-        lda $B7
+-        sta $02
+-        nop
+-        stx $0D
++        sta $02
++        lda #0
++        sta $0D
+         sta $0E
+         ldx HudDigit
+         lda HL0,x
+@@ -40,10 +38,9 @@
+         bne HudRow0
+         ldy #3
+ HudRow1
+-        lda $B8
+-        sta $02
+-        nop
+-        stx $0D
++        sta $02
++        lda #0
++        sta $0D
+         sta $0E
+         ldx HudDigit
+         lda HL1,x
+@@ -64,10 +61,9 @@
+         bne HudRow1
+         ldy #3
+ HudRow2
+-        lda $B9
+-        sta $02
+-        nop
+-        stx $0D
++        sta $02
++        lda #0
++        sta $0D
+         sta $0E
+         ldx HudDigit
+         lda HL2,x
+@@ -88,10 +84,9 @@
+         bne HudRow2
+         ldy #3
+ HudRow3
+-        lda $BA
+-        sta $02
+-        nop
+-        stx $0D
++        sta $02
++        lda #0
++        sta $0D
+         sta $0E
+         ldx HudDigit
+         lda HL3,x
+@@ -112,10 +107,9 @@
+         bne HudRow3
+         ldy #3
+ HudRow4
+-        lda $BB
+-        sta $02
+-        nop
+-        stx $0D
++        sta $02
++        lda #0
++        sta $0D
+         sta $0E
+         ldx HudDigit
+         lda HL4,x
+--- a/durability.inc
++++ b/durability.inc
+@@ -1,4 +1,4 @@
+-; VBL1: ordinal section damage; Y = rootward hit index, X = owner.
++; Revision II: fixed ordinal 3/2/1 damage; all existing sections; Y = rootward hit index, X = owner.
+ ; Return Y = retained prefix length, or $FF for non-lethal hit.
+ ; Outer/middle counters use nibbles, inner separate. Retain inner/middle
+ ; damage when outer disappears (clear middle if resulting N < 3).
+@@ -73,11 +73,11 @@
+ DurableThird
+         byte 0,0,0,1,1,1,2,2,2,3,3,3,4,4,4,5,5,5,6,6,6,7,7,7,8,8,8,9,9,9,10,10,10,11,11,11,12,12,12,13,13,13,14,14,14,15,15,15,16,16,16,17,17
+ InnerThreshold
+-        byte 0,1,2,3,4,5,6,7,8,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
++        byte 3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
+ MiddleThreshold
+-        byte 0,0,0,16,16,32,48,48,64,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80,80
++        byte 16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+ OuterThreshold
+-        byte 0,0,0,0,0,0,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
++        byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+         if * > $FBA3
+         err
+         endif
+--- a/game.inc
++++ b/game.inc
+@@ -53,10 +53,6 @@
+ ModeStable
+         inc Tick
+         jsr ClockTick
+-        lda Cool
+-        beq GameCool
+-        dec Cool
+-GameCool
+         lda Swing
+         beq GameSwing
+         dec Swing
+@@ -77,6 +73,11 @@
+         bpl InitLoop
+         lda #1
+         sta InitFlag
++        ; A held button across SELECT/RESET is not a new live press.
++        lda $0C
++        bmi InitFireReleased
++        inc PrevFire
++InitFireReleased
+         lda $0282
+         and #$40
+         sta RunMode
+@@ -166,7 +167,7 @@
+         bne GirlAttackLock
+         lda Input
+         bmi GirlMayMove
+-        ; Latched FIRE down: never move during the autorepeat gap.
++        ; Latched FIRE down: never move while FIRE remains down.
+         bpl GirlAttackLock
+ GirlAttackLock
+         rts
+@@ -582,10 +583,8 @@
+         bpl Long422
+         jmp FireReleased
+ Long422
+-        lda Cool
++        lda PrevFire
+         beq Attack
+-        lda Cool
+-        nop
+         jmp FireDone
+ AttackNoMonster
+         jsr Contact
+@@ -597,8 +596,6 @@
+ Attack
+         lda #1
+         sta PrevFire
+-        lda #16
+-        sta Cool
+         lda #6
+         sta Swing
+         lda Aim
+@@ -762,7 +759,7 @@
+         bne GRContactFirst
+         lda Input
+         bmi GRContactFirst
+-        lda Cool
++        lda PrevFire
+         beq GRFire
+ GRContactFirst
+         jsr Contact
+--- a/h5_dual.inc
++++ b/h5_dual.inc
+@@ -36,7 +36,7 @@
+         bne H5GirlAttackLock
+         lda Input
+         bmi H5GirlMayMove
+-        ; Latched FIRE down: never move during the autorepeat gap.
++        ; Latched FIRE down: never move while FIRE remains down.
+ H5GirlAttackLock
+         rts
+ H5GirlMayMove
+--- a/logic.inc
++++ b/logic.inc
+@@ -356,7 +356,7 @@
+         sta Timer,x
+         rts
+ GrowthDelay
+-        byte 14,14,14,14,14,14,14,14,20,20,20,20,20,20,20,20
++        byte 13,13,13,13,13,13,13,13,18,18,18,18,18,18,18,18
+ CheckPair
+         jmp ToPair
+ PairReturn
+--- a/pair.inc
++++ b/pair.inc
+@@ -59,9 +59,9 @@
+         sta MonsterY,x
+         jmp ToGameReturn
+ KBX
+-        byte 8,248,0,0,6,6,250,250
++        byte 10,246,0,0,7,7,249,249
+ KBY
+-        byte 0,0,8,248,6,250,6,250
++        byte 0,0,10,246,7,249,7,249
+ 
+         if * > $FA00
+         err
+--- a/render.inc
++++ b/render.inc
+@@ -148,7 +148,7 @@
+         lsr
+         lsr
+         sta HudDigit+2
+-        jmp ModePrepare
++        jmp DiagonalSeamPrepare
+         if * > $F0F8
+         err
+         endif
+@@ -685,21 +685,3 @@
+         sta $01
+         jmp ToTop
+ RenderEnd
+-
+-; Phase-local $B7..BB free after Logic, before PrepRows overwrites Mix2.
+-ModePrepare
+-        ldx #4
+-        bit RunMode
+-        bvc ModeCopyStart
+-        ldx #9
+-ModeCopyStart
+-        ldy #4
+-ModeCopy
+-        lda ModeGlyph,x
+-        sta $B7,y
+-        dex
+-        dey
+-        bpl ModeCopy
+-        jmp DiagonalSeamPrepare
+-ModeGlyph
+-        byte $90,$D0,$B0,$90,$90,$F0,$80,$E0,$80,$F0
