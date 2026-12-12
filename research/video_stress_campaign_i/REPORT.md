@@ -1,0 +1,27 @@
+# THE CABIN — GRAND LONGPLAY & PLAYER PERSONALITY CAMPAIGN I
+2026-12-12 | CAMPAIGN_PARTIAL / NO_PROMOTION / FULL_MATRIX_NOT_EXECUTED
+Not final independent VERIFICATION; not STOP → MAIN.
+
+## Frozen identity
+Source ca9c888ea43705146a6db484d908da8db2df7199. A Manual SHA-256 8b0ba8d945316c63c05139b152a840be2693a5ef465d1704e2c5efcc11437ae9. B Auto8 f90c5ac65ffce9b76fe898bd1a51ab7ee45fea85f3fa7c8ab03009353027bd46. Both 16384-byte NTSC F6; local downloaded ROM SHA and included CORE bytes equal. Original CORE 876/876 manifest verified. Official V1 and shared X11 helper hash verified; fresh actual SMOKE_PASS. Original observer and separately documented Expert host copy exact SHA; holdmove qualification all 4 combinations pass. No ROM modifications, parameters, merge, PAL, H6, product promotion.
+
+## Executed evidence
+223 sealed instrumented lanes / 196500 frames / 195351 scored mature frames, plus two 340-frame actual UI tests. 48 natural pilot lanes, 20 revised pilots, 8 further novice/door tests, 1 capture repair, 48 diagnostic short P02 lanes (24 matched internal RNG states), 16 one-minute natural single-life lanes, 2 five-minute Expert P09 lanes, 4 identical-input reference lanes, 4 holdmove qualification, 60 directed diagnostics including 576 cut cases, 12 exploratory between-episode policy-selection lanes. 1 original PCM tail capture error retained and rerun. No scoped timing errors; observed A VBLANK 2394, OS1443, stack7; B VBLANK2546, OS1407, stack7. B 54-cycle margin. 262/192 and observed 76-cycle lines. No full WCET, whole bus proof, or physical console.
+- First pilot 24 each: deaths A16, B12; restricted mean 6.664/7.546s at one natural seed163.
+- 24 matched short diagnostic P02 Normal pairs: A19 vs B10 deaths, RMST5.838/7.818s, paired delta +1.980s, percentile bootstrap 95% +0.886..+3.087s, B14 wins A6 ties4. A movement75.8% vs B56.9%, attack lock18.9% vs39.3%. Conditional to selected states and policy. Not human calibration.
+- Natural minute trials P02/P03/P06/P08: all 16 died; A mean10.603s vs B7.268s. No false alive counting on result screen. Both versions performed identically under scoped common pulse tape: zero indexed pixel differences and equal aligned PCM over597 frames per mode.
+- Extreme P09: 444 attacks/897 mature frames, 443 retriggers, 876 movement requests but zero motion in every version/mode. Both 18000-frame Expert lanes die at frame2143, 1065 attacks each, no motion, 286 live dual frames, max39 total rank cells, max11 continuous observed stun frames. Not permanent stun-lock or growth starvation.
+- Directed holdmove A34 attacks/0 repeats, B44/10 repeats; held movement84/24 frames, locks80/140. 60 directed lanes zero scoped oracle failures; 576 cut cases, 384 committed cuts, 49920 green expected pixels, 1128 explained occlusion, zero missing/extra. 32 scoped sound samples no full-scale PCM, expected TIA events correct. Actual SELECT/RESET preserves records [1,28,2,30] in both.
+- Delayed quantized RAM projection, not pixel-only or human-calibrated. P06 door strategy remains insufficiently qualified (no closure in these lanes), late P12 fatigue not qualified. Small between-episode arm selection favors P03, but train arm/seed confounded and only two held-out states per version. No general learning conclusion.
+
+## Prioritized recommendation
+Retain Manual A as provisional primary, Auto8 B comparison only. Results reverse across conditions; no product acceptance. Investigate rapid-edge Swing retrigger in game.inc FireSampled/Attack and movement lock in h5_dual.inc; possible future separate gate to queue/cap retrigger during active swing while preserving immediate first strike. Medium cost, high attack/contact fairness and timing regression risk. No modifications. Preserve passing cut, audio and record behavior. Full matrix of 1152 one-minute lanes NOT executed; short 48 lanes do not count as complete. 5-minute only two Expert P09 lanes, both die early; no 10/20/30/60 min or repeated-reset longplays. Further qualification required before full matrix. No STOP → MAIN.
+
+## Permanent delivery
+- [Drive research folder](https://drive.google.com/drive/folders/1m__1WnoLL-_tWHTJEpIlEcPKz_7iPwp1)
+- [Detailed technical report](https://docs.google.com/document/d/1P4kCwhH28I8g5ylhaE3u0sBqthlwicXL/edit)
+- [CORE EVIDENCE ZIP: scripts, CSV/JSON, reproduction, raw index and per-file manifests](https://drive.google.com/file/d/12CqtA1sOPUgSs6jm8_sgom2lHMucSKvc/view) SHA256 b889c2d72e887e8e83ae29a8bbb9b930688c53ab1dfeed1a541c3de699322c1a
+- [Movies and actual WAV archive](https://drive.google.com/file/d/1F3tsWCflqgSSYVlRfsRI-s992bqlVMm7/view) SHA256 702b61d418031e59132ef7d1356b398a553461156eb7b7251069d55aa8e0cd3a
+- [Review exact MP4](https://drive.google.com/file/d/1y22dfSdOhiEiYyfJEm_vIUPoBQhgsfiG/view) SHA256 78efc22b39d9c2e6625cd3edb53a0ccecf4cab4026ed9f5328955b2e3c4afae7; 11187 real emulator frames, 640x480 SAR1:1 DAR4:3 7850/131, actual TIA PCM WAV preserved and AAC in MP4.
+- [Fresh SMOKE_PASS log](https://drive.google.com/file/d/15x36FIv3bACQl3aEQMnAEbnfRu6zRlmX/view)
+16 RAW ZIPs, 3373 manifest entries, 851875854 bytes. All archive CRCs checked, 20/20 uploaded binary/text objects SHA-256 metadata readback exact (including raw 16, core, media, review, smoke). Report Markdown uploaded as native document; exact original remains in core. All raw objects and manifest hashes in CORE RAW_INDEX.json. No production changes.
