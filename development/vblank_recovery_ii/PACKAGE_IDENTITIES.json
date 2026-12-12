@@ -1,0 +1,20 @@
+[
+  {
+    "name": "VBLANK_OPT_II_SOURCE.zip",
+    "bytes": 901850,
+    "sha256": "517c0a7d9d502087ab4b601ae218fffb2017bb649545cb32b657cf5929b7dd64",
+    "entries": 234
+  },
+  {
+    "name": "VBLANK_OPT_II_TECHNICAL.zip",
+    "bytes": 2937860,
+    "sha256": "53616d3e0446658f4f7b89a9ebf834980c9700714e8554085dfdebc2643e170f",
+    "entries": 560
+  },
+  {
+    "name": "THE_CABIN_VBLANK_OPT_II_CORE.zip",
+    "bytes": 3836238,
+    "sha256": "119f687fd8894d33cdd0afaa1d69b5653c95a106bbeda05569631f3791667722",
+    "entries": 790
+  }
+]

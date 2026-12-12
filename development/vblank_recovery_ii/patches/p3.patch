@@ -1,0 +1,13 @@
+--- a/game.inc
++++ b/game.inc
+@@ -890,9 +890,7 @@
+         lda AxeFlip,x
+         ora ObjectFlip
+         sta ObjectFlip
+-        lda GirlY
+-        clc
+-        adc AxeDY,x
++        lda Tmp2                ; raw signed axe Y from AxeRectX
+         cpx #4
+         bcc AxeStoreY
+         pha

@@ -1,0 +1,58 @@
+[
+  {
+    "name": "VBLANK_OPT_II_RAW_01.zip",
+    "bytes": 32742963,
+    "sha256": "58dfa02559982d4a91d2e6e62df6713ed1efe0ac2a3ba5e70c2dd14329072722",
+    "entries": 451,
+    "url": "https://drive.google.com/file/d/1amIBe_UpLk60OqMgwIvBS4UQYbe7KqzB/view",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "VBLANK_OPT_II_RAW_02.zip",
+    "bytes": 31274625,
+    "sha256": "5cfc97b9dd295f04af49afdc7afe15ae5e4f00a4afd6fb9d224f67d7576c76c5",
+    "entries": 280,
+    "url": "https://drive.google.com/file/d/1MxukpKvkDjGU4STebvDBvvYsWVo4whrN/view",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "VBLANK_OPT_II_RAW_03.zip",
+    "bytes": 25023660,
+    "sha256": "2e7d57efde2cd259e9ef2700fabbc7ffcd1eec17f3258a75793645492d884932",
+    "entries": 201,
+    "url": "https://drive.google.com/file/d/1unl3Wioo15HVAFYvCA_d344IC6-KHxJy/view",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "VBLANK_OPT_II_RAW_04.zip",
+    "bytes": 34771833,
+    "sha256": "6c02234e7e77cf20b0f751f8c22169b6eed60086d46e0ccb3cc77490c33827ad",
+    "entries": 13,
+    "url": "https://drive.google.com/file/d/1F3D5VNzkpsAPgkL7EZlQZw6nzA2X9p_P/view",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "VBLANK_OPT_II_RAW_05.zip",
+    "bytes": 1354604,
+    "sha256": "49d09977512c26d08d9659e7e7746c7aba1fe7c48719ac3c8f770ad4ef2e9b45",
+    "entries": 10,
+    "url": "https://drive.google.com/file/d/1_sNKwNOm0X7onn4wwpn3Ke0YaPN0clg2/view",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "VBLANK_OPT_II_RAW_06.zip",
+    "bytes": 42523316,
+    "sha256": "177f22708f4d6e856357d6011da10c3252dd03f4bc8b6b5ce3b41c991694cde9",
+    "entries": 112,
+    "url": "https://drive.google.com/file/d/1BEtC5aeNBXvCiikZzmH5eN-L3BM1aDaU/view",
+    "drive_sha_verified": true
+  },
+  {
+    "name": "VBLANK_OPT_II_RAW_07.zip",
+    "bytes": 17191194,
+    "sha256": "5fa97d2d9c92bf19c8bae0d2a62b737ec172580eae4a9c4050edcce7265353a6",
+    "entries": 169,
+    "url": "https://drive.google.com/file/d/1Xj6KkF6hJvzlw6ewXJTK8EhxDDkXsQSO/view",
+    "drive_sha_verified": true
+  }
+]

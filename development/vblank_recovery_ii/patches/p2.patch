@@ -1,0 +1,12 @@
+--- a/logic.inc
++++ b/logic.inc
+@@ -275,8 +275,7 @@
+ ; Reconstruct only current row code, no occupancy map rebuild.
+ SyncTip
+         lda Base,x
+-        cpx #0
+-        beq SyncStart
++        bpl SyncStart           ; Base bit 7 is owner
+         ora #12
+ SyncStart
+         sta Limit,x
