@@ -1,0 +1,3 @@
+
+## Permanent corrective-review delivery
+[Complete evidence ZIP](https://drive.google.com/file/d/1AvudJEhLNy2m-JS6oGqbs3xBbAjQl0Pr/view) — 27,385,112 bytes, 259 verified manifest records, SHA-256 `013d38772ddeec32a94b07993c45edbe26f569a4b84fe63163fe7721d19244ae`. Local archive re-read and Drive metadata matched exact hash/length. Includes original frozen reference ROM copies, model matrix, invariant flags, source diffs, full raw native new lanes, scripts, negative logs. [Drive folder](https://drive.google.com/drive/folders/1ZveUimacr49kXUrOrlg9Jl800k4XuY8k). Documentation-only branch from phase A; no game source or ROM changes. 
