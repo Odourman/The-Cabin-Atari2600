@@ -1,0 +1,3 @@
+# HEALTH diagnostic domain I delivery
+
+[Full evidence ZIP](https://drive.google.com/file/d/1gpdfUj0Foq4GkNCsRvbBGCX2IjEY1q7c/view) — 9,561,875 bytes; SHA-256 `da8bb36861c6a86f5ba6b59f1dcc495671413301c0c4039b70236c180b224f33`; 168 verified member records. [Drive folder](https://drive.google.com/drive/folders/1TunuB0D4j_KybM6kUEJbxvCp31JuX-W_). All ten uploaded files have matching byte counts and SHA-256 in provider readback. Archive contains classifications2352.json, old57.json, local36.json, full input-only generator results, seven native lane records, receipts, and actual SMOKE_PASS log. See REPORT_TO_MAIN.md, INVARIANTS.md and REPRODUCE.md. No game ROM or source change, no promotion, independent verification recommended. STOPP → MAIN.
