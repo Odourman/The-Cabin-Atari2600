@@ -1,0 +1,86 @@
+[
+  {
+    "name": "VBLANK_OPT_III_SOURCE.zip",
+    "bytes": 478356,
+    "sha256": "19e177015ab44f6371548e8dda175ca725b5c89171d4565b2c4bfcb714f2d0fd",
+    "entries": 322
+  },
+  {
+    "name": "VBLANK_OPT_III_TECHNICAL.zip",
+    "bytes": 4225699,
+    "sha256": "e632e81528b52150502bdf9025ea42499011bdc3c64359a772a7db1616f1dad5",
+    "entries": 887
+  },
+  {
+    "name": "VBLANK_OPT_III_RAW_01.zip",
+    "bytes": 12773647,
+    "sha256": "9e63a03a0a0697077ab92f3f05f0130e1d20c876882d20ea06c4944b00db329c",
+    "entries": 140
+  },
+  {
+    "name": "VBLANK_OPT_III_RAW_02.zip",
+    "bytes": 7860582,
+    "sha256": "ee9f151b465998dee7fcdb0e4745ce8be690960799e347a15f5194f37ad1128e",
+    "entries": 14
+  },
+  {
+    "name": "VBLANK_OPT_III_RAW_03.zip",
+    "bytes": 17745434,
+    "sha256": "e6927e4d2a17c581f542f2ce40361bda30fb04b9f4d93f8153aab7ca5a21f07f",
+    "entries": 98
+  },
+  {
+    "name": "VBLANK_OPT_III_RAW_04.zip",
+    "bytes": 16793703,
+    "sha256": "b89c887d0de6c7d39bc89ad3ba59dc83c16ef213a524a6629c9637363a0362de",
+    "entries": 112
+  },
+  {
+    "name": "VBLANK_OPT_III_RAW_05.zip",
+    "bytes": 14627672,
+    "sha256": "37fbf56bb84bfc5d971329b2209bb40f56d33dffa57cc77d768135e7720afb62",
+    "entries": 85
+  },
+  {
+    "name": "VBLANK_OPT_III_RAW_06.zip",
+    "bytes": 22294649,
+    "sha256": "7aa10398a94bb8b34fea17949b618fb6a23dcc0707dbc4bc7168b8ec1497ef5f",
+    "entries": 194
+  },
+  {
+    "name": "VBLANK_OPT_III_RAW_07.zip",
+    "bytes": 10223169,
+    "sha256": "56cce22c628dfa3fb5c5cf7a448b3e2f086590f7c06a1bb315e3cd955e5b7b0f",
+    "entries": 112
+  },
+  {
+    "name": "THE_CABIN_MANUAL_VBLANK_OPT_III.bin",
+    "bytes": 16384,
+    "sha256": "15c421e1ee1bdcc593fd1f8e8e18f5138017110f94a8470e3ed2407ccee52ba6"
+  },
+  {
+    "name": "THE_CABIN_VBLANK_OPT_III_REPORT.md",
+    "bytes": 11660,
+    "sha256": "300415bb6790cbbbe8087ce6c2b4aaee7d158c4e8e05589f0970d4505c2a12d8"
+  },
+  {
+    "name": "VBLANK_OPT_III_REPRODUCE.md",
+    "bytes": 3521,
+    "sha256": "cea1f5b8059624495c807b97d170e3535b356bf4bfef70c0c902bff71090a441"
+  },
+  {
+    "name": "VBLANK_OPT_III_REPRO.mp4",
+    "bytes": 202852,
+    "sha256": "d2e72c6fb117e5b3f689ac1b8a80b252861c07ff29b0f60d6d9459a4efeed97e"
+  },
+  {
+    "name": "VBLANK_OPT_III_EXPERT.mp4",
+    "bytes": 1103803,
+    "sha256": "cbf6c5105ccd7d0937eb80fa72b377c547c3773f67c0c095f0b7f197c44bdd84"
+  },
+  {
+    "name": "VBLANK_OPT_III_NORMAL.mp4",
+    "bytes": 1077234,
+    "sha256": "b8f1dd1283f249e21078a215833ac070ff4d43bf81483e43cd48adab76659bd8"
+  }
+]
