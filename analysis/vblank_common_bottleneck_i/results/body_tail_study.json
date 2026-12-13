@@ -1,0 +1,172 @@
+{
+  "cases": 453600,
+  "hits": 308784,
+  "old_tail_bytes": 108,
+  "new_inline_bytes_main": 17,
+  "new_inline_bytes_H5": 8,
+  "spare_start": "FCF3",
+  "spare_end": "FD4D",
+  "spare_bytes": 91,
+  "new_tables": {
+    "CLClassY": "FA81",
+    "CLClassOff": "FAD5",
+    "CLMap0": "FAE3",
+    "CLMap1": "FBD3",
+    "CLVec0": "FC87"
+  },
+  "cost_hist": {
+    "U_extra": {
+      "0": 225120,
+      "1": 77280,
+      "4": 39150,
+      "5": 83820,
+      "6": 28230
+    },
+    "B9U_pass_extra": {
+      "12": 208080,
+      "13": 64752,
+      "16": 36282,
+      "17": 76820,
+      "18": 23314
+    }
+  },
+  "witnesses": {
+    "normal_11": {
+      "B9U": 75,
+      "details": [
+        {
+          "u": 0,
+          "d": 13,
+          "y": 49,
+          "ctx": 4,
+          "vec_index": 160,
+          "reject": true,
+          "old": 91,
+          "guarded_saved": 75,
+          "compression_extra_if_lookup": 1
+        }
+      ],
+      "VB": 2620
+    },
+    "normal_13": {
+      "B9U": 73,
+      "details": [
+        {
+          "u": 1,
+          "d": 2,
+          "y": 32,
+          "ctx": 4,
+          "vec_index": 40,
+          "reject": true,
+          "old": 89,
+          "guarded_saved": 73,
+          "compression_extra_if_lookup": 0
+        }
+      ],
+      "VB": 2621
+    },
+    "normal_14": {
+      "B9U": -12,
+      "details": [
+        {
+          "u": 9,
+          "d": 29,
+          "y": 51,
+          "ctx": 5,
+          "vec_index": 5,
+          "reject": false,
+          "old": 89,
+          "guarded_saved": -12,
+          "compression_extra_if_lookup": 0
+        }
+      ],
+      "VB": 2629
+    },
+    "normal_15": {
+      "B9U": 73,
+      "details": [
+        {
+          "u": 0,
+          "d": 9,
+          "y": 31,
+          "ctx": 5,
+          "vec_index": 133,
+          "reject": true,
+          "old": 89,
+          "guarded_saved": 73,
+          "compression_extra_if_lookup": 0
+        }
+      ],
+      "VB": 2553
+    },
+    "expert_11": {
+      "B9U": 75,
+      "details": [
+        {
+          "u": 0,
+          "d": 13,
+          "y": 49,
+          "ctx": 4,
+          "vec_index": 160,
+          "reject": true,
+          "old": 91,
+          "guarded_saved": 75,
+          "compression_extra_if_lookup": 1
+        }
+      ],
+      "VB": 2620
+    },
+    "expert_13": {
+      "B9U": 73,
+      "details": [
+        {
+          "u": 1,
+          "d": 2,
+          "y": 32,
+          "ctx": 4,
+          "vec_index": 40,
+          "reject": true,
+          "old": 89,
+          "guarded_saved": 73,
+          "compression_extra_if_lookup": 0
+        }
+      ],
+      "VB": 2621
+    },
+    "expert_14": {
+      "B9U": -12,
+      "details": [
+        {
+          "u": 9,
+          "d": 29,
+          "y": 51,
+          "ctx": 5,
+          "vec_index": 5,
+          "reject": false,
+          "old": 89,
+          "guarded_saved": -12,
+          "compression_extra_if_lookup": 0
+        }
+      ],
+      "VB": 2629
+    },
+    "expert_15": {
+      "B9U": 73,
+      "details": [
+        {
+          "u": 0,
+          "d": 9,
+          "y": 31,
+          "ctx": 5,
+          "vec_index": 133,
+          "reject": true,
+          "old": 89,
+          "guarded_saved": 73,
+          "compression_extra_if_lookup": 0
+        }
+      ],
+      "VB": 2553
+    }
+  },
+  "notes": "Both CL and H5 consumers must use the constant suffix guard; B9 only added to CL. H5 original reserved pad shrinks 12 to 4. Only mathematical placement and cost, no code written. U extra excludes B9. Conditional spare can house e.g. 15-byte min table and 51-byte safe-start table in FD00..FD41; 24-byte N table then not same-page packable. Branch, flags, old-page reads and all H5 overscan tests mandatory."
+}

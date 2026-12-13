@@ -1,0 +1,26 @@
+{
+  "THE_CABIN_MANUAL_VBLANK_OPT_I.bin": {
+    "bytes": 16384,
+    "sha256": "d9e319a658443ad9b4e2cda86fb0582dd7913fc228611e0c884bc1b987ada9a1"
+  },
+  "THE_CABIN_MANUAL_VBLANK_OPT_II.bin": {
+    "bytes": 16384,
+    "sha256": "e1af5d05f5c10c8f45b2ed37ec924bc5618d1f955d76be04587d2a9ca17a870a"
+  },
+  "THE_CABIN_VBLANK_OPT_II_CORE.zip": {
+    "bytes": 3836238,
+    "sha256": "119f687fd8894d33cdd0afaa1d69b5653c95a106bbeda05569631f3791667722"
+  },
+  "THE_CABIN_OPT_II_TAKEOVER_RECHECK.zip": {
+    "bytes": 23381850,
+    "sha256": "1bceba1d8e4dde756bf218df4658f3e54007287e63d876b0650ec39be437ee88"
+  },
+  "atari2600-official-binary-toolchain-linux-amd64.zip": {
+    "bytes": 13614509,
+    "sha256": "b33c322b4671e0b8343373d859f60b34105e1941a2d64c29c8a41dd44e36794b"
+  },
+  "atari2600-x11-bootstrap.sh": {
+    "bytes": 1999,
+    "sha256": "9f9ea24ba4455e2def84802a656775fabded7c90c19975fad296593804427c37"
+  }
+}

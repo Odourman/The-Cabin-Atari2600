@@ -1,0 +1,82 @@
+{
+  "cases": 4096,
+  "hist": {
+    "0": 1370,
+    "8": 553,
+    "9": 562,
+    "15": 181,
+    "16": 219,
+    "19": 195,
+    "20": 213,
+    "24": 46,
+    "25": 131,
+    "29": 93,
+    "35": 142,
+    "41": 118,
+    "51": 39,
+    "56": 91,
+    "57": 143
+  },
+  "max_new": {
+    "old": 177,
+    "new": 126,
+    "save": 51,
+    "ram": "40802b2b4a82957d0101000060380000014840000001cf02000653b5f4050001030ae0c0e0c0c0c1e1c1e1fff901ff80ff0000ff1f774f4e80170f07ff3e000001000c3b3b020052533b31d2f60101e9e9ffff000000030605d66e000000d6f369feff1e0200000000f80801f8800c000000000000000000000087f387f396f8"
+  },
+  "least_saving": {
+    "old": 23,
+    "new": 23,
+    "save": 0,
+    "ram": "40802b2b4a82957d0101000028460000014840000001cf02000653b5f4050001030ae0c0e0c0c0c1e1c1e1fff901ff80ff0000ff1f774f4e80170f07ff3e000001000c3b3b020552533b31e10b0101e9e9ffff000000030605d66e000000e0c569feff1e0200000000f80801f8800c000000000000000000000087f387f396f8"
+  },
+  "sound_cost_range": [
+    42,
+    42
+  ],
+  "witnesses": {
+    "normal_11": {
+      "old": 167,
+      "new": 111,
+      "save": 56
+    },
+    "normal_13": {
+      "old": 162,
+      "new": 111,
+      "save": 51
+    },
+    "normal_14": {
+      "old": 23,
+      "new": 23,
+      "save": 0
+    },
+    "normal_15": {
+      "old": 23,
+      "new": 23,
+      "save": 0
+    },
+    "expert_11": {
+      "old": 167,
+      "new": 111,
+      "save": 56
+    },
+    "expert_13": {
+      "old": 162,
+      "new": 111,
+      "save": 51
+    },
+    "expert_14": {
+      "old": 23,
+      "new": 23,
+      "save": 0
+    },
+    "expert_15": {
+      "old": 23,
+      "new": 23,
+      "save": 0
+    }
+  },
+  "estimated_old_door_touch_bytes": 61,
+  "estimated_new_door_touch_bytes": 48,
+  "conditional_door_worst": 126,
+  "notes": "Keep original CLDoorFast entry and fast interior path, one chosen slot on edge. Hypothetical costs with same-page branches; no assembler or ROM written. Return X=FF on edge; A/C/V need final caller-liveness check. D projection retains earlier conservative 112 for all hot witnesses."
+}

@@ -1,0 +1,10 @@
+{
+  "axe_direct_cases": 2048,
+  "full_guard_cases": 1351,
+  "full_call_cycles": {
+    "61": 1351
+  },
+  "rect_border_cases": 768,
+  "rect_border_saving_min": -17,
+  "rect_border_saving_max": 40
+}

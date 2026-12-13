@@ -1,0 +1,186 @@
+{
+  "intervals": [
+    [
+      255,
+      0
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      2,
+      12
+    ],
+    [
+      0,
+      12
+    ],
+    [
+      2,
+      14
+    ],
+    [
+      0,
+      14
+    ]
+  ],
+  "body_noncontiguous": [
+    9,
+    11,
+    17,
+    22,
+    23,
+    24
+  ],
+  "exhaustive_dictionary_cases": 105,
+  "min_saving": 2,
+  "max_saving": 10,
+  "witness": {
+    "normal_11": {
+      "I": 4,
+      "I_after_Aplus": 0,
+      "details": [
+        {
+          "index": 0,
+          "u": 0,
+          "dy": 1,
+          "y": 49,
+          "save": 4,
+          "already_rejected_by_Aplus": true
+        }
+      ],
+      "VB": 2696
+    },
+    "normal_13": {
+      "I": 18,
+      "I_after_Aplus": 0,
+      "details": [
+        {
+          "index": 0,
+          "u": 9,
+          "dy": 0,
+          "y": 32,
+          "save": 8,
+          "already_rejected_by_Aplus": true
+        },
+        {
+          "index": 0,
+          "u": 3,
+          "dy": 1,
+          "y": 33,
+          "save": 10,
+          "already_rejected_by_Aplus": true
+        }
+      ],
+      "VB": 2697
+    },
+    "normal_14": {
+      "I": 8,
+      "I_after_Aplus": 0,
+      "details": [
+        {
+          "index": 1,
+          "u": 14,
+          "dy": 25,
+          "y": 57,
+          "save": 8,
+          "already_rejected_by_Aplus": true
+        }
+      ],
+      "VB": 2629
+    },
+    "normal_15": {
+      "I": 4,
+      "I_after_Aplus": 0,
+      "details": [
+        {
+          "index": 0,
+          "u": 0,
+          "dy": 1,
+          "y": 33,
+          "save": 4,
+          "already_rejected_by_Aplus": true
+        }
+      ],
+      "VB": 2629
+    },
+    "expert_11": {
+      "I": 4,
+      "I_after_Aplus": 0,
+      "details": [
+        {
+          "index": 0,
+          "u": 0,
+          "dy": 1,
+          "y": 49,
+          "save": 4,
+          "already_rejected_by_Aplus": true
+        }
+      ],
+      "VB": 2696
+    },
+    "expert_13": {
+      "I": 18,
+      "I_after_Aplus": 0,
+      "details": [
+        {
+          "index": 0,
+          "u": 9,
+          "dy": 0,
+          "y": 32,
+          "save": 8,
+          "already_rejected_by_Aplus": true
+        },
+        {
+          "index": 0,
+          "u": 3,
+          "dy": 1,
+          "y": 33,
+          "save": 10,
+          "already_rejected_by_Aplus": true
+        }
+      ],
+      "VB": 2697
+    },
+    "expert_14": {
+      "I": 8,
+      "I_after_Aplus": 0,
+      "details": [
+        {
+          "index": 1,
+          "u": 14,
+          "dy": 25,
+          "y": 57,
+          "save": 8,
+          "already_rejected_by_Aplus": true
+        }
+      ],
+      "VB": 2629
+    },
+    "expert_15": {
+      "I": 4,
+      "I_after_Aplus": 0,
+      "details": [
+        {
+          "index": 0,
+          "u": 0,
+          "dy": 1,
+          "y": 33,
+          "save": 4,
+          "already_rejected_by_Aplus": true
+        }
+      ],
+      "VB": 2629
+    }
+  },
+  "estimated_code_bytes_old": 24,
+  "estimated_code_bytes_new": 17,
+  "conditional_dead_table_bytes": 15,
+  "net_nominal_byte_reduction": 22,
+  "placement": "bank3 fixed existing dictionary addresses, local 7B and table 15B noncontiguous; no relocation or ABI proof; no additional RAM/stack; only hit carry and restored slot proven, Y and N/Z caller liveness required"
+}
