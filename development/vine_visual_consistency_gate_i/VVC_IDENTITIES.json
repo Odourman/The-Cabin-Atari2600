@@ -1,0 +1,147 @@
+[
+  {
+    "name": "VVC_SOURCE.zip",
+    "bytes": 2603443,
+    "sha256": "9c7b12a74c6f6a1e7380feeb6039e664a8ad74ab1ad245ecb40931d787313c9c",
+    "entries": 615
+  },
+  {
+    "name": "VVC_TECHNICAL.zip",
+    "bytes": 11773267,
+    "sha256": "0bb887f5ea7041dc15afb800f3ae81587324c83705b5d3e1ed48cafbac2f526a",
+    "entries": 221
+  },
+  {
+    "name": "VVC_RAW_B.zip",
+    "bytes": 31506402,
+    "sha256": "2a3642d6483f3db767868eef582c79b972e5af6caca6b47db2ac2d1ec0af2898",
+    "entries": 126
+  },
+  {
+    "name": "VVC_RAW_BASE.zip",
+    "bytes": 31349635,
+    "sha256": "05d96b4782e6265ffd5580e6da96bb4766cfc9ec8e6223cb2f36386984b3517d",
+    "entries": 126
+  },
+  {
+    "name": "VVC_RAW_R1.zip",
+    "bytes": 31492340,
+    "sha256": "b2a5eeebdee036647d3cab57b03c1a6275128e465b2918df415d7f0144d7dcdd",
+    "entries": 126
+  },
+  {
+    "name": "VVC_RAW_R1A.zip",
+    "bytes": 28677705,
+    "sha256": "5ebc7b9cb0c2c1943c12cbd815c29f5c2e83721d9a21b7d16d6c4a86e83a963c",
+    "entries": 70
+  },
+  {
+    "name": "VVC_RAW_R1B.zip",
+    "bytes": 28769800,
+    "sha256": "5d9dc7e8b98b21b075bfac74e6c8de19a1c301053454cfb183c8e8a4b551f7b8",
+    "entries": 70
+  },
+  {
+    "name": "VVC_RAW_R1Bfix.zip",
+    "bytes": 28754687,
+    "sha256": "cd13e0a1981251c036fb8f38723649c1263fd989b083f8d6ac58cc07e867b489",
+    "entries": 70
+  },
+  {
+    "name": "VVC_RAW_R1fix.zip",
+    "bytes": 31462365,
+    "sha256": "f7abea5bcc4180ca219d590f496e7c6e6eb290296879baf032496a20b875fc5f",
+    "entries": 126
+  },
+  {
+    "name": "VVC_RAW_earlier.zip",
+    "bytes": 12089569,
+    "sha256": "108ca4abe8685097d5ad8c1b817c84d4012868a85a1c26488c1c5948a5323554",
+    "entries": 98
+  },
+  {
+    "name": "THE_CABIN_VVC_B.bin",
+    "bytes": 16384,
+    "sha256": "9d7f3ebf9e6189a15430502c1bee07e1c202360a818edf1562fc47d281d3049d"
+  },
+  {
+    "name": "THE_CABIN_VVC_BASE.bin",
+    "bytes": 16384,
+    "sha256": "271675a25c49b6390d497525d5708a67bed436396d1695e1a44bd05ce856687f"
+  },
+  {
+    "name": "THE_CABIN_VVC_R1A.bin",
+    "bytes": 16384,
+    "sha256": "d66badfdaa1ca437b46e140c678b934915f95da4eb450ecfdf51d6f0b634897b"
+  },
+  {
+    "name": "THE_CABIN_VVC_R1Bfix.bin",
+    "bytes": 16384,
+    "sha256": "9b01d50dc916238d116f789912a5ecb778fdb778f97362cbb1df951d64942491"
+  },
+  {
+    "name": "THE_CABIN_VVC_R1fix.bin",
+    "bytes": 16384,
+    "sha256": "6351b3aec450ac818f6487276819cdc5340dc77ef24b9584e4450cd7a8c62650"
+  },
+  {
+    "name": "VVC_COMPARISON.png",
+    "bytes": 17809,
+    "sha256": "08edfcc29946b60fdd9731fd9ddd48d5b845073dd992cbf910c842932c5db566"
+  },
+  {
+    "name": "VVC_CROP.png",
+    "bytes": 15325,
+    "sha256": "8115833147c5eb7b03ce5f2244cee33ff7a2aae95176644c3fc5ab874cd0b2c0"
+  },
+  {
+    "name": "VVC_NATURAL.png",
+    "bytes": 15897,
+    "sha256": "25a5a828d5793aee56cabdf0cbef737e677d43e84dccab03d3f92071ac1f72ac"
+  },
+  {
+    "name": "VVC_NEGATIVE.png",
+    "bytes": 10625,
+    "sha256": "9a36d885f340b5920f4bc0a9c8781163d1f4eff93ec64e2a6487bf7806dd6b3e"
+  },
+  {
+    "name": "VVC_BASE_EXPERT.mp4",
+    "bytes": 562034,
+    "sha256": "112ed8604218edfbabb899d0aad54e374eba7614b8d0de3088818dfcfc41d93d"
+  },
+  {
+    "name": "VVC_BASE_NORMAL.mp4",
+    "bytes": 587212,
+    "sha256": "551fbfc6a7e7a0d4906335563a4c18a988273ba95ccec7cdc556be3c8d5c8b98"
+  },
+  {
+    "name": "VVC_B_EXPERT.mp4",
+    "bytes": 563112,
+    "sha256": "2ed9bd3a5da6f80abb4cb158b8069a59908091a8f1d41560ac1b9f7285c94c64"
+  },
+  {
+    "name": "VVC_B_NORMAL.mp4",
+    "bytes": 589209,
+    "sha256": "036e2f29de80f7b8a7d104383f7787f9e61d7965fa8d9a06e2294a88767a7e91"
+  },
+  {
+    "name": "VVC_R1fix_EXPERT.mp4",
+    "bytes": 557819,
+    "sha256": "209dd01aa19d0913077fa2cfd40e79c36df1a1acdfd629852a1376825b537612"
+  },
+  {
+    "name": "VVC_R1fix_NORMAL.mp4",
+    "bytes": 580367,
+    "sha256": "d6e7975b6bc9c3afa5d0d6cd59206e0a5b0e3eee7b9aa2a8be0a93d3ab174bb9"
+  },
+  {
+    "name": "VVC_REPORT_TO_MAIN.md",
+    "bytes": 12363,
+    "sha256": "bc735620774a7a7a1444bf19dc27b4f1492d2ad327fc029bffb74de480cede04"
+  },
+  {
+    "name": "VVC_REPRODUCE.md",
+    "bytes": 3114,
+    "sha256": "48db75d9fdd533b1e6bd891a183d3e2ca14198c6e2da70d74aed25c18582a90d"
+  }
+]
