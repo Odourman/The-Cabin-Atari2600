@@ -1,0 +1,102 @@
+[
+  {
+    "name": "HPVI_SOURCE.zip",
+    "bytes": 1593447,
+    "sha256": "72b6f8cd756a7ee643bdfa86192c6e9d7f14903bc26211b05298d2453d04a447",
+    "entries": 415
+  },
+  {
+    "name": "HPVI_TECHNICAL.zip",
+    "bytes": 150643,
+    "sha256": "6756e91db35d2d1247445b35af70e6db89a434c0b2b169cf14dddff20714c664",
+    "entries": 83
+  },
+  {
+    "name": "HPVI_RAW_01.zip",
+    "bytes": 15435692,
+    "sha256": "bf9b289e5653e4ea30dc252e9bf763f0c3158e6733e0d6e3dfc833c2574f19b4",
+    "entries": 184
+  },
+  {
+    "name": "HPVI_RAW_02.zip",
+    "bytes": 6238424,
+    "sha256": "cceeb72242b142100997c8f0745bf45539d718ffa6e1ef257914c8121f6c28a1",
+    "entries": 88
+  },
+  {
+    "name": "HPVI_RAW_03.zip",
+    "bytes": 21149072,
+    "sha256": "78d02a9d7d6a013133f99cfc7d9bb5fda4af101b783c670d8f8a9e8c7fc922dd",
+    "entries": 207
+  },
+  {
+    "name": "THE_CABIN_HPVI_DRAG4.bin",
+    "bytes": 16384,
+    "sha256": "8e81ec6e86a9cee5076ae1ab9c017f504fa1c86a851b9da5a3fdf727d6805d95"
+  },
+  {
+    "name": "THE_CABIN_HPVI_DRAG2.bin",
+    "bytes": 16384,
+    "sha256": "dbe6847976a2c6894d08f1609fcc85b8e8dc39b57a77a307ee760e7d887eb86f"
+  },
+  {
+    "name": "THE_CABIN_HPVI_DRAG1.bin",
+    "bytes": 16384,
+    "sha256": "aec068a206b5656f44668c63a2d18898685e6e7fc9ba5133be5b7b84f845bdd6"
+  },
+  {
+    "name": "THE_CABIN_HPVI_PRESSURE.bin",
+    "bytes": 16384,
+    "sha256": "047d8dcdd4f8f96ddeaa1271886956c2a8db4f938a9cc9d2d2ae8e591981a5d8"
+  },
+  {
+    "name": "THE_CABIN_HPVI_COMBINED.bin",
+    "bytes": 16384,
+    "sha256": "271675a25c49b6390d497525d5708a67bed436396d1695e1a44bd05ce856687f"
+  },
+  {
+    "name": "HPVI_COMBINED_EXPERT.mp4",
+    "bytes": 562034,
+    "sha256": "112ed8604218edfbabb899d0aad54e374eba7614b8d0de3088818dfcfc41d93d"
+  },
+  {
+    "name": "HPVI_VINEWALK_NORMAL.mp4",
+    "bytes": 100922,
+    "sha256": "41e7d5f62059541e8c1f878ebb3e085fcbdc82d5d800e9f94bbdae67b9e13e5e"
+  },
+  {
+    "name": "HPVI_DRAG2_EXPERT.mp4",
+    "bytes": 129843,
+    "sha256": "5a6ecca3268e025192ea35b47bf87eef42ab377fbcbaf512a5436bab6cf4fdc7"
+  },
+  {
+    "name": "HPVI_VINEWALK_EXPERT.mp4",
+    "bytes": 106877,
+    "sha256": "5ea3bfbd0e730bad39cd9325c22fd961b7474c4a412558cef6140bcb9581e2b4"
+  },
+  {
+    "name": "HPVI_DRAG2_NORMAL.mp4",
+    "bytes": 123012,
+    "sha256": "e973af535e0750d5bdabe5f5585916e85f03d1de7a41970f6108c86b806a64ed"
+  },
+  {
+    "name": "HPVI_COMBINED_NORMAL.mp4",
+    "bytes": 587212,
+    "sha256": "551fbfc6a7e7a0d4906335563a4c18a988273ba95ccec7cdc556be3c8d5c8b98"
+  },
+  {
+    "name": "HPVI_STRESS_NORMAL.mp4",
+    "bytes": 214828,
+    "sha256": "002e6b7c3face48d90a2a1ed9ea37e75a8d2aca1e122bbfdb34717435aa58565"
+  },
+  {
+    "name": "HPVI_REPORT_TO_MAIN.md",
+    "bytes": 11516,
+    "sha256": "b6c5875a6a56a30acaee85bbc68e735408f06063edd9c08dec89bc63df8580c0"
+  },
+  {
+    "name": "HPVI_REPRODUCE.md",
+    "bytes": 2813,
+    "sha256": "72dffbee6013e5553122ce5af92c6bee7ef378275abb54b5776e4486f9eb11d3"
+  }
+]
