@@ -19,6 +19,13 @@ jobs:
           path: kit-archive
           run-id: 47496574273
           github-token: ${{ github.token }}
+      - name: Restore previously qualified full observer
+        uses: actions/download-artifact@v4
+        with:
+          name: health-phase2-observer
+          path: observer
+          run-id: 47937617749
+          github-token: ${{ github.token }}
       - name: Install host dependencies
         run: |
           set -euxo pipefail
@@ -56,6 +63,20 @@ jobs:
           echo '9d7f3ebf9e6189a15430502c1bee07e1c202360a818edf1562fc47d281d3049d  evidence/build1/build/TheCabin_NTSC_F6.bin' | sha256sum -c -
           cmp evidence/build1/build/TheCabin_NTSC_F6.bin evidence/build2/build/TheCabin_NTSC_F6.bin
           cmp evidence/build1/build/TheCabin_NTSC_F6.bin development/vine_visual_consistency_gate_i/ROM/THE_CABIN_VVC_B.bin
+      - name: Directed natural runs with archived full observer
+        shell: bash
+        run: |
+          set -euxo pipefail
+          echo '2dac0a4ab1881030da14f75c9ee26ace08c153d95cda1ef1d0010b490f9b781c  observer/stella-observer' | sha256sum -c -
+          chmod +x observer/stella-observer
+          mkdir -p analysis/health_final_20261214/kit
+          ln -s "$PWD/kitwork/kit" analysis/health_final_20261214/kit/kit
+          export P2_OBSERVER="$PWD/observer/stella-observer" P2_TURBO=1 POLICY=diag
+          export ROM_PATH="$PWD/evidence/build1/build/TheCabin_NTSC_F6.bin"
+          python3 analysis/health_final_20261214/native_runner.py "$ROM_PATH" new_diag_normal 900 normal - -
+          python3 analysis/health_final_20261214/native_runner.py "$ROM_PATH" new_diag_expert 900 expert - -
+          cp -a analysis/health_final_20261214/runs evidence/native_runs
+          find evidence/native_runs -type f -name run.json -exec cat {} \\;
       - uses: actions/upload-artifact@v4
         if: always()
         with:
