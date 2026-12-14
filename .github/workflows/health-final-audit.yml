@@ -1,0 +1,64 @@
+name: Cabin health final native qualification
+on:
+  push:
+    branches: [health-final-audit-checkpoint-20261214]
+    paths: ['.github/workflows/health-final-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore approved official toolchain artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: atari2600-official-binary-toolchain-linux-amd64
+          path: kit-archive
+          run-id: 47496574273
+          github-token: ${{ github.token }}
+      - name: Install host dependencies
+        run: |
+          set -euxo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth imagemagick libsdl2-2.0-0 libsqlite3-0 libpng16-16 libxdo3 libgl1
+      - name: Run approved bootstrap and clean builds
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence hostbin kitwork
+          sha256sum analysis/health_final_20261214/atari2600-x11-bootstrap.sh | tee evidence/helper.sha256
+          echo '9f9ea24ba4455e2def84802a656775fabded7c90c19975fad296593804427c37  analysis/health_final_20261214/atari2600-x11-bootstrap.sh' | sha256sum -c -
+          (cd kit-archive && sha256sum -c ./*.sha256)
+          tar -xzf kit-archive/*.tar.gz -C kitwork
+          # ImageMagick 6 dispatch adapter; the unchanged helper qualifies its X11 output.
+          cat > hostbin/magick <<'SCRIPT'
+          #!/bin/sh
+          if [ "$1" = import ]; then shift; exec /usr/bin/import "$@"; fi
+          exec /usr/bin/convert "$@"
+          SCRIPT
+          chmod +x hostbin/magick
+          export PATH="$PWD/hostbin:$PATH"
+          bash analysis/health_final_20261214/atari2600-x11-bootstrap.sh "$PWD/kitwork/kit" "$PWD/evidence/smoke" 2>&1 | tee evidence/bootstrap.log
+          grep -x SMOKE_PASS evidence/bootstrap.log
+          mkdir evidence/source
+          unzip -q development/vine_visual_consistency_gate_i/VVC_SOURCE.zip -d evidence/source
+          echo '9c7b12a74c6f6a1e7380feeb6039e664a8ad74ab1ad245ecb40931d787313c9c  development/vine_visual_consistency_gate_i/VVC_SOURCE.zip' | sha256sum -c -
+          cp -a evidence/source/variants/B evidence/build1
+          cp -a evidence/source/variants/B evidence/build2
+          rm -rf evidence/build1/build evidence/build2/build
+          export PATH="$PWD/kitwork/kit/bin:$PATH"
+          (cd evidence/build1 && sh build.sh) | tee evidence/build1.log
+          (cd evidence/build2 && sh build.sh) | tee evidence/build2.log
+          sha256sum evidence/build1/build/TheCabin_NTSC_F6.bin evidence/build2/build/TheCabin_NTSC_F6.bin | tee evidence/build.sha256
+          echo '9d7f3ebf9e6189a15430502c1bee07e1c202360a818edf1562fc47d281d3049d  evidence/build1/build/TheCabin_NTSC_F6.bin' | sha256sum -c -
+          cmp evidence/build1/build/TheCabin_NTSC_F6.bin evidence/build2/build/TheCabin_NTSC_F6.bin
+          cmp evidence/build1/build/TheCabin_NTSC_F6.bin development/vine_visual_consistency_gate_i/ROM/THE_CABIN_VVC_B.bin
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cabin-health-final-native-evidence
+          path: evidence/
+          if-no-files-found: warn
