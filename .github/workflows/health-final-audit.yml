@@ -71,12 +71,12 @@ jobs:
           chmod +x observer/stella-observer
           mkdir -p analysis/health_final_20261214/kit
           ln -s "$PWD/kitwork/kit" analysis/health_final_20261214/kit/kit
-          export P2_OBSERVER="$PWD/observer/stella-observer" P2_TURBO=1 POLICY=evade
+          export P2_OBSERVER="$PWD/observer/stella-observer" P2_TURBO=1
           export ROM_PATH="$PWD/evidence/build1/build/TheCabin_NTSC_F6.bin"
-          python3 analysis/health_final_20261214/native_runner.py "$ROM_PATH" new_evade_normal 2400 normal - -
-          python3 analysis/health_final_20261214/native_runner.py "$ROM_PATH" new_evade_expert 2400 expert - -
+          POLICY=normal python3 analysis/health_final_20261214/native_runner.py "$ROM_PATH" new_mode_normal 2400 normal - -
+          POLICY=expert python3 analysis/health_final_20261214/native_runner.py "$ROM_PATH" new_mode_expert 2400 expert - -
           cp -a analysis/health_final_20261214/runs evidence/native_runs
-          python3 analysis/health_final_20261214/analyze_native.py evidence/native_runs/new_evade_normal evidence/native_runs/new_evade_expert | tee evidence/native_summary.jsonl
+          python3 analysis/health_final_20261214/analyze_native.py evidence/native_runs/new_mode_normal evidence/native_runs/new_mode_expert | tee evidence/native_summary.jsonl
       - uses: actions/upload-artifact@v4
         if: always()
         with:
