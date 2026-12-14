@@ -1,0 +1,5 @@
+# THE CABIN – Current final candidate, 2026-12-14
+
+Development closed; exact VII / VVC B retained. Documentation only; no promotion or merge. See [final project documentation](final_project_closure_20261214/README.md), [Project Instructions](final_project_closure_20261214/PROJECT_INSTRUCTIONS.md), [active Project Sources](final_project_closure_20261214/PROJECT_SOURCES/00_LAS_FORST.md) and [current status](final_project_closure_20261214/PROJECT_SOURCES/04_AKTUELL_STATUS_OCH_GRINDAR.md).
+
+Complete matching archive on [Google Drive](https://drive.google.com/drive/folders/1EZC6XlNVhgI6Rb8L6fSsBaHU9xejgKj3); binary and historical zip remain there. The mirrored SHA256SUMS describes the complete Drive archive (including its two binary files), not just this Git tree. Frozen ROM SHA-256: `9d7f3ebf9e6189a15430502c1bee07e1c202360a818edf1562fc47d281d3049d`. Diagnostic VBLANK FAIL retained (2629/2600); no unconditional technical qualification; physical hardware not tested. No source or ROM changes.

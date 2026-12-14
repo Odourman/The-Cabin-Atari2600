@@ -1,0 +1,340 @@
+# **THE CABIN – HEALTH**
+
+## **FINAL TIMING RISK ADJUDICATION**
+
+Jag arbetar som projektets tekniska HEALTH-instans, underställd MAIN. Mitt mandat är att bedöma teknisk integritet, timingrisker och eventuella korrigeringsbehov, inte att vidareutveckla spelet eller överpröva fastställda spelbeslut.
+
+Projektets åtta Project Sources är genomgångna. De behandlas som historiska och normativa underlag där de fortfarande gäller. Den aktuella arbetsordern från MAIN har företräde inom sitt uttryckliga scope.
+
+Den oberoende slutverifieringen har hämtats direkt från GitHub. Dess viktigaste slutsats är att **HUMAN PLAYTEST VII klarar den testade naturliga spelbelastningen, men inte den bindande interna VBLANK-budgeten i samtliga kompatibla diagnostiska tillstånd.**
+
+Detta är en verklig teknisk avvikelse, även om den ännu inte har orsakat något observerat rasterfel.
+
+Källa: [Oberoende slutverifiering – REPORT_TO_MAIN.md](https://github.com/Odourman/The-Cabin-Atari2600/blob/4f8d2bed864e7bda8fd33b9f37e48d1097fb12aa/verification/vii_final_release/REPORT_TO_MAIN.md?utm_source=chatgpt.com).
+
+## **1. ROM-identitet och källkontroll**
+
+**Fryst referenskandidat identifierad**
+
+Version
+
+HUMAN PLAYTEST VII / VVC B
+
+ROM-format
+
+NTSC F6
+
+Storlek
+
+16 384 byte
+
+Drive SHA-256
+
+MATCH
+
+Lokalt beräknad ROM-hash
+
+MATCH
+
+CORE-arkivets SHA-256
+
+MATCH
+
+RAW_04, manifestkontroll
+
+359/359
+
+ROM SHA-256:
+
+`9d7f3ebf9e6189a15430502c1bee07e1c202360a818edf1562fc47d281d3049d`
+
+GitHub och Google Drive är åtkomliga. CORE och relevanta råloggar har återställts lokalt. Analysen utgår från den frysta binären, dess faktiska assemblerlistor och tidigare emulatorregistreringar.
+
+## **2. Den dokumenterade timingrisken**
+
+Högsta observerade VBLANK-kostnader
+
+Naturligt stresstest
+
+2317 cykler
+
+Bindande budget
+
+2600 cykler
+
+Kompatibelt diagnostiskt maximum
+
+2629 cykler
+
+RIOT:s nominella timerintervall
+
+2752 cykler
+
+Naturlig budgetmarginal
+
+# **283**
+
+CPU-cykler
+
+Kompatibel budgetöverträdelse
+
+# **29**
+
+CPU-cykler
+
+Tidigare STRESS II omfattade 1 066 573 bildrutor, varav 915 080 levande spelbildrutor, utan observerade naturliga timingfel inom det testade scopet. Materialet innehåller överlappande körningar och återspelningar och får därför inte betraktas som lika många oberoende statistiska observationer.
+
+De kompatibla diagnostiska fallen överskrider däremot budgeten med upp till **1,12 procent**.
+
+Hittills har min nya hostbaserade instruktionstranskribering av den frysta ROM:en reproducerat samtliga 20 berörda negativa mätpunkter i det återställda råmaterialet med exakt samma cykeltal som tidigare emulatorregistreringar. Detta är riktad orsaksanalys, inte en ny native-verifieringskampanj.
+
+## **3. Exakt orsak till budgetöverskridandena**
+
+De kompatibla negativa fallen uppstår genom en kombination av kostsamma kollisionskontroller, yxattack, rankkapning och efterföljande renderförberedelser.
+
+Det är inte en enskild defekt instruktion som orsakar problemet. Det är den sammanlagda exekveringsvägen och dess förhållande till rasterlinjernas synkronisering.
+
+### **Instruktionsanalys av ett kompatibelt 2629-cykelfall**
+
+| Bank | Adress  | Rutin               | Cykel från timerstart |
+| ---- | ------- | ------------------- | --------------------- |
+| 3    | `$F503` | SelectRender        | 10                    |
+| 3    | `$FEA5` | CLDoorFast          | 26                    |
+| 3    | `$F3DA` | FireSampled         | 65                    |
+| 3    | `$FEB5` | AxeRectX            | 101                   |
+| 3    | `$F385` | Contact             | 343                   |
+| 1    | `$F027` | RectService         | 670                   |
+| 1    | `$F0B7` | RectHit             | 952                   |
+| 1    | `$F0D8` | CaptureHitIndex     | 958                   |
+| 3    | `$FA5A` | GfxSelect           | 1127                  |
+| 3    | `$F5CE` | ShowAxe             | 1191                  |
+| 1    | `$F000` | Logic               | 1392                  |
+| 1    | `$F11D` | Cut                 | 1418                  |
+| 0    | `$F03A` | AfterLogic          | 1959                  |
+| 0    | `$FF1C` | VineAudio           | 1965                  |
+| 0    | `$FB96` | DiagonalSeamPrepare | 2567                  |
+| 0    | `$FF04` | RC1PreHud           | 2612                  |
+| 0    | `$FF0E` | TIMINT-avläsning    | 2629                  |
+
+### **Betydelsen av WSYNC**
+
+Exekveringsfördelning i det representativa 2629-cykelfallet
+
+# **2629**
+
+cykler totalt
+
+CPU-arbete
+
+2490
+
+WSYNC-väntetid
+
+139
+
+De tre synkroniseringspunkterna
+
+Den sista WSYNC-väntningen avslutas vid cykel 2345 i samtliga analyserade kompatibla negativa fall. Därefter återstår mellan 275 och 284 cyklers arbete, medan den interna budgeten bara medger ytterligare 255.
+
+**Det är därför särskilt viktigt var en eventuell optimering görs.** En besparing före en WSYNC kan helt absorberas av längre väntetid. En besparing efter den sista WSYNC kan däremot ge direkt utslag på den uppmätta budgeten.
+
+## **4. Faktisk marginal till RIOT och rasterfel**
+
+Den frysta ROM:en använder ett nominellt RIOT-timerintervall på 43 × 64 = 2752 CPU-cykler.
+
+| Mätfall                 | Intern marginal | Nominell RIOT-marginal |
+| ----------------------- | --------------- | ---------------------- |
+| Naturligt maximum: 2317 | +283            | +435                   |
+| Diagnostiskt: 2620      | −20             | +132                   |
+| Diagnostiskt: 2621      | −21             | +131                   |
+| Diagnostiskt: 2629      | −29             | +123                   |
+| Fasinkompatibelt: 2697  | −97             | +55                    |
+
+Vid den första TIMINT-avläsningen var timerflaggan fortfarande noll i samtliga 20 analyserade negativa förekomster.
+
+Den efterföljande vänteloopen vid `$FF0E–$FF13` undersöker TIMINT med sju cyklers mellanrum. Genom de arkiverade WSYNC-registreringarna kan flaggans första möjliga aktivering härledas till cykel 2753 enligt mätkonventionen.
+
+Observerad avslutning av VBLANK, 2629-cykelfallet
+
+Observerat rasterutfall
+
+262 scanlines
+
+I det representativa värsta kompatibla fallet sker sista WSYNC-skrivningen vid cykel 2760, synkroniseringen avslutas vid 2801 och VBLANK stängs vid 2806. Det finns alltså 41 cykler mellan den sista WSYNC-skrivningen och dess rastergräns.
+
+Detta är observerad rastermarginal, inte 41 fritt disponibla extra CPU-cykler.
+
+### **Teknisk distinktion**
+
+| Krav                    | Funktion                        | Status                  |
+| ----------------------- | ------------------------------- | ----------------------- |
+| VBLANK ≤ 2600           | Bindande intern säkerhetsbudget | FAIL                    |
+| RIOT-timer              | Styr övergången till nästa fas  | PASS i analyserade fall |
+| Rastertiming            | Fysisk bildsynkronisering       | PASS i analyserade fall |
+| Global worst-case-gräns | Bevis för alla nåbara tillstånd | Inte fastställd         |
+
+Den interna budgeten är striktare än den observerade hårdvarurelaterade deadlinen. Det är fullt möjligt att bryta den första utan att omedelbart orsaka ett synligt fel. Det är precis vad den återstående diagnostiska avvikelsen visar.
+
+## **5. Ytterligare begränsning genom spelinvarianter**
+
+Jag har granskat de tidigare diagnostiska klassificeringarna mot den frysta implementationen.
+
+| Klassificering             | Negativa förekomster |
+| -------------------------- | -------------------- |
+| B – kompatibla tillstånd   | 11                   |
+| C – villkorligt kompatibla | 2                    |
+| D – fasinkompatibla        | 7                    |
+| **Totalt analyserade**     | **20**               |
+
+Förekomsterna inkluderar överlappande testfall och är inte 20 oberoende spelhändelser.
+
+Ytterligare kontroller av ranklängd, rankskador, monsterackumulatorer, dörrtillstånd och händelsefas har inte eliminerat de kvarstående kompatibla negativa fallen.
+
+Det är inte heller giltigt att använda samtliga geometriska begränsningar från rankgeneratorn som bindande spelinvarianter, eftersom den faktiska exekveringsvägen inte genomgående upprätthåller dem.
+
+**Slutsats:** Det går fortfarande inte att bevisa att de kompatibla budgetöverskridandena är onåbara under normalt spel. De får därför inte avskrivas som irrelevanta diagnostiska artefakter.
+
+## **6. Möjlig minimal teknisk korrigering**
+
+Två lokala optimeringsmöjligheter har identifierats. Båda ligger efter den sista WSYNC-synkroniseringen.
+
+| Kandidat                                                           | Teoretisk besparing |
+| ------------------------------------------------------------------ | ------------------- |
+| Direkt konstruktion av MonsterPtr utan redundant kopiering via Ptr | 12 cykler           |
+| Separata uppslagstabeller för HUD-siffrornas tiotal och ental      | 20 cykler           |
+| **Sammanlagt**                                                     | **32 cykler**       |
+
+Den senare förändringen skulle kräva ytterligare 100 ROM-byte. En möjlig placering har identifierats inom det befintliga aligneringsutrymmet vid `$F96E–$F9FF`.
+
+Ingen ytterligare permanent RAM-allokering bedöms behövas. Uppslagstabellerna kan placeras så att sidgränspassager undviks för giltiga index.
+
+Beräknad effekt – inte implementerad eller verifierad
+
+2620
+
+2588
+
+12 cyklers marginal
+
+2621
+
+2589
+
+11 cyklers marginal
+
+2629
+
+2597
+
+3 cyklers marginal
+
+Den teoretiska besparingen skulle eliminera samtliga observerade kompatibla budgetöverträdelser.
+
+Problemet är att marginalen i det värsta kända fallet därefter endast skulle vara **tre cykler**. Det är inte tillräckligt för att påstå generell timing closure.
+
+Dessutom måste registerliveness, RAM-alias, ROM-layout, spritepekare och TIA-latcharnas beteende verifieras innan en sådan förändring kan betraktas som säker.
+
+Ingen av förändringarna har implementerats.
+
+## **7. Riskbedömning**
+
+| Riskområde                      | Behålla VII              | Modifiera VII                 |
+| ------------------------------- | ------------------------ | ----------------------------- |
+| Naturligt observerade timingfel | Inga inom testat scope   | Ännu okänt                    |
+| Intern diagnostisk budget       | Dokumenterad avvikelse   | Möjlig eliminering            |
+| Grafikregression                | Ingen ny förändringsrisk | Ny verifiering krävs          |
+| Spelmekanisk regression         | Ingen ny förändringsrisk | Ekvivalens måste styrkas      |
+| Befintlig verifieringsevidens   | Bevaras                  | Delvis ny kvalificering krävs |
+| Universellt timingbevis         | Saknas                   | Skulle fortfarande saknas     |
+
+Min bedömning är att en kodförändring i detta skede innebär en mindre väl kartlagd regressionsrisk än att behålla den nuvarande ROM:en.
+
+Den kvarstående timingrisken bedöms som **låg inom det observerade spel- och testområdet, men inte matematiskt eliminerad**. Någon tillförlitlig sannolikhet för ett framtida rasterfel kan inte beräknas ur det befintliga materialet.
+
+## **8. Reproducerbar evidens**
+
+**THE CABIN – HEALTH FINAL EVIDENCE**
+
+ZIP • Instruktionsspårning, timingdata och reproduktionsskript
+
+Analyserade negativa förekomster
+
+20
+
+Spårade instruktionsexekveringar
+
+17 944
+
+Exakt cykelöverensstämmelse
+
+20/20
+
+CORE-manifest
+
+513/513
+
+RAW_04-manifest
+
+359/359
+
+&#x20;Kopiera evidensarkivets SHA-256
+
+Ladda ner komplett HEALTH-evidens⁠
+
+Instruktionsspårning i CSV-format⁠ · Timingdata⁠ · Reproduktionsinstruktioner⁠
+
+### **Begränsningar**
+
+Analysen återanvänder tidigare oberoende native-evidens och kompletterar denna med riktad hostbaserad instruktionsexekvering av den exakta ROM:en. Den senare är inte en ersättning för TIA- eller RIOT-emulering.
+
+Tidigare godkänd ATARI2600 TOOLCHAIN V1 och faktisk `SMOKE_PASS` har kontrollerats i arkivet. Ingen ny native-körning har genomförts, eftersom den avgränsade orsaksanalysen kunde utföras med befintliga rådata. Därmed görs inget anspråk på en ny SMOKE_PASS.
+
+Ingen fysisk Atari 2600 har testats inom detta uppdrag. Evidenspaketet levereras här utan ändringar i GitHub-repositoryt eller projektets Drive-original.
+
+## **9. Slutlig rekommendation till MAIN**
+
+HEALTH – FINAL DISPOSITION
+
+# **RETAIN FROZEN VII**
+
+ROM-integritet
+
+PASS
+
+Orsaksanalys
+
+PASS
+
+Observerad naturlig timing
+
+PASS
+
+Kompatibel diagnostisk cykelbudget
+
+FAIL
+
+Observerad fysisk rastertiming i emulator
+
+PASS
+
+Universellt worst-case-bevis
+
+NOT PROVEN
+
+ROM-modifikation
+
+NONE
+
+Produktpromotion
+
+NOT AUTHORIZED
+
+HEALTH rekommenderar att MAIN behåller HUMAN PLAYTEST VII exakt oförändrad och fattar ett uttryckligt riskbeslut beträffande den dokumenterade diagnostiska avvikelsen.
+
+Det innebär inte att timingkravet ändras, att diagnostiskt FAIL omklassificeras till PASS eller att ovillkorlig teknisk slutkvalificering beviljas.
+
+Den identifierade 32-cykeloptimeringen bör arkiveras som en teknisk reservlösning, inte införas utan separat auktorisation.
+
+**HUMAN PLAYTEST VII förblir fryst.**
+
+**STOPP → MAIN.**
