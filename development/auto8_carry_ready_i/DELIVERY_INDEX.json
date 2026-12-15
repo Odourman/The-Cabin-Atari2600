@@ -1,0 +1,109 @@
+{
+  "candidate_sha256": "cce5152645a83ac15ef2023b58ea79599bef613ced27ba2d08a4e95318d1461b",
+  "status": "TECHNICAL_HOLD",
+  "total_bytes": 480093374,
+  "manifest_members": 1178,
+  "archive_count": 11,
+  "core_alternate_identical": "128jPvlio5px_KyCkHk4noYFA_thZX5SD",
+  "archives": [
+    {
+      "name": "AUTO8_CARRY_READY_I_CORE.zip",
+      "drive_id": "1my92qRuGttNVTRW4GkXFMBqrm3ln1pFU",
+      "url": "https://drive.google.com/file/d/1my92qRuGttNVTRW4GkXFMBqrm3ln1pFU/view",
+      "bytes": 11336808,
+      "sha256": "b21134f5b483ec98555c18cdce749df8ed18286250eff127b94929a3a7b33920",
+      "members": 394,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "AUTO8_CARRY_READY_I_RAW_01.zip",
+      "drive_id": "1Xy5xC2f-tqBF6FvWHU_ryNvAby6YqrvW",
+      "url": "https://drive.google.com/file/d/1Xy5xC2f-tqBF6FvWHU_ryNvAby6YqrvW/view",
+      "bytes": 57195718,
+      "sha256": "e098b7ee3a5afec9d9087c58f0a47afdb075c6fb1179c5a45beb19ebff01a188",
+      "members": 181,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "AUTO8_CARRY_READY_I_RAW_02.zip",
+      "drive_id": "1qp-CYkEbmj5wEjIs2ntdfX_mNLjZoVSo",
+      "url": "https://drive.google.com/file/d/1qp-CYkEbmj5wEjIs2ntdfX_mNLjZoVSo/view",
+      "bytes": 61018335,
+      "sha256": "a3bd62345a30d432bd2882c29afe9a0aa294014b42838a47bfcdd3bb7a9f98d3",
+      "members": 4,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "AUTO8_CARRY_READY_I_RAW_03.zip",
+      "drive_id": "1ph3JBAcfmYBVFwVGzjifiI_sNWtUX9H4",
+      "url": "https://drive.google.com/file/d/1ph3JBAcfmYBVFwVGzjifiI_sNWtUX9H4/view",
+      "bytes": 9419551,
+      "sha256": "b9fb2df082f67e2f588e15036c3c954af56284998f4b1b2002e8a321c3aa815f",
+      "members": 52,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "AUTO8_CARRY_READY_I_RAW_04.zip",
+      "drive_id": "1Ga3UM4qNRHzfPD-ZgwgzlILJbMh45nGU",
+      "url": "https://drive.google.com/file/d/1Ga3UM4qNRHzfPD-ZgwgzlILJbMh45nGU/view",
+      "bytes": 61216111,
+      "sha256": "66082494cd2a3b31e25d9ef7d72138eb2f9d060de854b9deed688428ae42bb6c",
+      "members": 4,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "AUTO8_CARRY_READY_I_RAW_05.zip",
+      "drive_id": "1yUATCI4DmElYIw2GOnc9GqeTL-iyJJou",
+      "url": "https://drive.google.com/file/d/1yUATCI4DmElYIw2GOnc9GqeTL-iyJJou/view",
+      "bytes": 55103470,
+      "sha256": "22e23274cfb9e7f2cdc4ee0983381108369094adf0ebb997467ed604ce793514",
+      "members": 192,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "AUTO8_CARRY_READY_I_RAW_06.zip",
+      "drive_id": "1HlPPX8FJzfSBLyPPgnDoBOrSa5Ig8kRk",
+      "url": "https://drive.google.com/file/d/1HlPPX8FJzfSBLyPPgnDoBOrSa5Ig8kRk/view",
+      "bytes": 47623067,
+      "sha256": "c92627ac925191ac7e5da6636a244bddd2bdac79a045c8102fe0f5b0e8c1a0be",
+      "members": 140,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "AUTO8_CARRY_READY_I_RAW_07.zip",
+      "drive_id": "1Zi7ntucxK6sFHoaYNeMs0W6QmIAGbyGL",
+      "url": "https://drive.google.com/file/d/1Zi7ntucxK6sFHoaYNeMs0W6QmIAGbyGL/view",
+      "bytes": 61019947,
+      "sha256": "de1f09000facb98b27eddf7ce707b0412eff5b3fae575a3f9cb052417dc34734",
+      "members": 5,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "AUTO8_CARRY_READY_I_RAW_08.zip",
+      "drive_id": "1IbcPxyeg7cZXr5dMB9LIAd9mMPEH9WMK",
+      "url": "https://drive.google.com/file/d/1IbcPxyeg7cZXr5dMB9LIAd9mMPEH9WMK/view",
+      "bytes": 9418493,
+      "sha256": "ebd3134dfdf6290eed9ec3a9f722654f834c1f6cc46c5efd84c8c14da1684dc4",
+      "members": 51,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "AUTO8_CARRY_READY_I_RAW_09.zip",
+      "drive_id": "1aCZe6G_LzcCCftRfhnXvo3TaopEYXuDt",
+      "url": "https://drive.google.com/file/d/1aCZe6G_LzcCCftRfhnXvo3TaopEYXuDt/view",
+      "bytes": 61219549,
+      "sha256": "fe95fd5c0ef5cee9a5b2306f0ff363302ca4e436adebd3bb0af5b16435298f0d",
+      "members": 5,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "AUTO8_CARRY_READY_I_RAW_10.zip",
+      "drive_id": "1dLw04M4zhDep_4w4S_VLNU_Z98cbpDo1",
+      "url": "https://drive.google.com/file/d/1dLw04M4zhDep_4w4S_VLNU_Z98cbpDo1/view",
+      "bytes": 45522325,
+      "sha256": "da8a957dc97c2d7fcb5a72b2b80bf6fa929a9df3e60f969c9f7d97aef0c77421",
+      "members": 150,
+      "drive_metadata_verified": true
+    }
+  ]
+}
