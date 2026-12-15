@@ -1,0 +1,86 @@
+--- a/game.inc
++++ b/game.inc
+@@ -53,6 +53,11 @@
+ ModeStable
+         inc Tick
+         jsr ClockTick
++        lda Cool
++        beq AutoCoolReady
++        bmi AutoCoolReady
++        dec Cool
++AutoCoolReady
+         lda Swing
+         beq GameSwing
+         dec Swing
+@@ -77,6 +82,8 @@
+         lda $0C
+         bmi InitFireReleased
+         inc PrevFire
++        lda #255
++        sta Cool
+ InitFireReleased
+         lda $0282
+         and #$40
+@@ -168,6 +175,8 @@
+         lda Input
+         bmi GirlMayMove
+         lda PrevFire
++        beq GirlAttackLock
++        lda Cool
+         bne GirlMayMove
+ GirlAttackLock
+         rts
+@@ -584,6 +593,8 @@
+ Long422
+         lda PrevFire
+         beq Attack
++        lda Cool
++        beq Attack
+         rts
+ AttackNoMonster
+         jsr Contact
+@@ -595,6 +606,8 @@
+ Attack
+         lda #1
+         sta PrevFire
++        lda #8
++        sta Cool
+         lda #6
+         sta Swing
+         lda Aim
+@@ -765,6 +778,8 @@
+         bmi GRContactFirst
+         lda PrevFire
+         beq GRFire
++        lda Cool
++        beq GRFire
+ GRContactFirst
+         jsr Contact
+         lda Dead
+@@ -816,7 +831,6 @@
+         lda #255
+         sta ObjectMask
+         jmp GfxSelect
+-        ds $F574-*,$EA
+ MonsterPick
+         and #1
+         tax
+@@ -879,7 +893,6 @@
+         jmp GfxAxeEmpty
+ EmptyTop
+         jmp GfxAxeEmpty
+-        ds $F5E3-*,$EA
+ ShowAxeValid
+         lda Tmp2
+         cmp #249
+--- a/h5_dual.inc
++++ b/h5_dual.inc
+@@ -37,6 +37,8 @@
+         lda Input
+         bmi H5GirlMayMove
+         lda PrevFire
++        beq H5GirlAttackLock
++        lda Cool
+         bne H5GirlMayMove
+ H5GirlAttackLock
+         rts
