@@ -1,0 +1,38 @@
+--- a/game.inc
++++ b/game.inc
+@@ -588,14 +588,14 @@
+         bpl DoorTouchLoop
+         rts
+ FireSampled
++        bcs Attack
+         lda Input
+-        bmi FireReleased
+-Long422
+-        lda PrevFire
+-        beq Attack
+-        lda Cool
+-        beq Attack
++        bpl FireLocalDone
++        lda #0
++        sta PrevFire
++FireLocalDone
+         rts
++        ds $F3EF-*,$EA
+ AttackNoMonster
+         jsr Contact
+         lda Dead
+@@ -774,11 +774,11 @@
+         jsr CLDoorFast
+         lda GRFlags
+         bne GRContactFirst
+-        lda Input
++        ldx Input
+         bmi GRContactFirst
+-        lda PrevFire
++        cmp PrevFire
+         beq GRFire
+-        lda Cool
++        cmp Cool
+         beq GRFire
+ GRContactFirst
+         jsr Contact
