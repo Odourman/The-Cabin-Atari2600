@@ -1,0 +1,33 @@
+--- a/render.inc
++++ b/render.inc
+@@ -119,12 +119,8 @@
+         lda DoorOpen+1
+         asl
+         ora DoorOpen
+-        asl
+-        asl
+-        asl
+-        asl
+-        clc
+-        adc #2
++        tax
++        lda WallPrepTable,x
+         sta PrepWall
+         ; P2: constant-time packed BCD lookup, MinBin 0..99 / SecBin 0..59.
+         ldx MinBin
+@@ -666,6 +662,15 @@
+         adc #28
+         rts
+         endif
++        if * != $F96E
++        err
++        endif
++        ds $F9D4-*,0
++WallPrepTable
++        byte $02,$12,$22,$32
++        if * != $F9D8
++        err
++        endif
+         include "render_data.inc"
+ ; Isolated third pose, all signed pointer offsets protected by zero guards.
+         ds 100,0
