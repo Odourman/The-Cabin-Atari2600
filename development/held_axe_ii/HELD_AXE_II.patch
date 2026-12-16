@@ -1,0 +1,231 @@
+--- a/game.inc
++++ b/game.inc
+@@ -83,7 +83,7 @@
+         inc PrevFire
+         bne InitFireReleased
+ PlantMask
+-        byte $10,$20
++        byte $40,$80
+ InitFireReleased
+         lda $0282
+         and #$40
+@@ -146,6 +146,7 @@
+ ; 8.8 fixed point: full axial step 1px/frame, diagonal 181/256 per axis.
+ MoveGirl
+         lda #0
++        sta QY ; ordinary single rectangle queries are unmasked
+         sta Walk
+         sta GRFlags
+         lda $0280
+@@ -172,19 +173,7 @@
+         sta Input
+         bmi GirlMayMove
+         rts
+-; Carry from ToRect; X owner on hit. Clear transient query bits before returning.
+-PlantReturn
+-        lda HitMask
+-        and #$3F
+-        bcc PlantStore
+-        ora PlantMask,x
+-        inc SkipGrow
+-PlantStore
+-        sta HitMask
+-        rts
+-        if * != $F13C
+-        err
+-        endif
++        ds $F13C-*,$EA
+ GirlMayMove
+         lda DXHigh,x
+         ora DXLow,x
+@@ -613,17 +602,16 @@
+ Attack
+         lda PrevFire
+         bne HeldContact
+-        inc PrevFire
+-        inc Swing
+-        lda #0
+         sta HitMask
++        lda #1
++        sta PrevFire
++        sta Swing
+         lda Aim
+         sta SwingAim
+ HeldContact
+         jsr CLAttackRect
+         lda RectX
+-        cmp #255
+-        beq AttackNoMonster
++        bmi AttackNoMonster
+ AxeHasArea
+         jsr CLAxePrepared
+         bcc AttackNoMonster
+@@ -646,15 +634,14 @@
+ AttackVine
+         lda RectX
+         bmi FireDone
+-        ; Mirror spent plant bits ONLY during the attack rectangle query.
+         lda HitMask
+-        asl
+-        asl
+-        and #$C0
+-        ora HitMask
+-        sta HitMask
++        sta QY
+         jsr ToRect
+-        jmp PlantReturn
++        bcc FireDone
++        lda HitMask
++        ora PlantMask,x
++        inc SkipGrow
++        sta HitMask
+         ds $F452-*,$EA
+ FireDone
+         rts
+@@ -1020,10 +1007,10 @@
+         lda CLAPhase,y
+         sta Candidate
+         ldx #1
+-CLAxeLoop
+         lda HitMask
+-        and CLAPhase+1,x
++        and #2
+         bne CLANext
++CLAxeLoop
+         lda HP,x
+         beq CLANext
+         lda MonsterX,x
+@@ -1081,7 +1068,11 @@
+         bcs CLAHit
+ CLANext
+         dex
+-        bpl CLAxeLoop
++        bmi CLAMiss
++        lda HitMask
++        lsr
++        bcc CLAxeLoop
++CLAMiss
+         clc
+         rts
+ CLAHit
+--- a/logic.inc
++++ b/logic.inc
+@@ -50,7 +50,7 @@
+         lsr
+         lsr
+         lsr
+-        sta RectTop
++        tay
+         lda RectY
+         clc
+         adc RectH
+@@ -62,26 +62,20 @@
+         lsr
+         lsr
+         sta RectBottom
+-        ldy RectTop
+ ; Same row-major, lower-owner-first selection as F4.
+ RectRow
+-        sty QY
+-        bit HitMask
++        bit QY
+         bmi RectUpper
+         tya
+-        clc
+-        adc Base+1
++        ora Base+1
+         cmp Limit+1
+         bcc RectUpper
+         beq RectLowerPartial
+         tax
+         lda FullRows,x
+-        jmp RectLowerCode
+-RectLowerPartial
+-        lda Partial+1
+-RectLowerCode
+         beq RectUpper
+         tax
++RectLowerSpan
+         lda RectHi
+         cmp SpanLo,x
+         bcc RectUpper
+@@ -91,22 +85,18 @@
+         ldx #1
+         bcs RectHit
+ RectUpper
+-        bit HitMask
++        bit QY
+         bvs RectNextRow
+         tya
+-        clc
+-        adc Base
++        ora Base
+         cmp Limit
+         beq RectUpperPartial
+         bcs RectNextRow
+         tax
+         lda FullRows,x
+-        jmp RectUpperCode
+-RectUpperPartial
+-        lda Partial
+-RectUpperCode
+         beq RectNextRow
+         tax
++RectUpperSpan
+         lda RectHi
+         cmp SpanLo,x
+         bcc RectNextRow
+@@ -125,10 +115,15 @@
+ RectMiss
+         clc
+         jmp ToGameReturn
+-        ; B1: use the existing 15-byte NOP reservation, not the conditional data holes.
+-        if * != $F0C9
+-        err
+-        endif
++RectLowerPartial
++        ldx Partial+1
++        beq RectUpper
++        bne RectLowerSpan
++RectUpperPartial
++        ldx Partial
++        beq RectNextRow
++        bne RectUpperSpan
++        ds $F0C9-*,$EA
+ RegrowSelect
+         lda RunMode
+         and #$40                ; bit 7 is mixed-mode history, not difficulty
+@@ -150,12 +145,11 @@
+ ; phase-local pending index (HitIndex itself aliases ObjectTint in B1).
+ CaptureHitIndex
+         tya
+-        clc
+-        adc Base,x
++        ora Base,x
+         tay
+         lda Entries,y
+         sta Probe
+-        lda Base,x
++        tya
+         lsr
+         lsr
+         lsr
+@@ -191,6 +185,7 @@
+         sec
+         jmp ToGameReturn
+ 
++        ds $F11D-*,$EA
+ ; VCL-I: one logical length store, rebuild existing prefix/row cache.
+ ; Other owner's length/timer/base/limit/partial untouched. N=1 -> all;
+ ; N=2 -> inner or outer (middle absent). Monster priority unchanged.
+--- a/ram.inc
++++ b/ram.inc
+@@ -14,7 +14,7 @@
+ Edges = $92
+ PrevFire = $93
+ Cool = $94 ; frozen legacy address, no cooldown
+-HitMask = Cool ; bits 0/1 monsters, 4/5 plants; bits 6/7 transient attack query only
++HitMask = Cool ; bits 0/1 monsters, 6/7 plants; persistent per hold
+ Rand = $95
+ Tick = $96
+ Aim = $97
