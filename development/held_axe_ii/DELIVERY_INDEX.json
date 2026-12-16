@@ -143,5 +143,14 @@
     "drive_id": "19OEoA3DFCJLeUv5nPngRmtu-9VaCZuMw",
     "sha256": "f273d5d1167ac3cd5a90374d28011af524e308f67dd657865ded742e6e1ae2c7",
     "bytes": 3007
+  },
+  "supplement": {
+    "name": "CABIN_HELD_AXE_II_RECT_PROBE_SUPPLEMENT.zip",
+    "drive_id": "1kX_ZBRtngjUdokxHoXgQlgaqsk7NzYpk",
+    "sha256": "3334f6f7964f890d7a83a11d89d688d1a3b769972e03829ee3ff5eb418f31048",
+    "bytes": 2583,
+    "members": 3,
+    "drive_metadata_verified": true,
+    "scope": "Rerun same 4800 rectangle states with packed HitOwner and Probe comparison; 3072 CLA cases repeated. Not separate live HitIndex alias or broader campaign."
   }
 }
