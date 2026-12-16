@@ -1,0 +1,147 @@
+{
+  "candidate": "5eeebe20101eeb6ff07d7738a29abcd075d45ec8c6bb38872d03093d034c6958",
+  "technical_hold": true,
+  "base": "75fe0fd5d8c177c71d907ac7715b53a75e12517677fd84d72d363ec1ba338687",
+  "folder": "1AthJtp0Vy7o-KVmCA_AMu8Ym9z-0kkFT",
+  "archives": [
+    {
+      "name": "CABIN_HELD_AXE_II_TECHNICAL_HOLD_CORE.zip",
+      "bytes": 16207173,
+      "sha256": "1f82365af7719dd8f052c6414a5fda75aba746af673756fed105507f88ac8da7",
+      "members": 478,
+      "drive_id": "1mgxGnY-vcA0s2RtG828mGvd6jqnjJEpK",
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_II_TECHNICAL_HOLD_RAW_01.zip",
+      "bytes": 75792593,
+      "sha256": "248833efa28d2a5742174fb1e8d07f15253cc9af100c7b13ffb1c2129de80612",
+      "members": 28,
+      "drive_id": "1mHQxS9D1fGWOjgcDGJj6gBIhN7hnuOqS",
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_II_TECHNICAL_HOLD_RAW_02.zip",
+      "bytes": 75931998,
+      "sha256": "a0072df3cc07200507db4ef9e1b2da25000552cc7ff9c3688ab776527e2ad37e",
+      "members": 28,
+      "drive_id": "1Vse3CFJ7cBp_P4F8_BhYqkn3AMU6mnZJ",
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_II_TECHNICAL_HOLD_RAW_03.zip",
+      "bytes": 98499225,
+      "sha256": "45e1577ba4b9277229fa3348058b81659872cfd52c84f3b796aa78be841348bf",
+      "members": 70,
+      "drive_id": "1GjEtWmF87UvR-gXKdofQYO7IgG8SkW7h",
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_II_TECHNICAL_HOLD_RAW_04.zip",
+      "bytes": 78413599,
+      "sha256": "1ca456ca364f2138524385921cece872a011a72219f8170820706ef974997cbd",
+      "members": 99,
+      "drive_id": "1e1vbH9vcetaMUkFI8nPnQ3eYjXBXffUb",
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_II_TECHNICAL_HOLD_RAW_05.zip",
+      "bytes": 90427867,
+      "sha256": "bcfed8dbae8e39904224eff85561c2cdfaae423a1d08004c5c14c6fc14a34156",
+      "members": 56,
+      "drive_id": "1y--x9oUQd_xa56SE_4d9-qNDRBRafsy0",
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_II_TECHNICAL_HOLD_RAW_06.zip",
+      "bytes": 86731791,
+      "sha256": "00a5f02bb3e9e8e9581a6be7875189044950d7897cb9b1a8275e5557b13442b6",
+      "members": 113,
+      "drive_id": "1zkeM5Gzqfem7-VCVDLuzO7ANu5lcuIPq",
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_II_TECHNICAL_HOLD_RAW_07.zip",
+      "bytes": 75800220,
+      "sha256": "32047e1e81266709b0e1ab6e5b9f86eb5a57b6bf5d27d882d3a1bd128c27c221",
+      "members": 28,
+      "drive_id": "10gmbHRp6SqRKp6-OyRQmGT2Le7oNQqzY",
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_II_TECHNICAL_HOLD_RAW_08.zip",
+      "bytes": 75937986,
+      "sha256": "e46ddc5c51dd6ee6726a936722d06169ba647bef2e3172cb464bba1ef8ffacd4",
+      "members": 28,
+      "drive_id": "1lMBqWKKDFp4X54S5vgZ5TJTfmy_ifAkv",
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_II_TECHNICAL_HOLD_RAW_09.zip",
+      "bytes": 98556874,
+      "sha256": "1e6c7d7789f8c66c1b400823f41ca49134905c7ed333ce3d6ae56778cc79a805",
+      "members": 70,
+      "drive_id": "16RIyAvc01955zjFHOUA6PUfqUy3fgAOQ",
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_II_TECHNICAL_HOLD_RAW_10.zip",
+      "bytes": 73149914,
+      "sha256": "5d83278581d9f51c1d891a2db0e26647d06b408ec9c928136bee795a58fb9275",
+      "members": 70,
+      "drive_id": "1NJ_7DcvcbB0irMIOu2AVz8xdZKnrW-QR",
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_II_TECHNICAL_HOLD_RAW_11.zip",
+      "bytes": 90478999,
+      "sha256": "e1788db08beff666416875189d95e28768439c6048192916deeae6c3ec2b48af",
+      "members": 56,
+      "drive_id": "1U6emq98f2ka6023pC3ogPTC7L5Aw9i3O",
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_II_TECHNICAL_HOLD_RAW_12.zip",
+      "bytes": 85883981,
+      "sha256": "6455136b964de6a03c678efd03dd95cbf1f9e0dd041b8fc18842ecaef2e9c53f",
+      "members": 96,
+      "drive_id": "1sJSK7bYH2bLGTsZ-ZiQEUrVhxNODVU32",
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_II_TECHNICAL_HOLD_RAW_13.zip",
+      "bytes": 4151195,
+      "sha256": "9a6b95cbc241001c30656c40bc48e1395e355505b717f7fe2c4dac57a0cc03d8",
+      "members": 12,
+      "drive_id": "1_nrPAglAT7fSC-n1iBE1pzs1lQbGU7UF",
+      "drive_metadata_verified": true
+    }
+  ],
+  "total_archive_bytes": 1025963415,
+  "total_manifest_members": 1232,
+  "rom": {
+    "drive_id": "1SLg_yEQCAic0VDwgBFkAd-0Pn0x-m2SV",
+    "bytes": 16384,
+    "sha256": "5eeebe20101eeb6ff07d7738a29abcd075d45ec8c6bb38872d03093d034c6958"
+  },
+  "report": {
+    "drive_id": "1ebf1LJcbogcDqTW0ftr2zN9c8ougxSws",
+    "sha256": "5975f2ded77f3d11959482a66385f20c7a96e3e2cc031f413b6e0114da913cef",
+    "bytes": 8639
+  },
+  "patch": {
+    "drive_id": "1qrw-hDfxGuAd-zIUbO7ucAzzbYHks2x6",
+    "sha256": "6d5ccd259f2e8e35dcc6188a5e07f5aa842860aff99393033bf5147dd6530e62",
+    "bytes": 5040
+  },
+  "reproduction": {
+    "drive_id": "1Xwl6vwbT-ONzsIr-32Mw7z3KQKp3SFN6",
+    "sha256": "c5bf2ab81625d6b2e8b587902485e70cc0ac25136bd2b43e1594442da630a3b8",
+    "bytes": 1617
+  },
+  "local_index": {
+    "drive_id": "19OEoA3DFCJLeUv5nPngRmtu-9VaCZuMw",
+    "sha256": "f273d5d1167ac3cd5a90374d28011af524e308f67dd657865ded742e6e1ae2c7",
+    "bytes": 3007
+  }
+}
