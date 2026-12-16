@@ -1,0 +1,356 @@
+{
+  "runs": 27,
+  "all_runs": 55,
+  "frames": 3244,
+  "all_frames": 6618,
+  "mature": 3163,
+  "vb_max": 2591,
+  "os_max": 1382,
+  "stack_max": 6,
+  "ram_post_compared": 379548,
+  "pcm_matched_samples": 1687247,
+  "audio_register_events": 7144,
+  "visible_scratch": {
+    "a4": 3194,
+    "a5": 3136
+  },
+  "guard_events_identical_each": 3042,
+  "rom_reads": 18331048,
+  "hotspots": 18115,
+  "vblank_delta": {
+    "-38": 3140,
+    "0": 23
+  },
+  "zero_delta_frames": [
+    [
+      "integrated_expert_late_contact_dual",
+      107
+    ],
+    [
+      "integrated_expert_late_contact_dual",
+      108
+    ],
+    [
+      "integrated_expert_ui",
+      444
+    ],
+    [
+      "integrated_expert_ui",
+      445
+    ],
+    [
+      "integrated_expert_ui",
+      446
+    ],
+    [
+      "integrated_expert_ui",
+      447
+    ],
+    [
+      "integrated_expert_ui",
+      448
+    ],
+    [
+      "integrated_expert_ui",
+      449
+    ],
+    [
+      "integrated_expert_ui",
+      450
+    ],
+    [
+      "integrated_expert_ui",
+      451
+    ],
+    [
+      "integrated_expert_ui",
+      452
+    ],
+    [
+      "integrated_expert_ui",
+      453
+    ],
+    [
+      "integrated_expert_ui",
+      454
+    ],
+    [
+      "integrated_normal_ui",
+      486
+    ],
+    [
+      "integrated_normal_ui",
+      487
+    ],
+    [
+      "integrated_normal_ui",
+      488
+    ],
+    [
+      "integrated_normal_ui",
+      489
+    ],
+    [
+      "integrated_normal_ui",
+      490
+    ],
+    [
+      "integrated_normal_ui",
+      491
+    ],
+    [
+      "integrated_normal_ui",
+      492
+    ],
+    [
+      "integrated_normal_ui",
+      493
+    ],
+    [
+      "integrated_normal_ui",
+      494
+    ],
+    [
+      "integrated_normal_ui",
+      495
+    ]
+  ],
+  "vdel_phase": {
+    "-12": 1357
+  },
+  "table_and_stale_checks": {
+    "entries": 1357,
+    "closed": 1357,
+    "stale": 0,
+    "table": 6785,
+    "idxbad": 0,
+    "dummy": 1357,
+    "unexpected": 0,
+    "active": 0
+  },
+  "tia_sequence_frames": 1382,
+  "witnesses": [
+    {
+      "case": "integrated_expert_adapted_expert_AUTO8_fresh_positive_antecedent",
+      "frame": 12,
+      "base": 2621,
+      "integrated": 2583,
+      "OS": 1104
+    },
+    {
+      "case": "integrated_expert_adapted_expert_AUTO8_fresh_positive_antecedent_repeat",
+      "frame": 12,
+      "base": 2621,
+      "integrated": 2583,
+      "OS": 1104
+    },
+    {
+      "case": "integrated_expert_adapted_expert_AUTO8_manual_zero",
+      "frame": 11,
+      "base": 2621,
+      "integrated": 2583,
+      "OS": 1104
+    },
+    {
+      "case": "integrated_expert_adapted_expert_AUTO8_manual_zero_repeat",
+      "frame": 11,
+      "base": 2621,
+      "integrated": 2583,
+      "OS": 1104
+    },
+    {
+      "case": "integrated_expert_adapted_expert_AUTO8_predecessor",
+      "frame": 12,
+      "base": 2629,
+      "integrated": 2591,
+      "OS": 1092
+    },
+    {
+      "case": "integrated_normal_adapted_normal_AUTO8_manual_zero",
+      "frame": 11,
+      "base": 2621,
+      "integrated": 2583,
+      "OS": 1104
+    },
+    {
+      "case": "integrated_normal_adapted_normal_AUTO8_predecessor",
+      "frame": 12,
+      "base": 2629,
+      "integrated": 2591,
+      "OS": 1092
+    }
+  ],
+  "ui": {
+    "expert": {
+      "record_mmss": "00:05",
+      "switch_values": {
+        "127": 1810,
+        "126": 27,
+        "125": 30
+      },
+      "keyboard_commands": [
+        [
+          10,
+          0.312,
+          "keydown",
+          "space"
+        ],
+        [
+          25,
+          0.555,
+          "keydown",
+          "F2"
+        ],
+        [
+          34,
+          0.707,
+          "keyup",
+          "F2"
+        ],
+        [
+          69,
+          1.294,
+          "keyup",
+          "space"
+        ],
+        [
+          81,
+          1.493,
+          "keydown",
+          "space"
+        ],
+        [
+          91,
+          1.659,
+          "keyup",
+          "space"
+        ],
+        [
+          443,
+          7.526,
+          "keydown",
+          "space"
+        ],
+        [
+          452,
+          7.677,
+          "keydown",
+          "F1"
+        ],
+        [
+          462,
+          7.843,
+          "keyup",
+          "F1"
+        ],
+        [
+          492,
+          8.343,
+          "keyup",
+          "space"
+        ],
+        [
+          502,
+          8.509,
+          "keydown",
+          "space"
+        ],
+        [
+          510,
+          8.646,
+          "keyup",
+          "space"
+        ]
+      ],
+      "first_record_frame": 443,
+      "result_to_live_frame": 454,
+      "raw_input_bytes": 5984
+    },
+    "normal": {
+      "record_mmss": "00:06",
+      "switch_values": {
+        "63": 1835,
+        "62": 3,
+        "61": 30
+      },
+      "keyboard_commands": [
+        [
+          10,
+          0.276,
+          "keydown",
+          "space"
+        ],
+        [
+          25,
+          0.521,
+          "keydown",
+          "F2"
+        ],
+        [
+          34,
+          0.675,
+          "keyup",
+          "F2"
+        ],
+        [
+          69,
+          1.268,
+          "keyup",
+          "space"
+        ],
+        [
+          81,
+          1.453,
+          "keydown",
+          "space"
+        ],
+        [
+          91,
+          1.619,
+          "keyup",
+          "space"
+        ],
+        [
+          485,
+          8.177,
+          "keydown",
+          "space"
+        ],
+        [
+          494,
+          8.328,
+          "keydown",
+          "F1"
+        ],
+        [
+          504,
+          8.495,
+          "keyup",
+          "F1"
+        ],
+        [
+          534,
+          8.995,
+          "keyup",
+          "space"
+        ],
+        [
+          544,
+          9.165,
+          "keydown",
+          "space"
+        ],
+        [
+          552,
+          9.302,
+          "keyup",
+          "space"
+        ]
+      ],
+      "first_record_frame": 485,
+      "result_to_live_frame": 495,
+      "raw_input_bytes": 6006
+    }
+  },
+  "observer_archived_case_matches": 18
+}
