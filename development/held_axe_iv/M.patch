@@ -1,0 +1,27 @@
+--- a/render.inc
++++ b/render.inc
+@@ -94,19 +94,15 @@
+         lda SpriteLo,x
+         sec
+         sbc ObjectY
+-        sta Ptr
++        sta MonsterPtr
+         lda SpriteHi,x
+         sbc #0
+-        sta Ptr+1
+-        lda ObjectY
+-        cmp #248
++        ldy ObjectY
++        sta MonsterPtr+1
++        cpy #248
+         bcc ObjectYPositive
+-        inc Ptr+1
++        inc MonsterPtr+1
+ ObjectYPositive
+-        lda Ptr
+-        sta MonsterPtr
+-        lda Ptr+1
+-        sta MonsterPtr+1
+         lda ObjectMask
+         sta RenderMask
+         ldy #99
