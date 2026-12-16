@@ -1,0 +1,39 @@
+--- a/logic.inc
++++ b/logic.inc
+@@ -83,7 +83,8 @@
+         cmp RectLo
+         bcc RectUpper
+         ldx #1
+-        bcs RectHit
++        stx HitOwner
++        jmp CaptureHitIndex
+ RectUpper
+         bit QY
+         bvs RectNextRow
+--- a/render.inc
++++ b/render.inc
+@@ -701,9 +701,11 @@
+         cmp #2
+         beq VineAudioCut
+         lda #$34
++        ldx #3
+         bne VineAudioReady
+ VineAudioCut
+         lda #$64
++        ldx #6
+ VineAudioReady
+         sta Tmp
+         lda SndA
+@@ -712,11 +714,7 @@
+         bcs VineAudioDone
+         lda Tmp
+         sta SndA
+-        lsr
+-        lsr
+-        lsr
+-        lsr
+-        sta $19
++        stx $19
+         lda #8
+         sta $15
+         lda #2

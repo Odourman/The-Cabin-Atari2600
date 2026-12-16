@@ -1,0 +1,168 @@
+{
+  "status": "TECHNICAL_HOLD_NOT_PLAYTEST",
+  "base_commit": "f9bbc3dcfc2dad97496c125ff950c1a134108642",
+  "base_sha256": "5eeebe20101eeb6ff07d7738a29abcd075d45ec8c6bb38872d03093d034c6958",
+  "candidate": {
+    "drive_id": "1-kEK_W5okmULt4lBdjLksZaslOtC5pUE",
+    "bytes": 16384,
+    "sha256": "84b6304200f62d9d7057c81ad1ca9a014354eade96667b0e349519333a689853"
+  },
+  "folder": "1cNM9aRfCUf3FpLNUIyFCG9PsDmsk-JVM",
+  "prior_checkpoint_preserved": "1_ty0E-MMi9w7TfdYMs8shiD2FnWyMZqT",
+  "archives": [
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_CORE.zip",
+      "drive_id": "1OEw4eBg-sHBfeM6nuG9065Je_D8-5iwX",
+      "bytes": 27745839,
+      "sha256": "3a10b62b5658648ed21cc739e9ba5e3be34794b8f53a8141d4a30a636ec1390b",
+      "members": 590,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_01.zip",
+      "drive_id": "1xu3ViDswgaajTfBu9IHsrYlYJAHA6d0Q",
+      "bytes": 75792927,
+      "sha256": "5500c568f968265c6b461e91f19a434fbcc9280ffc59977ebb7be10df130cf74",
+      "members": 28,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_02.zip",
+      "drive_id": "1HMXUZgxCO80SuFHDYNkIY8JJutHkMu6U",
+      "bytes": 93641341,
+      "sha256": "9b06d6038444c8a076751569731a4e6eeb08419426096a2806b13fde62754eae",
+      "members": 56,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_03.zip",
+      "drive_id": "1FpNd_1mDcVTptr5cCdRJyAvzHZP9VodA",
+      "bytes": 55761673,
+      "sha256": "973faa9f9dbee401d3a7155a93211a695ac447d5010bd57089ba51d55548dfa2",
+      "members": 42,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_04.zip",
+      "drive_id": "1xcpPT4IPxR94scyf5i3f8k7qKiH7s8OS",
+      "bytes": 75840428,
+      "sha256": "44a87ecfb1105c66f197dd82b85e6acc260978c29beaec51632c6831f70fdc7a",
+      "members": 28,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_05.zip",
+      "drive_id": "1JDHnjUIfrCv7sjs3POL7TtdhvQdGyxUn",
+      "bytes": 75747438,
+      "sha256": "cf45508846e0f25923f4b6bacb2d52ca9e10d97c8e81669f60704e1e50ee965e",
+      "members": 28,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_06.zip",
+      "drive_id": "1I5m4rr_rfOpxqHXW55wfpEhVBVTMCRd1",
+      "bytes": 75930657,
+      "sha256": "96d793dae65adcdced3b15d142ebe7ec33647746b9e79953bdb70a3aca58f685",
+      "members": 28,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_07.zip",
+      "drive_id": "1Uebyl81faKEWD3oUsgrHTxr71HBIPAWG",
+      "bytes": 81714510,
+      "sha256": "da6f4f5cd7e0c7193f7eea3529841bd90261fe6cde7bbd71fb6f27ed8385a1db",
+      "members": 84,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_08.zip",
+      "drive_id": "1FBRONyHn4y7xY7pEbHBy20lZnGsMzDo8",
+      "bytes": 75858987,
+      "sha256": "5ea21044ed1f630160cdd073c09b26602403e799861c01762beebde2e9b9399d",
+      "members": 28,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_09.zip",
+      "drive_id": "1233or2actNhDcYY2K5eyRPG5pfuWfuSG",
+      "bytes": 82709238,
+      "sha256": "3923056cbcd68f694beebbec6657c5cfc3bb5ff5331993f9fd567f76df382b4d",
+      "members": 98,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_10.zip",
+      "drive_id": "1qe89JCylU68zwiMKvMF8aGFYA1jaChfj",
+      "bytes": 75792067,
+      "sha256": "8ddfa660b6ffecf5ab9e5fe1efdd112931ad2dfc92533c50617c430b7a803987",
+      "members": 28,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_11.zip",
+      "drive_id": "1M8MwCDHSpU-aJlzHLDMUtZX-3__cIjmJ",
+      "bytes": 89275149,
+      "sha256": "f07866539fa9dfe515708930711b5b97fb540db6dd02db978734bd8a796f80c9",
+      "members": 42,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_12.zip",
+      "drive_id": "1f8xhbKGJ24v1kZe3qsqnH4x-rbhB-DP1",
+      "bytes": 89318011,
+      "sha256": "d480186825cf88cb4f70e8e5a0a0977ebb4930b27728e87bca66c963e35f3c98",
+      "members": 42,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_13.zip",
+      "drive_id": "1jam9d1ZV8z3nKFK1MpfIt-Ms8qqP1BFC",
+      "bytes": 75799170,
+      "sha256": "f771dd06c95987c08932efed745ebe4e18131ad14e30be378d7e30f526708890",
+      "members": 28,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_14.zip",
+      "drive_id": "1lmGIyyoJeEQe460T4i0CB2Byz398LHjw",
+      "bytes": 90451364,
+      "sha256": "65af77a7eb0c6d3ee926861531c55a93d02302b50dacdeee1eecb4bde2c7e9c5",
+      "members": 56,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_15.zip",
+      "drive_id": "10whcfYAH0vUvT9pR1Qi-VyXr2zN2w8Yd",
+      "bytes": 67176611,
+      "sha256": "8c9779928414a04afa1e17b20f0d76e0ecac4b0584b9139896043a1d039650f6",
+      "members": 56,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_16.zip",
+      "drive_id": "1549Sop1rFUE1Zl3-5NaV7fD9hTCQuDW2",
+      "bytes": 90427470,
+      "sha256": "27805b20140b0f3b66627f387dcefb1b3ee11472b1b34f34463a100cd13c9ad2",
+      "members": 56,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_III_TECHNICAL_HOLD_RAW_17.zip",
+      "drive_id": "1wLv2480a_dbLtgjTd9tZdGWS6DAz9xD3",
+      "bytes": 29300743,
+      "sha256": "57b986d086f03b938bf3ce577eb661354211e24e9e98025803f9140946936e65",
+      "members": 42,
+      "drive_metadata_verified": true
+    }
+  ],
+  "total_archive_bytes": 1328283623,
+  "manifest_members": 1360,
+  "report": {
+    "id": "1u0BmTrURlhosZDCZ5TFbqEWN5kJ5i59M",
+    "sha256": "020b69cd2eca8d2141d86ea12d8b6f475361fa1f4fd3ba526ec7be7e75c16d2e"
+  },
+  "patch": {
+    "id": "1upf8L5DVerZavapFnRl0XQJnCbCIfcqO",
+    "sha256": "299ddac6d82ddc9a7ecdf11088274c9170cfd2bc44eccce191094eaaba079d3c"
+  }
+}
