@@ -1,0 +1,117 @@
+--- a/game.inc
++++ b/game.inc
+@@ -53,10 +53,8 @@
+ ModeStable
+         inc Tick
+         jsr ClockTick
+-        lda Cool
+-        beq AutoCoolReady
+-        bmi AutoCoolReady
+-        dec Cool
++        jmp AutoCoolReady
++        ds $F071-*,$EA
+ AutoCoolReady
+         lda Swing
+         beq GameSwing
+@@ -82,8 +80,7 @@
+         lda $0C
+         bmi InitFireReleased
+         inc PrevFire
+-        lda #255
+-        sta Cool
++        ds $F09B-*,$EA
+ InitFireReleased
+         lda $0282
+         and #$40
+@@ -167,22 +164,11 @@
+         and #8
+         sta Facing
+ NoNewFace
+-        ; Sample FIRE once; lock and attack use the same latched input.
++        ; Sample FIRE once for edge dispatch; movement is independent.
+         lda $0C
+         sta Input
+-        lda Swing
+-        bne GirlAttackLock
+-        lda Input
+-        bmi GirlMayMove
+-        rts
+-; Local release path: A=0, X is dead at GRNoPending. Only FF arms.
+-ClearStartSentinel
+-        ldx Cool
+-        inx
+-        bne GirlAttackLock
+-        sta Cool
+-GirlAttackLock
+-        rts
++        jmp GirlMayMove
++        ds $F13C-*,$EA
+ GirlMayMove
+         lda DXHigh,x
+         ora DXLow,x
+@@ -597,7 +583,7 @@
+         bpl FireHeld
+         lda #0
+         sta PrevFire
+-        jmp ClearStartSentinel
++        rts
+         ds $F3EF-*,$EA
+ AttackNoMonster
+         jsr Contact
+@@ -609,8 +595,9 @@
+ Attack
+         lda #1
+         sta PrevFire
+-        lda #16
+-        sta Cool
++        jmp AttackSwing
++        ds $F404-*,$EA
++AttackSwing
+         lda #6
+         sta Swing
+         lda Aim
+@@ -780,9 +767,8 @@
+         ldx Input
+         bmi GRContactFirst
+         cmp PrevFire
++        beq GRFire
+         bne GRContactFirst
+-        cmp Cool
+-        beq GRFire
+         ds $F520-*,$EA
+ GRContactFirst
+         jsr Contact
+--- a/h5_dual.inc
++++ b/h5_dual.inc
+@@ -29,17 +29,11 @@
+         and #8
+         sta Facing
+ H5NoNewFace
+-        ; Sample FIRE once; lock and attack use the same latched input.
++        ; Sample FIRE once for edge dispatch; movement is independent.
+         lda $0C
+         sta Input
+-        lda Swing
+-        bne H5GirlAttackLock
+-        lda Input
+-        bmi H5GirlMayMove
+-        rts
+-        ds $F06D-*,$EA
+-H5GirlAttackLock
+-        rts
++        jmp H5GirlMayMove
++        ds $F06E-*,$EA
+ H5GirlMayMove
+         lda H5AimTable,x
+         bpl H5GirlMoving
+--- a/result.inc
++++ b/result.inc
+@@ -383,7 +383,7 @@
+ C1Threshold
+         byte 0,32,64,96,128,160,192,224,252,252,252,252,252,252,252
+ C1SpeedBase
+-        byte 148,152,156,160,164,168,172,176,180,184,188,192,196,200,204
++        byte 48,64,80,100,120,140,160,160,160,160,160,160,160,160,160
+ C1End
+         if C1End > $FA00
+         err

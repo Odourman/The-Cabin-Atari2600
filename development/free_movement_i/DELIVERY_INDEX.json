@@ -1,0 +1,103 @@
+{
+  "candidate": {
+    "sha256": "7fc2bfb4d72d43e740d2860c4bc684f0660e0575c8426f9ee7d45e1bae41b7ae",
+    "bytes": 16384,
+    "drive_id": "1zbctINzN6BoHEYYQcp8MnEOmrjsL-HOv",
+    "drive_metadata_verified": true
+  },
+  "base": "a3868abeef51827d1c942f1c4ef405dc7f2b8b1a",
+  "folder": "1MpdQJvxTeZd0WEeHTnCHYtepXImFL06h",
+  "archives": [
+    {
+      "name": "FREE_MOVEMENT_I_CORE.zip",
+      "drive_id": "1gmUXnu24HEW2_3PGVXUkzNqF6CsVINVg",
+      "bytes": 5631112,
+      "sha256": "df8c579c00ee83fdc9011b4788a753241d6e3cbbec0523256d68d796293352ae",
+      "members": 725,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "FREE_MOVEMENT_I_RAW_01.zip",
+      "drive_id": "1FcjPjWJ7oGMz3-Ra425bAWx1noT2xEGS",
+      "bytes": 44552169,
+      "sha256": "898e0fc721944cd96f3a54b8c927eec4496f218ee8f4b26023629e5f55e4b098",
+      "members": 98,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "FREE_MOVEMENT_I_RAW_02.zip",
+      "drive_id": "1EqEmEw7nMfTVcz6baaverzPeYgza7RAY",
+      "bytes": 43710901,
+      "sha256": "2fdcc6625bece74f9baba7ce114bdd1450f7d403fb185cbadc5a20664e79ed94",
+      "members": 266,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "FREE_MOVEMENT_I_RAW_03.zip",
+      "drive_id": "1mmHot_iI-5jGADaj-Ft4EOee996cwCId",
+      "bytes": 43207342,
+      "sha256": "ad63ba902e6a5f32d1263a6cfae498d479697b5d85fedfc135790cbb80276771",
+      "members": 98,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "FREE_MOVEMENT_I_RAW_04.zip",
+      "drive_id": "1wcOzfZDDSCOc9kCrdJGxIzp5o0hkWqwB",
+      "bytes": 36049390,
+      "sha256": "e48b82712219c4e722ee7bacf638c95dc70d27ec6ad6f922bed99717ca23ed83",
+      "members": 57,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "FREE_MOVEMENT_I_RAW_05.zip",
+      "drive_id": "1TEMg_elpO6xV-q48cJ8Wj6t3o7niKUDK",
+      "bytes": 42424065,
+      "sha256": "460979e3c8dbbb0780cab871257d93109f115cebdfa8e7d9c79b7f3761792fe3",
+      "members": 308,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "FREE_MOVEMENT_I_RAW_06.zip",
+      "drive_id": "1o3lLTmquL5YTLK_PwA-aJmrAIsNQI6Ky",
+      "bytes": 42497740,
+      "sha256": "db2e20c71a5c408c4c46634fe31084b1324d059251562572767780a0ee929b74",
+      "members": 84,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "FREE_MOVEMENT_I_RAW_07.zip",
+      "drive_id": "1qOO0d-OmdeyzVKD5mlCPysdvHKjSdEPV",
+      "bytes": 35358443,
+      "sha256": "af56ff8a1b09c932caabcf721504a3c69693be929d3f7ea0184143b8695689e7",
+      "members": 43,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "FREE_MOVEMENT_I_RAW_08.zip",
+      "drive_id": "1FzTjR6Uow-bXPojJZ7tiDjQ_0Q2NwKqs",
+      "bytes": 29397055,
+      "sha256": "1c0f474c7423e3d025e84c2f5451ea4a08355c4f442ea69e04dc91e186cb5724",
+      "members": 14,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "FREE_MOVEMENT_I_RAW_09.zip",
+      "drive_id": "16p9iZnoWqzcnpB_Lbr9epMHC0R5cme4W",
+      "bytes": 30096010,
+      "sha256": "65d66f88b565591e91ed6247fd3cec16e76726a60bbefbe08b6585dca4d31934",
+      "members": 28,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "FREE_MOVEMENT_I_RAW_10.zip",
+      "drive_id": "11jGP_W9ohnIW97DLX13c-hBd7ouV-OY2",
+      "bytes": 32715721,
+      "sha256": "2440d4ffe7498025d1a813fbcf02f7a1992250f687fecbb3e6938cfe8e36c0fa",
+      "members": 56,
+      "drive_metadata_verified": true
+    }
+  ],
+  "total_archive_bytes": 385639948,
+  "manifest_members": 1777,
+  "folder_listing_verified_unique": 12
+}
