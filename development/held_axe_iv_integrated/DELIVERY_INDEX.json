@@ -1,0 +1,293 @@
+{
+  "status": "scoped pass; quarantine, MAIN reception pending",
+  "source_comment": 7789067841,
+  "isolated_commit": "47f7114d7c8e25b2c1ba0d930ab2e4906a36a826",
+  "candidate_sha256": "26e76960dbc6f2603b13c25655bf4cec7f79856692248dce5428a94e3d3169a9",
+  "drive_folder": "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE",
+  "archive_count": 13,
+  "archive_bytes": 648322086,
+  "manifest_entries": 1260,
+  "raw_full_readback": false,
+  "byte_readbacks": [
+    {
+      "name": "THE_CABIN_HELD_AXE_IV_INTEGRATED.bin",
+      "match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_CORE.zip",
+      "match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_REPORT_TO_MAIN.md",
+      "match": true
+    }
+  ],
+  "github_readbacks": [
+    {
+      "name": "HELD_AXE_IV_INTEGRATED.patch",
+      "github": "bc7de6501c160b5caa9b15de0d7035c8c17d8185",
+      "local": "bc7de6501c160b5caa9b15de0d7035c8c17d8185",
+      "match": true
+    },
+    {
+      "name": "REPORT_TO_MAIN.md",
+      "github": "935f3ce8906d3d6d8f6a946fe266f19bc2b0ba07",
+      "local": "935f3ce8906d3d6d8f6a946fe266f19bc2b0ba07",
+      "match": true
+    },
+    {
+      "name": "REPRODUCE.md",
+      "github": "555a7b664c45d2864d7b1ed5504914af77c8c77c",
+      "local": "555a7b664c45d2864d7b1ed5504914af77c8c77c",
+      "match": true
+    },
+    {
+      "name": "qualification5.json",
+      "github": "be8f588fabd3a804b59c55281f80c5d9fa4bc9fb",
+      "local": "be8f588fabd3a804b59c55281f80c5d9fa4bc9fb",
+      "match": true
+    },
+    {
+      "name": "build_integrated.json",
+      "github": "e015a3ad644431792304e6f51353ba6d2b8431ae",
+      "local": "e015a3ad644431792304e6f51353ba6d2b8431ae",
+      "match": true
+    }
+  ],
+  "files": [
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_CORE.zip",
+      "size": 24284995,
+      "sha256": "cfcc475d106caf3a84083486f887d143e2402a287180db5a011e7ee96b77d9be",
+      "manifest": 488,
+      "id": "18ICBwVSzxgdKMrCLn-H-Bip1NkQKv5Rr",
+      "url": "https://drive.google.com/file/d/18ICBwVSzxgdKMrCLn-H-Bip1NkQKv5Rr/view?usp=drivesdk",
+      "drive_sha256": "cfcc475d106caf3a84083486f887d143e2402a287180db5a011e7ee96b77d9be",
+      "drive_size": 24284995,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_RAW_01.zip",
+      "size": 63083047,
+      "sha256": "8d55c3bca9b861f7c090783b3ee606b134776342cec8af42637dcaece89d40f1",
+      "manifest": 98,
+      "id": "1YGmTo1dfKVJezTwe4h9q3XnqOdTf_Ky7",
+      "url": "https://drive.google.com/file/d/1YGmTo1dfKVJezTwe4h9q3XnqOdTf_Ky7/view?usp=drivesdk",
+      "drive_sha256": "8d55c3bca9b861f7c090783b3ee606b134776342cec8af42637dcaece89d40f1",
+      "drive_size": 63083047,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_RAW_02.zip",
+      "size": 63193171,
+      "sha256": "98185ebb76f04c7fd274ca5fb6a56f84c0c5c7ffa6ce19b561637dc440564f68",
+      "manifest": 42,
+      "id": "1j0oz_n5SrWHcaAWJwD6asAmxSaO0hert",
+      "url": "https://drive.google.com/file/d/1j0oz_n5SrWHcaAWJwD6asAmxSaO0hert/view?usp=drivesdk",
+      "drive_sha256": "98185ebb76f04c7fd274ca5fb6a56f84c0c5c7ffa6ce19b561637dc440564f68",
+      "drive_size": 63193171,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_RAW_03.zip",
+      "size": 48994220,
+      "sha256": "140466384146d2f9d4d7a131ee6e3e90b7295cc1fd65386127d797460f428ab1",
+      "manifest": 99,
+      "id": "1_DLPOBU1ZwWjjFG-h4SOX0kdM0A4Eg5n",
+      "url": "https://drive.google.com/file/d/1_DLPOBU1ZwWjjFG-h4SOX0kdM0A4Eg5n/view?usp=drivesdk",
+      "drive_sha256": "140466384146d2f9d4d7a131ee6e3e90b7295cc1fd65386127d797460f428ab1",
+      "drive_size": 48994220,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_RAW_04.zip",
+      "size": 53431498,
+      "sha256": "c22310d0d77fb0b3b553d55feb32fca8e55016b4912f3c7a98955286cb42452b",
+      "manifest": 56,
+      "id": "1Q4ulAHoRKOzhnoFPF4go9zmsCqhLoJwD",
+      "url": "https://drive.google.com/file/d/1Q4ulAHoRKOzhnoFPF4go9zmsCqhLoJwD/view?usp=drivesdk",
+      "drive_sha256": "c22310d0d77fb0b3b553d55feb32fca8e55016b4912f3c7a98955286cb42452b",
+      "drive_size": 53431498,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_RAW_05.zip",
+      "size": 46179112,
+      "sha256": "7faed2f6d2f4e74fd89c641ecf991b29f6e7b144a6ed901f937b494e1a196b88",
+      "manifest": 28,
+      "id": "1FJYv16wfWgQfVPdTdNIBaukCFEqj0s6k",
+      "url": "https://drive.google.com/file/d/1FJYv16wfWgQfVPdTdNIBaukCFEqj0s6k/view?usp=drivesdk",
+      "drive_sha256": "7faed2f6d2f4e74fd89c641ecf991b29f6e7b144a6ed901f937b494e1a196b88",
+      "drive_size": 46179112,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_RAW_06.zip",
+      "size": 60061356,
+      "sha256": "7b1c5ad644ab236c9f24f0456843831273171ea3a34444992f347eb892262e39",
+      "manifest": 127,
+      "id": "1YaTyg2ajeUr9sLP0r7DH5oKGnDN9z4tR",
+      "url": "https://drive.google.com/file/d/1YaTyg2ajeUr9sLP0r7DH5oKGnDN9z4tR/view?usp=drivesdk",
+      "drive_sha256": "7b1c5ad644ab236c9f24f0456843831273171ea3a34444992f347eb892262e39",
+      "drive_size": 60061356,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_RAW_07.zip",
+      "size": 57924897,
+      "sha256": "0dae19c29882dc88ba266451e7161f3bfd84d46d5d51a5af24deae55e76b2677",
+      "manifest": 56,
+      "id": "12LTMm1jf6SlSRFQJtzH4niBfx-m4Ox4_",
+      "url": "https://drive.google.com/file/d/12LTMm1jf6SlSRFQJtzH4niBfx-m4Ox4_/view?usp=drivesdk",
+      "drive_sha256": "0dae19c29882dc88ba266451e7161f3bfd84d46d5d51a5af24deae55e76b2677",
+      "drive_size": 57924897,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_RAW_08.zip",
+      "size": 45974333,
+      "sha256": "40559e78dcfe63d97211a9a8ec87783703b2bc5f341b3ad3f808e9c0217a8e79",
+      "manifest": 28,
+      "id": "1yqiBJw1CDWpv61xRy5SBPtiF87SpmShi",
+      "url": "https://drive.google.com/file/d/1yqiBJw1CDWpv61xRy5SBPtiF87SpmShi/view?usp=drivesdk",
+      "drive_sha256": "40559e78dcfe63d97211a9a8ec87783703b2bc5f341b3ad3f808e9c0217a8e79",
+      "drive_size": 45974333,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_RAW_09.zip",
+      "size": 48934617,
+      "sha256": "ddf041afdebb553c4015d689a4d0469af8779881f3fd148f088ae7838130fef4",
+      "manifest": 98,
+      "id": "1iH0jvsIjMdSNq-F-NLhcH-eqk73Dgaan",
+      "url": "https://drive.google.com/file/d/1iH0jvsIjMdSNq-F-NLhcH-eqk73Dgaan/view?usp=drivesdk",
+      "drive_sha256": "ddf041afdebb553c4015d689a4d0469af8779881f3fd148f088ae7838130fef4",
+      "drive_size": 48934617,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_RAW_10.zip",
+      "size": 52342103,
+      "sha256": "d8b3d02bb6831eb4122737c03736f1d49a4ee0b1072ec7e8b1287928bbf8aa14",
+      "manifest": 42,
+      "id": "1IRpNop9LK9YF2eG49uQIYbMzQifhcA_f",
+      "url": "https://drive.google.com/file/d/1IRpNop9LK9YF2eG49uQIYbMzQifhcA_f/view?usp=drivesdk",
+      "drive_sha256": "d8b3d02bb6831eb4122737c03736f1d49a4ee0b1072ec7e8b1287928bbf8aa14",
+      "drive_size": 52342103,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_RAW_11.zip",
+      "size": 46099122,
+      "sha256": "9b66942fec7f65ca02d4678f6109f106eb7bd7d167c1f16026d60305352caff6",
+      "manifest": 28,
+      "id": "1lfOd3rPoTVEQS42WDc_OWsPOO_la6-3e",
+      "url": "https://drive.google.com/file/d/1lfOd3rPoTVEQS42WDc_OWsPOO_la6-3e/view?usp=drivesdk",
+      "drive_sha256": "9b66942fec7f65ca02d4678f6109f106eb7bd7d167c1f16026d60305352caff6",
+      "drive_size": 46099122,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_RAW_12.zip",
+      "size": 37819615,
+      "sha256": "50d54ca9f42be2de08325d0d40ecdedaea63570fc2684a6def9254b82e80d23f",
+      "manifest": 70,
+      "id": "1uXJc7edq_3wSE4FTSrDDjkUHDI69CgkQ",
+      "url": "https://drive.google.com/file/d/1uXJc7edq_3wSE4FTSrDDjkUHDI69CgkQ/view?usp=drivesdk",
+      "drive_sha256": "50d54ca9f42be2de08325d0d40ecdedaea63570fc2684a6def9254b82e80d23f",
+      "drive_size": 37819615,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INTEGRATED_REPORT_TO_MAIN.md",
+      "sha256": "57d8a631a934a70a18fb626109cadcfb45563eacbe56b610251f2259862d9019",
+      "size": 6753,
+      "id": "1TOW3OLMBd5-pU_lz52N-gY50xfQlbSmb",
+      "url": "https://drive.google.com/file/d/1TOW3OLMBd5-pU_lz52N-gY50xfQlbSmb/view?usp=drivesdk",
+      "drive_sha256": "57d8a631a934a70a18fb626109cadcfb45563eacbe56b610251f2259862d9019",
+      "drive_size": 6753,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "HELD_AXE_IV_INTEGRATED.patch",
+      "sha256": "8c1cd9d638198332fdbdec69dedc886517314539edd427198c7e6b4faa08f2dc",
+      "size": 3754,
+      "id": "1IHIkh3L-uLZZVcixfL4v4YpPuFcgISiS",
+      "url": "https://drive.google.com/file/d/1IHIkh3L-uLZZVcixfL4v4YpPuFcgISiS/view?usp=drivesdk",
+      "drive_sha256": "8c1cd9d638198332fdbdec69dedc886517314539edd427198c7e6b4faa08f2dc",
+      "drive_size": 3754,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "qualification5.json",
+      "sha256": "55ea3df54f24201ceb0aa65b92cc681652e9bd2fd5ab98f24ba67b3c3d36719f",
+      "size": 5936,
+      "id": "1o1qjCZ3COlT3fTZaUMVFy-esAqFuow64",
+      "url": "https://drive.google.com/file/d/1o1qjCZ3COlT3fTZaUMVFy-esAqFuow64/view?usp=drivesdk",
+      "drive_sha256": "55ea3df54f24201ceb0aa65b92cc681652e9bd2fd5ab98f24ba67b3c3d36719f",
+      "drive_size": 5936,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    },
+    {
+      "name": "THE_CABIN_HELD_AXE_IV_INTEGRATED.bin",
+      "sha256": "26e76960dbc6f2603b13c25655bf4cec7f79856692248dce5428a94e3d3169a9",
+      "size": 16384,
+      "id": "1DRzMaajdpsHvlAINshp_AK-CtoxEu3y8",
+      "url": "https://drive.google.com/file/d/1DRzMaajdpsHvlAINshp_AK-CtoxEu3y8/view",
+      "drive_sha256": "26e76960dbc6f2603b13c25655bf4cec7f79856692248dce5428a94e3d3169a9",
+      "drive_size": 16384,
+      "parent_ids": [
+        "1DRNttjbW9ooR2XJJYLMO7IdF3HGaDuBE"
+      ],
+      "metadata_match": true
+    }
+  ]
+}
