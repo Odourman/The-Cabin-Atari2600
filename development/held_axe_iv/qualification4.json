@@ -1,0 +1,269 @@
+{
+  "H": {
+    "runs": 13,
+    "frames": 704,
+    "mature": 665,
+    "vb_max": 2609,
+    "os_max": 1104,
+    "stack_max": 6,
+    "rom_reads": 9322949,
+    "hotspots": 9363,
+    "vblank_delta": {
+      "-20": 665
+    },
+    "vdel_phase": {
+      "0": 691
+    },
+    "table_and_stale_checks": {
+      "entries": 691,
+      "closed": 0,
+      "stale": 0,
+      "table": 2764,
+      "idxbad": 0,
+      "dummy": 691,
+      "unexpected": 0,
+      "active": 0
+    },
+    "tia_sequence_frames": 704,
+    "pcm_matched_samples": 362825,
+    "audio_register_events": 1642,
+    "visible_phase_scratch_diff": {},
+    "witnesses": [
+      {
+        "case": "H_expert_adapted_expert_AUTO8_fresh_positive_antecedent",
+        "frame": 12,
+        "VB_base": 2621,
+        "VB_arm": 2601,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "H_expert_adapted_expert_AUTO8_fresh_positive_antecedent_repeat",
+        "frame": 12,
+        "VB_base": 2621,
+        "VB_arm": 2601,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "H_expert_adapted_expert_AUTO8_manual_zero",
+        "frame": 11,
+        "VB_base": 2621,
+        "VB_arm": 2601,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "H_expert_adapted_expert_AUTO8_manual_zero_repeat",
+        "frame": 11,
+        "VB_base": 2621,
+        "VB_arm": 2601,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "H_expert_adapted_expert_AUTO8_predecessor",
+        "frame": 12,
+        "VB_base": 2629,
+        "VB_arm": 2609,
+        "OS_base": 1092,
+        "OS_arm": 1092
+      },
+      {
+        "case": "H_normal_adapted_normal_AUTO8_manual_zero",
+        "frame": 11,
+        "VB_base": 2621,
+        "VB_arm": 2601,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "H_normal_adapted_normal_AUTO8_predecessor",
+        "frame": 12,
+        "VB_base": 2629,
+        "VB_arm": 2609,
+        "OS_base": 1092,
+        "OS_arm": 1092
+      }
+    ]
+  },
+  "M": {
+    "runs": 13,
+    "frames": 704,
+    "mature": 665,
+    "vb_max": 2617,
+    "os_max": 1104,
+    "stack_max": 6,
+    "rom_reads": 9326081,
+    "hotspots": 9363,
+    "vblank_delta": {
+      "-12": 665
+    },
+    "vdel_phase": {
+      "-12": 691
+    },
+    "table_and_stale_checks": {
+      "entries": 691,
+      "closed": 691,
+      "stale": 0,
+      "table": 0,
+      "idxbad": 0,
+      "dummy": 691,
+      "unexpected": 0,
+      "active": 0
+    },
+    "tia_sequence_frames": 704,
+    "pcm_matched_samples": 362825,
+    "audio_register_events": 1642,
+    "visible_phase_scratch_diff": {
+      "a4": 691,
+      "a5": 683
+    },
+    "witnesses": [
+      {
+        "case": "M_expert_adapted_expert_AUTO8_fresh_positive_antecedent",
+        "frame": 12,
+        "VB_base": 2621,
+        "VB_arm": 2609,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "M_expert_adapted_expert_AUTO8_fresh_positive_antecedent_repeat",
+        "frame": 12,
+        "VB_base": 2621,
+        "VB_arm": 2609,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "M_expert_adapted_expert_AUTO8_manual_zero",
+        "frame": 11,
+        "VB_base": 2621,
+        "VB_arm": 2609,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "M_expert_adapted_expert_AUTO8_manual_zero_repeat",
+        "frame": 11,
+        "VB_base": 2621,
+        "VB_arm": 2609,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "M_expert_adapted_expert_AUTO8_predecessor",
+        "frame": 12,
+        "VB_base": 2629,
+        "VB_arm": 2617,
+        "OS_base": 1092,
+        "OS_arm": 1092
+      },
+      {
+        "case": "M_normal_adapted_normal_AUTO8_manual_zero",
+        "frame": 11,
+        "VB_base": 2621,
+        "VB_arm": 2609,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "M_normal_adapted_normal_AUTO8_predecessor",
+        "frame": 12,
+        "VB_base": 2629,
+        "VB_arm": 2617,
+        "OS_base": 1092,
+        "OS_arm": 1092
+      }
+    ]
+  },
+  "W": {
+    "runs": 13,
+    "frames": 704,
+    "mature": 665,
+    "vb_max": 2623,
+    "os_max": 1104,
+    "stack_max": 6,
+    "rom_reads": 9324331,
+    "hotspots": 9363,
+    "vblank_delta": {
+      "-6": 665
+    },
+    "vdel_phase": {
+      "0": 691
+    },
+    "table_and_stale_checks": {
+      "entries": 691,
+      "closed": 0,
+      "stale": 0,
+      "table": 691,
+      "idxbad": 0,
+      "dummy": 691,
+      "unexpected": 0,
+      "active": 0
+    },
+    "tia_sequence_frames": 704,
+    "pcm_matched_samples": 362825,
+    "audio_register_events": 1642,
+    "visible_phase_scratch_diff": {},
+    "witnesses": [
+      {
+        "case": "W_expert_adapted_expert_AUTO8_fresh_positive_antecedent",
+        "frame": 12,
+        "VB_base": 2621,
+        "VB_arm": 2615,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "W_expert_adapted_expert_AUTO8_fresh_positive_antecedent_repeat",
+        "frame": 12,
+        "VB_base": 2621,
+        "VB_arm": 2615,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "W_expert_adapted_expert_AUTO8_manual_zero",
+        "frame": 11,
+        "VB_base": 2621,
+        "VB_arm": 2615,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "W_expert_adapted_expert_AUTO8_manual_zero_repeat",
+        "frame": 11,
+        "VB_base": 2621,
+        "VB_arm": 2615,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "W_expert_adapted_expert_AUTO8_predecessor",
+        "frame": 12,
+        "VB_base": 2629,
+        "VB_arm": 2623,
+        "OS_base": 1092,
+        "OS_arm": 1092
+      },
+      {
+        "case": "W_normal_adapted_normal_AUTO8_manual_zero",
+        "frame": 11,
+        "VB_base": 2621,
+        "VB_arm": 2615,
+        "OS_base": 1104,
+        "OS_arm": 1104
+      },
+      {
+        "case": "W_normal_adapted_normal_AUTO8_predecessor",
+        "frame": 12,
+        "VB_base": 2629,
+        "VB_arm": 2623,
+        "OS_base": 1092,
+        "OS_arm": 1092
+      }
+    ]
+  }
+}
