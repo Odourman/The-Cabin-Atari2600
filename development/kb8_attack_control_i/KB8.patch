@@ -1,0 +1,75 @@
+--- a/game.inc
++++ b/game.inc
+@@ -174,10 +174,13 @@
+         bne GirlAttackLock
+         lda Input
+         bmi GirlMayMove
+-        lda PrevFire
+-        beq GirlAttackLock
+-        lda Cool
+-        bne GirlMayMove
++        rts
++; Local release path: A=0, X is dead at GRNoPending. Only FF arms.
++ClearStartSentinel
++        ldx Cool
++        inx
++        bne GirlAttackLock
++        sta Cool
+ GirlAttackLock
+         rts
+ GirlMayMove
+@@ -586,15 +589,15 @@
+ DoorNext
+         dex
+         bpl DoorTouchLoop
++FireWaitDone
+         rts
+ FireSampled
+         bcs Attack
+         lda Input
+-        bpl FireLocalDone
++        bpl FireWaitDone
+         lda #0
+         sta PrevFire
+-FireLocalDone
+-        rts
++        jmp ClearStartSentinel
+         ds $F3EF-*,$EA
+ AttackNoMonster
+         jsr Contact
+@@ -606,7 +609,7 @@
+ Attack
+         lda #1
+         sta PrevFire
+-        lda #8
++        lda #16
+         sta Cool
+         lda #6
+         sta Swing
+@@ -776,10 +779,10 @@
+         bne GRContactFirst
+         ldx Input
+         bmi GRContactFirst
+-        cmp PrevFire
+-        beq GRFire
+         cmp Cool
+         beq GRFire
++        bne GRContactFirst
++        ds $F520-*,$EA
+ GRContactFirst
+         jsr Contact
+--- a/h5_dual.inc
++++ b/h5_dual.inc
+@@ -36,10 +36,8 @@
+         bne H5GirlAttackLock
+         lda Input
+         bmi H5GirlMayMove
+-        lda PrevFire
+-        beq H5GirlAttackLock
+-        lda Cool
+-        bne H5GirlMayMove
++        rts
++        ds $F06D-*,$EA
+ H5GirlAttackLock
+         rts
+ H5GirlMayMove

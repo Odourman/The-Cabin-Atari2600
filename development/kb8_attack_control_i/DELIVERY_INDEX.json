@@ -1,0 +1,92 @@
+{
+  "candidate": {
+    "sha256": "e0ad94af9d419edacc06cf830585dc421e24e26b5ba2c68957352b9a61e1ca4a",
+    "bytes": 16384,
+    "drive_id": "1-qS_ZVjDvAgUVI46xDOtq2shynjtCX_T"
+  },
+  "base": "6f4b49f917dec6855ba34581e616ead4992515a5",
+  "archives": [
+    {
+      "name": "KB8_ATTACK_CONTROL_I_CORE.zip",
+      "drive_id": "11cVJC8ad5hfSpKUw9iZLra4Q-zEVNA29",
+      "bytes": 20536166,
+      "sha256": "232f2fc93a5c2cb35003559150c3e5d75cedd73f902e8a93f561f4baffd1cc72",
+      "members": 373,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "KB8_ATTACK_CONTROL_I_RAW_01.zip",
+      "drive_id": "1aEk-G8a8Grw6R6uGF9pyVSLPoyxlW4V3",
+      "bytes": 31485601,
+      "sha256": "606dbaa278d9c258415c85e70cedaac3ec8553ed75067f312cebf8287d733656",
+      "members": 111,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "KB8_ATTACK_CONTROL_I_RAW_02.zip",
+      "drive_id": "1sc5ygk-GZMgywbVIAgDL8e_RsCV5ftIe",
+      "bytes": 51529185,
+      "sha256": "d8fdb5ecd6f2ea92c9e9ea4be35d0d3b8fabf7a85da44741d9f2786d346c6593",
+      "members": 46,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "KB8_ATTACK_CONTROL_I_RAW_03.zip",
+      "drive_id": "1TWbULn3p1F-ymuYMgcCeCHM5qd-IFz41",
+      "bytes": 50594971,
+      "sha256": "84377cb80f6311be021c4b077864545e85378382c2b8b2a5901a8dc1d0f61ea3",
+      "members": 56,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "KB8_ATTACK_CONTROL_I_RAW_04.zip",
+      "drive_id": "16m40-GKg4EQN0q8Hn-9DrhSoKZrgI0w0",
+      "bytes": 40049377,
+      "sha256": "eccb68ca1a809c384c404eaa1675103f84d3475515bb0e76e7fa1d6bc726cc11",
+      "members": 164,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "KB8_ATTACK_CONTROL_I_RAW_05.zip",
+      "drive_id": "19Yn2mZkREb2JupZl29I0enbhqJK5Kywj",
+      "bytes": 38482017,
+      "sha256": "1d7e0a5d5a7d19eab606a82c3e9c98f2952ac48116dbfc4d50590a5bf8af95a2",
+      "members": 42,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "KB8_ATTACK_CONTROL_I_RAW_06.zip",
+      "drive_id": "1M4R80YV5F1AMUFEi4nf0_efHRqD4qMcD",
+      "bytes": 50071017,
+      "sha256": "27bc61cf40a777de6fa04da92b14ef00aed418bd8e175df20f511b483c02dd08",
+      "members": 42,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "KB8_ATTACK_CONTROL_I_RAW_07.zip",
+      "drive_id": "1AsKme9-95QQZRkmmqRqCYza7lpQJwUup",
+      "bytes": 48516431,
+      "sha256": "2058b48b0faa1f135e5838b7b5068f5e537fafe6f18a908b4caf14d538fed4e1",
+      "members": 84,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "KB8_ATTACK_CONTROL_I_RAW_08.zip",
+      "drive_id": "1lvdr8WbMLk8jXcTAcjnqcBdc47Pk8-mm",
+      "bytes": 47222117,
+      "sha256": "4971261f00f1bc0afa825e8593dba7d23a020a007f299ca71d00df68f17a1865",
+      "members": 28,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "KB8_ATTACK_CONTROL_I_RAW_09.zip",
+      "drive_id": "1zYTX7owxRXkvHyzKUhwJPRX-s4TK19Fh",
+      "bytes": 11792365,
+      "sha256": "e1b6a7a552a2ee1d04cb59138e6351f781a34c19b9d8f57d083aa993be43d468",
+      "members": 15,
+      "drive_metadata_verified": true
+    }
+  ],
+  "total_bytes": 390279247,
+  "manifest_members": 961
+}
