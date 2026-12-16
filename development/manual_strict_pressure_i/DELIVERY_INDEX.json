@@ -1,0 +1,103 @@
+{
+  "candidate": {
+    "sha256": "fec83eec29bed776176bd0d6914eb7f3ae0e2bb29a97b0674ba69cb00649b8d9",
+    "bytes": 16384,
+    "drive_id": "1k7Q0vM-4tivs2QNob1zxrrzlFy0upshU",
+    "drive_metadata_verified": true
+  },
+  "base": "128f9064f047d1ef8358ca7bbbe8b13edc17b210",
+  "folder": "1w15OsfnRT4uE__xXXCv-lQErsW0uZgL1",
+  "archives": [
+    {
+      "name": "MANUAL_STRICT_PRESSURE_I_CORE.zip",
+      "drive_id": "1GC6tzSaW9AToEBR8ojp6HCIMA2VVN6fr",
+      "bytes": 5550229,
+      "sha256": "e6b2ea3733cc1724616f4aa728502843dfdd4b6f24f4ca8228e0ed2019f9d20b",
+      "members": 672,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "MANUAL_STRICT_PRESSURE_I_RAW_01.zip",
+      "drive_id": "1NSu3CHODTibBz6NwJebSQRZ68DUt5twO",
+      "bytes": 49236743,
+      "sha256": "c443862ffe85a486976a39c09ca362cef514a22fcafd0f2f13b01198d0ef1f28",
+      "members": 139,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "MANUAL_STRICT_PRESSURE_I_RAW_02.zip",
+      "drive_id": "1SyJO35YeBMTByZzLjbJzv-jU44jQaiAs",
+      "bytes": 48922140,
+      "sha256": "f10be72a979df1f0b84583e093edb62e269905117f24d6c7b6b27f264c9915d3",
+      "members": 126,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "MANUAL_STRICT_PRESSURE_I_RAW_03.zip",
+      "drive_id": "1QmkOFtRZYN_ytqiQ_K4dCYuM2JlU0FAo",
+      "bytes": 26769600,
+      "sha256": "1a3aa3664724f28b824ccaa9ddd696f7792e051a46ad238ed06acf2f368ff589",
+      "members": 14,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "MANUAL_STRICT_PRESSURE_I_RAW_04.zip",
+      "drive_id": "11Hlk5vDr1lIs-5NaiL2ES1VJOYs8HeRI",
+      "bytes": 51102675,
+      "sha256": "701da662eae6eefbdc5ef8a88473d98775358326d0660cd88b75b43ca86201c6",
+      "members": 126,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "MANUAL_STRICT_PRESSURE_I_RAW_05.zip",
+      "drive_id": "16KOSRKbY11Fc6YAfW4anJYyC79amiBcq",
+      "bytes": 46762361,
+      "sha256": "9347213d03bdf9396ba9d833a326a37b2bcbd3a90a9738df23bf12c9beeaed08",
+      "members": 126,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "MANUAL_STRICT_PRESSURE_I_RAW_06.zip",
+      "drive_id": "129tCyTIXTJT_OGTdWqqT3hiBw6FkZIU1",
+      "bytes": 26765302,
+      "sha256": "5d14ab1ea8dbed4f768f573a6c04c40f1020074dc47d3455cb19e60790836936",
+      "members": 14,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "MANUAL_STRICT_PRESSURE_I_RAW_07.zip",
+      "drive_id": "1MZIVlu7DAzmAcV2GEiKQY_0JS1Dcbc2g",
+      "bytes": 50270624,
+      "sha256": "b0d6d907c63bc6644870a075e1381438f6d5b309a18801016f483c647064c234",
+      "members": 126,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "MANUAL_STRICT_PRESSURE_I_RAW_08.zip",
+      "drive_id": "1EU4gjAJQ_znzoSmiUdIZD-cUM0O190PV",
+      "bytes": 38154475,
+      "sha256": "2712815b22d20f9fe803df903b8d3583076c20a1c422e19743ba2e3213279e07",
+      "members": 98,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "MANUAL_STRICT_PRESSURE_I_RAW_09.zip",
+      "drive_id": "1hSwdU0lgAaAOW3H5yJqaMm__dBPrgwi6",
+      "bytes": 44628345,
+      "sha256": "881919ee009ef139e71801ce2695764d9b9b39f9d744ed8db90f24d24fec568c",
+      "members": 28,
+      "drive_metadata_verified": true
+    },
+    {
+      "name": "MANUAL_STRICT_PRESSURE_I_RAW_10.zip",
+      "drive_id": "197AYanOVeZaYvrmMKPYJEjzaRPyYs3uw",
+      "bytes": 52177077,
+      "sha256": "9df07b6c804efe996ee9e56720deacd03b66866ec3b7e2ea549d5aa468815bc1",
+      "members": 43,
+      "drive_metadata_verified": true
+    }
+  ],
+  "total_archive_bytes": 440339571,
+  "manifest_members": 1512,
+  "folder_listing_verified_unique": 12
+}

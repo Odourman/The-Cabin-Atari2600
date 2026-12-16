@@ -1,0 +1,130 @@
+--- a/game.inc
++++ b/game.inc
+@@ -132,15 +132,15 @@
+         tax
+         txa
+         clc
+-        adc #3
++        adc #7
+         sta DoorTimer,x
+         txa
+         eor #1
+         tax
+         jsr NextRand
+-        and #3
+-        clc
+-        adc #9
++        and #7
++        clc
++        adc #19
+         sta DoorTimer,x
+         rts
+ ; 8.8 fixed point: full axial step 1px/frame, diagonal 181/256 per axis.
+@@ -581,7 +581,7 @@
+         bne DoorNext
+         lda DoorTimer,x
+         clc
+-        adc #11
++        adc #22
+         bcc BonusOK
+         lda #255
+ BonusOK
+@@ -594,7 +594,7 @@
+ FireSampled
+         bcs Attack
+         lda Input
+-        bpl FireWaitDone
++        bpl FireHeld
+         lda #0
+         sta PrevFire
+         jmp ClearStartSentinel
+@@ -648,8 +648,8 @@
+         sta SkipGrow
+         rts
+ 
+-FireReleased
+-        lda #0
++FireHeld
++        lda #1
+         sta PrevFire
+ FireDone
+         rts
+@@ -666,9 +666,9 @@
+         jmp LabNormalWait
+ LongWait
+         lda Rand
+-        and #7
+-        clc
+-        adc #9
++        and #15
++        clc
++        adc #18
+         sta DoorTimer,x
+         rts
+ ExpertWait
+@@ -677,9 +677,9 @@
+         jmp LabExpertWait
+ ExpertLong
+         lda Rand
+-        and #7
+-        clc
+-        adc #6
++        and #15
++        clc
++        adc #12
+         sta DoorTimer,x
+         rts
+ ; Reused TIA effects from G4.
+@@ -779,9 +779,10 @@
+         bne GRContactFirst
+         ldx Input
+         bmi GRContactFirst
++        cmp PrevFire
++        bne GRContactFirst
+         cmp Cool
+         beq GRFire
+-        bne GRContactFirst
+         ds $F520-*,$EA
+ GRContactFirst
+         jsr Contact
+--- a/result.inc
++++ b/result.inc
+@@ -180,7 +180,7 @@
+ AntiSyncDone
+         jmp EnterMonster
+ AntiSyncFloor
+-        byte 1,2
++        byte 3,4
+ H5Gate
+         lda HP
+         beq H5Slot0Empty
+@@ -220,13 +220,13 @@
+         lda Rand
+         and #1
+         clc
+-        adc #2
++        adc #4
+         bne LabWaitStore
+ LabNormalOriginal
+         lda Rand
+-        and #3
++        and #7
+         clc
+-        adc #4
++        adc #8
+ LabWaitStore
+         sta DoorTimer,x
+         rts
+@@ -234,10 +234,10 @@
+         lda DoorOpen
+         and DoorOpen+1
+         beq LabExpertOriginal
+-        lda #2
++        lda #3
+         bne LabWaitStore
+ LabExpertOriginal
+-        lda #2
++        lda #4
+         bne LabWaitStore
+ LabAnti
+         lda DoorOpen
