@@ -1,0 +1,134 @@
+--- a/render.inc
++++ b/render.inc
+@@ -94,19 +94,15 @@
+         lda SpriteLo,x
+         sec
+         sbc ObjectY
+-        sta Ptr
++        sta MonsterPtr
+         lda SpriteHi,x
+         sbc #0
+-        sta Ptr+1
+-        lda ObjectY
+-        cmp #248
++        ldy ObjectY
++        sta MonsterPtr+1
++        cpy #248
+         bcc ObjectYPositive
+-        inc Ptr+1
++        inc MonsterPtr+1
+ ObjectYPositive
+-        lda Ptr
+-        sta MonsterPtr
+-        lda Ptr+1
+-        sta MonsterPtr+1
+         lda ObjectMask
+         sta RenderMask
+         ldy #99
+@@ -119,35 +115,19 @@
+         lda DoorOpen+1
+         asl
+         ora DoorOpen
+-        asl
+-        asl
+-        asl
+-        asl
+-        clc
+-        adc #2
++        tax
++        lda WallPrepTable,x
+         sta PrepWall
+-        ; P2: constant-time packed BCD lookup, MinBin 0..99 / SecBin 0..59.
++        ; Split decimal lookup: MinBin 0..99 / SecBin 0..59.
+         ldx MinBin
+-        lda ClockBCD,x
+-        tay
+-        and #$0F
++        lda ClockOnes,x
+         sta HudDigit+1
+-        tya
+-        lsr
+-        lsr
+-        lsr
+-        lsr
++        lda ClockTens,x
+         sta HudDigit
+         ldx SecBin
+-        lda ClockBCD,x
+-        tay
+-        and #$0F
++        lda ClockOnes,x
+         sta HudDigit+3
+-        tya
+-        lsr
+-        lsr
+-        lsr
+-        lsr
++        lda ClockTens,x
+         sta HudDigit+2
+         jmp DiagonalSeamPrepare
+         if * > $F0F8
+@@ -666,6 +646,30 @@
+         adc #28
+         rts
+         endif
++        if * != $F96E
++        err
++        endif
++        ds 2,0
++ClockOnes
++        byte $00,$01,$02,$03,$04,$05,$06,$07,$08,$09
++        byte $00,$01,$02,$03,$04,$05,$06,$07,$08,$09
++        byte $00,$01,$02,$03,$04,$05,$06,$07,$08,$09
++        byte $00,$01,$02,$03,$04,$05,$06,$07,$08,$09
++        byte $00,$01,$02,$03,$04,$05,$06,$07,$08,$09
++        byte $00,$01,$02,$03,$04,$05,$06,$07,$08,$09
++        byte $00,$01,$02,$03,$04,$05,$06,$07,$08,$09
++        byte $00,$01,$02,$03,$04,$05,$06,$07,$08,$09
++        byte $00,$01,$02,$03,$04,$05,$06,$07,$08,$09
++        byte $00,$01,$02,$03,$04,$05,$06,$07,$08,$09
++        if * != $F9D4
++        err
++        endif
++
++WallPrepTable
++        byte $02,$12,$22,$32
++        if * != $F9D8
++        err
++        endif
+         include "render_data.inc"
+ ; Isolated third pose, all signed pointer offsets protected by zero guards.
+         ds 100,0
+--- a/clock_bcd.inc
++++ b/clock_bcd.inc
+@@ -1,19 +1,17 @@
+-; P2: conditional hole after 150-entry Mask1; no page crossing.
+         if * != $FC96
+         err
+         endif
+-ClockBCD
+-        byte $00,$01,$02,$03,$04,$05,$06,$07,$08,$09
+-        byte $10,$11,$12,$13,$14,$15,$16,$17,$18,$19
+-        byte $20,$21,$22,$23,$24,$25,$26,$27,$28,$29
+-        byte $30,$31,$32,$33,$34,$35,$36,$37,$38,$39
+-        byte $40,$41,$42,$43,$44,$45,$46,$47,$48,$49
+-        byte $50,$51,$52,$53,$54,$55,$56,$57,$58,$59
+-        byte $60,$61,$62,$63,$64,$65,$66,$67,$68,$69
+-        byte $70,$71,$72,$73,$74,$75,$76,$77,$78,$79
+-        byte $80,$81,$82,$83,$84,$85,$86,$87,$88,$89
+-        byte $90,$91,$92,$93,$94,$95,$96,$97,$98,$99
+-ClockBCDEnd
++ClockTens
++        byte $00,$00,$00,$00,$00,$00,$00,$00,$00,$00
++        byte $01,$01,$01,$01,$01,$01,$01,$01,$01,$01
++        byte $02,$02,$02,$02,$02,$02,$02,$02,$02,$02
++        byte $03,$03,$03,$03,$03,$03,$03,$03,$03,$03
++        byte $04,$04,$04,$04,$04,$04,$04,$04,$04,$04
++        byte $05,$05,$05,$05,$05,$05,$05,$05,$05,$05
++        byte $06,$06,$06,$06,$06,$06,$06,$06,$06,$06
++        byte $07,$07,$07,$07,$07,$07,$07,$07,$07,$07
++        byte $08,$08,$08,$08,$08,$08,$08,$08,$08,$08
++        byte $09,$09,$09,$09,$09,$09,$09,$09,$09,$09
+         if * != $FCFA
+         err
+         endif
