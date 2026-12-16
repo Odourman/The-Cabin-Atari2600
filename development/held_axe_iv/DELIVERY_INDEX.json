@@ -1,0 +1,173 @@
+{
+  "scope": "HELD AXE IV three isolated arms only, no integration",
+  "base_sha256": "84b6304200f62d9d7057c81ad1ca9a014354eade96667b0e349519333a689853",
+  "drive_folder": "https://drive.google.com/drive/folders/1iQiCSUmCLlBRmyblX2RY7rL3Vb9IeUMW",
+  "archive_count": 11,
+  "zip_manifest_entries": 1273,
+  "archive_bytes": 635825630,
+  "local_archive_crc_and_member_sha_pass": true,
+  "remote_sha256_size_metadata_match": true,
+  "files": [
+    {
+      "name": "CABIN_HELD_AXE_IV_CORE.zip",
+      "bytes": 10193733,
+      "sha256": "371d0f52463518ff022a748a476e58b92267f07d85309f5da1390ca0fce80b3b",
+      "manifest_entries": 531,
+      "drive_id": "16Za-5hG5OqGA8I5xs7UQIJqabkX_649-",
+      "drive_url": "https://drive.google.com/file/d/16Za-5hG5OqGA8I5xs7UQIJqabkX_649-/view?usp=drivesdk",
+      "drive_sha256": "371d0f52463518ff022a748a476e58b92267f07d85309f5da1390ca0fce80b3b",
+      "drive_size": 10193733,
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_RAW_01.zip",
+      "bytes": 63029924,
+      "sha256": "66254bdf097df296b1940bcd8a1a24567da64abb955d7aabe3f7dc2c8ad39ebd",
+      "manifest_entries": 98,
+      "drive_id": "16I_nlwTcR8YJSRH576FWsHFCGnaq__wO",
+      "drive_url": "https://drive.google.com/file/d/16I_nlwTcR8YJSRH576FWsHFCGnaq__wO/view?usp=drivesdk",
+      "drive_sha256": "66254bdf097df296b1940bcd8a1a24567da64abb955d7aabe3f7dc2c8ad39ebd",
+      "drive_size": 63029924,
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_RAW_02.zip",
+      "bytes": 69709070,
+      "sha256": "1339292dcd5ddae7fa876663c4c021ba2c36c1d090c036ac05e246b4b3bd61f4",
+      "manifest_entries": 70,
+      "drive_id": "1-2TMT3kfm5x6t2ENd7m7jbh7I-Sk_aPh",
+      "drive_url": "https://drive.google.com/file/d/1-2TMT3kfm5x6t2ENd7m7jbh7I-Sk_aPh/view?usp=drivesdk",
+      "drive_sha256": "1339292dcd5ddae7fa876663c4c021ba2c36c1d090c036ac05e246b4b3bd61f4",
+      "drive_size": 69709070,
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_RAW_03.zip",
+      "bytes": 51140149,
+      "sha256": "1e1e9ef8114b933a152e72aee25e805d272f6e5c3d58e25263391869a6c93890",
+      "manifest_entries": 84,
+      "drive_id": "1euNzfcy5tQEO3_KzE-ylDjqZMqt0nK4K",
+      "drive_url": "https://drive.google.com/file/d/1euNzfcy5tQEO3_KzE-ylDjqZMqt0nK4K/view?usp=drivesdk",
+      "drive_sha256": "1e1e9ef8114b933a152e72aee25e805d272f6e5c3d58e25263391869a6c93890",
+      "drive_size": 51140149,
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_RAW_04.zip",
+      "bytes": 69741679,
+      "sha256": "2f57094176bceb2964c33137828728ce8ad5e6a8aecd2301da3a0ebf29fefec0",
+      "manifest_entries": 70,
+      "drive_id": "1NqfKhgqXOJSrOuMCOXmZLnPeGfSIszFi",
+      "drive_url": "https://drive.google.com/file/d/1NqfKhgqXOJSrOuMCOXmZLnPeGfSIszFi/view?usp=drivesdk",
+      "drive_sha256": "2f57094176bceb2964c33137828728ce8ad5e6a8aecd2301da3a0ebf29fefec0",
+      "drive_size": 69741679,
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_RAW_05.zip",
+      "bytes": 69723793,
+      "sha256": "2b47f4b6d8aa6e8fba9966065c7f05c2015f59b85b84179f38621d7d2518bee3",
+      "manifest_entries": 70,
+      "drive_id": "1lg1OBEDEpmjReyoUB-rHsiFVztinaxgh",
+      "drive_url": "https://drive.google.com/file/d/1lg1OBEDEpmjReyoUB-rHsiFVztinaxgh/view?usp=drivesdk",
+      "drive_sha256": "2b47f4b6d8aa6e8fba9966065c7f05c2015f59b85b84179f38621d7d2518bee3",
+      "drive_size": 69723793,
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_RAW_06.zip",
+      "bytes": 51950076,
+      "sha256": "babaa5205678ebc1d329582207e59e0fdf54e7770d4962e73209bdb72dc2e921",
+      "manifest_entries": 70,
+      "drive_id": "1TV_Kchzh86R84KlRI8WJvCEGSqQRL9he",
+      "drive_url": "https://drive.google.com/file/d/1TV_Kchzh86R84KlRI8WJvCEGSqQRL9he/view?usp=drivesdk",
+      "drive_sha256": "babaa5205678ebc1d329582207e59e0fdf54e7770d4962e73209bdb72dc2e921",
+      "drive_size": 51950076,
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_RAW_07.zip",
+      "bytes": 69753820,
+      "sha256": "6dfbb0dd7b678d5a899a3c43dc82fe8235f4c8a0d4bf7efc5c577b68135c7728",
+      "manifest_entries": 70,
+      "drive_id": "1RZmRuk--Vd974L6FmU_oKEsTGhMxo6IY",
+      "drive_url": "https://drive.google.com/file/d/1RZmRuk--Vd974L6FmU_oKEsTGhMxo6IY/view?usp=drivesdk",
+      "drive_sha256": "6dfbb0dd7b678d5a899a3c43dc82fe8235f4c8a0d4bf7efc5c577b68135c7728",
+      "drive_size": 69753820,
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_RAW_08.zip",
+      "bytes": 51163380,
+      "sha256": "54397ee5835e1099b5cbaca2ba6e3aa351381ed6f9500271cf069b06bbdd6ce9",
+      "manifest_entries": 84,
+      "drive_id": "1XsSS0V3BeqOMPHEbRyLI6vuVqhUzA34_",
+      "drive_url": "https://drive.google.com/file/d/1XsSS0V3BeqOMPHEbRyLI6vuVqhUzA34_/view?usp=drivesdk",
+      "drive_sha256": "54397ee5835e1099b5cbaca2ba6e3aa351381ed6f9500271cf069b06bbdd6ce9",
+      "drive_size": 51163380,
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_RAW_09.zip",
+      "bytes": 69773365,
+      "sha256": "1608497e363f139b5b2cd4404239c557b3e6587240bc8cf6bd28353053d8f2c7",
+      "manifest_entries": 70,
+      "drive_id": "1AazpHVC9TGdMRT_KSGbU_SWc9MNsGOxc",
+      "drive_url": "https://drive.google.com/file/d/1AazpHVC9TGdMRT_KSGbU_SWc9MNsGOxc/view?usp=drivesdk",
+      "drive_sha256": "1608497e363f139b5b2cd4404239c557b3e6587240bc8cf6bd28353053d8f2c7",
+      "drive_size": 69773365,
+      "metadata_match": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_RAW_10.zip",
+      "bytes": 59646641,
+      "sha256": "91625293f4342a2a68c7f5788c8ea1d01cb27e597d87860467de25b310fd07e5",
+      "manifest_entries": 56,
+      "drive_id": "11ayLg5HjgAbt17haVTZXOvxyMl-zt9j-",
+      "drive_url": "https://drive.google.com/file/d/11ayLg5HjgAbt17haVTZXOvxyMl-zt9j-/view?usp=drivesdk",
+      "drive_sha256": "91625293f4342a2a68c7f5788c8ea1d01cb27e597d87860467de25b310fd07e5",
+      "drive_size": 59646641,
+      "metadata_match": true
+    },
+    {
+      "sha256": "51110514041390a944d2e8caa3de22e760817ef893cab9c78f6b25e102793c52",
+      "bytes": 11087,
+      "name": "CABIN_HELD_AXE_IV_REPORT_TO_MAIN.md",
+      "drive_id": "1XwQbn_Y_K0c_Fa5GiERpn6BCE-Fq78VD",
+      "drive_url": "https://docs.google.com/document/d/1XwQbn_Y_K0c_Fa5GiERpn6BCE-Fq78VD/edit?usp=drivesdk&ouid=116309859739455383964&rtpof=true&sd=true",
+      "drive_sha256": "51110514041390a944d2e8caa3de22e760817ef893cab9c78f6b25e102793c52",
+      "drive_size": 11087,
+      "metadata_match": true
+    },
+    {
+      "sha256": "4a9d31ee628df2a326aa8aff7bc6bb1a0bd96df63f1f72ca92b61c6c8713fd09",
+      "bytes": 16384,
+      "name": "THE_CABIN_HELD_AXE_IV_H_ISOLATED.bin",
+      "drive_id": "1KWcaeZ2mqCytNcvuQf0tpg7SQqdn-ZDB",
+      "drive_url": "https://drive.google.com/file/d/1KWcaeZ2mqCytNcvuQf0tpg7SQqdn-ZDB/view?usp=drivesdk",
+      "drive_sha256": "4a9d31ee628df2a326aa8aff7bc6bb1a0bd96df63f1f72ca92b61c6c8713fd09",
+      "drive_size": 16384,
+      "metadata_match": true
+    },
+    {
+      "sha256": "f67908173cc8e6c11e752bf4e645cb7f6324cdd033eba70cdff265d88de9378f",
+      "bytes": 16384,
+      "name": "THE_CABIN_HELD_AXE_IV_M_ISOLATED.bin",
+      "drive_id": "1KiW-J_9flHWa161h6VvUmSCNeE0LhjgN",
+      "drive_url": "https://drive.google.com/file/d/1KiW-J_9flHWa161h6VvUmSCNeE0LhjgN/view?usp=drivesdk",
+      "drive_sha256": "f67908173cc8e6c11e752bf4e645cb7f6324cdd033eba70cdff265d88de9378f",
+      "drive_size": 16384,
+      "metadata_match": true
+    },
+    {
+      "sha256": "3b3d00ac8e9d266d93ef23d2fb233079ac9c6ac4da4f7ed64f8fa62e84b48ef1",
+      "bytes": 16384,
+      "name": "THE_CABIN_HELD_AXE_IV_W_ISOLATED.bin",
+      "drive_id": "1eY4iCw11abpR3uSja2DG3D95s3V9ZHoM",
+      "drive_url": "https://drive.google.com/file/d/1eY4iCw11abpR3uSja2DG3D95s3V9ZHoM/view?usp=drivesdk",
+      "drive_sha256": "3b3d00ac8e9d266d93ef23d2fb233079ac9c6ac4da4f7ed64f8fa62e84b48ef1",
+      "drive_size": 16384,
+      "metadata_match": true
+    }
+  ]
+}
