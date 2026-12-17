@@ -1,0 +1,68 @@
+{
+  "source_commit": "3b3fe693e1a724de0d818c4c79d48e1ee7f6f0fb",
+  "candidate_sha256": "26e76960dbc6f2603b13c25655bf4cec7f79856692248dce5428a94e3d3169a9",
+  "drive_folder": "https://drive.google.com/drive/folders/1IH0y2iHPEYSkdRGr05-agvziMwZBQXpq",
+  "files": [
+    {
+      "name": "CABIN_HELD_AXE_IV_INDEPENDENT_FINAL_DELTA_CORE.zip",
+      "id": "1-nqG9EUni3X6O4xAPRFlJ-Y3F48fnBCD",
+      "url": "https://drive.google.com/file/d/1-nqG9EUni3X6O4xAPRFlJ-Y3F48fnBCD/view?usp=drivesdk",
+      "size": 22123425,
+      "sha256": "e167cca397ed241502f54fa4584d412c97891163083e1a9ecc853846b7fc9a1e",
+      "manifest": 785,
+      "metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INDEPENDENT_WITNESSES_EXPERT.zip",
+      "id": "19UaBsrsXeA3WYiEIiYxdRID1V0rjuVEb",
+      "url": "https://drive.google.com/file/d/19UaBsrsXeA3WYiEIiYxdRID1V0rjuVEb/view?usp=drivesdk",
+      "size": 55057757,
+      "sha256": "ad7f7ef396bfa37f8591b5d397c81bf6102ad948bf69ba1ce29d0896edd18cda",
+      "manifest": 10,
+      "metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INDEPENDENT_WITNESSES_NORMAL.zip",
+      "id": "1TYCFx3xJlV3L14MnQ9TX2CCkaeHJa1sb",
+      "url": "https://drive.google.com/file/d/1TYCFx3xJlV3L14MnQ9TX2CCkaeHJa1sb/view?usp=drivesdk",
+      "size": 22034851,
+      "sha256": "d2507bc1141208aadd536c151eb5bfce7c8864108f95c61e39924edac283287a",
+      "manifest": 4,
+      "metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INDEPENDENT_OBSERVER_CONTROL_UI.zip",
+      "id": "1oYkNyafpuXg1z_8HyIBBi6PnkUEnXGaU",
+      "url": "https://drive.google.com/file/d/1oYkNyafpuXg1z_8HyIBBi6PnkUEnXGaU/view?usp=drivesdk",
+      "size": 63542076,
+      "sha256": "4bface96ea52b45a41282326aed5505ae7d903f1ac887b796bcfb7e4c9325328",
+      "manifest": 7,
+      "metadata_verified": true
+    },
+    {
+      "name": "CABIN_HELD_AXE_IV_INDEPENDENT_FINAL_DELTA_REPORT.md",
+      "id": "1G083HHC85I3xe5u6d_hDElPDH2cu9WqO",
+      "url": "https://docs.google.com/document/d/1G083HHC85I3xe5u6d_hDElPDH2cu9WqO/edit?usp=drivesdk&ouid=116309859739455383964&rtpof=true&sd=true",
+      "size": 8159,
+      "sha256": "f195840e6d66587e4578f33e580fe7b4f5516715181fdbe7a5495736609dd263",
+      "metadata_verified": true
+    },
+    {
+      "name": "REPRODUCE.md",
+      "id": "1SCmDyvbiG2z-maEpW-tbwIDmSX7icmom",
+      "url": "https://docs.google.com/document/d/1SCmDyvbiG2z-maEpW-tbwIDmSX7icmom/edit?usp=drivesdk&ouid=116309859739455383964&rtpof=true&sd=true",
+      "size": 2887,
+      "sha256": "b2fe8a8cbb132f64ab799c8d1da13795ff38acf9324dd4795d5791db6090d1fe",
+      "metadata_verified": true
+    },
+    {
+      "name": "archive_index.json",
+      "id": "1Z3q66-hOKIIEt_j9rXFPH70Zo3hyhIPx",
+      "url": "https://drive.google.com/file/d/1Z3q66-hOKIIEt_j9rXFPH70Zo3hyhIPx/view?usp=drivesdk",
+      "size": 796,
+      "sha256": "f1986c3ef8fa5994c28f2827604209b9a4f487b7612436ab759066fb8dd4ec47",
+      "metadata_verified": true
+    }
+  ],
+  "note": "Local ZIP CRC and 806 SHA-256 manifest entries verified; Drive metadata size/SHA/parent match, no full new remote binary redownload."
+}
