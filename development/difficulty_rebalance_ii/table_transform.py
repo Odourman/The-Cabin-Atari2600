@@ -34,3 +34,20 @@ rows=[dict(class_name=('killed door closed','one open','both open')[j//7],min0_6
 l=w/'inputs/core/source/logic.inc';s=l.read_text()
 assert s.count('RegrowNormal\n        lda #56\n')==1
 (w/'runs/rebalance/logic.inc').write_text(s.replace('RegrowNormal\n        lda #56\n','RegrowNormal\n        lda #84                ; both modes inherit prior Expert regrowth\n'))
+# Keep the timed old Expert kill path in both new modes. For each of
+# the three door classes a taken zero-offset BVC costs Classic one extra CPU
+# cycle, offsetting the one-cycle shorter Classic prefix (Y stays 0 vs 3).
+g=w/'runs/rebalance/game.inc'
+s=g.read_text()
+a=s.index('\n        ; Three explicitly modeled entries into a legal NMOS instruction')
+b=s.index('\n        ds $F47C-*,$EA',a)
+s=s[:a]+"""
+        ; Same timings as the previous Expert lane. A taken zero-offset
+        ; branch pays Classic's one-cycle shorter row setup, no writes.
+PhaseClosed
+        bvc PhaseClosedBalanced
+PhaseClosedBalanced
+        nop
+        jmp PhaseSave"""+s[b:]
+s=s.replace('bvc PhaseClassicBoth','bvc PhaseSave').replace('bvc PhaseClassicOne\n        nop','bvc PhaseOneBalanced\nPhaseOneBalanced\n        nop')
+g.write_text(s)

@@ -23,6 +23,38 @@
          bvc GRSpeedReady
          ; Carry already clear: 148 + (0..56) + (0..31) <= 235.
          adc #16
+@@ -654,23 +655,22 @@
+         and DoorOpen+1
+         beq PhaseOne
+         iny
+-        bvc PhaseClassicBoth
++        bvc PhaseSave
+ PhaseSave
+         sty Tmp
+         rts
+ PhaseOne
+-        bvc PhaseClassicOne
++        bvc PhaseOneBalanced
++PhaseOneBalanced
+         nop
+         sty Tmp
+         rts
+-        ; Three explicitly modeled entries into a legal NMOS instruction
+-        ; stream. A and NVZ are dead here; no bus access except $EA read.
++        ; Same timings as the previous Expert lane. A taken zero-offset
++        ; branch pays Classic's one-cycle shorter row setup, no writes.
+ PhaseClosed
+-        byte $A9                 ; LDA #$24, then NOP: 4 cycles
+-PhaseClassicBoth
+-        byte $24                 ; BIT $EA: 3 cycles
+-PhaseClassicOne
+-        byte $EA                 ; NOP: 2 cycles
++        bvc PhaseClosedBalanced
++PhaseClosedBalanced
++        nop
+         jmp PhaseSave
+         ds $F47C-*,$EA
+ ; Reused TIA effects from G4.
 --- a/result.inc
 +++ b/result.inc
 @@ -388,11 +388,11 @@

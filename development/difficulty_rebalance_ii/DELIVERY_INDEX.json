@@ -1,0 +1,198 @@
+{
+  "core": {
+    "accepted_input": "file_uri",
+    "success": true,
+    "id": "1mLjXfGrIsQV5UMK8fXzbKqJQyTexPinh",
+    "title": "CABIN_REBALANCE_II_CORE.zip",
+    "file_name": "CABIN_REBALANCE_II_CORE.zip",
+    "mime_type": "application/zip",
+    "url": "https://drive.google.com/file/d/1mLjXfGrIsQV5UMK8fXzbKqJQyTexPinh/view?usp=drivesdk",
+    "parent_id": "1eJagkRyU57UPX8aOJjqnnWhffos0z0Wv",
+    "structuredContent": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1mLjXfGrIsQV5UMK8fXzbKqJQyTexPinh",
+      "title": "CABIN_REBALANCE_II_CORE.zip",
+      "file_name": "CABIN_REBALANCE_II_CORE.zip",
+      "mime_type": "application/zip",
+      "url": "https://drive.google.com/file/d/1mLjXfGrIsQV5UMK8fXzbKqJQyTexPinh/view?usp=drivesdk",
+      "parent_id": "1eJagkRyU57UPX8aOJjqnnWhffos0z0Wv"
+    }
+  },
+  "rom": {
+    "accepted_input": "file_uri",
+    "success": true,
+    "id": "1qyl9QSAFOzdCvFtFx8UBdj79he32s8aV",
+    "title": "THE_CABIN_REBALANCE_II_NTSC_F6.bin",
+    "file_name": "THE_CABIN_REBALANCE_II_NTSC_F6.bin",
+    "mime_type": "application/octet-stream",
+    "url": "https://drive.google.com/file/d/1qyl9QSAFOzdCvFtFx8UBdj79he32s8aV/view?usp=drivesdk",
+    "parent_id": "1eJagkRyU57UPX8aOJjqnnWhffos0z0Wv",
+    "structuredContent": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1qyl9QSAFOzdCvFtFx8UBdj79he32s8aV",
+      "title": "THE_CABIN_REBALANCE_II_NTSC_F6.bin",
+      "file_name": "THE_CABIN_REBALANCE_II_NTSC_F6.bin",
+      "mime_type": "application/octet-stream",
+      "url": "https://drive.google.com/file/d/1qyl9QSAFOzdCvFtFx8UBdj79he32s8aV/view?usp=drivesdk",
+      "parent_id": "1eJagkRyU57UPX8aOJjqnnWhffos0z0Wv"
+    }
+  },
+  "classic": {
+    "accepted_input": "file_uri",
+    "success": true,
+    "id": "1r9euMV94pbxR0QnIju24NMzaaon8U3Rn",
+    "title": "CABIN_REBALANCE_II_CLASSIC.mp4",
+    "file_name": "CABIN_REBALANCE_II_CLASSIC.mp4",
+    "mime_type": "video/mp4",
+    "url": "https://drive.google.com/file/d/1r9euMV94pbxR0QnIju24NMzaaon8U3Rn/view?usp=drivesdk",
+    "parent_id": "1eJagkRyU57UPX8aOJjqnnWhffos0z0Wv",
+    "structuredContent": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1r9euMV94pbxR0QnIju24NMzaaon8U3Rn",
+      "title": "CABIN_REBALANCE_II_CLASSIC.mp4",
+      "file_name": "CABIN_REBALANCE_II_CLASSIC.mp4",
+      "mime_type": "video/mp4",
+      "url": "https://drive.google.com/file/d/1r9euMV94pbxR0QnIju24NMzaaon8U3Rn/view?usp=drivesdk",
+      "parent_id": "1eJagkRyU57UPX8aOJjqnnWhffos0z0Wv"
+    }
+  },
+  "expert": {
+    "accepted_input": "file_uri",
+    "success": true,
+    "id": "1iZJjSj6ZnSuRp3hvtVfvx8hyRYRZpReZ",
+    "title": "CABIN_REBALANCE_II_EXPERT.mp4",
+    "file_name": "CABIN_REBALANCE_II_EXPERT.mp4",
+    "mime_type": "video/mp4",
+    "url": "https://drive.google.com/file/d/1iZJjSj6ZnSuRp3hvtVfvx8hyRYRZpReZ/view?usp=drivesdk",
+    "parent_id": "1eJagkRyU57UPX8aOJjqnnWhffos0z0Wv",
+    "structuredContent": {
+      "accepted_input": "file_uri",
+      "success": true,
+      "id": "1iZJjSj6ZnSuRp3hvtVfvx8hyRYRZpReZ",
+      "title": "CABIN_REBALANCE_II_EXPERT.mp4",
+      "file_name": "CABIN_REBALANCE_II_EXPERT.mp4",
+      "mime_type": "video/mp4",
+      "url": "https://drive.google.com/file/d/1iZJjSj6ZnSuRp3hvtVfvx8hyRYRZpReZ/view?usp=drivesdk",
+      "parent_id": "1eJagkRyU57UPX8aOJjqnnWhffos0z0Wv"
+    }
+  },
+  "folder": {
+    "success": true,
+    "id": "1eJagkRyU57UPX8aOJjqnnWhffos0z0Wv",
+    "url": "https://drive.google.com/drive/folders/1eJagkRyU57UPX8aOJjqnnWhffos0z0Wv",
+    "title": "THE CABIN – DIFFICULTY REBALANCE II",
+    "parent_id": "1Ul14yZtAK0Esh5zo1mr0SKlkXV1b4PHl"
+  },
+  "volumes": [
+    {
+      "name": "CABIN_REBALANCE_II_RAW_01.zip",
+      "bytes": 28074551,
+      "manifest_entries": 16,
+      "sha256": "5cd7c116b465384f16e1819dd4aa4f7c20c13e5ef24ae29e31655c89f5f14c95",
+      "id": "1IKcx0_QdjHlxnE5O0oMhbqtB_z3MW-Qd",
+      "url": "https://drive.google.com/file/d/1IKcx0_QdjHlxnE5O0oMhbqtB_z3MW-Qd/view?usp=drivesdk"
+    },
+    {
+      "name": "CABIN_REBALANCE_II_RAW_02.zip",
+      "bytes": 27817988,
+      "manifest_entries": 75,
+      "sha256": "b3243a78d61b2ca37881c21e611c9c0ae2c318a33f331f603fca0c8455d46ad7",
+      "id": "1jvi9MVkWSbKPyIAQhxjgO9jNsgk9ag92",
+      "url": "https://drive.google.com/file/d/1jvi9MVkWSbKPyIAQhxjgO9jNsgk9ag92/view?usp=drivesdk"
+    },
+    {
+      "name": "CABIN_REBALANCE_II_RAW_03.zip",
+      "bytes": 29767687,
+      "manifest_entries": 105,
+      "sha256": "ee11fb1cf535076732029117db2d6397f7b97b2bf03015eb4edc14b412f9cbf2",
+      "id": "14MQwRFrwdPtCDSg8dfNrfMRRQ7zM7hXj",
+      "url": "https://drive.google.com/file/d/14MQwRFrwdPtCDSg8dfNrfMRRQ7zM7hXj/view?usp=drivesdk"
+    },
+    {
+      "name": "CABIN_REBALANCE_II_RAW_04.zip",
+      "bytes": 26733647,
+      "manifest_entries": 225,
+      "sha256": "2c68e83198592f3a3f3462d8460e3ada0ca26a718c6bb013308c8667e8cab074",
+      "id": "1gz7ibbTBBx-prhChYF76fVZKa_Fi6qCI",
+      "url": "https://drive.google.com/file/d/1gz7ibbTBBx-prhChYF76fVZKa_Fi6qCI/view?usp=drivesdk"
+    },
+    {
+      "name": "CABIN_REBALANCE_II_RAW_05.zip",
+      "bytes": 26307881,
+      "manifest_entries": 135,
+      "sha256": "baeacc8a2435fc893c5cfc7c090705ab77560752f2a8f84362448fdcd86c221d",
+      "id": "18z1kUXNCKnZFxTsSCRCb0exf03S1qcOR",
+      "url": "https://drive.google.com/file/d/18z1kUXNCKnZFxTsSCRCb0exf03S1qcOR/view?usp=drivesdk"
+    },
+    {
+      "name": "CABIN_REBALANCE_II_RAW_06.zip",
+      "bytes": 18466506,
+      "manifest_entries": 90,
+      "sha256": "d561a362404c828a7a64c717b8c1eed460ebe976c35ec1e9296e28a17193a66c",
+      "id": "1XpnroIbCFenHhOZ18Dlk-FWNUblvWYtc",
+      "url": "https://drive.google.com/file/d/1XpnroIbCFenHhOZ18Dlk-FWNUblvWYtc/view?usp=drivesdk"
+    },
+    {
+      "name": "CABIN_REBALANCE_II_RAW_07.zip",
+      "bytes": 29548276,
+      "manifest_entries": 105,
+      "sha256": "0373d6df35a2d2e5efa17ca9ea06a5f3f8e651ae924c3f4c8ace49cf1fe1cfa2",
+      "id": "1G8seHL8E1h38IYzSta7pqLsKmcI95NWo",
+      "url": "https://drive.google.com/file/d/1G8seHL8E1h38IYzSta7pqLsKmcI95NWo/view?usp=drivesdk"
+    },
+    {
+      "name": "CABIN_REBALANCE_II_RAW_08.zip",
+      "bytes": 28356874,
+      "manifest_entries": 165,
+      "sha256": "935abf524502bf7cfdb77ebcf3a6069b10ca78d2f7dc8362669b8f97d1276159",
+      "id": "1mbEEd0V58s6T19eGIggu1bK_a06RCb_g",
+      "url": "https://drive.google.com/file/d/1mbEEd0V58s6T19eGIggu1bK_a06RCb_g/view?usp=drivesdk"
+    },
+    {
+      "name": "CABIN_REBALANCE_II_RAW_09.zip",
+      "bytes": 27997891,
+      "manifest_entries": 165,
+      "sha256": "bb445ca6aa3d6a57a1515d38de9cd2c156ddfabeb28b5b29ca797c1c774c3dea",
+      "id": "1TAgdhEsJcbzXC5J0LbJWJxyiRmSXOw62",
+      "url": "https://drive.google.com/file/d/1TAgdhEsJcbzXC5J0LbJWJxyiRmSXOw62/view?usp=drivesdk"
+    },
+    {
+      "name": "CABIN_REBALANCE_II_RAW_10.zip",
+      "bytes": 19106354,
+      "manifest_entries": 120,
+      "sha256": "ba1d1221061d1cbe3482447572e122a556843c92f580d02030812660e2161bf8",
+      "id": "1hYT7nmGkp1wa8XMfUsnB05SO9FrjjOng",
+      "url": "https://drive.google.com/file/d/1hYT7nmGkp1wa8XMfUsnB05SO9FrjjOng/view?usp=drivesdk"
+    },
+    {
+      "name": "CABIN_REBALANCE_II_RAW_11.zip",
+      "bytes": 24030529,
+      "manifest_entries": 165,
+      "sha256": "a9aa83c537a8d16d6294d6bfccfff02df3bb335d7d0887fde7ef5941052bd942",
+      "id": "1tZKpwzUtcv-fiIfNJJ5mZvypU3i5vzJv",
+      "url": "https://drive.google.com/file/d/1tZKpwzUtcv-fiIfNJJ5mZvypU3i5vzJv/view?usp=drivesdk"
+    },
+    {
+      "name": "CABIN_REBALANCE_II_RAW_12.zip",
+      "bytes": 27397705,
+      "manifest_entries": 150,
+      "sha256": "f4785834b10464bddfbef0f44108c7521eca902cb51b82766dfc923f2971d0b0",
+      "id": "1ZTyoeBWDcjytggaAvn0f3Ahf89HviX75",
+      "url": "https://drive.google.com/file/d/1ZTyoeBWDcjytggaAvn0f3Ahf89HviX75/view?usp=drivesdk"
+    },
+    {
+      "name": "CABIN_REBALANCE_II_RAW_13.zip",
+      "bytes": 17102955,
+      "manifest_entries": 60,
+      "sha256": "3f77e3d74a19937b823e721a75ddd9bf42e06b5ec7ae927dece7aabb072a36a4",
+      "id": "1Mal8l4gvoKR-DNksFpvJD6joDhz-AW-s",
+      "url": "https://drive.google.com/file/d/1Mal8l4gvoKR-DNksFpvJD6joDhz-AW-s/view?usp=drivesdk"
+    }
+  ],
+  "rom_sha256": "313ab3d2e2cfd7c2466c9fa4a91f3b36c215e638de82dbd0ee24c4c0a41d5e70",
+  "core_sha256": "e0886de7e0e191df3fbfdee3967000f4fbefa8d54de5b6fddbb06a19fc53d847",
+  "core_manifest_entries": 284
+}

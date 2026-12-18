@@ -1,3 +1,1 @@
-# Rebalance II checkpoint
-
-Authority Issue #47 comment 7852407528. Apply REBALANCE_FROM_P2MC.patch at the root of exact P2MC CORE extracted source/ (with patch -p1 or git apply), then use the approved DASM build.sh. The prior P2MC source and ROM remain frozen. Candidate 65b8de582240f17f03ba606075082c58be5ce95359801ca20dc0c696c849912f, 16,384 B. Two clean native builds identical. Fresh SMOKE_PASS. Exhaustive scoped compiled-model checks recorded, including prior Expert vine regrowth and speed in both modes. Candidate has 0/1/0/43 changed bank bytes and the 297-byte reserve is untouched. Native qualification and full delivery are separate; no claim of completion in this checkpoint.
+Superseded by the completed, SHA-bound [REPORT_TO_MAIN.md](REPORT_TO_MAIN.md). Final ROM 313ab3d2e2cfd7c2466c9fa4a91f3b36c215e638de82dbd0ee24c4c0a41d5e70. Previous isolated test hash 65b8de... did not yet preserve the old Expert kill-audio phase in cross-mode reuse and is not the delivery.

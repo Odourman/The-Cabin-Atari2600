@@ -1,0 +1,2495 @@
+{
+  "sets": 36,
+  "counts": {
+    "matched": 506,
+    "exact_RAM": 446,
+    "matched_equal_events": 1303,
+    "matched_equal_pcm_samples": 265144,
+    "total_audio_event_diff": 9,
+    "total_poll": 12,
+    "total_pcm": 11,
+    "total_rgb": 4
+  },
+  "max_vb": 2591,
+  "max_os": 1415,
+  "max_stack": 6,
+  "mature": 1000,
+  "witnesses": [
+    [
+      "Q2_adapted_expert_AUTO8_fresh_positive_antecedent_expert",
+      12,
+      [
+        2583,
+        1104
+      ],
+      [
+        2583,
+        1104
+      ],
+      true
+    ],
+    [
+      "Q2_adapted_expert_AUTO8_fresh_positive_antecedent_expert_repeat",
+      12,
+      [
+        2583,
+        1104
+      ],
+      [
+        2583,
+        1104
+      ],
+      true
+    ],
+    [
+      "Q2_adapted_expert_AUTO8_manual_zero_expert",
+      11,
+      [
+        2583,
+        1104
+      ],
+      [
+        2583,
+        1104
+      ],
+      true
+    ],
+    [
+      "Q2_adapted_expert_AUTO8_manual_zero_expert_repeat",
+      11,
+      [
+        2583,
+        1104
+      ],
+      [
+        2583,
+        1104
+      ],
+      true
+    ],
+    [
+      "Q2_adapted_expert_AUTO8_predecessor_expert",
+      12,
+      [
+        2591,
+        1092
+      ],
+      [
+        2591,
+        1092
+      ],
+      true
+    ],
+    [
+      "Q2_adapted_normal_AUTO8_manual_zero_normal",
+      11,
+      [
+        2583,
+        1104
+      ],
+      [
+        2583,
+        1104
+      ],
+      true
+    ],
+    [
+      "Q2_adapted_normal_AUTO8_predecessor_normal",
+      12,
+      [
+        2591,
+        1092
+      ],
+      [
+        2591,
+        1092
+      ],
+      true
+    ]
+  ],
+  "sets_with_budget_errors": [],
+  "records": [
+    {
+      "name": "IC_Q2_adapted_expert_AUTO8_manual_zero_expert",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 14,
+        "matched_equal_events": 46,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2583,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7141,
+        "SAFE_FORBIDDEN_READ": 7141
+      }
+    },
+    {
+      "name": "IC_Q2_adapted_expert_AUTO8_predecessor_expert",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 14,
+        "matched_equal_events": 44,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2591,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7119,
+        "SAFE_FORBIDDEN_READ": 7119
+      }
+    },
+    {
+      "name": "IC_Q2_kill_adapted_expert_AUTO8_predecessor_expert",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 14,
+        "matched_equal_events": 47,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2591,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016
+      }
+    },
+    {
+      "name": "IC_Q2_adapted_expert_AUTO8_fresh_positive_antecedent_expert",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 14,
+        "matched_equal_events": 45,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2583,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7141,
+        "SAFE_FORBIDDEN_READ": 7141
+      }
+    },
+    {
+      "name": "IC_Q2_adapted_normal_AUTO8_manual_zero_normal",
+      "tally": {},
+      "ram": {
+        "0x89": 14
+      },
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2583,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7136,
+        "SAFE_FORBIDDEN_READ": 7136
+      }
+    },
+    {
+      "name": "IC_Q2_adapted_normal_AUTO8_predecessor_normal",
+      "tally": {
+        "matched": 1,
+        "exact_RAM": 1,
+        "matched_equal_events": 2,
+        "matched_equal_pcm_samples": 524
+      },
+      "ram": {
+        "0x88": 13
+      },
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2591,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7119,
+        "SAFE_FORBIDDEN_READ": 7119
+      }
+    },
+    {
+      "name": "IC_Q2_kill_adapted_normal_AUTO8_predecessor_normal",
+      "tally": {
+        "matched": 1,
+        "exact_RAM": 1,
+        "matched_equal_events": 2,
+        "matched_equal_pcm_samples": 524,
+        "total_audio_event_diff": 1
+      },
+      "ram": {
+        "0x88": 13
+      },
+      "nonmatches": [
+        {
+          "frame": 13,
+          "keys": [
+            "0x88"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDC0",
+              15,
+              221659
+            ],
+            [
+              "AUDF0",
+              23,
+              221666
+            ],
+            [
+              "AUDV0",
+              6,
+              221680
+            ],
+            [
+              "AUDV0",
+              6,
+              238653
+            ],
+            [
+              "AUDV1",
+              0,
+              238664
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDC0",
+              15,
+              221653
+            ],
+            [
+              "AUDF0",
+              23,
+              221660
+            ],
+            [
+              "AUDV0",
+              6,
+              221674
+            ],
+            [
+              "AUDV0",
+              6,
+              238653
+            ],
+            [
+              "AUDV1",
+              0,
+              238664
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": true
+        }
+      ],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2591,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016
+      }
+    },
+    {
+      "name": "IC_Q2_plant_both_expert",
+      "tally": {
+        "matched": 96,
+        "exact_RAM": 96,
+        "matched_equal_events": 204,
+        "matched_equal_pcm_samples": 50304
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 1975,
+        "os": 1415,
+        "mature": 105,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7186,
+        "SAFE_FORBIDDEN_READ": 7186
+      }
+    },
+    {
+      "name": "IC_Q2_plant_both_normal",
+      "tally": {
+        "matched": 80,
+        "exact_RAM": 80,
+        "matched_equal_events": 169,
+        "matched_equal_pcm_samples": 41920
+      },
+      "ram": {
+        "0x89": 16
+      },
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 1975,
+        "os": 1415,
+        "mature": 105,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7186,
+        "SAFE_FORBIDDEN_READ": 7186
+      }
+    },
+    {
+      "name": "IC_Q2_dual_both_hit_normal",
+      "tally": {
+        "matched": 22,
+        "exact_RAM": 22,
+        "matched_equal_events": 50,
+        "matched_equal_pcm_samples": 11528
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 1596,
+        "os": 1415,
+        "mature": 31,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7187,
+        "SAFE_FORBIDDEN_READ": 7187
+      }
+    },
+    {
+      "name": "IC_Q2_dual_both_hit_expert",
+      "tally": {
+        "matched": 22,
+        "exact_RAM": 22,
+        "matched_equal_events": 50,
+        "matched_equal_pcm_samples": 11528
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 1596,
+        "os": 1415,
+        "mature": 31,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7187,
+        "SAFE_FORBIDDEN_READ": 7187
+      }
+    },
+    {
+      "name": "IC_Q2_adapted_expert_AUTO8_manual_zero_expert_repeat",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 14,
+        "matched_equal_events": 46,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2583,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7141,
+        "SAFE_FORBIDDEN_READ": 7141
+      }
+    },
+    {
+      "name": "IC_Q2_adapted_expert_AUTO8_fresh_positive_antecedent_expert_repeat",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 14,
+        "matched_equal_events": 45,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2583,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7141,
+        "SAFE_FORBIDDEN_READ": 7141
+      }
+    },
+    {
+      "name": "IC_Q2_respawn0_normal",
+      "tally": {
+        "total_poll": 6,
+        "total_audio_event_diff": 1,
+        "total_pcm": 11,
+        "total_rgb": 2
+      },
+      "ram": {
+        "0xcf": 12,
+        "0xd1": 11,
+        "0xe7": 6,
+        "0xe8": 5,
+        "0xc7": 4,
+        "0xe9": 5,
+        "0xea": 5,
+        "0xec": 6,
+        "0xed": 5
+      },
+      "nonmatches": [
+        {
+          "frame": 11,
+          "keys": [
+            "0xcf"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              198812
+            ],
+            [
+              "AUDV1",
+              0,
+              198823
+            ],
+            [
+              "AUDC1",
+              3,
+              199284
+            ],
+            [
+              "AUDF1",
+              28,
+              199291
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              198812
+            ],
+            [
+              "AUDV1",
+              0,
+              198823
+            ],
+            [
+              "AUDC1",
+              3,
+              199285
+            ],
+            [
+              "AUDF1",
+              28,
+              199292
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": true
+        },
+        {
+          "frame": 12,
+          "keys": [
+            "0xcf",
+            "0xd1"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              218724
+            ],
+            [
+              "AUDV1",
+              6,
+              218747
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              218724
+            ],
+            [
+              "AUDV1",
+              6,
+              218747
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": false
+        },
+        {
+          "frame": 13,
+          "keys": [
+            "0xcf",
+            "0xd1"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              238636
+            ],
+            [
+              "AUDV1",
+              6,
+              238659
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              238636
+            ],
+            [
+              "AUDV1",
+              6,
+              238659
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": false
+        },
+        {
+          "frame": 14,
+          "keys": [
+            "0xcf",
+            "0xd1"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              258548
+            ],
+            [
+              "AUDV1",
+              6,
+              258571
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              258548
+            ],
+            [
+              "AUDV1",
+              6,
+              258571
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": false
+        },
+        {
+          "frame": 15,
+          "keys": [
+            "0xc7",
+            "0xcf",
+            "0xd1",
+            "0xe7",
+            "0xe8",
+            "0xe9",
+            "0xea",
+            "0xec",
+            "0xed"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              278460
+            ],
+            [
+              "AUDV1",
+              6,
+              278483
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              278460
+            ],
+            [
+              "AUDV1",
+              6,
+              278483
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": false
+        },
+        {
+          "frame": 16,
+          "keys": [
+            "0xcf",
+            "0xd1",
+            "0xe7",
+            "0xe8",
+            "0xe9",
+            "0xea",
+            "0xec",
+            "0xed"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              298372
+            ],
+            [
+              "AUDV1",
+              6,
+              298395
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              298372
+            ],
+            [
+              "AUDV1",
+              6,
+              298395
+            ]
+          ],
+          "rgb_equal": false,
+          "pcm_equal": false
+        },
+        {
+          "frame": 17,
+          "keys": [
+            "0xcf",
+            "0xd1"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              318284
+            ],
+            [
+              "AUDV1",
+              6,
+              318307
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              318284
+            ],
+            [
+              "AUDV1",
+              6,
+              318307
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": false
+        },
+        {
+          "frame": 18,
+          "keys": [
+            "0xc7",
+            "0xcf",
+            "0xd1",
+            "0xe7",
+            "0xe8",
+            "0xe9",
+            "0xea",
+            "0xec",
+            "0xed"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              338196
+            ],
+            [
+              "AUDV1",
+              6,
+              338219
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              338196
+            ],
+            [
+              "AUDV1",
+              6,
+              338219
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": false
+        },
+        {
+          "frame": 19,
+          "keys": [
+            "0xc7",
+            "0xcf",
+            "0xd1",
+            "0xe7",
+            "0xec"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              358108
+            ],
+            [
+              "AUDV1",
+              6,
+              358131
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              358108
+            ],
+            [
+              "AUDV1",
+              6,
+              358131
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": false
+        },
+        {
+          "frame": 20,
+          "keys": [
+            "0xcf",
+            "0xd1",
+            "0xe7",
+            "0xe8",
+            "0xe9",
+            "0xea",
+            "0xec",
+            "0xed"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              378020
+            ],
+            [
+              "AUDV1",
+              6,
+              378043
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              378020
+            ],
+            [
+              "AUDV1",
+              6,
+              378043
+            ]
+          ],
+          "rgb_equal": false,
+          "pcm_equal": false
+        },
+        {
+          "frame": 21,
+          "keys": [
+            "0xcf",
+            "0xd1"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              397932
+            ],
+            [
+              "AUDV1",
+              6,
+              397955
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              397932
+            ],
+            [
+              "AUDV1",
+              6,
+              397955
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": false
+        },
+        {
+          "frame": 22,
+          "keys": [
+            "0xc7",
+            "0xcf",
+            "0xd1",
+            "0xe7",
+            "0xe8",
+            "0xe9",
+            "0xea",
+            "0xec",
+            "0xed"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              417844
+            ],
+            [
+              "AUDV1",
+              6,
+              417867
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              417844
+            ],
+            [
+              "AUDV1",
+              6,
+              417867
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": false
+        }
+      ],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 1292,
+        "os": 1415,
+        "mature": 21,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 6958,
+        "SAFE_FORBIDDEN_READ": 6958
+      }
+    },
+    {
+      "name": "IC_Q2_respawn1_normal",
+      "tally": {
+        "total_poll": 6,
+        "total_audio_event_diff": 1,
+        "total_rgb": 2
+      },
+      "ram": {
+        "0xd0": 12,
+        "0xd2": 11,
+        "0xe7": 6,
+        "0xc8": 4,
+        "0xe8": 5,
+        "0xe9": 5,
+        "0xea": 5,
+        "0xec": 6,
+        "0xed": 5
+      },
+      "nonmatches": [
+        {
+          "frame": 11,
+          "keys": [
+            "0xd0"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              198812
+            ],
+            [
+              "AUDV1",
+              0,
+              198823
+            ],
+            [
+              "AUDC1",
+              3,
+              199333
+            ],
+            [
+              "AUDF1",
+              28,
+              199340
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              198812
+            ],
+            [
+              "AUDV1",
+              0,
+              198823
+            ],
+            [
+              "AUDC1",
+              3,
+              199334
+            ],
+            [
+              "AUDF1",
+              28,
+              199341
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": true
+        },
+        {
+          "frame": 16,
+          "keys": [
+            "0xd0",
+            "0xd2",
+            "0xe7",
+            "0xe8",
+            "0xe9",
+            "0xea",
+            "0xec",
+            "0xed"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              298372
+            ],
+            [
+              "AUDV1",
+              6,
+              298395
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              298372
+            ],
+            [
+              "AUDV1",
+              6,
+              298395
+            ]
+          ],
+          "rgb_equal": false,
+          "pcm_equal": true
+        },
+        {
+          "frame": 20,
+          "keys": [
+            "0xd0",
+            "0xd2",
+            "0xe7",
+            "0xe8",
+            "0xe9",
+            "0xea",
+            "0xec",
+            "0xed"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDV0",
+              0,
+              378020
+            ],
+            [
+              "AUDV1",
+              6,
+              378043
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDV0",
+              0,
+              378020
+            ],
+            [
+              "AUDV1",
+              6,
+              378043
+            ]
+          ],
+          "rgb_equal": false,
+          "pcm_equal": true
+        }
+      ],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 1292,
+        "os": 1415,
+        "mature": 21,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 6958,
+        "SAFE_FORBIDDEN_READ": 6958
+      }
+    },
+    {
+      "name": "IC_Q2_respawn0_expert",
+      "tally": {
+        "matched": 12,
+        "exact_RAM": 12,
+        "matched_equal_events": 26,
+        "matched_equal_pcm_samples": 6288
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 1292,
+        "os": 1415,
+        "mature": 21,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 6958,
+        "SAFE_FORBIDDEN_READ": 6958
+      }
+    },
+    {
+      "name": "IC_Q2_respawn1_expert",
+      "tally": {
+        "matched": 12,
+        "exact_RAM": 12,
+        "matched_equal_events": 26,
+        "matched_equal_pcm_samples": 6288
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 1292,
+        "os": 1415,
+        "mature": 21,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 6958,
+        "SAFE_FORBIDDEN_READ": 6958
+      }
+    },
+    {
+      "name": "IC_Q2_same",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 2,
+        "matched_equal_events": 47,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {
+        "0xcb": 12
+      },
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2515,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016
+      }
+    },
+    {
+      "name": "IC_Q2_same14",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 2,
+        "matched_equal_events": 47,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {
+        "0xcb": 12
+      },
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2515,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016
+      }
+    },
+    {
+      "name": "IC_Q2_same14_repeat",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 2,
+        "matched_equal_events": 47,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {
+        "0xcb": 12
+      },
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2515,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016
+      }
+    },
+    {
+      "name": "IC_Q2_extra_kill_normal_door0_seed14",
+      "tally": {
+        "matched": 1,
+        "exact_RAM": 1,
+        "matched_equal_events": 2,
+        "matched_equal_pcm_samples": 524,
+        "total_audio_event_diff": 1
+      },
+      "ram": {
+        "0x88": 13,
+        "0xcb": 12
+      },
+      "nonmatches": [
+        {
+          "frame": 13,
+          "keys": [
+            "0x88",
+            "0xcb"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDC0",
+              15,
+              221646
+            ],
+            [
+              "AUDF0",
+              23,
+              221653
+            ],
+            [
+              "AUDV0",
+              6,
+              221667
+            ],
+            [
+              "AUDV0",
+              6,
+              238653
+            ],
+            [
+              "AUDV1",
+              0,
+              238664
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDC0",
+              15,
+              221647
+            ],
+            [
+              "AUDF0",
+              23,
+              221654
+            ],
+            [
+              "AUDV0",
+              6,
+              221668
+            ],
+            [
+              "AUDV0",
+              6,
+              238653
+            ],
+            [
+              "AUDV1",
+              0,
+              238664
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": true
+        }
+      ],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2515,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016
+      }
+    },
+    {
+      "name": "IC_Q2_extra_kill_normal_door0_seed23",
+      "tally": {
+        "matched": 1,
+        "exact_RAM": 1,
+        "matched_equal_events": 2,
+        "matched_equal_pcm_samples": 524,
+        "total_audio_event_diff": 1
+      },
+      "ram": {
+        "0x88": 13,
+        "0xcb": 12
+      },
+      "nonmatches": [
+        {
+          "frame": 13,
+          "keys": [
+            "0x88",
+            "0xcb"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDC0",
+              15,
+              221629
+            ],
+            [
+              "AUDF0",
+              23,
+              221636
+            ],
+            [
+              "AUDV0",
+              6,
+              221650
+            ],
+            [
+              "AUDV0",
+              6,
+              238653
+            ],
+            [
+              "AUDV1",
+              0,
+              238664
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDC0",
+              15,
+              221630
+            ],
+            [
+              "AUDF0",
+              23,
+              221637
+            ],
+            [
+              "AUDV0",
+              6,
+              221651
+            ],
+            [
+              "AUDV0",
+              6,
+              238653
+            ],
+            [
+              "AUDV1",
+              0,
+              238664
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": true
+        }
+      ],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2287,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016,
+        "SAFE_GROW_RETURN": 1,
+        "SAFE_SCRATCH_OVERWRITE": 2
+      }
+    },
+    {
+      "name": "IC_Q2_extra_kill_normal_door1_seed14",
+      "tally": {
+        "matched": 1,
+        "exact_RAM": 1,
+        "matched_equal_events": 2,
+        "matched_equal_pcm_samples": 524,
+        "total_audio_event_diff": 1
+      },
+      "ram": {
+        "0x88": 13,
+        "0xcb": 12
+      },
+      "nonmatches": [
+        {
+          "frame": 13,
+          "keys": [
+            "0x88",
+            "0xcb"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDC0",
+              15,
+              221657
+            ],
+            [
+              "AUDF0",
+              23,
+              221664
+            ],
+            [
+              "AUDV0",
+              6,
+              221678
+            ],
+            [
+              "AUDV0",
+              6,
+              238653
+            ],
+            [
+              "AUDV1",
+              0,
+              238664
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDC0",
+              15,
+              221654
+            ],
+            [
+              "AUDF0",
+              23,
+              221661
+            ],
+            [
+              "AUDV0",
+              6,
+              221675
+            ],
+            [
+              "AUDV0",
+              6,
+              238653
+            ],
+            [
+              "AUDV1",
+              0,
+              238664
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": true
+        }
+      ],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2515,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016
+      }
+    },
+    {
+      "name": "IC_Q2_extra_kill_normal_door1_seed23",
+      "tally": {
+        "matched": 1,
+        "exact_RAM": 1,
+        "matched_equal_events": 2,
+        "matched_equal_pcm_samples": 524,
+        "total_audio_event_diff": 1
+      },
+      "ram": {
+        "0x88": 13,
+        "0xcb": 12
+      },
+      "nonmatches": [
+        {
+          "frame": 13,
+          "keys": [
+            "0x88",
+            "0xcb"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDC0",
+              15,
+              221640
+            ],
+            [
+              "AUDF0",
+              23,
+              221647
+            ],
+            [
+              "AUDV0",
+              6,
+              221661
+            ],
+            [
+              "AUDV0",
+              6,
+              238653
+            ],
+            [
+              "AUDV1",
+              0,
+              238664
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDC0",
+              15,
+              221637
+            ],
+            [
+              "AUDF0",
+              23,
+              221644
+            ],
+            [
+              "AUDV0",
+              6,
+              221658
+            ],
+            [
+              "AUDV0",
+              6,
+              238653
+            ],
+            [
+              "AUDV1",
+              0,
+              238664
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": true
+        }
+      ],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2287,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016,
+        "SAFE_GROW_RETURN": 1,
+        "SAFE_SCRATCH_OVERWRITE": 2
+      }
+    },
+    {
+      "name": "IC_Q2_extra_kill_normal_door3_seed14",
+      "tally": {
+        "matched": 1,
+        "exact_RAM": 1,
+        "matched_equal_events": 2,
+        "matched_equal_pcm_samples": 524,
+        "total_audio_event_diff": 1
+      },
+      "ram": {
+        "0x88": 13,
+        "0xcb": 12
+      },
+      "nonmatches": [
+        {
+          "frame": 13,
+          "keys": [
+            "0x88",
+            "0xcb"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDC0",
+              15,
+              221659
+            ],
+            [
+              "AUDF0",
+              23,
+              221666
+            ],
+            [
+              "AUDV0",
+              6,
+              221680
+            ],
+            [
+              "AUDV0",
+              6,
+              238653
+            ],
+            [
+              "AUDV1",
+              0,
+              238664
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDC0",
+              15,
+              221653
+            ],
+            [
+              "AUDF0",
+              23,
+              221660
+            ],
+            [
+              "AUDV0",
+              6,
+              221674
+            ],
+            [
+              "AUDV0",
+              6,
+              238653
+            ],
+            [
+              "AUDV1",
+              0,
+              238664
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": true
+        }
+      ],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2515,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016
+      }
+    },
+    {
+      "name": "IC_Q2_extra_kill_normal_door3_seed23",
+      "tally": {
+        "matched": 1,
+        "exact_RAM": 1,
+        "matched_equal_events": 2,
+        "matched_equal_pcm_samples": 524,
+        "total_audio_event_diff": 1
+      },
+      "ram": {
+        "0x88": 13,
+        "0xcb": 12
+      },
+      "nonmatches": [
+        {
+          "frame": 13,
+          "keys": [
+            "0x88",
+            "0xcb"
+          ],
+          "match": false,
+          "register_old": [
+            [
+              "AUDC0",
+              15,
+              221642
+            ],
+            [
+              "AUDF0",
+              23,
+              221649
+            ],
+            [
+              "AUDV0",
+              6,
+              221663
+            ],
+            [
+              "AUDV0",
+              6,
+              238653
+            ],
+            [
+              "AUDV1",
+              0,
+              238664
+            ]
+          ],
+          "register_new": [
+            [
+              "AUDC0",
+              15,
+              221636
+            ],
+            [
+              "AUDF0",
+              23,
+              221643
+            ],
+            [
+              "AUDV0",
+              6,
+              221657
+            ],
+            [
+              "AUDV0",
+              6,
+              238653
+            ],
+            [
+              "AUDV1",
+              0,
+              238664
+            ]
+          ],
+          "rgb_equal": true,
+          "pcm_equal": true
+        }
+      ],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2287,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016,
+        "SAFE_GROW_RETURN": 1,
+        "SAFE_SCRATCH_OVERWRITE": 2
+      }
+    },
+    {
+      "name": "IC_Q2_extra_closure_normal_slot0",
+      "tally": {
+        "matched": 2,
+        "exact_RAM": 2,
+        "matched_equal_events": 9,
+        "matched_equal_pcm_samples": 1048
+      },
+      "ram": {
+        "0x88": 12
+      },
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2127,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7078,
+        "SAFE_FORBIDDEN_READ": 7078,
+        "SAFE_GROW_RETURN": 1,
+        "SAFE_SCRATCH_OVERWRITE": 2
+      }
+    },
+    {
+      "name": "IC_Q2_extra_closure_normal_slot1",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 14,
+        "matched_equal_events": 30,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 1959,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 6958,
+        "SAFE_FORBIDDEN_READ": 6958,
+        "SAFE_GROW_RETURN": 1,
+        "SAFE_SCRATCH_OVERWRITE": 2
+      }
+    },
+    {
+      "name": "IC_Q2_extra_kill_expert_door0_seed14",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 2,
+        "matched_equal_events": 47,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {
+        "0xcb": 12
+      },
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2515,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016
+      }
+    },
+    {
+      "name": "IC_Q2_extra_kill_expert_door0_seed23",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 2,
+        "matched_equal_events": 34,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {
+        "0xcb": 12
+      },
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2287,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016,
+        "SAFE_GROW_RETURN": 1,
+        "SAFE_SCRATCH_OVERWRITE": 2
+      }
+    },
+    {
+      "name": "IC_Q2_extra_kill_expert_door1_seed14",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 14,
+        "matched_equal_events": 47,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2515,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016
+      }
+    },
+    {
+      "name": "IC_Q2_extra_kill_expert_door1_seed23",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 14,
+        "matched_equal_events": 34,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2287,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016,
+        "SAFE_GROW_RETURN": 1,
+        "SAFE_SCRATCH_OVERWRITE": 2
+      }
+    },
+    {
+      "name": "IC_Q2_extra_kill_expert_door3_seed14",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 14,
+        "matched_equal_events": 47,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2515,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016
+      }
+    },
+    {
+      "name": "IC_Q2_extra_kill_expert_door3_seed23",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 14,
+        "matched_equal_events": 34,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2287,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7016,
+        "SAFE_FORBIDDEN_READ": 7016,
+        "SAFE_GROW_RETURN": 1,
+        "SAFE_SCRATCH_OVERWRITE": 2
+      }
+    },
+    {
+      "name": "IC_Q2_extra_closure_expert_slot0",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 14,
+        "matched_equal_events": 36,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 2127,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 7078,
+        "SAFE_FORBIDDEN_READ": 7078,
+        "SAFE_GROW_RETURN": 1,
+        "SAFE_SCRATCH_OVERWRITE": 2
+      }
+    },
+    {
+      "name": "IC_Q2_extra_closure_expert_slot1",
+      "tally": {
+        "matched": 14,
+        "exact_RAM": 14,
+        "matched_equal_events": 30,
+        "matched_equal_pcm_samples": 7336
+      },
+      "ram": {},
+      "nonmatches": [],
+      "stack": [
+        6,
+        6
+      ],
+      "gates": {
+        "vb": 1959,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      },
+      "fixture_readbacks_equal": true,
+      "fixture_records": 1,
+      "guards": {
+        "SAFE_HOLE": 6958,
+        "SAFE_FORBIDDEN_READ": 6958,
+        "SAFE_GROW_RETURN": 1,
+        "SAFE_SCRATCH_OVERWRITE": 2
+      }
+    }
+  ],
+  "UI": {
+    "gates": {
+      "vb": 2134,
+      "os": 1439,
+      "mature": 2199,
+      "fail": []
+    },
+    "stack": 6,
+    "checks": [
+      [
+        "cold title idle 120+ frames: no gameplay tick, elapsed seconds or spawn timer",
+        {
+          "frame": 125,
+          "mode": 0,
+          "init": 128,
+          "dead": 255,
+          "fire": 0,
+          "swing": 0,
+          "sec": 0,
+          "tick": 255,
+          "best": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "timer": [
+            0,
+            0
+          ]
+        },
+        true
+      ],
+      [
+        "Classic starts; carries no swing",
+        {
+          "frame": 138,
+          "mode": 0,
+          "init": 1,
+          "dead": 0,
+          "fire": 1,
+          "swing": 0,
+          "sec": 0,
+          "tick": 10,
+          "best": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "timer": [
+            4,
+            11
+          ]
+        },
+        true
+      ],
+      [
+        "fresh FIRE after release swings",
+        {
+          "frame": 157,
+          "mode": 0,
+          "init": 1,
+          "dead": 0,
+          "fire": 1,
+          "swing": 0,
+          "sec": 0,
+          "tick": 29,
+          "best": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "timer": [
+            4,
+            11
+          ]
+        },
+        true
+      ],
+      [
+        "selected Classic remains during attempted DIP flip",
+        {
+          "frame": 181,
+          "mode": 0,
+          "init": 1,
+          "dead": 0,
+          "fire": 0,
+          "swing": 0,
+          "sec": 0,
+          "tick": 53,
+          "best": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "timer": [
+            3,
+            10
+          ]
+        },
+        true
+      ],
+      [
+        "Classic natural death updates only Classic record",
+        {
+          "frame": 461,
+          "mode": 0,
+          "init": 1,
+          "dead": 72,
+          "fire": 0,
+          "swing": 0,
+          "sec": 4,
+          "tick": 6,
+          "best": [
+            0,
+            4,
+            0,
+            0
+          ],
+          "timer": [
+            0,
+            3
+          ]
+        },
+        true
+      ],
+      [
+        "SELECT on results sends player to Expert title",
+        {
+          "frame": 475,
+          "mode": 64,
+          "init": 128,
+          "dead": 255,
+          "fire": 2,
+          "swing": 0,
+          "sec": 4,
+          "tick": 6,
+          "best": [
+            0,
+            4,
+            0,
+            0
+          ],
+          "timer": [
+            0,
+            3
+          ]
+        },
+        true
+      ],
+      [
+        "simultaneous SELECT + clean FIRE toggles to Classic before start",
+        {
+          "frame": 495,
+          "mode": 0,
+          "init": 1,
+          "dead": 0,
+          "fire": 1,
+          "swing": 0,
+          "sec": 0,
+          "tick": 10,
+          "best": [
+            0,
+            4,
+            0,
+            0
+          ],
+          "timer": [
+            13,
+            4
+          ]
+        },
+        true
+      ],
+      [
+        "RESET overrides SELECT and FIRE while live",
+        {
+          "frame": 514,
+          "mode": 0,
+          "init": 1,
+          "dead": 0,
+          "fire": 1,
+          "swing": 0,
+          "sec": 0,
+          "tick": 0,
+          "best": [
+            0,
+            4,
+            0,
+            0
+          ],
+          "timer": [
+            11,
+            5
+          ]
+        },
+        true
+      ],
+      [
+        "Expert title after second result",
+        {
+          "frame": 852,
+          "mode": 64,
+          "init": 128,
+          "dead": 255,
+          "fire": 0,
+          "swing": 0,
+          "sec": 4,
+          "tick": 247,
+          "best": [
+            0,
+            4,
+            0,
+            0
+          ],
+          "timer": [
+            4,
+            0
+          ]
+        },
+        true
+      ],
+      [
+        "Expert natural death updates only its own record",
+        {
+          "frame": 1131,
+          "mode": 64,
+          "init": 1,
+          "dead": 72,
+          "fire": 0,
+          "swing": 0,
+          "sec": 3,
+          "tick": 206,
+          "best": [
+            0,
+            4,
+            0,
+            3
+          ],
+          "timer": [
+            0,
+            4
+          ]
+        },
+        true
+      ],
+      [
+        "FIRE on result restarts Expert and preserves both records",
+        {
+          "frame": 1149,
+          "mode": 64,
+          "init": 1,
+          "dead": 0,
+          "fire": 1,
+          "swing": 0,
+          "sec": 0,
+          "tick": 8,
+          "best": [
+            0,
+            4,
+            0,
+            3
+          ],
+          "timer": [
+            3,
+            7
+          ]
+        },
+        true
+      ]
+    ],
+    "guards": {
+      "SAFE_HOLE": 1161986,
+      "SAFE_FORBIDDEN_READ": 1161986
+    }
+  }
+}

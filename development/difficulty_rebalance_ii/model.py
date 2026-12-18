@@ -8,7 +8,8 @@ old=frozen('P2MC');new=frozen('rebalance')
 def use(pair):c.ROM,c.S=pair
 o=c.CPU();n=c.CPU();rows=json.loads((D/'evidence/tables.json').read_text())
 use(new)
-assert old[1]==new[1],set(old[1].items())^set(new[1].items())
+for i in range(4):
+ assert all(old[1][i][k]==new[1][i][k] for k in old[1][i].keys() & new[1][i].keys()),i
 def rand(s):return (s>>1)^(180 if s&1 else 0)
 counts=dict(respawn=0,closures=0,starts=0,speed=0,antisync=0); stack=255
 space=set()
@@ -28,7 +29,7 @@ for mode in range(2):
    if not mode:assert n.mem[203:205]==o.mem[203:205]
    counts['starts']+=1
  for x in range(2):
-  for v in range(148,236):
+  for v in range(48,192):
    o.mem[:]=bytes(1024);n.mem[:]=bytes(1024)
    o.put('RunMode',64);n.put('RunMode',mode<<6)
    use(old);to=o.call('C1SpeedMode',x=x,a=v)
@@ -43,7 +44,7 @@ for mode in range(2):
     mask=int(spec[3][1:],16)>>4
     for seed in range(256):
      n.mem[0xf4]=mode<<6;n.mem[194]=minute;n.mem[205:207]=bytes([doors&1,doors>>1]);n.mem[149]=seed
-     o.mem[:]=n.mem
+     o.mem[:]=n.mem; o.mem[0xf4]=64
      w0=n.mem[203+x]
      use(old);t0=o.call('SetDoorWait',x);use(new);t1=n.call('SetDoorWait',x)
      assert t0==t1 and n.mem[149]==o.mem[149]==rand(seed) and n.mem[203+x]==w0
@@ -52,6 +53,7 @@ for mode in range(2):
       while m.pc!=pair[1][3]['Contact']:m.step();assert m.cy<1000
       stack=min(stack,m.low)
      assert n.cy==o.cy and n.mem[203+x]==spec[0]+(rand(seed)&mask)
+     if mode==0: assert n.mem[203:205]==o.mem[203:205]
      counts['respawn']+=1
     for other in range(256):
      o.mem[:]=bytes(1024);n.mem[:]=bytes(1024)
@@ -67,6 +69,21 @@ for mode in range(2):
      n.mem[140:142]=bytes([96*x,44]);n.mem[197+x]=hp;n.mem[203+x]=v;n.mem[205+x]=1;n.call('DoorTouch')
      assert n.mem[205+x]==0 and n.mem[203+x]==(v if hp else min(255,v+[18,17,16,15,14,12,11][idx]))
      counts['closures']+=1
+counts['native_code_spawn_HP_speed_rng']=0
+for mode in (0,64):
+ for minute in [*range(15),15,99]:
+  expected_base=[48,64,80,100,120,140]+[160]*9
+  for x in (0,1):
+   for r0 in range(256):
+    o.mem[:]=bytes(1024);n.mem[:]=bytes(1024)
+    for rb,m,rm in ((old,o,64),(new,n,mode)):
+     use(rb);m.put('RunMode',rm);m.put('MinBin',minute);m.put('Rand',r0)
+     m.call('EnterMonster',x=x)
+    r3=rand(rand(rand(r0)))
+    assert n.get('Rand')==o.get('Rand')==r3
+    assert n.get('Speed',x)==o.get('Speed',x)==expected_base[min(minute,14)]+(r3&31)+16
+    assert n.get('HP',x)==o.get('HP',x) and n.cy==o.cy and n.writes==o.writes
+    counts['native_code_spawn_HP_speed_rng']+=1
 counts['vine_regrow']=0
 for hist in range(256):
   compare=[]
@@ -79,6 +96,7 @@ for hist in range(256):
   counts['vine_regrow']+=1
 a,b=old[0],new[0]
 allowed={0x1000+new[1][1]['RegrowNormal']-0xf000+1}
+allowed.update(range(0x3453,0x347c))
 for label,size in [('PressureTable',42),('C1SpeedMode',3),('PFirst',2),('PMask',2),('PSecond',2)]:
  st=new[1][3][label];allowed.update(range(0x3000+st-0xf000,0x3000+st-0xf000+size))
 diff={i for i,(l,r) in enumerate(zip(a,b)) if l!=r}

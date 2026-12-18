@@ -1,0 +1,36 @@
+{
+  "Classic": {
+    "start": 128,
+    "natural_death": 391,
+    "init_door_timers": [
+      4,
+      12
+    ],
+    "spawn_events": [
+      {
+        "frame": 256,
+        "after_start_frames": 128,
+        "slot": 0,
+        "hp": 1,
+        "speed": 71
+      }
+    ]
+  },
+  "Expert": {
+    "start": 854,
+    "natural_death": 1061,
+    "init_door_timers": [
+      3,
+      11
+    ],
+    "spawn_events": [
+      {
+        "frame": 950,
+        "after_start_frames": 96,
+        "slot": 0,
+        "hp": 2,
+        "speed": 89
+      }
+    ]
+  }
+}

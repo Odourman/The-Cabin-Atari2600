@@ -1,0 +1,1906 @@
+{
+  "old_expert_to_new_classic": [
+    {
+      "case": "E_TO_C_IC_Q2_extra_closure_expert_slot0",
+      "matched_history": [
+        {
+          "frame": 11,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 12,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 13,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 14,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 15,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 16,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 17,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 18,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 19,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 20,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 21,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 22,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 23,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 24,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        }
+      ],
+      "other": [],
+      "new_gates": {
+        "vb": 2127,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      }
+    },
+    {
+      "case": "E_TO_C_IC_Q2_extra_closure_expert_slot1",
+      "matched_history": [
+        {
+          "frame": 11,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 12,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 13,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 14,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 15,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 16,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 17,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 18,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 19,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 20,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 21,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 22,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 23,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 24,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        }
+      ],
+      "other": [],
+      "new_gates": {
+        "vb": 1959,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      }
+    },
+    {
+      "case": "E_TO_C_IC_Q2_extra_kill_expert_door0_seed14",
+      "matched_history": [
+        {
+          "frame": 11,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 12,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 13,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 14,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 15,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 16,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 17,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 18,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 19,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 20,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 21,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 22,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 23,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 24,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        }
+      ],
+      "other": [],
+      "new_gates": {
+        "vb": 2515,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      }
+    },
+    {
+      "case": "E_TO_C_IC_Q2_extra_kill_expert_door0_seed23",
+      "matched_history": [
+        {
+          "frame": 11,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 12,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 13,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 14,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 15,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 16,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 17,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 18,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 19,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 20,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 21,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 22,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 23,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 24,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        }
+      ],
+      "other": [],
+      "new_gates": {
+        "vb": 2287,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      }
+    },
+    {
+      "case": "E_TO_C_IC_Q2_extra_kill_expert_door1_seed14",
+      "matched_history": [
+        {
+          "frame": 11,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 12,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 13,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 14,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 15,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 16,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 17,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 18,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 19,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 20,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 21,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 22,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 23,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 24,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        }
+      ],
+      "other": [],
+      "new_gates": {
+        "vb": 2515,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      }
+    },
+    {
+      "case": "E_TO_C_IC_Q2_extra_kill_expert_door1_seed23",
+      "matched_history": [
+        {
+          "frame": 11,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 12,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 13,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 14,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 15,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 16,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 17,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 18,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 19,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 20,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 21,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 22,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 23,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 24,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        }
+      ],
+      "other": [],
+      "new_gates": {
+        "vb": 2287,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      }
+    },
+    {
+      "case": "E_TO_C_IC_Q2_extra_kill_expert_door3_seed14",
+      "matched_history": [
+        {
+          "frame": 11,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 12,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 13,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 14,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 15,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 16,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 17,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 18,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 19,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 20,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 21,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 22,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 23,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 24,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        }
+      ],
+      "other": [],
+      "new_gates": {
+        "vb": 2515,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      }
+    },
+    {
+      "case": "E_TO_C_IC_Q2_extra_kill_expert_door3_seed23",
+      "matched_history": [
+        {
+          "frame": 11,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 12,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 13,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 14,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 15,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 16,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 17,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 18,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 19,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 20,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 21,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 22,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 23,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 24,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        }
+      ],
+      "other": [],
+      "new_gates": {
+        "vb": 2287,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      }
+    },
+    {
+      "case": "E_TO_C_IC_Q2_respawn0_expert",
+      "matched_history": [
+        {
+          "frame": 11,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 12,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 13,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 14,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 15,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 16,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 17,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 18,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 19,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 20,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 21,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 22,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        }
+      ],
+      "other": [],
+      "new_gates": {
+        "vb": 1292,
+        "os": 1415,
+        "mature": 21,
+        "fail": []
+      }
+    },
+    {
+      "case": "E_TO_C_IC_Q2_respawn1_expert",
+      "matched_history": [
+        {
+          "frame": 11,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 12,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 13,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 14,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 15,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 16,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 17,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 18,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 19,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 20,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 21,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 22,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        }
+      ],
+      "other": [],
+      "new_gates": {
+        "vb": 1292,
+        "os": 1415,
+        "mature": 21,
+        "fail": []
+      }
+    },
+    {
+      "case": "E_TO_C_IC_Q2_same14",
+      "matched_history": [
+        {
+          "frame": 11,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 12,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 13,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 14,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 15,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 16,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 17,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 18,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 19,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 20,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 21,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 22,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 23,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 24,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        }
+      ],
+      "other": [],
+      "new_gates": {
+        "vb": 2515,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      }
+    },
+    {
+      "case": "E_TO_C_IC_Q2_same14_repeat",
+      "matched_history": [
+        {
+          "frame": 11,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 12,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 13,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 14,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 15,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 16,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 17,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 18,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 19,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 20,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 21,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 22,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 23,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        },
+        {
+          "frame": 24,
+          "audio_registers": true,
+          "PCM": true,
+          "RGB": true,
+          "poll": true,
+          "diff_RAM": [
+            "0x9e",
+            "0xf4"
+          ]
+        }
+      ],
+      "other": [],
+      "new_gates": {
+        "vb": 2515,
+        "os": 1415,
+        "mature": 23,
+        "fail": []
+      }
+    }
+  ],
+  "results": [
+    {
+      "case": "result_expert_max",
+      "exact_results_range": [
+        11,
+        18
+      ],
+      "mature_gates": {
+        "vb": 2458,
+        "os": 159,
+        "mature": 23,
+        "fail": []
+      },
+      "stack": 4
+    },
+    {
+      "case": "result_expert_mixed_digits",
+      "exact_results_range": [
+        11,
+        18
+      ],
+      "mature_gates": {
+        "vb": 2218,
+        "os": 159,
+        "mature": 23,
+        "fail": []
+      },
+      "stack": 4
+    },
+    {
+      "case": "result_normal_max",
+      "exact_results_range": [
+        11,
+        18
+      ],
+      "mature_gates": {
+        "vb": 2457,
+        "os": 159,
+        "mature": 23,
+        "fail": []
+      },
+      "stack": 4
+    },
+    {
+      "case": "result_normal_mixed_digits",
+      "exact_results_range": [
+        11,
+        18
+      ],
+      "mature_gates": {
+        "vb": 2302,
+        "os": 159,
+        "mature": 23,
+        "fail": []
+      },
+      "stack": 4
+    }
+  ]
+}

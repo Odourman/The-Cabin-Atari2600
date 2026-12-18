@@ -3,8 +3,9 @@
     "respawn": 45056,
     "closures": 22528,
     "starts": 1024,
-    "speed": 352,
+    "speed": 576,
     "antisync": 45056,
+    "native_code_spawn_HP_speed_rng": 17408,
     "vine_regrow": 256
   },
   "min_stack": "0xfc",
@@ -12,7 +13,7 @@
     0,
     1,
     0,
-    43
+    47
   ],
   "diff_offsets": [
     "0x10d4",
@@ -54,6 +55,10 @@
     "0x3355",
     "0x3362",
     "0x3363",
+    "0x346b",
+    "0x3470",
+    "0x3475",
+    "0x3476",
     "0x39f0",
     "0x39f1",
     "0x39f2",
