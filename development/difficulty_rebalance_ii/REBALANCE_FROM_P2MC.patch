@@ -1,0 +1,53 @@
+--- a/game.inc
++++ b/game.inc
+@@ -484,17 +484,18 @@
+ GRHp
+         jmp C1EnterBias ; H5B-C1: cycle-balanced effective HP clamp, same speed and RNG.
+ PressureTable
+-        byte $ff,$fe,$fd,$fc,$7b,$79,$78
+-        byte $76,$75,$74,$34,$33,$32,$12
+-        byte $12,$12,$12,$02,$02,$11,$11
+         byte $f9,$f8,$f7,$76,$75,$74,$73
+         byte $12,$12,$02,$02,$11,$11,$01
+         byte $11,$11,$01,$01,$01,$01,$01
++        byte $b7,$b6,$b5,$35,$25,$34,$33
++        byte $11,$11,$11,$01,$01,$01,$01
++        byte $01,$01,$01,$01,$01,$01,$01
+ PRowOffset
+         byte 0,7,14,21,28,35
+         ds $F361-*,$EA
+ C1SpeedMode
+-        bit.w RunMode
++        ; Both live modes use the prior Expert speed path, including cycles.
++        bit.w PlantMask
+         bvc GRSpeedReady
+         ; Carry already clear: 148 + (0..56) + (0..31) <= 235.
+         adc #16
+--- a/result.inc
++++ b/result.inc
+@@ -388,11 +388,11 @@
+         byte 48,64,80,100,120,140,160,160,160,160,160,160,160,160,160
+ C1End
+ PFirst
+-        byte 6,4
++        byte 4,3
+ PMask
+-        byte 7,3
++        byte 3,3
+ PSecond
+-        byte 15,11
++        byte 11,8
+ PClampMinute
+         ldy MinBin
+         cpy #7
+--- a/logic.inc
++++ b/logic.inc
+@@ -133,7 +133,7 @@
+         ; Taken page-crossing branch costs 4 cycles, versus Normal JMP's 3.
+         bne RankRegrowStore
+ RegrowNormal
+-        lda #56
++        lda #84                ; both modes inherit prior Expert regrowth
+         jmp RankRegrowStore
+         if * != $F0D8
+         err

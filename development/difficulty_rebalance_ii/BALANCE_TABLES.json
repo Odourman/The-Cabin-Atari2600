@@ -1,0 +1,611 @@
+[
+  {
+    "class_name": "killed door closed",
+    "min0_6plus": 0,
+    "old_Classic": [
+      16,
+      31,
+      23.5,
+      "$ff"
+    ],
+    "old_Expert": [
+      10,
+      25,
+      17.5,
+      "$f9"
+    ],
+    "new_Classic": [
+      10,
+      25,
+      17.5,
+      "$f9"
+    ],
+    "new_Expert": [
+      8,
+      19,
+      13.5,
+      "$b7"
+    ],
+    "reduction_pct": 22.85714
+  },
+  {
+    "class_name": "killed door closed",
+    "min0_6plus": 1,
+    "old_Classic": [
+      15,
+      30,
+      22.5,
+      "$fe"
+    ],
+    "old_Expert": [
+      9,
+      24,
+      16.5,
+      "$f8"
+    ],
+    "new_Classic": [
+      9,
+      24,
+      16.5,
+      "$f8"
+    ],
+    "new_Expert": [
+      7,
+      18,
+      12.5,
+      "$b6"
+    ],
+    "reduction_pct": 24.24242
+  },
+  {
+    "class_name": "killed door closed",
+    "min0_6plus": 2,
+    "old_Classic": [
+      14,
+      29,
+      21.5,
+      "$fd"
+    ],
+    "old_Expert": [
+      8,
+      23,
+      15.5,
+      "$f7"
+    ],
+    "new_Classic": [
+      8,
+      23,
+      15.5,
+      "$f7"
+    ],
+    "new_Expert": [
+      6,
+      17,
+      11.5,
+      "$b5"
+    ],
+    "reduction_pct": 25.80645
+  },
+  {
+    "class_name": "killed door closed",
+    "min0_6plus": 3,
+    "old_Classic": [
+      13,
+      28,
+      20.5,
+      "$fc"
+    ],
+    "old_Expert": [
+      7,
+      14,
+      10.5,
+      "$76"
+    ],
+    "new_Classic": [
+      7,
+      14,
+      10.5,
+      "$76"
+    ],
+    "new_Expert": [
+      6,
+      9,
+      7.5,
+      "$35"
+    ],
+    "reduction_pct": 28.57143
+  },
+  {
+    "class_name": "killed door closed",
+    "min0_6plus": 4,
+    "old_Classic": [
+      12,
+      19,
+      15.5,
+      "$7b"
+    ],
+    "old_Expert": [
+      6,
+      13,
+      9.5,
+      "$75"
+    ],
+    "new_Classic": [
+      6,
+      13,
+      9.5,
+      "$75"
+    ],
+    "new_Expert": [
+      6,
+      8,
+      7,
+      "$25"
+    ],
+    "reduction_pct": 26.31579
+  },
+  {
+    "class_name": "killed door closed",
+    "min0_6plus": 5,
+    "old_Classic": [
+      10,
+      17,
+      13.5,
+      "$79"
+    ],
+    "old_Expert": [
+      5,
+      12,
+      8.5,
+      "$74"
+    ],
+    "new_Classic": [
+      5,
+      12,
+      8.5,
+      "$74"
+    ],
+    "new_Expert": [
+      5,
+      8,
+      6.5,
+      "$34"
+    ],
+    "reduction_pct": 23.52941
+  },
+  {
+    "class_name": "killed door closed",
+    "min0_6plus": 6,
+    "old_Classic": [
+      9,
+      16,
+      12.5,
+      "$78"
+    ],
+    "old_Expert": [
+      4,
+      11,
+      7.5,
+      "$73"
+    ],
+    "new_Classic": [
+      4,
+      11,
+      7.5,
+      "$73"
+    ],
+    "new_Expert": [
+      4,
+      7,
+      5.5,
+      "$33"
+    ],
+    "reduction_pct": 26.66667
+  },
+  {
+    "class_name": "one open",
+    "min0_6plus": 0,
+    "old_Classic": [
+      7,
+      14,
+      10.5,
+      "$76"
+    ],
+    "old_Expert": [
+      3,
+      4,
+      3.5,
+      "$12"
+    ],
+    "new_Classic": [
+      3,
+      4,
+      3.5,
+      "$12"
+    ],
+    "new_Expert": [
+      2,
+      3,
+      2.5,
+      "$11"
+    ],
+    "reduction_pct": 28.57143
+  },
+  {
+    "class_name": "one open",
+    "min0_6plus": 1,
+    "old_Classic": [
+      6,
+      13,
+      9.5,
+      "$75"
+    ],
+    "old_Expert": [
+      3,
+      4,
+      3.5,
+      "$12"
+    ],
+    "new_Classic": [
+      3,
+      4,
+      3.5,
+      "$12"
+    ],
+    "new_Expert": [
+      2,
+      3,
+      2.5,
+      "$11"
+    ],
+    "reduction_pct": 28.57143
+  },
+  {
+    "class_name": "one open",
+    "min0_6plus": 2,
+    "old_Classic": [
+      5,
+      12,
+      8.5,
+      "$74"
+    ],
+    "old_Expert": [
+      3,
+      3,
+      3,
+      "$02"
+    ],
+    "new_Classic": [
+      3,
+      3,
+      3,
+      "$02"
+    ],
+    "new_Expert": [
+      2,
+      3,
+      2.5,
+      "$11"
+    ],
+    "reduction_pct": 16.66667
+  },
+  {
+    "class_name": "one open",
+    "min0_6plus": 3,
+    "old_Classic": [
+      5,
+      8,
+      6.5,
+      "$34"
+    ],
+    "old_Expert": [
+      3,
+      3,
+      3,
+      "$02"
+    ],
+    "new_Classic": [
+      3,
+      3,
+      3,
+      "$02"
+    ],
+    "new_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "reduction_pct": 33.33333
+  },
+  {
+    "class_name": "one open",
+    "min0_6plus": 4,
+    "old_Classic": [
+      4,
+      7,
+      5.5,
+      "$33"
+    ],
+    "old_Expert": [
+      2,
+      3,
+      2.5,
+      "$11"
+    ],
+    "new_Classic": [
+      2,
+      3,
+      2.5,
+      "$11"
+    ],
+    "new_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "reduction_pct": 20.0
+  },
+  {
+    "class_name": "one open",
+    "min0_6plus": 5,
+    "old_Classic": [
+      3,
+      6,
+      4.5,
+      "$32"
+    ],
+    "old_Expert": [
+      2,
+      3,
+      2.5,
+      "$11"
+    ],
+    "new_Classic": [
+      2,
+      3,
+      2.5,
+      "$11"
+    ],
+    "new_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "reduction_pct": 20.0
+  },
+  {
+    "class_name": "one open",
+    "min0_6plus": 6,
+    "old_Classic": [
+      3,
+      4,
+      3.5,
+      "$12"
+    ],
+    "old_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "new_Classic": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "new_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "reduction_pct": 0.0
+  },
+  {
+    "class_name": "both open",
+    "min0_6plus": 0,
+    "old_Classic": [
+      3,
+      4,
+      3.5,
+      "$12"
+    ],
+    "old_Expert": [
+      2,
+      3,
+      2.5,
+      "$11"
+    ],
+    "new_Classic": [
+      2,
+      3,
+      2.5,
+      "$11"
+    ],
+    "new_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "reduction_pct": 20.0
+  },
+  {
+    "class_name": "both open",
+    "min0_6plus": 1,
+    "old_Classic": [
+      3,
+      4,
+      3.5,
+      "$12"
+    ],
+    "old_Expert": [
+      2,
+      3,
+      2.5,
+      "$11"
+    ],
+    "new_Classic": [
+      2,
+      3,
+      2.5,
+      "$11"
+    ],
+    "new_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "reduction_pct": 20.0
+  },
+  {
+    "class_name": "both open",
+    "min0_6plus": 2,
+    "old_Classic": [
+      3,
+      4,
+      3.5,
+      "$12"
+    ],
+    "old_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "new_Classic": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "new_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "reduction_pct": 0.0
+  },
+  {
+    "class_name": "both open",
+    "min0_6plus": 3,
+    "old_Classic": [
+      3,
+      3,
+      3,
+      "$02"
+    ],
+    "old_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "new_Classic": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "new_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "reduction_pct": 0.0
+  },
+  {
+    "class_name": "both open",
+    "min0_6plus": 4,
+    "old_Classic": [
+      3,
+      3,
+      3,
+      "$02"
+    ],
+    "old_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "new_Classic": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "new_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "reduction_pct": 0.0
+  },
+  {
+    "class_name": "both open",
+    "min0_6plus": 5,
+    "old_Classic": [
+      2,
+      3,
+      2.5,
+      "$11"
+    ],
+    "old_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "new_Classic": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "new_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "reduction_pct": 0.0
+  },
+  {
+    "class_name": "both open",
+    "min0_6plus": 6,
+    "old_Classic": [
+      2,
+      3,
+      2.5,
+      "$11"
+    ],
+    "old_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "new_Classic": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "new_Expert": [
+      2,
+      2,
+      2,
+      "$01"
+    ],
+    "reduction_pct": 0.0
+  }
+]
