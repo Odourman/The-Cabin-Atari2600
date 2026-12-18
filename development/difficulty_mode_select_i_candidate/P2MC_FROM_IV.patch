@@ -1,0 +1,729 @@
+--- a/durability_gate2.inc
++++ b/durability_gate2.inc
+@@ -36,6 +36,17 @@
+         if * > $FF5C
+         err
+         endif
++        ds $FF3E-*,$FF
++TitleModeDraw
++        ldx #5
++        lda #10
++        bit RunMode
++        bvc TitleModeReady
++        ldx #10
++        lda #15
++TitleModeReady
++        jsr TitleRows
++        jmp TitleFinishGuide
+         ds $FF52-*,$FF
+         jmp KBPush
+         ds $FF5C-*,$FF
+--- a/game.inc
++++ b/game.inc
+@@ -4,14 +4,14 @@
+         sta GRFlags
+         jsr UpdateSound
+         lda InitFlag
+-        beq StartGame
++        bne MHasState
++        jmp TitleCold
++MHasState
+         lda $0282
+         and #1
+-        bne GameReady
+-StartGame
+-        jsr InitGame
+-        jmp WaitOver
+-GameReady
++        beq StartGame
++        bit InitFlag
++        bmi MenuTick
+         lda Dead
+         beq GameLive
+         cmp #255
+@@ -21,36 +21,42 @@
+         cmp #72
+         bne DeadHold
+         jsr SaveBest
+-        lda $0282
+-        and #2
+-        sta PrevFire
+-        jmp GRDeadWait
++        jmp MenuLatch
+ DeadHold
+         lda Dead
+         cmp #72
+         bcc GRDeadWait
+-        lda $0282
+-        and #2
+-        beq GRSelectDown
+-        sta PrevFire
+-        bne GRDeadWait
+-GRSelectDown
++MenuTick
++        jsr ReadMenu
++        sta Tmp
+         lda PrevFire
+-        beq GRDeadWait
+-        jmp StartGame
++        eor #255
++        and Tmp
++        ldx Tmp
++        stx PrevFire
++        tax
++        and #2
++        beq MenuFire
++        lda RunMode
++        eor #$40
++        sta RunMode
++        lda #$80
++        sta InitFlag
++        lda #255
++        sta Dead
++MenuFire
++        txa
++        bmi StartGame
+ GRDeadWait
+         inc FrameCnt
+         jmp WaitOver
++StartGame
++        jsr InitGame
++        jmp WaitOver
+ GameLive
+-        lda $0282
+-        eor RunMode
+-        and #$40
+-        beq ModeStable
+-        lda $0282
+-        and #$40
+-        ora #$80
+-        sta RunMode
+-ModeStable
++        lda GRFlags
++        nop
++        nop
+         inc Tick
+         jsr ClockTick
+         jmp H5Gate
+@@ -85,7 +91,7 @@
+ PlantMask
+         byte $40,$80
+ InitFireReleased
+-        lda $0282
++        lda.w RunMode
+         and #$40
+         sta RunMode
+         pla
+@@ -130,17 +136,22 @@
+         lda Rand
+         and #1
+         tax
++        ldy #0
++        bit RunMode
++        bvc InitClassic
++        iny
++InitClassic
+         txa
+         clc
+-        adc #7
++        adc PFirst,y
+         sta DoorTimer,x
+         txa
+         eor #1
+         tax
+         jsr NextRand
+-        and #7
++        and PMask,y
+         clc
+-        adc #19
++        adc PSecond,y
+         sta DoorTimer,x
+         rts
+ ; 8.8 fixed point: full axial step 1px/frame, diagonal 181/256 per axis.
+@@ -472,38 +483,18 @@
+         iny
+ GRHp
+         jmp C1EnterBias ; H5B-C1: cycle-balanced effective HP clamp, same speed and RNG.
+-        ; Original bias/speed block retained at its frozen addresses (unreachable).
+-        lda MinBin
+-        cmp #14
+-        bcc EnterBias
+-        lda #14
+-EnterBias
+-        asl
+-        asl
+-        asl
+-        sta Tmp
+-        jsr NextRand
+-        lsr
+-        lsr ; HP bias uses 6-bit draw; minute zero remains identical.
+-        cmp Tmp
+-        bcs HpReady
+-        lda HP,x
+-        cmp #5
+-        bcs HpReady
+-        inc HP,x
+-HpReady
+-        lda HP,x
+-        nop ; former diagnostic store, preserve four cycles
+-        nop
+-        jsr NextRand
+-        and #31
+-        sta Speed,x
+-        lda Tmp
+-        lsr ; Tmp is a multiple of eight, so carry is already clear.
+-        adc Speed,x
+-        adc #148
++PressureTable
++        byte $ff,$fe,$fd,$fc,$7b,$79,$78
++        byte $76,$75,$74,$34,$33,$32,$12
++        byte $12,$12,$12,$02,$02,$11,$11
++        byte $f9,$f8,$f7,$76,$75,$74,$73
++        byte $12,$12,$02,$02,$11,$11,$01
++        byte $11,$11,$01,$01,$01,$01,$01
++PRowOffset
++        byte 0,7,14,21,28,35
++        ds $F361-*,$EA
+ C1SpeedMode
+-        bit $0282
++        bit.w RunMode
+         bvc GRSpeedReady
+         ; Carry already clear: 148 + (0..56) + (0..31) <= 235.
+         adc #16
+@@ -571,8 +562,8 @@
+         lda HP,x
+         bne DoorNext
+         lda DoorTimer,x
+-        clc
+-        adc #22
++        jsr PBonus
++PBonusReturn
+         bcc BonusOK
+         lda #255
+ BonusOK
+@@ -630,7 +621,7 @@
+         jsr SetDoorWait
+         lda #8
+         jsr PlaySfx
+-        jmp Contact
++        jmp PAfterSound
+ AttackVine
+         lda RectX
+         bmi FireDone
+@@ -651,29 +642,37 @@
+ 
+ SetDoorWait
+         jsr NextRand
++        ldy #0
+         bit RunMode
+-        bvs ExpertWait
++        bvc PhaseMode
++        ldy #3
++PhaseMode
+         lda DoorOpen,x
+-        beq LongWait
+-        jmp LabNormalWait
+-LongWait
+-        lda Rand
+-        and #15
+-        clc
+-        adc #18
+-        sta DoorTimer,x
++        beq PhaseClosed
++        iny
++        lda DoorOpen
++        and DoorOpen+1
++        beq PhaseOne
++        iny
++        bvc PhaseClassicBoth
++PhaseSave
++        sty Tmp
+         rts
+-ExpertWait
+-        lda DoorOpen,x
+-        beq ExpertLong
+-        jmp LabExpertWait
+-ExpertLong
+-        lda Rand
+-        and #15
+-        clc
+-        adc #12
+-        sta DoorTimer,x
++PhaseOne
++        bvc PhaseClassicOne
++        nop
++        sty Tmp
+         rts
++        ; Three explicitly modeled entries into a legal NMOS instruction
++        ; stream. A and NVZ are dead here; no bus access except $EA read.
++PhaseClosed
++        byte $A9                 ; LDA #$24, then NOP: 4 cycles
++PhaseClassicBoth
++        byte $24                 ; BIT $EA: 3 cycles
++PhaseClassicOne
++        byte $EA                 ; NOP: 2 cycles
++        jmp PhaseSave
++        ds $F47C-*,$EA
+ ; Reused TIA effects from G4.
+ PlaySfx
+         ; A = effect. Preserves X.
+@@ -818,7 +817,7 @@
+         adc #1
+         sta GirlPose
+ ObjectSelect
+-        lda $0282
++        lda.w RunMode
+         and #64
+         sta ObjectFlip
+         lda #$66
+--- a/h5_dual.inc
++++ b/h5_dual.inc
+@@ -163,6 +163,13 @@
+ H5GRStunService
+         dec Stun,x
+         rts
++TitleFinishGuide
++        ldx #15
++        lda #22
++        jsr TitleRows
++        ldx #32
++        jsr TitleBlank
++        jmp TitleFinish
+         ds $F154-*,$EA
+ H5Chase
+         lda Tick
+@@ -476,6 +483,10 @@
+         byte 0,0,1,255,1,255,1,255
+ H5DX
+         byte 1,255,0,0,1,1,255,255
++TitleL1
++        byte 234,74,78,74,74,13,9,9,9,13,26,18,25,18,26,6,6,2,0,214,150,148
++TitleL2
++        byte 51,145,147,145,179,200,84,220,148,213,205,85,204,69,197,203,73,219,0,179,49,35
+         align 256
+ H5FullLo
+         byte 13,13,4,4,4,4,13,22,22,19,10,255,255,255,255,255
+@@ -610,6 +621,13 @@
+         jmp KBRadial
+ KBKeepLocal
+         jmp KBKeep
++TitleFinish
++        sta $02
++        lda #2
++        sta $01
++        lda #35
++        sta $0296
++        jmp ToGame
+         align 256
+ H5SpanHi
+         byte 0,2,3,4,5,6,7,8,9,10,11,3,4,5,7,8
+--- a/pair.inc
++++ b/pair.inc
+@@ -66,8 +66,65 @@
+         if * > $FA00
+         err
+         endif
++TitleBlank
++        lda #0
++TitleBlankLine
++        sta $02
++        sta $0D
++        sta $0E
++        sta $0F
++        dex
++        bne TitleBlankLine
++        rts
++        ds BANK2_TITLE_START-*,$EA
++TitleStart
++        ldx #54
++        jsr TitleBlank
++        ldx #0
++        lda #5
++        jsr TitleRows
++        jmp TitleModeDraw
++TitleClearLine
++        sta $02
++        lda #0
++        sta $0D
++        sta $0E
++        sta $0F
++        rts
+         ds $FA00-*,$00
+         include "durability.inc"
++TitleR0
++        byte 144,160,176,160,160,96,32,96,64,96,96,160,96,160,160,96,32,96,0,144,208,80
++TitleR1
++        byte 149,87,149,87,149,176,160,160,160,176,112,32,32,32,32,192,64,64,0,54,178,162
++TitleRows
++        ldy #6
++        sta $BB
++TitleRow
++        sta $02
++        lda #0
++        sta $0D
++        lda TitleL1,x
++        sta $0E
++        lda TitleL2,x
++        sta $0F
++        lda #7
++TitleDelay
++        lsr
++        bne TitleDelay
++        lda TitleR0,x
++        sta $0D
++        lda TitleR1,x
++        sta $0E
++        lda #0
++        sta $0F
++        dey
++        bne TitleRow
++        inx
++        ldy #6
++        cpx $BB
++        bne TitleRow
++        jmp TitleClearLine
+         ds $FBA3-*,$00
+ RR1PairReservedEnd
+ PairEnd
+--- a/ram.inc
++++ b/ram.inc
+@@ -156,3 +156,6 @@
+ ; VBL1: old MonX/MonY diagnostic writes removed; existing persistent slots.
+ SectionDamage = MonX ; low nibble outer, high nibble middle, per owner
+ InnerDamage = VineDamage ; per owner
++
++; Existing H5Return2 resumes at this asserted title-only bank 2 entry.
++BANK2_TITLE_START = $F9E5
+--- a/result.inc
++++ b/result.inc
+@@ -12,7 +12,6 @@
+ MenuTmp = $BD
+ SaveBest
+         bit RunMode
+-        bmi BestDone ; mixed run is not eligible
+         ldx #0
+         bvc BestCompare
+         ldx #2
+@@ -21,10 +20,9 @@
+         cmp BestNormalMin,x
+         bcc BestDone
+         bne BestStore
+-        lda SecBin
+-        cmp BestNormalSec,x
+-        bcc BestDone
+-        beq BestDone
++        lda BestNormalSec,x
++        cmp SecBin
++        bcs BestDone
+ BestStore
+         lda MinBin
+         sta BestNormalMin,x
+@@ -50,7 +48,9 @@
+         sta $04
+         sta $05
+         sta $2B
+-        ldx #0
++        bit InitFlag
++        bmi ResultWaitBlank
++        tax
+         lda MinBin
+         ldy SecBin
+         jsr ResultTime
+@@ -69,10 +69,14 @@
+         sta $02
+         lda #0
+         sta $01
+-        ldx #8
+-        jsr ResultBlank
+         lda #$38
+         sta $08
++        bit InitFlag
++        bpl ResultLiveScore
++        jmp TitleBankEnter
++ResultLiveScore
++        ldx #8
++        jsr ResultBlank
+         ldx #0
+         lda #5
+         jsr ResultStatic
+@@ -106,6 +110,7 @@
+         jsr ResultDigits
+         ldx #13
+         jsr ResultBlank
++ResultFinish
+         sta $02
+         lda #2
+         sta $01
+@@ -116,57 +121,54 @@
+ ResultTime
+         stx MenuIndex
+         sty MenuSec
+-        jsr ResultDivide
+-        stx MenuD0
+-        sty MenuD1
++        jsr ResultDivideFast
++        jsr ResultOffsetLeft
+         lda MenuSec
+-        jsr ResultDivide
+-        stx MenuD2
+-        sty MenuD3
+-        lda MenuIndex
+-        clc
+-        adc #5
++        jsr ResultDivideFast
++        jsr ResultOffsetRight
++        lda #5
+         sta MenuStop
+ ResultPrepareRow
+-        ldx MenuD0
+-        lda MenuDL0,x
+         ldx MenuD1
+-        ora MenuDL1,x
++        ldy MenuD0
++        jsr ResultPackPair
+         ldy MenuIndex
+         sta MenuLeft,y
+         ldx MenuD2
+-        lda MenuDR0,x
+-        ldx MenuD3
+-        ora MenuDR1,x
++        ldy MenuD3
++        jsr ResultPackPair
++        ldy MenuIndex
+         sta MenuRight,y
+         inc MenuD0
+         inc MenuD1
+         inc MenuD2
+         inc MenuD3
+         inc MenuIndex
+-        lda MenuIndex
+-        cmp MenuStop
++        dec MenuStop
+         bne ResultPrepareRow
+         rts
+-ResultDivide
+-        ldx #0
+ ResultDivideLoop
+         cmp #10
+         bcc ResultDivideDone
+         sbc #10
+-        inx
++        tay
++        txa
++        adc #4
++        tax
++        tya
+         bne ResultDivideLoop
+ ResultDivideDone
++        sta MenuTmp
++        asl
++        asl
++        adc MenuTmp
+         tay
+-        lda MenuTimes5,y
+-        tay
+-        lda MenuTimes5,x
+-        tax
+         rts
+ ; CAL8: only a due arrival invokes this tail dispatch. X remains the spawning slot.
+ ; Other live slot has timer=0, which must remain untouched. Otherwise clamp only
+ ; if the next arrival would be too near. Phase-dependent floors remove 30-frame
+ ; directional bias: left->right = 32*(N-1)+1; right->left = 32*(N-1)+31.
++        ds $F85E-*,$EA
+ AntiSyncEnter
+         txa
+         eor #1
+@@ -174,9 +176,8 @@
+         lda DoorTimer,y
+         beq AntiSyncDone
+         jmp LabAnti
+-        repeat 8
+-        nop
+-        repend
++BonusValues
++        byte 18,17,16,15,14,12,11,0
+ AntiSyncDone
+         jmp SpawnRearm
+ AntiSyncFloor
+@@ -213,32 +214,30 @@
+         ror GRFlags
+         jmp WaitOver
+  ; LAB II: state dependent pressure, evaluated before EnterMonster changes doors.
+-LabNormalWait
+-        lda DoorOpen
+-        and DoorOpen+1
+-        beq LabNormalOriginal
+-        lda Rand
+-        and #1
+-        clc
+-        adc #4
+-        bne LabWaitStore
+-LabNormalOriginal
+-        lda Rand
+-        and #7
+-        clc
+-        adc #8
+-LabWaitStore
++PFinishIndex
++        tya
++        ldy Tmp
++        adc PRowOffset,y
++        tay
++PDecode
++        lda PressureTable,y
++        lsr
++        lsr
++        lsr
++        lsr
++        and Rand
++        sta Tmp
++        lda PressureTable,y
++        and #15
++        sec
++        adc Tmp
+         sta DoorTimer,x
++        jmp Contact
++PBonus
++        jsr PClampMinute
++        adc BonusValues,y
+         rts
+-LabExpertWait
+-        lda DoorOpen
+-        and DoorOpen+1
+-        beq LabExpertOriginal
+-        lda #3
+-        bne LabWaitStore
+-LabExpertOriginal
+-        lda #4
+-        bne LabWaitStore
++        ds $F8DD-*,$EA
+ LabAnti
+         lda DoorOpen
+         and DoorOpen+1
+@@ -256,6 +255,9 @@
+         jmp AntiSyncDone
+ LabAntiFloor
+         byte 1,2
++PAfterSound
++        jsr PClampMinute
++        jmp PFinishIndex
+         if * > $F900
+         err
+         endif
+@@ -385,6 +387,20 @@
+ C1SpeedBase
+         byte 48,64,80,100,120,140,160,160,160,160,160,160,160,160,160
+ C1End
++PFirst
++        byte 6,4
++PMask
++        byte 7,3
++PSecond
++        byte 15,11
++PClampMinute
++        ldy MinBin
++        cpy #7
++        bcc PClampReady
++        ldy #6
++PClampReady
++        clc
++        rts
+         if C1End > $FA00
+         err
+         endif
+--- a/result_data.inc
++++ b/result_data.inc
+@@ -93,15 +93,83 @@
+         err
+         endif
+         align 256
+-MenuDL0
+-        byte 7,5,5,5,7,2,3,2,2,7,7,4,7,1,7,7,4,7,4,7,5,5,7,4,4,7,1,7,4,7,7,1,7,5,7,7,4,4,4,4,7,5,7,5,7,7,5,7,4,7
+-MenuDL1
+-        byte 112,80,80,80,112,32,48,32,32,112,112,64,112,16,112,112,64,112,64,112,80,80,112,64,64,112,16,112,64,112,112,16,112,80,112,112,64,64,64,64,112,80,112,80,112,112,80,112,64,112
+-MenuDR0
+-        byte 224,160,160,160,224,64,192,64,64,224,224,32,224,128,224,224,32,224,32,224,160,160,224,32,32,224,128,224,32,224,224,128,224,160,224,224,32,32,32,32,224,160,224,160,224,224,160,224,32,224
+-MenuDR1
+-        byte 14,10,10,10,14,4,12,4,4,14,14,2,14,8,14,14,2,14,2,14,10,10,14,2,2,14,8,14,2,14,14,8,14,10,14,14,2,2,2,2,14,10,14,10,14,14,10,14,2,14
++MenuNibbles
++        byte 87,85,39,35,114,71,23,119,116,116,85,71,116,113,116,23,87,119,68,68,87,87,119,117,116
++MenuNibblesRight
++        byte 174,170,78,76,228,46,142,238,226,226,170,46,226,232,226,142,174,238,34,34,174,174,238,234,226
+ MenuColon
+         byte 0,32,0,32,0,0,32,0,32,0
+-MenuTimes5
+-        byte 0,5,10,15,20,25,30,35,40,45
++; Two digit rows packed from IV's one canonical nibble table.
++ResultOffsetRight
++        txa
++        clc
++        adc #50
++        sta MenuD2
++        tya
++        adc #50
++        sta MenuD3
++        rts
++ResultPackPair
++        txa
++        lsr
++        tax
++        lda MenuNibbles,x
++        bcs ResultPackHigh
++        asl
++        asl
++        asl
++        asl
++ResultPackHigh
++        and #$F0
++        sta MenuTmp
++        tya
++        lsr
++        tay
++        lda MenuNibbles,y
++        bcc ResultPackLow
++        lsr
++        lsr
++        lsr
++        lsr
++ResultPackLow
++        and #$0F
++        ora MenuTmp
++        rts
++TitleCold
++        lda #$80
++        sta InitFlag
++        lda #255
++        sta Dead
++MenuLatch
++        jsr ReadMenu
++        sta PrevFire
++        jmp GRDeadWait
++ReadMenu
++        lda $0282
++        eor #2
++        and #2
++        bit $0C
++        bmi MenuReadDone
++        ora #$80
++MenuReadDone
++        rts
++ResultOffsetLeft
++        stx MenuD0
++        sty MenuD1
++        rts
++ResultDivideFast
++        ldx #0
++        cmp #50
++        bcc ResultDivideSmall
++        sbc #50
++        ldx #25
++ResultDivideSmall
++        jmp ResultDivideLoop
++TitleBankEnter
++        lda #>(BANK2_TITLE_START-1)
++        pha
++        lda #<(BANK2_TITLE_START-1)
++        pha
++        jmp H5Return2
++        echo "M result-local free bytes",($FBDC-*)
++        ds $FBDC-*,$EA
