@@ -1,0 +1,110 @@
+--- a/game.inc
++++ b/game.inc
+@@ -650,30 +650,7 @@
+ AxeRectX = CLAttackRectX
+ 
+ SetDoorWait
+-        jsr NextRand
+-        bit RunMode
+-        bvs ExpertWait
+-        lda DoorOpen,x
+-        beq LongWait
+-        jmp LabNormalWait
+-LongWait
+-        lda Rand
+-        and #15
+-        clc
+-        adc #18
+-        sta DoorTimer,x
+-        rts
+-ExpertWait
+-        lda DoorOpen,x
+-        beq ExpertLong
+-        jmp LabExpertWait
+-ExpertLong
+-        lda Rand
+-        and #15
+-        clc
+-        adc #12
+-        sta DoorTimer,x
+-        rts
++        jmp PressureWait
+ ; Reused TIA effects from G4.
+ PlaySfx
+         ; A = effect. Preserves X.
+--- a/result.inc
++++ b/result.inc
+@@ -213,32 +213,54 @@
+         ror GRFlags
+         jmp WaitOver
+  ; LAB II: state dependent pressure, evaluated before EnterMonster changes doors.
+-LabNormalWait
++PressureWait
++        jsr NextRand
++        ldy #0
++        lda DoorOpen,x
++        beq PWClass
++        ldy #7
+         lda DoorOpen
+         and DoorOpen+1
+-        beq LabNormalOriginal
+-        lda Rand
+-        and #1
++        beq PWClass
++        ldy #14
++PWClass
++        bit RunMode
++        bvc PWMode
++        tya
++        clc
++        adc #21
++        tay
++PWMode
++        lda MinBin
++        cmp #6
++        bcc PWMinute
++        lda #6
++PWMinute
++        sta Tmp
++        tya
+         clc
+-        adc #4
+-        bne LabWaitStore
+-LabNormalOriginal
++        adc Tmp
++        tay
+         lda Rand
+-        and #7
++        and PWMask,y
+         clc
+-        adc #8
+-LabWaitStore
++        adc PWBase,y
+         sta DoorTimer,x
+         rts
+-LabExpertWait
+-        lda DoorOpen
+-        and DoorOpen+1
+-        beq LabExpertOriginal
+-        lda #3
+-        bne LabWaitStore
+-LabExpertOriginal
+-        lda #4
+-        bne LabWaitStore
++PWBase
++        byte 16,15,14,13,12,10,9
++        byte 7,6,5,5,4,3,3
++        byte 3,3,3,3,3,2,2
++        byte 10,9,8,7,6,5,4
++        byte 3,3,3,3,2,2,2
++        byte 2,2,2,2,2,2,2
++PWMask
++        byte 15,15,15,15,7,7,7
++        byte 7,7,7,3,3,3,1
++        byte 1,1,1,0,0,1,1
++        byte 15,15,15,7,7,7,7
++        byte 1,1,0,0,1,1,0
++        byte 1,1,0,0,0,0,0
+ LabAnti
+         lda DoorOpen
+         and DoorOpen+1
