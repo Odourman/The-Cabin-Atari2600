@@ -1,0 +1,252 @@
+--- a/game.inc
++++ b/game.inc
+@@ -130,17 +130,22 @@
+         lda Rand
+         and #1
+         tax
++        ldy #0
++        bit RunMode
++        bvc InitClassic
++        iny
++InitClassic
+         txa
+         clc
+-        adc #7
++        adc PFirst,y
+         sta DoorTimer,x
+         txa
+         eor #1
+         tax
+         jsr NextRand
+-        and #7
++        and PMask,y
+         clc
+-        adc #19
++        adc PSecond,y
+         sta DoorTimer,x
+         rts
+ ; 8.8 fixed point: full axial step 1px/frame, diagonal 181/256 per axis.
+@@ -472,36 +477,16 @@
+         iny
+ GRHp
+         jmp C1EnterBias ; H5B-C1: cycle-balanced effective HP clamp, same speed and RNG.
+-        ; Original bias/speed block retained at its frozen addresses (unreachable).
+-        lda MinBin
+-        cmp #14
+-        bcc EnterBias
+-        lda #14
+-EnterBias
+-        asl
+-        asl
+-        asl
+-        sta Tmp
+-        jsr NextRand
+-        lsr
+-        lsr ; HP bias uses 6-bit draw; minute zero remains identical.
+-        cmp Tmp
+-        bcs HpReady
+-        lda HP,x
+-        cmp #5
+-        bcs HpReady
+-        inc HP,x
+-HpReady
+-        lda HP,x
+-        nop ; former diagnostic store, preserve four cycles
+-        nop
+-        jsr NextRand
+-        and #31
+-        sta Speed,x
+-        lda Tmp
+-        lsr ; Tmp is a multiple of eight, so carry is already clear.
+-        adc Speed,x
+-        adc #148
++PressureTable
++        byte $ff,$fe,$fd,$fc,$7b,$79,$78
++        byte $76,$75,$74,$34,$33,$32,$12
++        byte $12,$12,$12,$02,$02,$11,$11
++        byte $f9,$f8,$f7,$76,$75,$74,$73
++        byte $12,$12,$02,$02,$11,$11,$01
++        byte $11,$11,$01,$01,$01,$01,$01
++PRowOffset
++        byte 0,7,14,21,28,35
++        ds $F361-*,$EA
+ C1SpeedMode
+         bit $0282
+         bvc GRSpeedReady
+@@ -571,8 +556,8 @@
+         lda HP,x
+         bne DoorNext
+         lda DoorTimer,x
+-        clc
+-        adc #22
++        jsr PBonus
++PBonusReturn
+         bcc BonusOK
+         lda #255
+ BonusOK
+@@ -630,7 +615,7 @@
+         jsr SetDoorWait
+         lda #8
+         jsr PlaySfx
+-        jmp Contact
++        jmp PAfterSound
+ AttackVine
+         lda RectX
+         bmi FireDone
+@@ -651,29 +636,37 @@
+ 
+ SetDoorWait
+         jsr NextRand
++        ldy #0
+         bit RunMode
+-        bvs ExpertWait
++        bvc PhaseMode
++        ldy #3
++PhaseMode
+         lda DoorOpen,x
+-        beq LongWait
+-        jmp LabNormalWait
+-LongWait
+-        lda Rand
+-        and #15
+-        clc
+-        adc #18
+-        sta DoorTimer,x
++        beq PhaseClosed
++        iny
++        lda DoorOpen
++        and DoorOpen+1
++        beq PhaseOne
++        iny
++        bvc PhaseClassicBoth
++PhaseSave
++        sty Tmp
+         rts
+-ExpertWait
+-        lda DoorOpen,x
+-        beq ExpertLong
+-        jmp LabExpertWait
+-ExpertLong
+-        lda Rand
+-        and #15
+-        clc
+-        adc #12
+-        sta DoorTimer,x
++PhaseOne
++        bvc PhaseClassicOne
++        nop
++        sty Tmp
+         rts
++        ; Three explicitly modeled entries into a legal NMOS instruction
++        ; stream. A and NVZ are dead here; no bus access except $EA read.
++PhaseClosed
++        byte $A9                 ; LDA #$24, then NOP: 4 cycles
++PhaseClassicBoth
++        byte $24                 ; BIT $EA: 3 cycles
++PhaseClassicOne
++        byte $EA                 ; NOP: 2 cycles
++        jmp PhaseSave
++        ds $F47C-*,$EA
+ ; Reused TIA effects from G4.
+ PlaySfx
+         ; A = effect. Preserves X.
+--- a/result.inc
++++ b/result.inc
+@@ -174,9 +174,8 @@
+         lda DoorTimer,y
+         beq AntiSyncDone
+         jmp LabAnti
+-        repeat 8
+-        nop
+-        repend
++BonusValues
++        byte 18,17,16,15,14,12,11,0
+ AntiSyncDone
+         jmp SpawnRearm
+ AntiSyncFloor
+@@ -213,32 +212,30 @@
+         ror GRFlags
+         jmp WaitOver
+  ; LAB II: state dependent pressure, evaluated before EnterMonster changes doors.
+-LabNormalWait
+-        lda DoorOpen
+-        and DoorOpen+1
+-        beq LabNormalOriginal
+-        lda Rand
+-        and #1
+-        clc
+-        adc #4
+-        bne LabWaitStore
+-LabNormalOriginal
+-        lda Rand
+-        and #7
+-        clc
+-        adc #8
+-LabWaitStore
++PFinishIndex
++        tya
++        ldy Tmp
++        adc PRowOffset,y
++        tay
++PDecode
++        lda PressureTable,y
++        lsr
++        lsr
++        lsr
++        lsr
++        and Rand
++        sta Tmp
++        lda PressureTable,y
++        and #15
++        sec
++        adc Tmp
+         sta DoorTimer,x
++        jmp Contact
++PBonus
++        jsr PClampMinute
++        adc BonusValues,y
+         rts
+-LabExpertWait
+-        lda DoorOpen
+-        and DoorOpen+1
+-        beq LabExpertOriginal
+-        lda #3
+-        bne LabWaitStore
+-LabExpertOriginal
+-        lda #4
+-        bne LabWaitStore
++        ds $F8DD-*,$EA
+ LabAnti
+         lda DoorOpen
+         and DoorOpen+1
+@@ -256,6 +253,9 @@
+         jmp AntiSyncDone
+ LabAntiFloor
+         byte 1,2
++PAfterSound
++        jsr PClampMinute
++        jmp PFinishIndex
+         if * > $F900
+         err
+         endif
+@@ -385,6 +385,20 @@
+ C1SpeedBase
+         byte 48,64,80,100,120,140,160,160,160,160,160,160,160,160,160
+ C1End
++PFirst
++        byte 6,4
++PMask
++        byte 7,3
++PSecond
++        byte 15,11
++PClampMinute
++        ldy MinBin
++        cpy #7
++        bcc PClampReady
++        ldy #6
++PClampReady
++        clc
++        rts
+         if C1End > $FA00
+         err
+         endif
