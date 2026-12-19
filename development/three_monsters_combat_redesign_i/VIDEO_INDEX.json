@@ -1,0 +1,78 @@
+[
+  {
+    "path": "THE_CABIN_REDESIGN_CLASSIC.mp4",
+    "sha": "134fa94f95f3d20ad2bb0c3f713641f622e3857c901b507a5b21d1ec02f88b51",
+    "size": 130006,
+    "origin": "THIRD_B5_replay_classic",
+    "frames": [
+      358,
+      708
+    ],
+    "sound_range": [
+      0,
+      10922
+    ],
+    "observer_sha": "2dac0a4ab1881030da14f75c9ee26ace08c153d95cda1ef1d0010b490f9b781c",
+    "palette_file_offset": "0x764680",
+    "visible_crop": [
+      0,
+      15,
+      160,
+      192
+    ],
+    "candidate_sha": "75c6deab43de25f1e155afc796bb214de868ffdab41b1850b771ad33cdabbf83",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 640,
+        "height": 480,
+        "nb_frames": "351"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "32000",
+        "nb_frames": "184"
+      }
+    ]
+  },
+  {
+    "path": "THE_CABIN_REDESIGN_EXPERT.mp4",
+    "sha": "243c29bece472f0359e74b31838d43584091a8c101458d45df640872c8006f7f",
+    "size": 64269,
+    "origin": "THIRD_B5_replay_expert",
+    "frames": [
+      603,
+      772
+    ],
+    "sound_range": [
+      0,
+      10922
+    ],
+    "observer_sha": "2dac0a4ab1881030da14f75c9ee26ace08c153d95cda1ef1d0010b490f9b781c",
+    "palette_file_offset": "0x764680",
+    "visible_crop": [
+      0,
+      15,
+      160,
+      192
+    ],
+    "candidate_sha": "75c6deab43de25f1e155afc796bb214de868ffdab41b1850b771ad33cdabbf83",
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 640,
+        "height": 480,
+        "nb_frames": "170"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "32000",
+        "nb_frames": "89"
+      }
+    ]
+  }
+]
