@@ -1,0 +1,15 @@
+{
+  "cases": 1728,
+  "counts": {
+    "release": 864,
+    "release_open": 288,
+    "old_armed_reference": 96,
+    "held_unchanged": 864,
+    "old_locked_even_with_non_neutral": 768,
+    "release_ranks": 288,
+    "release_boundary": 288
+  },
+  "modes": 2,
+  "routines": 2,
+  "directions": 8
+}
