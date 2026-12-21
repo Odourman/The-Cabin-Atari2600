@@ -1,0 +1,163 @@
+--- a/game.inc
++++ b/game.inc
+@@ -206,6 +206,42 @@
+         lda #11
+         sta RectH
+         jmp GirlProbe
++; Only the third already-live actor may cross the blanking boundary.
++; No FIRE and never a spawn. If needed, service the door in this same
++; overscan before deferring the already-live third mover. Its chase does
++; not consult doors, and the original OS sound write stays in this phase.
++ThirdBudget
++        lda HP+2
++        beq ThirdBudgetNow
++        bit Input
++        bpl ThirdBudgetNow
++        ldy $0284
++        cpy #15
++        bcs ThirdBudgetNow
++        lda GirlY
++        cmp #32
++        bcc ThirdBudgetDefer
++        cmp #57
++        bcs ThirdBudgetDefer
++        ldx #0
++        lda GirlX
++        cmp #3
++        bcc ThirdBudgetDoor
++        cmp #94
++        bcc ThirdBudgetDefer
++        inx
++ThirdBudgetDoor
++        lda DoorOpen,x
++        beq ThirdBudgetDefer
++        jsr CLDoorFast
++ThirdBudgetDefer
++        lda GRFlags
++        ora #$A0
++        sta GRFlags
++        jmp WaitOver
++ThirdBudgetNow
++        jsr ThirdStep
++        jmp LiveInteractions
+         ds $F19C-*,$EA
+ GirlProbe
+         jsr ToRect
+@@ -506,31 +542,25 @@
+         rts
+ 
+ DoorTouch
+-        ldx #1
+-DoorTouchLoop
++        ; CLDoorFast proves this is the only door that can close.
++        ; C is clear after CMP #3 on the left, set after CMP #94 on the right.
++        ldx #0
++        bcc DoorTouchSide
++        inx
++DoorTouchSide
+         lda DoorOpen,x
+-        beq DoorNext
++        beq FireWaitDone
+         lda GirlY
+         cmp #32
+-        bcc DoorNext
++        bcc FireWaitDone
+         cmp #57
+-        bcs DoorNext
+-        lda GirlX
+-        sec
+-        sbc DoorX,x
+-        bcs DoorAbs
+-        eor #255
+-        clc
+-        adc #1
+-DoorAbs
+-        cmp #3
+-        bcs DoorNext
++        bcs FireWaitDone
+         lda #0
+         sta DoorOpen,x
+         lda #4
+         jsr PlaySfx
+         lda HP,x
+-        bne DoorNext
++        bne FireWaitDone
+         lda DoorTimer,x
+         jsr PBonus
+ PBonusReturn
+@@ -538,11 +568,15 @@
+         lda #255
+ BonusOK
+         sta DoorTimer,x
+-DoorNext
+-        dex
+-        bpl DoorTouchLoop
+ FireWaitDone
+         rts
++SelectBudgetDispatch
++        bit Input
++        bmi SelectBudgetNoFire
++        jmp AutoDispatch
++SelectBudgetNoFire
++        jsr ThirdStep
++        jmp AutoRelease
+         ds $F3EF-*,$EA
+ AttackNoMonster
+         lda #$C0
+@@ -558,7 +592,7 @@
+ Attack
+         lda #0
+         sta HitMask
+-        lda #15
++        lda #25
+         sta PrevFire
+         lda #1
+         sta Swing
+@@ -743,7 +777,7 @@
+         lda GRFlags
+         and #$20
+         beq SelectCheck
+-        jsr FireSampled
++        jsr SelectBudgetDispatch
+ SelectCheck
+         bit GRFlags
+         bpl SelectReady
+--- a/result.inc
++++ b/result.inc
+@@ -197,8 +197,7 @@
+         inc Actor
+         jsr MonsterStep
+ ThirdTail
+-        jsr ThirdStep
+-        jmp LiveInteractions
++        jmp ThirdBudget
+  ; LAB II: state dependent pressure, evaluated before EnterMonster changes doors.
+ PFinishIndex
+         tya
+--- a/result_data.inc
++++ b/result_data.inc
+@@ -174,7 +174,7 @@
+         pha
+         jmp H5Return2
+         echo "M result-local free bytes",($FBDC-*)
+-; Auto: 15..2 held pulse counter, 1 held-at-round-start inhibit,
++; Auto: 25..2 held pulse counter, 1 held-at-round-start inhibit,
+ ; $80 released without physical neutral, 0 completely rearmed.
+ FireSampled
+         bit Input
+@@ -187,13 +187,13 @@
+         lda PrevFire
+         cmp #1
+         beq AutoContact
+-        and #15
++        asl                     ; Zero for the two armed values $00 and $80.
+         beq AutoStart
+         dec PrevFire
+         lda PrevFire
+         cmp #1
+         beq AutoStart
+-        cmp #10
++        cmp #20                 ; Preserve six live swing frames.
+         bcc AutoContact
+         lda #1
+         sta Swing
