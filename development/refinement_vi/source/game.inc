@@ -139,7 +139,6 @@ Seed
         bvc InitClassic
         iny
 InitClassic
-        txa
         clc
         adc PFirst,y
         sta DoorTimer,x
@@ -151,6 +150,8 @@ InitClassic
         clc
         adc PSecond,y
         sta DoorTimer,x
+        lda PThirdInitial,y ; counts only with two live monsters and both doors open
+        sta DoorTimer+2
         rts
 ; 8.8 fixed point: full axial step 1px/frame, diagonal 181/256 per axis.
 MoveGirl
@@ -483,12 +484,12 @@ EnterMonster
 GRHp
         jmp C1EnterBias ; H5B-C1: cycle-balanced effective HP clamp, same speed and RNG.
 PressureTable
-        byte $f9,$f8,$f7,$76,$75,$74,$73
-        byte $12,$12,$02,$02,$11,$11,$01
-        byte $11,$11,$01,$01,$01,$01,$01
-        byte $b7,$b6,$b5,$35,$25,$34,$33
-        byte $11,$11,$11,$01,$01,$01,$01
-        byte $01,$01,$01,$01,$01,$01,$01
+        byte $fc,$fa,$79,$78,$77,$76,$75
+        byte $36,$35,$34,$33,$23,$22,$12
+        byte $34,$33,$23,$22,$12,$11,$01
+        byte $7a,$79,$78,$37,$36,$35,$34
+        byte $35,$34,$33,$23,$22,$12,$11
+        byte $33,$23,$22,$12,$11,$01,$01
 PRowOffset
         byte 0,7,14,21,28,35
         ds $F361-*,$EA

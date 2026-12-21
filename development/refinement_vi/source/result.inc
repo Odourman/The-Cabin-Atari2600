@@ -222,6 +222,8 @@ PBonus
         jsr PClampMinute
         adc BonusValues,y
         rts
+PThirdInitial
+        byte 38,25
         echo "BEFORE F8DD",*
         ds $F8DA-*,$EA
 LabAnti
@@ -375,11 +377,11 @@ C1SpeedBase
         byte 48,64,80,100,120,140,160,160,160,160,160,160,160,160,160
 C1End
 PFirst
-        byte 4,3
+        byte 9,7
 PMask
         byte 3,3
 PSecond
-        byte 11,8
+        byte 21,15
 PClampMinute
         ldy MinBin
         cpy #7
