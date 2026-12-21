@@ -1,0 +1,299 @@
+--- a/durability_gate2.inc
++++ b/durability_gate2.inc
+@@ -39,11 +39,11 @@
+         ds $FF3E-*,$FF
+ TitleModeDraw
+         ldx #5
+-        lda #10
++        lda #12
+         bit RunMode
+         bvc TitleModeReady
+-        ldx #10
+-        lda #15
++        ldx #12
++        lda #19
+ TitleModeReady
+         jsr TitleRows
+         jmp TitleFinishGuide
+--- a/game.inc
++++ b/game.inc
+@@ -190,57 +190,23 @@
+         bpl GirlMoving
+         rts
+ GirlMoving
++        ; P0 base x31 vs floor x28. Idle body covers P0 columns 1..6.
++        ; Test current 6x12 core. A free step is at most 2 pixels
++        ; against a minimum 4x8 vine cell. Monster sweep remains separate.
+         lda GirlX
+         sta OldLen
++        clc
++        adc #4
+         sta RectX
+         lda GirlY
+         sta OldLen+1
+         sta RectY
+-        lda #7
++        lda #5
+         sta RectW
+         lda #11
+         sta RectH
+-        lda XFrac
+-        clc
+-        adc DXLow,x
+-        lda DXHigh,x
+-        adc #0
+-        beq ProbeY
+-        bmi ProbeLeft
+-        clc
+-        adc RectW
+-        sta RectW
+-        jmp ProbeY
+-ProbeLeft
+-        tay
+-GRProbeLeft
+-        lda RectX
+-        beq ProbeY
+-        dec RectX
+-        inc RectW
+-        iny
+-        bne GRProbeLeft
+-ProbeY
+-        lda YFrac
+-        clc
+-        adc DYLow,x
+-        lda DYHigh,x
+-        adc #0
+-        beq GirlProbe
+-        bmi ProbeUp
+-        clc
+-        adc RectH
+-        sta RectH
+         jmp GirlProbe
+-ProbeUp
+-        tay
+-GRProbeUp
+-        lda RectY
+-        beq GirlProbe
+-        dec RectY
+-        inc RectH
+-        iny
+-        bne GRProbeUp
++        ds $F19C-*,$EA
+ GirlProbe
+         jsr ToRect
+         ldx JoyIndex
+@@ -592,7 +558,7 @@
+ Attack
+         lda #0
+         sta HitMask
+-        lda #9
++        lda #15
+         sta PrevFire
+         lda #1
+         sta Swing
+--- a/h5_dual.inc
++++ b/h5_dual.inc
+@@ -43,59 +43,27 @@
+         bpl H5GirlMoving
+         rts
+ H5GirlMoving
++        ; P0 base x31 vs floor x28. Idle body covers P0 columns 1..6.
++        ; Test current 6x12 core. A free step is at most 2 pixels
++        ; against a minimum 4x8 vine cell. Monster sweep remains separate.
+         lda GirlX
+         sta OldLen
++        clc
++        adc #4
+         sta RectX
+         lda GirlY
+         sta OldLen+1
+         sta RectY
+-        lda #7
++        lda #5
+         sta RectW
+         lda #11
+         sta RectH
+-        lda XFrac
+-        clc
+-        adc H5DXLow,x
+-        lda H5DXHigh,x
+-        adc #0
+-        beq H5ProbeY
+-        bmi H5ProbeLeft
+-        adc RectW
+-        sta RectW
+-        jmp H5ProbeY
+-H5ProbeLeft
+-        adc RectX
+-        bcs H5ProbeLeftValid
+-        lda #0
+-H5ProbeLeftValid
+-        sta RectX
+-        lda GirlX
+-        sec
+-        sbc RectX
+-        adc #6
+-        sta RectW
+-H5ProbeY
+-        lda YFrac
+-        clc
+-        adc H5DYLow,x
+-        lda H5DYHigh,x
+-        adc #0
+-        beq H5GirlProbe
+-        bmi H5ProbeUp
+-        adc RectH
+-        sta RectH
+         jmp H5GirlProbe
+-H5ProbeUp
+-        adc RectY
+-        bcs H5ProbeUpValid
+-        lda #0
+-H5ProbeUpValid
+-        sta RectY
+-        lda GirlY
+-        sec
+-        sbc RectY
+-        adc #10
+-        sta RectH
++TitleL1
++        byte 234,74,78,74,74,0,0,29,17,17,17,29,0,0,14,8,14,8,14,0,0,14,8,14,2,14,0,0,214,149,214,149,149
++TitleL2
++        byte 231,33,39,33,231,0,0,144,168,184,40,171,0,0,53,85,50,21,21,0,0,23,17,23,17,119,0,0,230,34,230,130,230
++        ds $F0D6-*,$EA
+ H5GirlProbe
+         jsr H5Rect
+         ldx JoyIndex
+@@ -167,10 +135,10 @@
+         dec Stun,x
+         rts
+ TitleFinishGuide
+-        ldx #15
+-        lda #22
++        ldx #19
++        lda #33
+         jsr TitleRows
+-        ldx #32
++        ldx #24
+         jsr TitleBlank
+         jmp TitleFinish
+         ds $F154-*,$EA
+@@ -486,10 +454,17 @@
+         byte 0,0,1,255,1,255,1,255
+ H5DX
+         byte 1,255,0,0,1,1,255,255
+-TitleL1
+-        byte 234,74,78,74,74,13,9,9,9,13,26,18,25,18,26,6,6,2,0,214,150,148
+-TitleL2
+-        byte 51,145,147,145,179,200,84,220,148,213,205,85,204,69,197,203,73,219,0,179,49,35
++TitleR0
++        byte 68,165,230,164,164,0,0,176,128,176,32,176,0,0,112,16,112,16,112,0,0,112,16,112,16,112,0,0,238,68,68,68,68
++TitleColor
++        sta $BB
++        lda #$38
++        cpx #0
++        beq ColorReady
++        lda #$1E
++ColorReady
++        sta $08
++        rts
+         align 256
+ H5FullLo
+         byte 13,13,4,4,4,4,13,22,22,19,10,255,255,255,255,255
+--- a/pair.inc
++++ b/pair.inc
+@@ -76,7 +76,7 @@
+         rts
+         ds BANK2_TITLE_START-*,$EA
+ TitleStart
+-        ldx #54
++        ldx #34
+         jsr TitleBlank
+         ldx #0
+         lda #5
+@@ -91,13 +91,12 @@
+         rts
+         ds $FA00-*,$00
+         include "durability.inc"
+-TitleR0
+-        byte 144,160,176,160,160,96,32,96,64,96,96,160,96,160,160,96,32,96,0,144,208,80
+ TitleR1
+-        byte 149,87,149,87,149,176,160,160,160,176,112,32,32,32,32,192,64,64,0,54,178,162
++        byte 101,85,101,85,101,0,0,215,20,212,84,215,0,0,206,164,196,164,164,0,0,238,132,132,132,228,0,0,38,85,118,85,85
++
+ TitleRows
+-        ldy #6
+-        sta $BB
++        jsr TitleColor
++        ldy #5
+ TitleRow
+         sta $02
+         lda #0
+@@ -106,20 +105,22 @@
+         sta $0E
+         lda TitleL2,x
+         sta $0F
+-        lda #7
++        lda #3
+ TitleDelay
+         lsr
+         bne TitleDelay
++        nop
+         lda TitleR0,x
+         sta $0D
+         lda TitleR1,x
+         sta $0E
+-        lda #0
++        lda TitleR0,x
++        and #15
+         sta $0F
+         dey
+         bne TitleRow
+         inx
+-        ldy #6
++        ldy #5
+         cpx $BB
+         bne TitleRow
+         jmp TitleClearLine
+--- a/result_data.inc
++++ b/result_data.inc
+@@ -1,15 +1,15 @@
+ MenuL0
+-        byte 192,64,64,64,192,0,0,0,0,0,192,64,192,64,192
++        byte 128,128,128,128,128,0,0,0,0,0,0,0,0,0,0
+ MenuL1
+-        byte 146,43,187,170,170,0,0,0,0,0,59,162,51,160,59
++        byte 201,21,93,85,213,0,0,0,0,0,206,168,206,168,206
+ MenuL2
+-        byte 29,5,13,5,29,119,34,34,34,114,29,8,9,9,9
++        byte 116,23,119,20,116,174,164,164,164,164,119,33,39,36,39
+ MenuR0
+-        byte 192,64,64,64,192,80,112,112,80,80,192,128,128,128,128
++        byte 224,160,160,160,224,64,112,112,64,64,224,64,64,64,64
+ MenuR1
+-        byte 171,170,171,170,147,224,128,192,128,224,186,19,19,18,58
++        byte 87,84,87,84,39,224,128,224,128,224,82,94,94,82,82
+ MenuR2
+-        byte 13,20,12,20,21,0,0,0,0,0,29,5,13,5,29
++        byte 6,10,6,10,10,0,0,0,0,0,7,1,7,1,7
+ ; RR3: strictly cyclic eligible-object selection, render-only MonDir.
+ ; Mask bit 0/1 = monster (or corpse when not swinging), bit 2 = axe.
+ ; No extra permanent or scratch allocation: ObjectType is still dead here.
+@@ -174,7 +174,7 @@
+         pha
+         jmp H5Return2
+         echo "M result-local free bytes",($FBDC-*)
+-; Auto: 9..2 held pulse counter, 1 held-at-round-start inhibit,
++; Auto: 15..2 held pulse counter, 1 held-at-round-start inhibit,
+ ; $80 released without physical neutral, 0 completely rearmed.
+ FireSampled
+         bit Input
+@@ -193,7 +193,7 @@
+         lda PrevFire
+         cmp #1
+         beq AutoStart
+-        cmp #4
++        cmp #10
+         bcc AutoContact
+         lda #1
+         sta Swing
